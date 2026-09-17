@@ -21,7 +21,7 @@ AU_DIR = os.path.join(ROOT, 'reports/ai_first_pass_audit')
 PACKETS = os.path.join(ROOT, 'evidence/packets')
 APPLIED = os.path.join(ROOT, 'reports/applied.json')
 TIERS = ['full_text', 'ocr_text', 'verified_abstract', 'stored_abstract', 'title_only']
-MAX_TEXT = 60000          # chars of evidence per record in a packet
+MAX_TEXT = 80000          # chars of evidence per record in a packet
 PER_WORKER = {'full_text': 10, 'ocr_text': 10, 'verified_abstract': 40, 'stored_abstract': 40, 'title_only': 60}
 
 
@@ -340,47 +340,66 @@ def cmd_batch(a):
 
 
 # ----------------------------------------------------------------------------- import
+IMPORTS = os.path.join(ROOT, 'reports/imports')
+
+
+def applied_sets():
+    a = jload(APPLIED, {})
+    if isinstance(a, list):          # first version tracked whole files; those were the pilot
+        a = {'files': a, 'first': [], 'audit': []}
+    return a
+
+
 def unapplied():
-    applied = set(jload(APPLIED, []))
-    fp = [p for p in sorted(glob.glob(os.path.join(FP_DIR, 'batch_*.jsonl'))) if os.path.relpath(p, ROOT) not in applied]
-    au = [p for p in sorted(glob.glob(os.path.join(AU_DIR, 'audit_*.jsonl'))) if os.path.relpath(p, ROOT) not in applied]
+    """Rows not yet imported, per stage. Worker files may still be growing, so the unit
+    of import is the row (keyed by idx), never the file."""
+    a = applied_sets()
+    pilot = set(a.get('files', []))
+    fp = {i: r for i, r in rows(os.path.join(FP_DIR, 'batch_*.jsonl')).items()
+          if r['_file'] not in pilot and i not in set(a['first'])}
+    au = {i: r for i, r in rows(os.path.join(AU_DIR, 'audit_*.jsonl')).items()
+          if r['_file'] not in pilot and i not in set(a['audit'])}
     return fp, au
 
 
 def cmd_import(a):
-    """Apply new report files through the existing importers, then stamp evidence tiers."""
+    """Stage new rows into reports/imports/, run the existing importers on the staged
+    file, stamp evidence tiers, and record the idx as applied."""
     fp, au = unapplied()
-    applied = jload(APPLIED, [])
     if not fp and not au:
         print('nothing to import'); return
-    # a worker file still being written is fine to import: only complete lines are read,
-    # and the importer is keyed by idx, so a later re-import of the same file is a no-op
-    # for rows already applied; guard duplicates across files anyway
-    for script, files in (('.validation/apply_ai_first_pass_jsonl.py', fp), ('.validation/apply_ai_first_pass_audit.py', au)):
-        if not files:
+    applied = applied_sets()
+    os.makedirs(IMPORTS, exist_ok=True)
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    for stage, new, script in (('first', fp, '.validation/apply_ai_first_pass_jsonl.py'),
+                               ('audit', au, '.validation/apply_ai_first_pass_audit.py')):
+        if not new:
             continue
-        r = subprocess.run([sys.executable, os.path.join(ROOT, script)] + [os.path.relpath(p, ROOT) for p in files],
+        staged = os.path.join(IMPORTS, f'{stamp}_{stage}.jsonl')
+        with open(staged, 'w') as f:
+            for i in sorted(new):
+                r = dict(new[i]); r['source_report'] = r.pop('_file')
+                f.write(json.dumps(r, ensure_ascii=True) + '\n')
+        r = subprocess.run([sys.executable, os.path.join(ROOT, script), os.path.relpath(staged, ROOT)],
                            cwd=ROOT, capture_output=True, text=True)
         print(r.stdout.strip())
         if r.returncode != 0:
-            print(r.stderr.strip()); sys.exit(1)
-        applied += [os.path.relpath(p, ROOT) for p in files]
-    # evidence tier and provenance on the record
+            print(r.stderr.strip()); os.unlink(staged); sys.exit(1)
+        applied[stage] = sorted(set(applied[stage]) | set(new))
+    # evidence tier on the record
     data_path = os.path.join(ROOT, 'data.json')
     data = json.load(open(data_path))
     stamped = 0
-    for p in fp + au:
-        for line in open(p):
-            if line.strip():
-                row = json.loads(line)
-                rec = data[row['idx']]
-                if row.get('uuid') and rec['id'] != row['uuid']:
-                    print(f"UUID mismatch at idx {row['idx']} in {os.path.relpath(p, ROOT)}"); sys.exit(1)
-                if row.get('evidence_tier'):
-                    rec['evidence-tier'] = row['evidence_tier']; stamped += 1
+    for new in (fp, au):
+        for i, row in new.items():
+            rec = data[i]
+            if row.get('uuid') and rec['id'] != row['uuid']:
+                print(f"UUID mismatch at idx {i} in {row['_file']}"); sys.exit(1)
+            if row.get('evidence_tier'):
+                rec['evidence-tier'] = row['evidence_tier']; stamped += 1
     open(data_path, 'w').write(json.dumps(data, indent=2, ensure_ascii=True) + '\n')
-    json.dump(sorted(set(applied)), open(APPLIED, 'w'), indent=1)
-    print(json.dumps({'imported_files': len(fp) + len(au), 'tier_stamped': stamped}))
+    json.dump(applied, open(APPLIED, 'w'), indent=1)
+    print(json.dumps({'first_rows': len(fp), 'audit_rows': len(au), 'tier_stamped': stamped, 'staged_as': stamp}))
 
 
 if __name__ == '__main__':
