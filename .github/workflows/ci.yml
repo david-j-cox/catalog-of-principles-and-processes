@@ -1,0 +1,41 @@
+name: Catalog checks
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run validate
+      - run: npm run build
+      - name: Verify release manifest against the source
+        run: node tools/release/verify-snapshot.mjs --dir dist --source data.json
+      - name: Install PostgreSQL test runtime
+        run: sudo apt-get update && sudo apt-get install -y postgresql
+      - name: Database, concurrency, import and restore tests
+        run: npm run test:database
+      - name: Install browser test runtime
+        run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - name: Bundle Worker without deployment
+        run: npx wrangler deploy --dry-run --env development --outdir .wrangler/dry-run
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-checks
+          path: test-results/browser
+          if-no-files-found: ignore
+          retention-days: 7

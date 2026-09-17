@@ -14,15 +14,27 @@ function escapeHtml(str) {
 // Journal display config: key → { label, cssClass }
 const JOURNAL_CONFIG = {
     'JEAB':    { label: 'JEAB',    cssClass: 'journal-jeab' },
+    'Journal of the Experimental Analysis of Behavior': { label: 'JEAB', cssClass: 'journal-jeab' },
     'BP':      { label: 'BP',      cssClass: 'journal-bp'   },
     'JEP:ALC': { label: 'JEP:ALC', cssClass: 'journal-jep'  },
 };
+
+function normalizeJournalKey(journal) {
+    return JOURNAL_CONFIG[journal] ? JOURNAL_CONFIG[journal].label : (journal || 'JEAB');
+}
 
 // Create journal badge HTML
 function createJournalBadge(journal) {
     const key = journal || 'JEAB';
     const config = JOURNAL_CONFIG[key] || JOURNAL_CONFIG['JEAB'];
     return `<span class="journal-tag ${config.cssClass}">${escapeHtml(config.label)}</span>`;
+}
+
+function isSignedIn() { return Boolean(CatalogCommunity.user); }
+function requireSignIn(action = 'contribute') {
+    if (isSignedIn()) return true;
+    CatalogCommunity.showAuth();
+    return false;
 }
 
 // Behavioral data will be loaded from data.json
@@ -33,7 +45,7 @@ let behavioralData = [];
 // nothing, so they carry no process or principle. Flagged rather than row-deleted -
 // deleting renumbers every index and would invalidate the validation checkpoints.
 function isCatalogArticle(article) {
-    return !article || !article.excluded;
+    return Boolean(article) && !article.excluded;
 }
 
 // Pagination state
@@ -48,6 +60,26 @@ let currentSortDir = null; // 'asc', 'desc', or null
 // Edit modal state
 let editModalOriginalArticle = null;
 
+// Review map state
+let reviewMapState = {
+    years: [],
+    articlesByYear: new Map(),
+    cellSize: 7,
+    minCellSize: 3,
+    maxCellSize: 18,
+    paddingLeft: 24,
+    paddingTop: 28,
+    gap: 1,
+    selectedArticle: null,
+    lastCells: [],
+    isPanning: false,
+    suppressNextClick: false,
+    panStartX: 0,
+    panStartY: 0,
+    panStartScrollLeft: 0,
+    panStartScrollTop: 0
+};
+
 // Cached filter DOM elements (populated on DOMContentLoaded)
 let filterEls = {};
 
@@ -56,18 +88,19 @@ let previouslyFocusedElement = null;
 let activeTrapHandler = null;
 
 function openModal(modal) {
-    previouslyFocusedElement = document.activeElement;
+    modal._focusReturn = document.activeElement;
     modal.style.display = 'block';
     document.body.style.overflow = 'hidden';
 
     // Focus first focusable element inside the modal
-    const focusable = modal.querySelectorAll('input, select, textarea, button, [tabindex]:not([tabindex="-1"])');
+    const available = () => [...modal.querySelectorAll('input, select, textarea, button, a[href], [tabindex]:not([tabindex="-1"])')].filter(node => !node.disabled && node.getClientRects().length);
+    const focusable = available();
     if (focusable.length) focusable[0].focus();
 
     // Trap Tab within modal
-    activeTrapHandler = function(e) {
+    modal._trapHandler = function(e) {
         if (e.key !== 'Tab') return;
-        const nodes = modal.querySelectorAll('input, select, textarea, button, [tabindex]:not([tabindex="-1"])');
+        const nodes = available();
         if (!nodes.length) return;
         const first = nodes[0];
         const last = nodes[nodes.length - 1];
@@ -79,122 +112,42 @@ function openModal(modal) {
             first.focus();
         }
     };
-    modal.addEventListener('keydown', activeTrapHandler);
+    modal.addEventListener('keydown', modal._trapHandler);
 }
 
 function closeModal(modal, form) {
+    if (!modal || modal.style.display !== 'block') return;
     modal.style.display = 'none';
     document.body.style.overflow = 'auto';
     if (form) form.reset();
-    if (activeTrapHandler) {
-        modal.removeEventListener('keydown', activeTrapHandler);
-        activeTrapHandler = null;
+    if (modal._trapHandler) {
+        modal.removeEventListener('keydown', modal._trapHandler);
+        modal._trapHandler = null;
     }
-    if (previouslyFocusedElement) {
-        previouslyFocusedElement.focus();
-        previouslyFocusedElement = null;
+    if (modal._focusReturn?.isConnected) {
+        modal._focusReturn.focus();
+        modal._focusReturn = null;
     }
 }
 
-// GitHub configuration
-const GITHUB_CONFIG = {
-    owner: 'david-j-cox',
-    repo: 'catalog-of-principles-and-processes',
-    dataFile: 'data.json'
-};
-
-// Minimal fallback data for local file access (when data.json can't be loaded)
-const fallbackData = [
-    {
-        "title": "Welcome to the Behavioral Process Catalog",
-        "year": 2024,
-        "volume": 1,
-        "issue": 1,
-        "pages": "1-5",
-        "process": "Getting Started",
-        "static-equation": "",
-        "static-equation-definitions": "",
-        "recursive-equation": "",
-        "recursive-equation-definitions": "",
-        "abstract": "This is a demonstration entry. For full functionality, please view this site through GitHub Pages or run a local web server. The complete database is stored in data.json and will load automatically when served over HTTP."
-    },
-    {
-        "title": "Effects of Variable-Ratio Schedules on Response Rate in Pigeons",
-        "year": 1995,
-        "volume": 63,
-        "issue": 2,
-        "pages": "123-135",
-        "process": "Variable-Ratio Reinforcement",
-        "static-equation": "R = k \\times (S_R / t)",
-        "static-equation-definitions": "R = response rate; k = scaling constant; S_R = reinforcement rate; t = time",
-        "recursive-equation": "",
-        "recursive-equation-definitions": "",
-        "abstract": "Six pigeons responded under variable-ratio (VR) schedules ranging from VR 10 to VR 200. Response rates increased as a power function of ratio size, with individual differences in the exponent."
-    }
-];
-
-// Load data from data.json file
 async function loadData() {
-    try {
-        const response = await fetch('data.json');
-        const jsonData = await response.json();
-
-        // Merge with any local additions (isolated try/catch so corrupt
-        // localStorage never discards a successful data.json fetch)
-        behavioralData = jsonData.filter(isCatalogArticle);
-        try {
-            const savedData = localStorage.getItem('behavioralData');
-            if (savedData) {
-                const localData = JSON.parse(savedData);
-                const localOnlyEntries = localData.filter(localEntry =>
-                    !jsonData.some(jsonEntry =>
-                        jsonEntry.title === localEntry.title &&
-                        jsonEntry.year === localEntry.year
-                    )
-                );
-                if (localOnlyEntries.length) {
-                    behavioralData = [...jsonData.filter(isCatalogArticle), ...localOnlyEntries];
-                }
-            }
-        } catch (lsError) {
-            console.warn('Could not parse localStorage data, ignoring:', lsError);
-        }
-        
-        return behavioralData;
-    } catch (error) {
-        console.error('Error loading data.json (likely due to local file access), using fallback data:', error);
-        
-        // Use fallback data, then merge with localStorage
-        behavioralData = fallbackData.filter(isCatalogArticle);
-        try {
-            const savedData = localStorage.getItem('behavioralData');
-            if (savedData) {
-                const localData = JSON.parse(savedData);
-                // Only keep local entries that aren't in the fallback data
-                const localOnlyEntries = localData.filter(localEntry =>
-                    !fallbackData.some(fallbackEntry =>
-                        fallbackEntry.title === localEntry.title &&
-                        fallbackEntry.year === localEntry.year
-                    )
-                );
-                behavioralData = [...fallbackData.filter(isCatalogArticle), ...localOnlyEntries];
-            }
-        } catch (parseError) {
-            // Corrupt localStorage — stick with fallback data
-        }
-        
-        return behavioralData;
-    }
+    behavioralData = (await CatalogCommunity.index()).filter(isCatalogArticle);
+    return behavioralData;
 }
 
-// Save data to localStorage (best-effort; may exceed quota on large datasets)
-function saveData() {
-    try {
-        localStorage.setItem('behavioralData', JSON.stringify(behavioralData));
-    } catch (e) {
-        // QuotaExceededError — localStorage is too small for the dataset.
-        // This is non-critical; data.json is the source of truth.
-    }
+let hydrationTimer;
+function hydrateVisiblePage(articles) {
+    if (!document.getElementById('catalog-view').classList.contains('active')) return;
+    clearTimeout(hydrationTimer);
+    hydrationTimer = setTimeout(async () => {
+        const missing = articles.filter(a => !a._detailLoaded && !a._detailError);
+        if (!missing.length) return;
+        await Promise.all(missing.map(async a => {
+            try { Object.assign(a, await CatalogCommunity.article(a)); }
+            catch (error) { a._detailError = error.message; }
+        }));
+        renderPage();
+    }, 30);
 }
 
 // Create abstract content with expand/collapse functionality
@@ -217,7 +170,7 @@ function createAbstractContent(abstract, articleIndex) {
         <div class="abstract-content collapsed" id="${contentId}" data-full="${safe}">
             ${truncated}
         </div>
-        ${needsTruncation ? `<button class="read-more-btn" id="${btnId}" onclick="toggleAbstract('${contentId}', '${btnId}')">Read More</button>` : ''}
+        ${needsTruncation ? `<button class="read-more-btn" id="${btnId}" data-content-id="${contentId}">Read More</button>` : ''}
     `;
 }
 
@@ -254,324 +207,45 @@ function toggleAbstract(contentId, btnId) {
     }
 }
 
-// GitHub API Functions
-let githubToken = localStorage.getItem('github_token');
-let githubUsername = localStorage.getItem('github_username');
+// Current-version source-based community reviews.
 const SIGNOFF_THRESHOLD = 3;
-
-// Human sign-offs are a list of GitHub usernames. Automated validation passes record
-// their own status in `ai-reviewed` / `ai-signoffs` and must never write this field.
-function humanSignoffs(article) {
-    return Array.isArray(article.signoffs) ? article.signoffs : [];
-}
-function isHumanVerified(article) {
-    return humanSignoffs(article).length >= SIGNOFF_THRESHOLD;
-}
-function needsHumanCheck(article) {
-    return article['needs-human'] === true && !isHumanVerified(article);
-}
-
-function initializeGitHubAuth() {
-    const authSection = document.createElement('div');
-    authSection.innerHTML = `
-        <div id="github-auth" class="github-auth-panel">
-            <div class="auth-content">
-                <h3>Connect to GitHub</h3>
-                <p>To contribute entries to the catalog, connect your GitHub account:</p>
-                <div class="auth-controls">
-                    <input type="password" id="github-token" placeholder="GitHub Personal Access Token"
-                           aria-label="GitHub Personal Access Token"
-                           style="display: ${githubToken ? 'none' : 'block'}">
-                    <button id="connect-github" class="auth-btn">${githubToken ? `Connected as @${escapeHtml(githubUsername || '?')}` : 'Connect GitHub'}</button>
-                    <button id="disconnect-github" class="auth-btn secondary" 
-                            style="display: ${githubToken ? 'block' : 'none'}">Disconnect</button>
-                </div>
-                <div class="auth-help">
-                    <a href="https://github.com/settings/tokens/new?scopes=public_repo&description=Behavioral%20Process%20Catalog"
-                       target="_blank">Create a GitHub token</a>
-                    <small>Requires 'public_repo' scope for creating pull requests</small>
-                </div>
-            </div>
-        </div>
-    `;
-    
-    document.querySelector('.add-entry-container').before(authSection);
-    
-    // Event listeners
-    document.getElementById('connect-github').addEventListener('click', handleGitHubConnect);
-    document.getElementById('disconnect-github').addEventListener('click', handleGitHubDisconnect);
-}
-
-function handleGitHubConnect() {
-    if (githubToken) {
-        showSuccessMessage('Already connected to GitHub!');
-        return;
-    }
-    
-    const tokenInput = document.getElementById('github-token');
-    const token = tokenInput.value.trim();
-    
-    if (!token) {
-        showErrorMessage('Please enter a GitHub token');
-        return;
-    }
-    
-    // Validate token
-    validateGitHubToken(token).then(user => {
-        if (user) {
-            githubToken = token;
-            githubUsername = user.login;
-            localStorage.setItem('github_token', token);
-            localStorage.setItem('github_username', user.login);
-            updateAuthUI(true, user.login);
-            showSuccessMessage(`Connected as @${user.login}`);
-        } else {
-            showErrorMessage('Invalid GitHub token. Please check and try again.');
-        }
+function humanSignoffs(article) { return CatalogIntegrity.uniqueSignoffs(article); }
+function isHumanVerified(article) { return humanSignoffs(article).length >= SIGNOFF_THRESHOLD; }
+function needsHumanCheck(article) { return article['needs-human'] === true; }
+function updateContributionControls() {
+    document.querySelectorAll('.add-entry-btn, .detail-edit-btn, .edit-row-btn').forEach(button => {
+        button.disabled = !isSignedIn();
+        button.title = isSignedIn() ? 'Propose a contribution' : 'Sign in to contribute';
     });
 }
-
-function handleGitHubDisconnect() {
-    githubToken = null;
-    githubUsername = null;
-    localStorage.removeItem('github_token');
-    localStorage.removeItem('github_username');
-    updateAuthUI(false);
-    showSuccessMessage('Disconnected from GitHub');
-}
-
-function updateAuthUI(connected, username) {
-    document.getElementById('github-token').style.display = connected ? 'none' : 'block';
-    document.getElementById('connect-github').textContent = connected
-        ? `Connected as @${username || githubUsername || '?'}`
-        : 'Connect GitHub';
-    document.getElementById('disconnect-github').style.display = connected ? 'block' : 'none';
-}
-
-async function validateGitHubToken(token) {
-    try {
-        const response = await fetch('https://api.github.com/user', {
-            headers: {
-                'Authorization': `token ${token}`,
-                'Accept': 'application/vnd.github.v3+json'
-            }
-        });
-        if (!response.ok) return null;
-        return await response.json();
-    } catch (error) {
-        console.error('Token validation failed:', error);
-        return null;
+function initializeCommunityAuth() {
+    for (const prefix of ['new', 'edit']) {
+        const form = document.getElementById(prefix === 'new' ? 'add-entry-form' : 'edit-entry-form');
+        form.querySelector('.submit-btn').insertAdjacentHTML('beforebegin', CatalogCommunity.evidenceFields(prefix));
     }
-}
-
-// ── GitHub API Helpers ────────────────────────────────────────────────────
-
-// Authenticated fetch wrapper — eliminates repeated header blocks
-async function ghFetch(url, options = {}) {
-    const headers = {
-        'Authorization': `token ${githubToken}`,
-        'Accept': 'application/vnd.github.v3+json',
-        ...options.headers
-    };
-    if (options.body) headers['Content-Type'] = 'application/json';
-    return fetch(url, { ...options, headers });
-}
-
-// Fetch data.json via raw.githubusercontent.com (no size limit, no base64)
-async function fetchUpstreamData() {
-    const url = `https://raw.githubusercontent.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/main/${GITHUB_CONFIG.dataFile}`;
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 30000);
-    try {
-        const response = await fetch(url, { signal: controller.signal });
-        if (!response.ok) throw new Error('Failed to fetch upstream data.json');
-        return response.json();
-    } finally {
-        clearTimeout(timeoutId);
-    }
-}
-
-// Create a fork (if needed) and a fresh branch. Returns { forkOwner, branchName, baseSha }.
-// Owner shortcut: if the authenticated user owns the repo, skip fork and push directly.
-async function ensureForkAndBranch(branchPrefix) {
-    const { owner, repo } = GITHUB_CONFIG;
-    const branchName = `${branchPrefix}-${Date.now()}`;
-
-    // Get upstream HEAD sha
-    const mainRef = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/git/refs/heads/main`);
-    if (!mainRef.ok) throw new Error('Failed to fetch main branch');
-    const mainData = await mainRef.json();
-    const baseSha = mainData.object.sha;
-
-    // Owner shortcut — push directly to upstream
-    if (githubUsername === owner) {
-        const branchRes = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/git/refs`, {
-            method: 'POST',
-            body: JSON.stringify({ ref: `refs/heads/${branchName}`, sha: baseSha })
-        });
-        if (!branchRes.ok) {
-            // Retry with random suffix on branch name collision
-            const retryName = `${branchPrefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-            const retryRes = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/git/refs`, {
-                method: 'POST',
-                body: JSON.stringify({ ref: `refs/heads/${retryName}`, sha: baseSha })
-            });
-            if (!retryRes.ok) throw new Error('Failed to create branch');
-            return { forkOwner: owner, branchName: retryName, baseSha };
-        }
-        return { forkOwner: owner, branchName, baseSha };
-    }
-
-    // Fork the repo (idempotent — returns 202 even if fork already exists)
-    const forkRes = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/forks`, {
-        method: 'POST',
-        body: JSON.stringify({})
+    document.addEventListener('catalog-session', () => {
+        updateContributionControls(); renderPage();
+        if (!isSignedIn()) { closeEditModal(); closeModal(document.getElementById('add-entry-modal')); }
+        const modal = document.getElementById('article-detail-modal');
+        if (modal.style.display === 'block' && reviewMapState.selectedArticle) openArticleDetailModal(reviewMapState.selectedArticle);
     });
-    if (!forkRes.ok && forkRes.status !== 202) throw new Error('Failed to create fork');
-    const forkData = await forkRes.json();
-    const forkOwner = forkData.owner.login;
-
-    // Wait for fork to be ready (up to 5 tries, 2s apart)
-    for (let i = 0; i < 5; i++) {
-        const checkRes = await ghFetch(`https://api.github.com/repos/${forkOwner}/${repo}`);
-        if (checkRes.ok) {
-            const checkData = await checkRes.json();
-            if (checkData.size > 0) break;
-        }
-        await new Promise(resolve => setTimeout(resolve, 2000));
-    }
-
-    // Sync fork's main to upstream
-    await ghFetch(`https://api.github.com/repos/${forkOwner}/${repo}/merge-upstream`, {
-        method: 'POST',
-        body: JSON.stringify({ branch: 'main' })
+    document.addEventListener('catalog-change', async () => {
+        try { await loadData(); populateFilters(); applyFilters(); updateStatistics(); renderReviewMap(); }
+        catch (error) { showErrorMessage(error.message); }
     });
-
-    // Create branch on fork
-    const branchRes = await ghFetch(`https://api.github.com/repos/${forkOwner}/${repo}/git/refs`, {
-        method: 'POST',
-        body: JSON.stringify({ ref: `refs/heads/${branchName}`, sha: baseSha })
-    });
-    if (!branchRes.ok) {
-        const retryName = `${branchPrefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-        const retryRes = await ghFetch(`https://api.github.com/repos/${forkOwner}/${repo}/git/refs`, {
-            method: 'POST',
-            body: JSON.stringify({ ref: `refs/heads/${retryName}`, sha: baseSha })
-        });
-        if (!retryRes.ok) throw new Error('Failed to create branch on fork');
-        return { forkOwner, branchName: retryName, baseSha };
-    }
-
-    return { forkOwner, branchName, baseSha };
-}
-
-// Commit updated data via Git Data API (handles 18MB+ files, no btoa needed)
-// and open a cross-fork pull request.
-async function commitAndCreatePR({ forkOwner, branchName, baseSha, updatedData, commitMessage, prTitle, prBody }) {
-    const { owner, repo, dataFile } = GITHUB_CONFIG;
-
-    // 1. Get base tree SHA
-    const commitRes = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/git/commits/${baseSha}`);
-    if (!commitRes.ok) throw new Error('Failed to fetch base commit');
-    const baseCommit = await commitRes.json();
-
-    // 2. Create blob with UTF-8 encoding (up to 100MB, no base64)
-    const blobRes = await ghFetch(`https://api.github.com/repos/${forkOwner}/${repo}/git/blobs`, {
-        method: 'POST',
-        body: JSON.stringify({
-            content: JSON.stringify(updatedData, null, 4),
-            encoding: 'utf-8'
-        })
-    });
-    if (!blobRes.ok) throw new Error('Failed to create blob');
-    const blob = await blobRes.json();
-
-    // 3. Create tree replacing data.json
-    const treeRes = await ghFetch(`https://api.github.com/repos/${forkOwner}/${repo}/git/trees`, {
-        method: 'POST',
-        body: JSON.stringify({
-            base_tree: baseCommit.tree.sha,
-            tree: [{ path: dataFile, mode: '100644', type: 'blob', sha: blob.sha }]
-        })
-    });
-    if (!treeRes.ok) throw new Error('Failed to create tree');
-    const tree = await treeRes.json();
-
-    // 4. Create commit
-    const newCommitRes = await ghFetch(`https://api.github.com/repos/${forkOwner}/${repo}/git/commits`, {
-        method: 'POST',
-        body: JSON.stringify({
-            message: commitMessage,
-            tree: tree.sha,
-            parents: [baseSha]
-        })
-    });
-    if (!newCommitRes.ok) throw new Error('Failed to create commit');
-    const newCommit = await newCommitRes.json();
-
-    // 5. Update branch ref
-    const refRes = await ghFetch(`https://api.github.com/repos/${forkOwner}/${repo}/git/refs/heads/${branchName}`, {
-        method: 'PATCH',
-        body: JSON.stringify({ sha: newCommit.sha })
-    });
-    if (!refRes.ok) throw new Error('Failed to update branch ref');
-
-    // 6. Create cross-fork PR
-    const prHead = forkOwner === owner ? branchName : `${forkOwner}:${branchName}`;
-    const prRes = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/pulls`, {
-        method: 'POST',
-        body: JSON.stringify({ title: prTitle, head: prHead, base: 'main', body: prBody })
-    });
-    if (!prRes.ok) throw new Error('Failed to create pull request');
-    return prRes.json();
-}
-
-// ── PR Creation Functions ─────────────────────────────────────────────────
-
-async function createPullRequest(newEntry) {
-    if (!githubToken) {
-        throw new Error('GitHub token not found. Please connect your GitHub account first.');
-    }
-
-    try {
-        const currentData = await fetchUpstreamData();
-        const updatedData = [...currentData, newEntry];
-        const { forkOwner, branchName, baseSha } = await ensureForkAndBranch('add-entry');
-
-        return await commitAndCreatePR({
-            forkOwner, branchName, baseSha, updatedData,
-            commitMessage: `Add new entry: ${newEntry.title}`,
-            prTitle: `Add new behavioral process entry: ${newEntry.title}`,
-            prBody: `## New Behavioral Process Entry
-
-**Article Title:** ${newEntry.title}
-**Journal:** ${newEntry.journal || 'JEAB'}
-**Authors:** ${newEntry.authors}
-**URL:** ${newEntry.url || 'No URL provided'}
-**Year:** ${newEntry.year}
-**Volume:** ${newEntry.volume}
-**Issue:** ${newEntry.issue}
-**Pages:** ${newEntry.pages || 'N/A'}
-**Behavioral Process:** ${newEntry.process}
-**Abstract:** ${newEntry.abstract || 'No abstract provided'}
-**Static Equation:** ${newEntry['static-equation'] || 'N/A'}
-**Static Equation Definitions:** ${newEntry['static-equation-definitions'] || 'N/A'}
-**Recursive Equation:** ${newEntry['recursive-equation'] || 'N/A'}
-**Recursive Equation Definitions:** ${newEntry['recursive-equation-definitions'] || 'N/A'}
-
-This entry was submitted through the Behavioral Process Catalog web interface.
-
-Please review and merge if appropriate.`
-        });
-    } catch (error) {
-        console.error('Error creating pull request:', error);
-        throw error;
-    }
+    updateContributionControls();
 }
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', async function() {
-    await loadData();
+    try { await CatalogCommunity.initialize(); await loadData(); } catch (error) {
+        const status = document.getElementById('catalog-load-status');
+        status.hidden = false; status.textContent = error.message + ' Reload to try again.';
+        const account = document.getElementById('account-button');
+        account.disabled = true; account.textContent = 'Service unavailable';
+        document.getElementById('loading-indicator')?.classList.add('hidden');
+        return;
+    }
     const loadingIndicator = document.getElementById('loading-indicator');
     if (loadingIndicator) loadingIndicator.classList.add('hidden');
     initializeNavigation();
@@ -596,9 +270,22 @@ document.addEventListener('DOMContentLoaded', async function() {
     updateStatistics();
     initializeSearch();
     initializeModal();
-    initializeGitHubAuth();
+    initializeCommunityAuth();
     initializeEditModal();
+    initializeArticleDetailModal();
     initializeSorting();
+    initializeReviewMap();
+    for (const [id, values] of [['process-vocabulary', behavioralData.flatMap(getProcesses)], ['principle-vocabulary', behavioralData.flatMap(getPrinciples)]]) {
+        const list = document.getElementById(id);
+        list.innerHTML = [...new Set(values)].sort().map(value => '<option value="' + escapeHtml(value) + '"></option>').join('');
+    }
+    const openLinkedArticle = () => {
+        const id = new URLSearchParams(location.hash.slice(1)).get('article');
+        const record = behavioralData.find(a => a.id === id);
+        if (record) openArticleDetailModal(record);
+    };
+    openLinkedArticle();
+    window.addEventListener('hashchange', openLinkedArticle);
 
     // Tooltips for keyboard shortcuts
     document.getElementById('search-input').title = 'Press Ctrl+K to focus search';
@@ -633,6 +320,7 @@ function initializeNavigation() {
             document.getElementById(targetView + '-view').classList.add('active');
             
             // Update statistics if switching to stats view
+            if (targetView === 'catalog') renderPage();
             if (targetView === 'stats') {
                 updateStatistics();
             }
@@ -641,6 +329,10 @@ function initializeNavigation() {
             if (targetView === 'contributors') {
                 renderContributors();
             }
+
+            if (targetView === 'review-map') {
+                renderReviewMap();
+            }
         });
     });
 }
@@ -648,10 +340,9 @@ function initializeNavigation() {
 // Create title content with optional link
 function createTitleContent(title, url) {
     const safeTitle = escapeHtml(title);
-    if (url && url.trim() !== '') {
-        // Only allow http/https URLs
-        const safeUrl = /^https?:\/\//i.test(url.trim()) ? escapeHtml(url) : '#';
-        return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="article-link">${safeTitle}</a>`;
+    const sourceUrl = CatalogIntegrity.articleSourceUrl(url);
+    if (sourceUrl) {
+        return `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="article-link">${safeTitle}</a>`;
     }
     return safeTitle;
 }
@@ -710,6 +401,15 @@ function createAuthorsContent(authors) {
     return `<span class="author-tag">${escapeHtml(authors)}</span>`;
 }
 
+function createContributorLink(username) {
+    const safeName = escapeHtml(username);
+    if (!/^[A-Za-z0-9-]+$/.test(username)) {
+        return `<span class="contributor-system-credit">${safeName}</span>`;
+    }
+    const safeUrlName = encodeURIComponent(username);
+    return `<a href="https://github.com/${safeUrlName}" target="_blank" rel="noopener noreferrer">@${safeName}</a>`;
+}
+
 // Helper function for process search matching
 function matchesProcessSearch(processField, searchTerm) {
     return normalizeProcesses(processField).some(p => p.toLowerCase().includes(searchTerm));
@@ -733,17 +433,19 @@ function matchesProcessFilter(processField, filterValue) {
 
 // Read all entry fields from an add/edit form by prefix ('new' or 'edit')
 function readEntryForm(prefix) {
+    const processes = [].concat(parseProcessInput(document.getElementById(`${prefix}-process`).value) || []).filter(Boolean);
+    const principles = [].concat(parseProcessInput(document.getElementById(`${prefix}-principle`).value) || []).filter(Boolean);
     return {
         title: document.getElementById(`${prefix}-title`).value,
         journal: document.getElementById(`${prefix}-journal`).value,
         authors: parseAuthorsInput(document.getElementById(`${prefix}-authors`).value),
         url: document.getElementById(`${prefix}-url`).value || '',
         year: parseInt(document.getElementById(`${prefix}-year`).value, 10),
-        volume: parseInt(document.getElementById(`${prefix}-volume`).value, 10),
-        issue: parseInt(document.getElementById(`${prefix}-issue`).value, 10),
+        volume: document.getElementById(`${prefix}-volume`).value.trim() || null,
+        issue: document.getElementById(`${prefix}-issue`).value.trim() || null,
         pages: document.getElementById(`${prefix}-pages`).value || '',
         abstract: document.getElementById(`${prefix}-abstract`).value || '',
-        process: parseProcessInput(document.getElementById(`${prefix}-process`).value),
+        process: [...new Set([...processes, ...principles])], processes, principles,
         'static-equation': document.getElementById(`${prefix}-static-equation`).value || '',
         'static-equation-definitions': document.getElementById(`${prefix}-static-definitions`).value || '',
         'recursive-equation': document.getElementById(`${prefix}-recursive-equation`).value || '',
@@ -766,22 +468,8 @@ function parseProcessInput(processInput) {
 
 // Parse authors input from form (handles & or comma-separated values)
 function parseAuthorsInput(authorsInput) {
-    if (!authorsInput || typeof authorsInput !== 'string') return '';
-    
-    // Split by & first, then by comma, trim whitespace, and remove empty values
-    let authors = [];
-    if (authorsInput.includes(' & ')) {
-        authors = authorsInput.split(' & ');
-    } else {
-        authors = authorsInput.split(',');
-    }
-    
-    authors = authors
-        .map(a => a.trim())
-        .filter(a => a.length > 0);
-    
-    // Return single string if only one author, array if multiple
-    return authors.length === 1 ? authors[0] : authors;
+    if (!authorsInput || typeof authorsInput !== 'string') return [];
+    return authorsInput.split(/\s+&\s+|;/).map(a => a.trim()).filter(Boolean);
 }
 
 // Normalize an equation field to a plain string (global version for use outside renderPage)
@@ -945,29 +633,27 @@ function renderPage() {
         const recursiveDefinitions = article['recursive-equation-definitions'] || '';
 
         const statusBadge = isHumanVerified(article)
-            ? `<span class="badge-reviewed">✓ Reviewed</span>`
+            ? `<span class="badge-reviewed">3+ source-based agreements</span>${needsHumanCheck(article) ? '<span class="badge-needs-review">Flagged for review</span>' : ''}`
             : needsHumanCheck(article)
                 ? `<span class="badge-needs-review">Flagged for review</span>`
                 : article['ai-reviewed'] === true
                     ? `<span class="badge-needs-review">AI pass · needs review</span>`
                     : humanSignoffs(article).length > 0
-                        ? `<span class="badge-needs-review">Human reviewed ${humanSignoffs(article).length}/${SIGNOFF_THRESHOLD}</span>`
+                        ? `<span class="badge-needs-review">${humanSignoffs(article).length}/${SIGNOFF_THRESHOLD} source-based agreements</span>`
                         : `<span class="badge-needs-review">Needs Review</span>`;
 
-        let signoffBtn = '';
-        if (githubToken && githubUsername &&
-            !humanSignoffs(article).includes(githubUsername) &&
-            !isHumanVerified(article)) {
-            signoffBtn = `<button class="signoff-btn" title="Verify this entry is accurate">✓ Verify</button>`;
-        }
+        const signoffBtn = '<button class="signoff-btn" title="Inspect and review this record">Review record</button>';
+        const editTitle = isSignedIn() ? 'Suggest a correction' : 'Sign in to suggest a correction';
+
 
         row.innerHTML = `
             <td class="article-title">
                 ${createTitleContent(article.title, article.url)}
+                ${createEntryCreditContent(article)}
                 <div class="row-meta">
                     ${statusBadge}
                     ${signoffBtn}
-                    <button class="edit-row-btn" title="Suggest a correction">✏</button>
+                    <button class="edit-row-btn" title="${editTitle}" ${isSignedIn() ? '' : 'disabled'}>✏</button>
                 </div>
             </td>
             <td class="journal-cell">${createJournalBadge(article.journal)}</td>
@@ -976,33 +662,26 @@ function renderPage() {
             <td class="volume">${escapeHtml(article.volume)}</td>
             <td class="issue">${escapeHtml(article.issue)}</td>
             <td class="pages">${escapeHtml(article.pages) || 'N/A'}</td>
-            <td class="abstract-cell">${createAbstractContent(article.abstract || 'No abstract available', index)}</td>
+            <td class="abstract-cell">${article._detailLoaded ? createAbstractContent(article.abstract || 'No abstract available', index) : escapeHtml(article._detailError || 'Loading details...')}</td>
             <td class="process">${createProcessContent(getProcesses(article))}</td>
             <td class="principle">${createProcessContent(getPrinciples(article))}</td>
-            <td class="static-equation">${createEquationContent(staticEquation, staticDefinitions)}</td>
-            <td class="recursive-equation">${createEquationContent(recursiveEquation, recursiveDefinitions)}</td>
+            <td class="static-equation">${article._detailLoaded ? createEquationContent(staticEquation, staticDefinitions) : ''}</td>
+            <td class="recursive-equation">${article._detailLoaded ? createEquationContent(recursiveEquation, recursiveDefinitions) : ''}</td>
         `;
 
         tableBody.appendChild(row);
 
-        const signoffEl = row.querySelector('.signoff-btn');
-        if (signoffEl) {
-            signoffEl.addEventListener('click', async (e) => {
-                e.stopPropagation();
-                if (signoffEl.disabled) return;
-                signoffEl.disabled = true;
-                signoffEl.textContent = '⏳';
-                try {
-                    await createSignoffPullRequest(article);
-                } finally {
-                    signoffEl.disabled = false;
-                    signoffEl.textContent = '✓ Verify';
-                }
-            });
-        }
+        row.querySelector('.signoff-btn').addEventListener('click', event => {
+            event.stopPropagation(); openArticleDetailModal(article, isSignedIn() ? 'review' : undefined);
+        });
+        row.querySelector('.read-more-btn')?.addEventListener('click', event => {
+            toggleAbstract(event.currentTarget.dataset.contentId, event.currentTarget.id);
+        });
+
 
         row.querySelector('.edit-row-btn').addEventListener('click', (e) => {
             e.stopPropagation();
+            if (!requireSignIn('edit entries')) return;
             openEditModal(article);
         });
     });
@@ -1022,6 +701,7 @@ function renderPage() {
     }
 
     renderPagination();
+    hydrateVisiblePage(pageData);
 }
 
 function renderPagination() {
@@ -1083,6 +763,7 @@ function populateFilters() {
     clearDropdown(volumeFilter);
     clearDropdown(issueFilter);
     clearDropdown(processFilter);
+    clearDropdown(document.getElementById('principle-filter'));
 
     // Get unique years and sort
     const years = [...new Set(behavioralData.map(article => article.year).filter(y => y != null))].sort((a, b) => b - a);
@@ -1143,6 +824,7 @@ function initializeFilterListeners() {
     volumeFilter.addEventListener('change', () => { rebuildDependentDropdowns(); applyFilters(); });
     document.getElementById('issue-filter').addEventListener('change', applyFilters);
     document.getElementById('process-filter').addEventListener('change', applyFilters);
+    document.getElementById('principle-filter').addEventListener('change', applyFilters);
     document.getElementById('review-filter').addEventListener('change', applyFilters);
 }
 
@@ -1217,7 +899,9 @@ function initializeSearch() {
 }
 
 // Apply filters and search
-function applyFilters() {
+let filterRequest = 0;
+async function applyFilters() {
+    const request = ++filterRequest;
     const searchTerm = filterEls.search.value.toLowerCase();
     const journalFilter = filterEls.journal.value;
     const yearFilter = filterEls.year.value;
@@ -1233,21 +917,14 @@ function applyFilters() {
         filteredData = filteredData.filter(article => (article.journal || 'JEAB') === journalFilter);
     }
 
-    // Apply search filter
     if (searchTerm) {
-        filteredData = filteredData.filter(article =>
-            (article.title || '').toLowerCase().includes(searchTerm) ||
-            (article.journal || 'JEAB').toLowerCase().includes(searchTerm) ||
-            matchesProcessSearch(getProcesses(article), searchTerm) ||
-            matchesProcessSearch(getPrinciples(article), searchTerm) ||
-            matchesAuthorsSearch(article.authors, searchTerm) ||
-            (article['static-equation'] && [].concat(article['static-equation']).join(' ').toLowerCase().includes(searchTerm)) ||
-            (article['static-equation-definitions'] && article['static-equation-definitions'].toLowerCase().includes(searchTerm)) ||
-            (article['recursive-equation'] && [].concat(article['recursive-equation']).join(' ').toLowerCase().includes(searchTerm)) ||
-            (article['recursive-equation-definitions'] && article['recursive-equation-definitions'].toLowerCase().includes(searchTerm)) ||
-            (article.abstract && article.abstract.toLowerCase().includes(searchTerm))
-        );
+        try {
+            const ids = await CatalogCommunity.search(searchTerm);
+            if (request !== filterRequest) return;
+            filteredData = filteredData.filter(article => ids.has(article.id));
+        } catch (error) { if (request === filterRequest) showErrorMessage(error.message); return; }
     }
+
 
     // Apply year filter
     if (yearFilter) {
@@ -1314,13 +991,14 @@ function updateStatistics() {
     const minYear = years.reduce((m, y) => y < m ? y : m, Infinity);
     const maxYear = years.reduce((m, y) => y > m ? y : m, -Infinity);
     const yearRange = years.length ? `${minYear} - ${maxYear}` : 'N/A';
-    const volumes = behavioralData.map(a => a.volume).filter(v => v != null && v > 0);
-    const latestVolume = volumes.reduce((m, v) => v > m ? v : m, 0);
+    const reviewCounts = { none: 0, ai: 0, human1: 0, human2: 0, human3: 0 };
+    behavioralData.forEach(article => { reviewCounts[getReviewMapStatus(article)]++; });
+    const humanCodedCount = reviewCounts.human1 + reviewCounts.human2 + reviewCounts.human3;
 
     // Per-journal counts
     const journalCounts = {};
     behavioralData.forEach(a => {
-        const j = a.journal || 'JEAB';
+        const j = normalizeJournalKey(a.journal);
         journalCounts[j] = (journalCounts[j] || 0) + 1;
     });
 
@@ -1328,7 +1006,7 @@ function updateStatistics() {
     animateNumber('total-articles', totalArticles);
     animateNumber('unique-processes', uniqueProcesses);
     document.getElementById('year-range').textContent = yearRange;
-    animateNumber('latest-volume', latestVolume);
+    animateNumber('human-coded', humanCodedCount);
 
     // Render per-journal breakdown below stats grid
     let breakdownEl = document.getElementById('journal-breakdown');
@@ -1343,25 +1021,41 @@ function updateStatistics() {
         .map(([j, c]) => `${j}: ${c.toLocaleString()}`);
     breakdownEl.textContent = parts.join('  ·  ');
 
-    // Review progress bar
-    const reviewedCount = behavioralData.filter(a => isHumanVerified(a)).length;
-    const pct = totalArticles > 0 ? ((reviewedCount / totalArticles) * 100) : 0;
+    // Review progress bar uses the same staged categories as the article map.
+    const completedCount = reviewCounts.human3;
+    const startedCount = totalArticles - reviewCounts.none;
+    const completedPct = totalArticles > 0 ? ((completedCount / totalArticles) * 100) : 0;
+    const startedPct = totalArticles > 0 ? ((startedCount / totalArticles) * 100) : 0;
     const progressEl = document.getElementById('review-progress');
     if (progressEl) {
         progressEl.innerHTML = `
             <h3>Review Progress</h3>
             <div class="progress-bar-container">
-                <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
+                <div class="progress-bar-fill progress-bar-started" id="progress-bar-started" style="width: 0%"></div>
+                <div class="progress-bar-fill progress-bar-completed" id="progress-bar-completed" style="width: 0%"></div>
             </div>
             <p class="progress-label">
-                <strong>${reviewedCount.toLocaleString()}</strong> of
-                <strong>${totalArticles.toLocaleString()}</strong> entries reviewed
-                (<strong>${pct.toFixed(1)}%</strong>)
+                <strong>${startedCount.toLocaleString()}</strong> of
+                <strong>${totalArticles.toLocaleString()}</strong> entries have coding started
+                (<strong>${startedPct.toFixed(1)}%</strong>);
+                <strong>${completedCount.toLocaleString()}</strong> have 3+ source-based agreements on the current version
+                (<strong>${completedPct.toFixed(1)}%</strong>)
             </p>
+            <div class="review-progress-breakdown">
+                ${Object.entries(REVIEW_MAP_STATUSES).map(([key, cfg]) => `
+                    <span class="review-map-legend-item">
+                        <span class="review-map-swatch" style="background:${cfg.color}"></span>
+                        ${escapeHtml(cfg.label)}
+                        <strong>${(reviewCounts[key] || 0).toLocaleString()}</strong>
+                    </span>
+                `).join('')}
+            </div>
         `;
         requestAnimationFrame(() => {
-            const fill = document.getElementById('progress-bar-fill');
-            if (fill) fill.style.width = pct + '%';
+            const startedFill = document.getElementById('progress-bar-started');
+            const completedFill = document.getElementById('progress-bar-completed');
+            if (startedFill) startedFill.style.width = startedPct + '%';
+            if (completedFill) completedFill.style.width = completedPct + '%';
         });
     }
 }
@@ -1396,92 +1090,29 @@ function easeOutCubic(t) {
 // Modal functionality
 function initializeModal() {
     const modal = document.getElementById('add-entry-modal');
-    const addButton = document.querySelector('.add-entry-btn');
-    const closeButton = document.querySelector('.close-modal');
     const form = document.getElementById('add-entry-form');
-    
-    // Open modal
-    addButton.addEventListener('click', function() {
-        openModal(modal);
-    });
-
-    // Close modal
-    closeButton.addEventListener('click', function() {
-        closeModal(modal, form);
-    });
-
-    // Close modal when clicking outside
-    window.addEventListener('click', function(event) {
-        if (event.target === modal) {
-            closeModal(modal, form);
-        }
-    });
-    
-    // Handle form submission
-    form.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const submitButton = form.querySelector('.submit-btn');
-        const originalText = submitButton.textContent;
-        submitButton.textContent = 'Processing...';
-        submitButton.disabled = true;
-        
-        const newEntry = readEntryForm('new');
-        if (!newEntry.abstract) newEntry.abstract = 'No abstract available';
-
-        if (githubUsername) {
-            newEntry.contributor = githubUsername;
-            newEntry.signoffs = [];
-        }
-
+    document.querySelector('.add-entry-btn').addEventListener('click', () => { if (requireSignIn()) openModal(modal); });
+    document.querySelector('.close-modal').addEventListener('click', () => closeModal(modal, form));
+    window.addEventListener('click', event => { if (event.target === modal) closeModal(modal, form); });
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!requireSignIn()) return;
+        const button = form.querySelector('.submit-btn'); button.disabled = true;
         try {
-            if (githubToken) {
-                // Try to create pull request
-                const pullRequest = await createPullRequest(newEntry);
-                
-                // Show success with PR link
-                showPullRequestSuccess(pullRequest);
-                
-                // Also add to local data for immediate display
-                behavioralData.push(newEntry);
-                saveData();
-                
-            } else {
-                // No token — open pre-filled GitHub Issue
-                window.open(buildNewEntryIssueUrl(newEntry), '_blank');
-                showSuccessMessage('A GitHub Issue has been opened with your entry. A maintainer will review and add it to the catalog.');
-            }
-            
-            // Update table and filters
-            populateTable(behavioralData);
-            populateFilters();
-            updateStatistics();
-            
-            // Close modal and reset form
+            await CatalogCommunity.propose({ kind: 'new', articleId: null, baseVersion: null,
+                patch: readEntryForm('new'), evidence: CatalogCommunity.evidence('new'), outcome: null });
             closeModal(modal, form);
-
-        } catch (error) {
-            console.error('Error submitting entry:', error);
-
-            // PR failed — fall back to GitHub Issue
-            window.open(buildNewEntryIssueUrl(newEntry), '_blank');
-
-            // Close modal
-            closeModal(modal, form);
-
-            showErrorMessage(`Pull request failed: ${error.message}. A GitHub Issue has been opened instead.`);
-        } finally {
-            submitButton.textContent = originalText;
-            submitButton.disabled = false;
-        }
+        } catch (error) { showErrorMessage(error.message); }
+        finally { button.disabled = false; }
     });
 }
 
-// Pull request success message
 // Unified toast notification
 function showToast(contentOrMessage, type = 'success', duration = 3000) {
+    document.querySelectorAll('.toast').forEach(previous => previous.remove());
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
+    toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
     if (typeof contentOrMessage === 'string') {
         toast.textContent = contentOrMessage;
     } else {
@@ -1497,21 +1128,7 @@ function showToast(contentOrMessage, type = 'success', duration = 3000) {
     }, duration);
 }
 
-function showPullRequestSuccess(pullRequest) {
-    const prUrl = pullRequest.html_url;
-    const safeUrl = (typeof prUrl === 'string' && prUrl.startsWith('https://')) ? prUrl : '#';
-    const content = document.createElement('div');
-    content.innerHTML = `
-        <div>Pull request created successfully!</div>
-        <div style="margin-top: 8px;">
-            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener" style="color: var(--bg-dark); text-decoration: underline;">
-                View PR #${escapeHtml(String(pullRequest.number))}
-            </a>
-        </div>
-        <div style="font-size: 0.9em; margin-top: 4px;">Your contribution will be reviewed and merged if approved.</div>
-    `;
-    showToast(content, 'success', 5000);
-}
+
 
 function showSuccessMessage(message) {
     showToast(message, 'success', 3000);
@@ -1523,6 +1140,7 @@ function showErrorMessage(message) {
 
 // Keyboard shortcuts
 document.addEventListener('keydown', function(e) {
+    if (document.querySelector('dialog[open]')) return;
     // Ctrl/Cmd + K for search focus
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault();
@@ -1538,6 +1156,10 @@ document.addEventListener('keydown', function(e) {
         const editModal = document.getElementById('edit-entry-modal');
         if (editModal && editModal.style.display === 'block') {
             closeEditModal();
+        }
+        const articleDetailModal = document.getElementById('article-detail-modal');
+        if (articleDetailModal && articleDetailModal.style.display === 'block') {
+            closeArticleDetailModal();
         }
     }
     
@@ -1556,112 +1178,26 @@ document.addEventListener('keydown', function(e) {
 // No popup functions needed - equations render directly in table
 
 // CSV Export functionality
-function exportTableToCSV() {
-    // Use the already-filtered data from the last applyFilters() call
-    const currentData = currentFilteredData;
-    
-    if (currentData.length === 0) {
-        showToast('No data to export. Please check your filters.', 'error');
-        return;
-    }
-    
-    // Define CSV headers
-    const headers = [
-        'Article Title',
-        'Journal',
-        'Authors',
-        'Year',
-        'Volume',
-        'Issue',
-        'Pages',
-        'Abstract',
-        'Process',
-        'Principle',
-        'Static Equation',
-        'Static Equation Definitions',
-        'Recursive Equation',
-        'Recursive Equation Definitions',
-        'URL'
-    ];
-
-    // Convert data to CSV format
-    const csvContent = [
-        headers.join(','),
-        ...currentData.map(article => [
-            `"${(article.title || '').replace(/"/g, '""')}"`,
-            `"${(article.journal || 'JEAB').replace(/"/g, '""')}"`,
-            `"${formatAuthorsForCSV(article.authors)}"`,
-            article.year || '',
-            article.volume || '',
-            article.issue || '',
-            `"${(article.pages || '').replace(/"/g, '""')}"`,
-            `"${(article.abstract || '').replace(/"/g, '""')}"`,
-            `"${formatProcessForCSV(getProcesses(article))}"`,
-            `"${formatProcessForCSV(getPrinciples(article))}"`,
-            `"${cleanEquationForCSV(normalizeEqGlobal(article['static-equation']))}"`,
-            `"${normalizeEqGlobal(article['static-equation-definitions']).replace(/"/g, '""')}"`,
-            `"${cleanEquationForCSV(normalizeEqGlobal(article['recursive-equation']))}"`,
-            `"${normalizeEqGlobal(article['recursive-equation-definitions']).replace(/"/g, '""')}"`,
-            `"${(article.url || '').replace(/"/g, '""')}"`
-        ].join(','))
-    ].join('\n');
-    
-    // Create and trigger download
-    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    
-    if (link.download !== undefined) {
-        const url = URL.createObjectURL(blob);
-        link.setAttribute('href', url);
-        
-        // Generate filename with timestamp
-        const now = new Date();
-        const timestamp = now.toISOString().slice(0, 19).replace(/:/g, '-');
-        link.setAttribute('download', `behavioral-data-export-${timestamp}.csv`);
-        
-        link.style.visibility = 'hidden';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-    }
-}
-
-// Clean LaTeX equations for CSV export (remove LaTeX markup)
-function cleanEquationForCSV(equation) {
-    if (!equation) return '';
-    
-    // Remove LaTeX delimiters and basic formatting
-    return equation
-        .replace(/\$+/g, '')           // Remove $ delimiters
-        .replace(/\\begin\{[^}]+\}/g, '') // Remove \begin{} commands
-        .replace(/\\end\{[^}]+\}/g, '')   // Remove \end{} commands
-        .replace(/\\[a-zA-Z]+/g, '')      // Remove LaTeX commands
-        .replace(/[{}]/g, '')             // Remove braces
-        .replace(/\s+/g, ' ')             // Normalize whitespace
-        .trim();
-}
-
-// Format process field for CSV export
-function formatProcessForCSV(processField) {
-    if (!processField) return '';
-    
-    if (Array.isArray(processField)) {
-        return processField.join('; ').replace(/"/g, '""');
-    }
-
-    return processField.replace(/"/g, '""');
-}
-
-// Format authors field for CSV export
-function formatAuthorsForCSV(authorsField) {
-    if (!authorsField) return '';
-    
-    if (Array.isArray(authorsField)) {
-        return authorsField.join('; ').replace(/"/g, '""');
-    }
-    
-    return authorsField.replace(/"/g, '""');
+async function exportTableToCSV() {
+    const selected = [...currentFilteredData];
+    if (!selected.length) { showErrorMessage('No records match the current filters.'); return; }
+    const button = document.getElementById('export-csv-btn');
+    button.disabled = true;
+    const label = button.textContent;
+    try {
+        const records = [];
+        for (let i = 0; i < selected.length; i += 8) {
+            button.textContent = 'Exporting ' + i.toLocaleString() + ' / ' + selected.length.toLocaleString();
+            records.push(...await Promise.all(selected.slice(i, i + 8).map(a => CatalogCommunity.article(a))));
+        }
+        const fields = ['id', '_version', 'title', 'journal', 'authors', 'year', 'volume', 'issue', 'pages', 'abstract', 'processes', 'principles', 'static-equation', 'static-equation-definitions', 'recursive-equation', 'recursive-equation-definitions', 'url'];
+        const csv = CatalogIntegrity.csvCell;
+        const content = [fields.map(csv).join(','), ...records.map(a => fields.map(f => csv(f === 'processes' ? getProcesses(a) : a[f])).join(','))].join('\r\n');
+        const url = URL.createObjectURL(new Blob(['\uFEFF' + content], { type: 'text/csv;charset=utf-8' }));
+        const link = document.createElement('a'); link.href = url; link.download = 'behavioral-catalog-' + new Date().toISOString().slice(0, 10) + '.csv';
+        link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) { showErrorMessage('Export failed: ' + error.message); }
+    finally { button.disabled = false; button.textContent = label; }
 }
 
 // ── Edit Entry Feature ────────────────────────────────────────────────────
@@ -1673,12 +1209,20 @@ function closeEditModal() {
     }
 }
 
-function openEditModal(article) {
-    editModalOriginalArticle = article;
+function closeArticleDetailModal() {
+    const modal = document.getElementById('article-detail-modal');
+    if (modal) closeModal(modal);
+}
+
+async function openEditModal(article) {
+    if (!requireSignIn()) return;
+    try { article = await CatalogCommunity.article(article); }
+    catch (error) { showErrorMessage(error.message); return; }
+    editModalOriginalArticle = structuredClone(article);
     document.getElementById('edit-title').value = article.title || '';
     document.getElementById('edit-authors').value = formatAuthorsForInput(article.authors);
     document.getElementById('edit-url').value = article.url || '';
-    document.getElementById('edit-journal').value = article.journal || 'JEAB';
+    document.getElementById('edit-journal').value = normalizeJournalKey(article.journal);
     document.getElementById('edit-year').value = article.year || '';
     document.getElementById('edit-volume').value = article.volume || '';
     document.getElementById('edit-issue').value = article.issue || '';
@@ -1692,382 +1236,324 @@ function openEditModal(article) {
     document.getElementById('edit-recursive-equation').value = normalizeEqGlobal(article['recursive-equation']);
     document.getElementById('edit-recursive-definitions').value = article['recursive-equation-definitions'] || '';
 
+    document.getElementById('edit-source').value = article.url || '';
+    document.getElementById('edit-entry-form')._baseline = readEntryForm('edit');
     openModal(document.getElementById('edit-entry-modal'));
 }
 
 function initializeEditModal() {
     const modal = document.getElementById('edit-entry-modal');
-    const closeButton = document.querySelector('.close-edit-modal');
     const form = document.getElementById('edit-entry-form');
-
-    closeButton.addEventListener('click', closeEditModal);
-
-    window.addEventListener('click', function(event) {
-        if (event.target === modal) closeEditModal();
-    });
-
-    form.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const original = editModalOriginalArticle;
-        if (!original) return;
-
-        const submitButton = form.querySelector('.submit-btn');
-        const originalText = submitButton.textContent;
-        submitButton.textContent = 'Processing...';
-        submitButton.disabled = true;
-
-        const editedEntry = { ...original, ...readEntryForm('edit') };
-
-        if (githubUsername) {
-            const existing = editedEntry.correctors || [];
-            if (!existing.includes(githubUsername)) {
-                editedEntry.correctors = [...existing, githubUsername];
-            }
-        }
-
+    document.querySelector('.close-edit-modal').addEventListener('click', closeEditModal);
+    window.addEventListener('click', event => { if (event.target === modal) closeEditModal(); });
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!requireSignIn() || !editModalOriginalArticle) return;
+        const button = form.querySelector('.submit-btn'); button.disabled = true;
         try {
-            if (githubToken) {
-                await createEditPullRequest(original, editedEntry);
-            } else {
-                window.open(buildGitHubIssueUrl(original, editedEntry), '_blank');
-                showSuccessMessage('Opening GitHub issue with your correction. Thank you!');
-                closeEditModal();
-            }
-        } catch (error) {
-            console.error('Error submitting correction:', error);
-            showErrorMessage(`Failed to submit correction: ${error.message}`);
-        } finally {
-            submitButton.textContent = originalText;
-            submitButton.disabled = false;
+            const edited = CatalogIntegrity.applyFormChanges(editModalOriginalArticle, form._baseline, readEntryForm('edit'));
+            await submitArticleEdit(editModalOriginalArticle, edited, 'edit'); closeEditModal();
         }
+        catch (error) { showErrorMessage(error.message); }
+        finally { button.disabled = false; }
     });
 }
+async function submitArticleEdit(original, edited, prefix) {
+    const patch = CatalogIntegrity.makePatch(original, edited);
+    if (!Object.keys(patch).length) throw new Error('There are no changes to submit.');
+    return CatalogCommunity.propose({ kind: 'edit', articleId: original.id, baseVersion: original._version,
+        patch, evidence: CatalogCommunity.evidence(prefix), outcome: null });
+}
 
-async function createEditPullRequest(original, edited) {
-    if (!githubToken) {
-        throw new Error('GitHub token not found. Please connect your GitHub account first.');
-    }
+function createEntryCreditContent(article) {
+    const names = [].concat(article.legacy_signoffs || []).filter(Boolean);
+    if (!names.length && !article.contributor) return '';
+    return '<div class="entry-credit">Historical attribution: ' + [article.contributor, ...names].filter(Boolean).map(escapeHtml).join(', ') + '</div>';
+}
+function renderContributors() { CatalogCommunity.contributors(); }
 
-    try {
-        const currentData = await fetchUpstreamData();
+// ── Review Map ───────────────────────────────────────────────────────────
 
-        // Find and replace the entry (match on title+year+journal)
-        const idx = currentData.findIndex(e =>
-            e.title === original.title && e.year === original.year &&
-            (e.journal || 'JEAB') === (original.journal || 'JEAB'));
-        if (idx === -1) {
-            window.open(buildGitHubIssueUrl(original, edited), '_blank');
-            showSuccessMessage('Could not locate entry in data file. Opening GitHub issue instead.');
-            closeEditModal();
-            return;
-        }
+const REVIEW_MAP_STATUSES = {
+    none:   { label: 'No AI review recorded', color: '#3a414b' },
+    ai:     { label: 'AI review recorded', color: '#9b7cff' },
+    human1: { label: '1 agreement',   color: '#d29922' },
+    human2: { label: '2 agreements',  color: '#58a6ff' },
+    human3: { label: '3+ agreements', color: '#3fb950' }
+};
 
-        currentData[idx] = edited;
-        const { forkOwner, branchName, baseSha } = await ensureForkAndBranch('edit-entry');
+function getReviewMapStatus(article) {
+    const count = humanSignoffs(article).length;
+    if (count >= SIGNOFF_THRESHOLD) return 'human3';
+    if (count === 2) return 'human2';
+    if (count === 1) return 'human1';
+    if (article['ai-reviewed'] === true || article['ai-signoffs'] > 0) return 'ai';
+    return 'none';
+}
 
-        const pr = await commitAndCreatePR({
-            forkOwner, branchName, baseSha, updatedData: currentData,
-            commitMessage: `Correction: ${original.title.slice(0, 60)}`,
-            prTitle: `Correction: ${original.title.slice(0, 60)}`,
-            prBody: `## Suggested Correction\n\n**Article:** ${original.title}\n**Journal:** ${original.journal || 'JEAB'} (${original.year}, Vol. ${original.volume})\n\nSubmitted via catalog edit form.`
+function initializeReviewMap() {
+    const canvas = document.getElementById('review-map-canvas');
+    const stage = document.getElementById('review-map-stage');
+    if (!canvas || !stage) return;
+
+    canvas.addEventListener('click', handleReviewMapClick);
+    canvas.addEventListener('mousemove', handleReviewMapHover);
+    canvas.addEventListener('pointerdown', handleReviewMapPointerDown);
+    canvas.addEventListener('pointermove', handleReviewMapPointerMove);
+    canvas.addEventListener('pointerup', handleReviewMapPointerUp);
+    canvas.addEventListener('pointercancel', handleReviewMapPointerUp);
+    canvas.addEventListener('lostpointercapture', handleReviewMapPointerUp);
+    stage.addEventListener('wheel', handleReviewMapWheel, { passive: false });
+    for (const [id, step] of [['map-zoom-in', 1], ['map-zoom-out', -1]]) {
+        document.getElementById(id).addEventListener('click', () => {
+            reviewMapState.cellSize = Math.min(reviewMapState.maxCellSize, Math.max(reviewMapState.minCellSize, reviewMapState.cellSize + step));
+            renderReviewMap();
         });
-
-        showPullRequestSuccess(pr);
-        closeEditModal();
-    } catch (error) {
-        console.error('Error creating edit pull request:', error);
-        throw error;
     }
+    document.getElementById('map-reset').addEventListener('click', () => {
+        reviewMapState.cellSize = 7; stage.scrollTo(0, 0); renderReviewMap();
+    });
+    canvas.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', ' '].includes(event.key)) return;
+        event.preventDefault();
+        const years = reviewMapState.years;
+        if (!years.length) return;
+        let selected = reviewMapState.selectedArticle;
+        let column = selected ? Math.max(0, years.indexOf(Number(selected.year))) : 0;
+        let row = selected ? Math.max(0, reviewMapState.articlesByYear.get(years[column]).indexOf(selected)) : 0;
+        if (event.key === 'ArrowLeft') column = Math.max(0, column - 1);
+        if (event.key === 'ArrowRight') column = Math.min(years.length - 1, column + 1);
+        if (event.key === 'ArrowUp') row = Math.max(0, row - 1);
+        if (event.key === 'ArrowDown') row++;
+        const articles = reviewMapState.articlesByYear.get(years[column]);
+        selected = articles[Math.min(row, articles.length - 1)];
+        reviewMapState.selectedArticle = selected;
+        renderReviewMap();
+        document.getElementById('map-selection').textContent = selected.year + ': ' + selected.title;
+        const cell = reviewMapState.lastCells.find(c => c.article === selected);
+        if (cell) {
+            if (cell.y < stage.scrollTop || cell.y + cell.height > stage.scrollTop + stage.clientHeight) stage.scrollTop = Math.max(0, cell.y - stage.clientHeight / 2);
+            if (cell.x < stage.scrollLeft || cell.x + cell.width > stage.scrollLeft + stage.clientWidth) stage.scrollLeft = Math.max(0, cell.x - stage.clientWidth / 2);
+        }
+        if (event.key === 'Enter' || event.key === ' ') openArticleDetailModal(selected);
+    });
+    window.addEventListener('resize', debounce(renderReviewMap, 150));
+    renderReviewMapLegend();
+    renderReviewMap();
 }
 
-function buildGitHubIssueUrl(original, edited) {
-    const fields = ['title', 'journal', 'authors', 'url', 'year', 'volume', 'issue', 'pages',
-                    'process', 'static-equation', 'static-equation-definitions',
-                    'recursive-equation', 'recursive-equation-definitions'];
-    const changed = fields.filter(f => {
-        const a = Array.isArray(original[f]) ? original[f].join('; ') : String(original[f] || '');
-        const b = Array.isArray(edited[f]) ? edited[f].join('; ') : String(edited[f] || '');
-        return a !== b;
+function buildReviewMapGroups() {
+    const grouped = new Map();
+    behavioralData.forEach(article => {
+        if (!article || article.year == null) return;
+        const year = Number(article.year);
+        if (!Number.isFinite(year)) return;
+        if (!grouped.has(year)) grouped.set(year, []);
+        grouped.get(year).push(article);
     });
 
-    let body = `## Suggested Correction\n\n`;
-    body += `**Article:** ${original.title} (${original.year}, Vol. ${original.volume})\n\n`;
-    body += `### Changed Fields\n| Field | Current | Suggested |\n|---|---|---|\n`;
-    for (const f of changed) {
-        const curr = String(original[f] || '').slice(0, 120);
-        const sugg = String(edited[f] || '').slice(0, 120);
-        body += `| ${f} | ${curr} | ${sugg} |\n`;
-    }
-    body += `\n*Submitted via catalog edit form*`;
-
-    const title = encodeURIComponent(`Correction: ${original.title.slice(0, 60)}`);
-    const bodyEnc = encodeURIComponent(body);
-    return `https://github.com/david-j-cox/catalog-of-principles-and-processes/issues/new?title=${title}&body=${bodyEnc}`;
+    const years = [...grouped.keys()].sort((a, b) => a - b);
+    reviewMapState.years = years;
+    reviewMapState.articlesByYear = grouped;
 }
 
-// ── New Entry Issue Fallback ──────────────────────────────────────────────
+function renderReviewMapLegend() {
+    const legend = document.getElementById('review-map-legend');
+    if (!legend) return;
 
-function buildNewEntryIssueUrl(entry) {
-    const process = Array.isArray(entry.process) ? entry.process.join('; ') : String(entry.process || '');
-    let body = `## New Entry Submission\n\n`;
-    body += `| Field | Value |\n|---|---|\n`;
-    body += `| Title | ${entry.title || ''} |\n`;
-    body += `| Journal | ${entry.journal || 'JEAB'} |\n`;
-    body += `| Authors | ${[].concat(entry.authors || []).join('; ')} |\n`;
-    body += `| URL | ${entry.url || ''} |\n`;
-    body += `| Year | ${entry.year || ''} |\n`;
-    body += `| Volume | ${entry.volume || ''} |\n`;
-    body += `| Issue | ${entry.issue || ''} |\n`;
-    body += `| Pages | ${entry.pages || ''} |\n`;
-    body += `| Abstract | ${(entry.abstract || '').slice(0, 300)} |\n`;
-    body += `| Process | ${process} |\n`;
-    body += `| Static Equation | ${(entry['static-equation'] || '').slice(0, 500)} |\n`;
-    body += `| Static Equation Definitions | ${(entry['static-equation-definitions'] || '').slice(0, 500)} |\n`;
-    body += `| Recursive Equation | ${(entry['recursive-equation'] || '').slice(0, 500)} |\n`;
-    body += `| Recursive Equation Definitions | ${(entry['recursive-equation-definitions'] || '').slice(0, 500)} |\n`;
-    body += `\n*Submitted via catalog add-entry form*`;
+    const counts = { none: 0, ai: 0, human1: 0, human2: 0, human3: 0 };
+    behavioralData.forEach(article => { counts[getReviewMapStatus(article)]++; });
 
-    const title = encodeURIComponent(`New entry: ${(entry.title || '').slice(0, 60)}`);
-    const bodyEnc = encodeURIComponent(body);
-    return `https://github.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/issues/new?title=${title}&body=${bodyEnc}`;
+    legend.innerHTML = Object.entries(REVIEW_MAP_STATUSES).map(([key, cfg]) => `
+        <span class="review-map-legend-item">
+            <span class="review-map-swatch" style="background:${cfg.color}"></span>
+            ${escapeHtml(cfg.label)}
+            <strong>${(counts[key] || 0).toLocaleString()}</strong>
+        </span>
+    `).join('');
 }
 
-// ── Signoff Pull Request ──────────────────────────────────────────────────
+function renderReviewMap() {
+    const canvas = document.getElementById('review-map-canvas');
+    const stage = document.getElementById('review-map-stage');
+    if (!canvas || !stage || !behavioralData.length) return;
 
-async function createSignoffPullRequest(article) {
-    if (!githubToken || !githubUsername) return;
+    buildReviewMapGroups();
+    renderReviewMapLegend();
 
-    const signoffs = article.signoffs || [];
-    if (signoffs.includes(githubUsername)) {
-        showSuccessMessage("You've already verified this entry.");
-        return;
-    }
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const years = reviewMapState.years;
+    const maxRows = years.reduce((max, year) => {
+        return Math.max(max, (reviewMapState.articlesByYear.get(year) || []).length);
+    }, 0);
+    const cell = reviewMapState.cellSize;
+    const gap = reviewMapState.gap;
+    const rowPitch = cell + gap;
+    const visibleWidth = stage.clientWidth || 960;
+    const minColPitch = cell + gap;
+    const spreadableWidth = Math.max(0, visibleWidth - reviewMapState.paddingLeft - 32);
+    const spreadPitch = years.length > 1 ? spreadableWidth / (years.length - 1) : minColPitch;
+    const colPitch = Math.max(minColPitch, spreadPitch);
+    const naturalWidth = reviewMapState.paddingLeft + Math.max(0, years.length - 1) * colPitch + cell + 28;
+    const cssWidth = Math.max(naturalWidth, stage.clientWidth || naturalWidth);
+    const cssHeight = reviewMapState.paddingTop + maxRows * rowPitch + 36;
 
-    try {
-        const currentData = await fetchUpstreamData();
+    canvas.style.width = cssWidth + 'px';
+    canvas.style.height = cssHeight + 'px';
+    canvas.width = Math.ceil(cssWidth * dpr);
+    canvas.height = Math.ceil(cssHeight * dpr);
 
-        // Find entry and add signoff (match on title+year+journal)
-        const idx = currentData.findIndex(e =>
-            e.title === article.title && e.year === article.year &&
-            (e.journal || 'JEAB') === (article.journal || 'JEAB'));
-        if (idx === -1) throw new Error('Could not locate entry in data file');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssWidth, cssHeight);
+    ctx.fillStyle = '#0d1117';
+    ctx.fillRect(0, 0, cssWidth, cssHeight);
 
-        const newSignoffs = [...humanSignoffs(currentData[idx]), githubUsername];
-        currentData[idx].signoffs = newSignoffs;
-        if (newSignoffs.length >= SIGNOFF_THRESHOLD) {
-            currentData[idx].reviewed = true;
+    ctx.font = '11px Inter, system-ui, sans-serif';
+    ctx.fillStyle = '#9da5ad';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    reviewMapState.lastCells = [];
+    years.forEach((year, colIndex) => {
+        const x = reviewMapState.paddingLeft + colIndex * colPitch;
+        const articles = reviewMapState.articlesByYear.get(year) || [];
+        const labelEvery = colPitch >= 18 ? 1 : colPitch >= 10 ? 2 : 5;
+        if (colIndex % labelEvery === 0 || colIndex === years.length - 1) {
+            ctx.save();
+            ctx.translate(x + cell / 2, 15);
+            ctx.rotate(-Math.PI / 4);
+            ctx.fillText(String(year), 0, 0);
+            ctx.restore();
         }
 
-        const { forkOwner, branchName, baseSha } = await ensureForkAndBranch('signoff-entry');
+        articles.forEach((article, rowIndex) => {
+            const y = reviewMapState.paddingTop + rowIndex * rowPitch;
+            const status = getReviewMapStatus(article);
+            ctx.fillStyle = REVIEW_MAP_STATUSES[status].color;
+            ctx.fillRect(x, y, cell, cell);
 
-        const signoffCount = newSignoffs.length;
-        const pr = await commitAndCreatePR({
-            forkOwner, branchName, baseSha, updatedData: currentData,
-            commitMessage: `Signoff: ${article.title.slice(0, 60)}`,
-            prTitle: `Signoff: ${article.title.slice(0, 60)}`,
-            prBody: `## Verification Sign-off\n\n**Article:** ${article.title}\n**Journal:** ${article.journal || 'JEAB'} (${article.year}, Vol. ${article.volume})\n\n**Sign-off count:** ${signoffCount}/${SIGNOFF_THRESHOLD}\n\nVerified by @${githubUsername} via the Behavioral Process Catalog web interface.`
+            if (needsHumanCheck(article) && cell >= 5) {
+                ctx.strokeStyle = '#ff7b72';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(x + 0.5, y + 0.5, Math.max(1, cell - 1), Math.max(1, cell - 1));
+            }
+
+            if (reviewMapState.selectedArticle === article) {
+                ctx.strokeStyle = '#e6edf3';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x - 1, y - 1, cell + 2, cell + 2);
+            }
+
+            reviewMapState.lastCells.push({ article, x, y, width: cell, height: cell });
         });
-
-        showPullRequestSuccess(pr);
-    } catch (error) {
-        console.error('Error creating signoff pull request:', error);
-        showErrorMessage(`Failed to submit verification: ${error.message}`);
-    }
-}
-
-// ── Leaderboard ───────────────────────────────────────────────────────────
-
-function computeLeaderboard() {
-    const stats = {};
-    for (const entry of behavioralData) {
-        // Original submission credit
-        if (entry.contributor) {
-            if (!stats[entry.contributor]) {
-                stats[entry.contributor] = { verified: 0, pending: 0, corrections: 0, reviews: 0 };
-            }
-            const n = (entry.signoffs || []).length;
-            if (n >= SIGNOFF_THRESHOLD) {
-                stats[entry.contributor].verified++;
-            } else {
-                stats[entry.contributor].pending++;
-            }
-        }
-        // Correction credit
-        for (const c of (entry.correctors || [])) {
-            if (!stats[c]) stats[c] = { verified: 0, pending: 0, corrections: 0, reviews: 0 };
-            stats[c].corrections++;
-        }
-        // Sign-off credit
-        for (const r of (entry.signoffs || [])) {
-            if (!stats[r]) stats[r] = { verified: 0, pending: 0, corrections: 0, reviews: 0 };
-            stats[r].reviews++;
-        }
-    }
-    return Object.entries(stats)
-        .map(([name, s]) => ({
-            name, ...s,
-            score: s.verified * 3 + s.pending + s.corrections + s.reviews
-        }))
-        .sort((a, b) => b.score - a.score);
-}
-
-function renderMySubmissions() {
-    const existing = document.getElementById('my-submissions');
-    const container = document.getElementById('leaderboard-container');
-    if (!container) return;
-
-    if (!githubUsername) {
-        if (existing) existing.remove();
-        return;
-    }
-
-    const submitted = [];
-    const corrected = [];
-    const verified = [];
-
-    behavioralData.forEach(entry => {
-        if (entry.contributor === githubUsername) submitted.push(entry);
-        if ((entry.correctors || []).includes(githubUsername)) corrected.push(entry);
-        if ((entry.signoffs || []).includes(githubUsername)) verified.push(entry);
     });
-
-    // Build combined list with roles for the compact table
-    const seen = new Set();
-    const rows = [];
-    const addRow = (entry, role) => {
-        const key = entry.title + '|' + entry.year;
-        if (!seen.has(key)) {
-            seen.add(key);
-            rows.push({ entry, role });
-        }
-    };
-    submitted.forEach(e => addRow(e, 'Submitted'));
-    corrected.forEach(e => addRow(e, 'Corrected'));
-    verified.forEach(e => addRow(e, 'Verified'));
-
-    let dash = existing;
-    if (!dash) {
-        dash = document.createElement('div');
-        dash.id = 'my-submissions';
-        dash.className = 'my-submissions';
-        container.parentNode.insertBefore(dash, container);
-    }
-
-    if (rows.length === 0) {
-        dash.innerHTML = `
-            <h3>My Activity &mdash; @${escapeHtml(githubUsername)}</h3>
-            <p class="my-empty">No submissions, corrections, or verifications yet. Get started by adding or verifying an entry!</p>
-        `;
-        return;
-    }
-
-    const MAX_ROWS = 10;
-    const displayRows = rows.slice(0, MAX_ROWS);
-    const remaining = rows.length - MAX_ROWS;
-
-    const tableRows = displayRows.map(({ entry, role }) => {
-        const isReviewed = entry.reviewed === true ||
-            (entry.signoffs || []).length >= SIGNOFF_THRESHOLD;
-        const badge = isReviewed
-            ? '<span class="badge-reviewed">Reviewed</span>'
-            : '<span class="badge-needs-review">Needs Review</span>';
-        return `<tr>
-            <td>${escapeHtml(role)}</td>
-            <td>${escapeHtml(entry.title)}</td>
-            <td>${escapeHtml(entry.year)}</td>
-            <td>${badge}</td>
-        </tr>`;
-    }).join('');
-
-    dash.innerHTML = `
-        <h3>My Activity &mdash; @${escapeHtml(githubUsername)}</h3>
-        <div class="my-stats-row">
-            <div class="my-stat">
-                <div class="my-stat-num">${submitted.length}</div>
-                <div class="my-stat-label">Submitted</div>
-            </div>
-            <div class="my-stat">
-                <div class="my-stat-num">${corrected.length}</div>
-                <div class="my-stat-label">Corrected</div>
-            </div>
-            <div class="my-stat">
-                <div class="my-stat-num">${verified.length}</div>
-                <div class="my-stat-label">Verified</div>
-            </div>
-        </div>
-        <table class="my-entries-table">
-            <thead><tr>
-                <th>Role</th>
-                <th>Title</th>
-                <th>Year</th>
-                <th>Status</th>
-            </tr></thead>
-            <tbody>${tableRows}</tbody>
-        </table>
-        ${remaining > 0 ? `<p class="my-more-note">${remaining} more not shown</p>` : ''}
-    `;
 }
 
-function renderContributors() {
-    renderMySubmissions();
-    const container = document.getElementById('leaderboard-container');
-    if (!container) return;
+function handleReviewMapWheel(event) {
+    const stage = document.getElementById('review-map-stage');
+    if (!stage) return;
 
-    const leaders = computeLeaderboard();
-    const totalVerified = behavioralData.filter(e =>
-        e.reviewed === true || (e.signoffs || []).length >= SIGNOFF_THRESHOLD
-    ).length;
+    event.preventDefault();
+    const oldCellSize = reviewMapState.cellSize;
+    const direction = event.deltaY < 0 ? 1 : -1;
+    const step = event.shiftKey ? 2 : 1;
+    const nextCellSize = Math.max(
+        reviewMapState.minCellSize,
+        Math.min(reviewMapState.maxCellSize, oldCellSize + direction * step)
+    );
 
-    if (leaders.length === 0) {
-        container.innerHTML = `
-            <p class="no-contributors">No contributors yet. Connect your GitHub account and add or verify entries to appear here!</p>
-        `;
-        return;
-    }
+    if (nextCellSize === oldCellSize) return;
 
-    const medals = ['🥇', '🥈', '🥉'];
+    const rect = stage.getBoundingClientRect();
+    const anchorX = event.clientX - rect.left + stage.scrollLeft;
+    const anchorY = event.clientY - rect.top + stage.scrollTop;
+    const scale = nextCellSize / oldCellSize;
 
-    const rows = leaders.map((l, i) => {
-        const rankCell = i < 3
-            ? `<span class="rank-medal">${medals[i]}</span>`
-            : `#${i + 1}`;
-        const rowClass = i < 3 ? ' class="top-contributor"' : '';
-        const safeName = escapeHtml(l.name);
-        return `
-            <tr${rowClass}>
-                <td class="rank-cell">${rankCell}</td>
-                <td class="contributor-name"><a href="https://github.com/${encodeURIComponent(l.name)}" target="_blank" rel="noopener noreferrer">@${safeName}</a></td>
-                <td class="stat-cell verified-cell">${l.verified}</td>
-                <td class="stat-cell">${l.pending}</td>
-                <td class="stat-cell">${l.corrections}</td>
-                <td class="stat-cell">${l.reviews}</td>
-                <td class="stat-cell score-cell">${l.score}</td>
-            </tr>
-        `;
-    }).join('');
+    reviewMapState.cellSize = nextCellSize;
+    renderReviewMap();
 
-    container.innerHTML = `
-        <div class="leaderboard-stats">
-            <span>${leaders.length} contributor${leaders.length !== 1 ? 's' : ''}</span>
-            <span>·</span>
-            <span>${totalVerified} verified ${totalVerified !== 1 ? 'entries' : 'entry'}</span>
-        </div>
-        <table class="leaderboard-table">
-            <thead>
-                <tr>
-                    <th class="rank-cell">Rank</th>
-                    <th>Contributor</th>
-                    <th class="stat-cell">Verified</th>
-                    <th class="stat-cell">Pending</th>
-                    <th class="stat-cell">Corrections</th>
-                    <th class="stat-cell">Reviews Given</th>
-                    <th class="stat-cell">Score</th>
-                </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-        </table>
-        <p class="scoring-note">Verified contribution: 3 pts · Pending contribution: 1 pt · Correction: 1 pt · Verification given: 1 pt</p>
-    `;
+    stage.scrollLeft = Math.max(0, anchorX * scale - (event.clientX - rect.left));
+    stage.scrollTop = Math.max(0, anchorY * scale - (event.clientY - rect.top));
 }
 
+function handleReviewMapPointerDown(event) {
+    const stage = document.getElementById('review-map-stage');
+    const canvas = document.getElementById('review-map-canvas');
+    if (!stage || !canvas || event.button !== 0) return;
 
+    reviewMapState.isPanning = true;
+    reviewMapState.suppressNextClick = false;
+    reviewMapState.panStartX = event.clientX;
+    reviewMapState.panStartY = event.clientY;
+    reviewMapState.panStartScrollLeft = stage.scrollLeft;
+    reviewMapState.panStartScrollTop = stage.scrollTop;
+    stage.classList.add('is-panning');
+    canvas.setPointerCapture(event.pointerId);
+}
+
+function handleReviewMapPointerMove(event) {
+    const stage = document.getElementById('review-map-stage');
+    const canvas = document.getElementById('review-map-canvas');
+    if (!stage || !canvas || !reviewMapState.isPanning) return;
+
+    const dx = event.clientX - reviewMapState.panStartX;
+    const dy = event.clientY - reviewMapState.panStartY;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+        reviewMapState.suppressNextClick = true;
+    }
+
+    stage.scrollLeft = reviewMapState.panStartScrollLeft - dx;
+    stage.scrollTop = reviewMapState.panStartScrollTop - dy;
+}
+
+function handleReviewMapPointerUp(event) {
+    const canvas = document.getElementById('review-map-canvas');
+    if (canvas && canvas.hasPointerCapture && canvas.hasPointerCapture(event.pointerId)) {
+        canvas.releasePointerCapture(event.pointerId);
+    }
+    const stage = document.getElementById('review-map-stage');
+    if (stage) stage.classList.remove('is-panning');
+    reviewMapState.isPanning = false;
+}
+
+function findReviewMapCell(event) {
+    const canvas = document.getElementById('review-map-canvas');
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    return reviewMapState.lastCells.find(cell =>
+        x >= cell.x && x <= cell.x + cell.width &&
+        y >= cell.y && y <= cell.y + cell.height
+    ) || null;
+}
+
+function handleReviewMapHover(event) {
+    const canvas = document.getElementById('review-map-canvas');
+    if (!canvas) return;
+    canvas.dataset.hoveringCell = findReviewMapCell(event) ? 'true' : 'false';
+}
+
+function handleReviewMapClick(event) {
+    if (reviewMapState.suppressNextClick) {
+        reviewMapState.suppressNextClick = false;
+        return;
+    }
+    const hit = findReviewMapCell(event);
+    if (!hit) return;
+    reviewMapState.selectedArticle = hit.article;
+    renderReviewMap();
+    openArticleDetailModal(hit.article);
+}
+
+function initializeArticleDetailModal() {
+    const modal = document.getElementById('article-detail-modal');
+    const closeButton = document.querySelector('.close-article-detail-modal');
+    if (!modal || !closeButton) return;
+
+    closeButton.addEventListener('click', closeArticleDetailModal);
+    window.addEventListener('click', function(event) {
+        if (event.target === modal) closeArticleDetailModal();
+    });
+}

@@ -1,0 +1,1127 @@
+{
+  "schema_version": "0.1.0",
+  "codebook_version": "2026-09-12-draft-2",
+  "status": "ready_for_parent_freeze_with_candidate_holds",
+  "authority": "Proposed author/AI working decision rules based on the user's operations-based definition and the existing taxonomy. Not independently established scientific consensus, a literature validation, or authorization to promote corpus decisions.",
+  "taxonomy_snapshot": {
+    "kind_map_path": ".validation/label_kinds.json",
+    "kind_map_sha256": "22cde6c72b0bf163f6cd96ca3f4de5d7b70e8c900a77e05fb87773ce896ded76",
+    "canonical_path": ".validation/taxonomy.json",
+    "canonical_sha256": "f9071d5e1fe98fcdcb76c3526009e35640b1f45ca436be7c6758e77dd69bfbc8",
+    "label_count": 152,
+    "kind_counts": {"principle": 22, "process": 59, "measure": 31, "phenomenon": 33, "model": 7}
+  },
+  "local_basis": ["docs/corpus-review/methods-review.md", "docs/launch/governance.md", "docs/corpus-review/protocol.md", "tools/corpus/ledger.mjs"],
+  "kind_rules": {
+    "process": "A series of actions or operations producing or maintaining an environment-behavior pattern. Locate the implemented or empirically examined sequence, contingency and phase; record measured results separately. Implementation can be supported when the anticipated effect fails.",
+    "principle": "A relation supported by reported evidence under specified conditions. Require the relevant operation or comparison, behavior, direction and result locator. Intended effects, theoretical mechanisms and operations alone do not establish a relation.",
+    "measure": "An operationally specified manipulated input or recorded output with a substantive role in the study. Identify variable, units or categories, measurement or manipulation, and phase. The taxonomy includes stimulus types here; incidental apparatus features do not qualify.",
+    "phenomenon": "An observed behavioral pattern with defining results and conditions. A procedure intended to produce it or a test with no demonstrated pattern is not an affirmative instance.",
+    "model": "An identified formal or explicit theoretical account fitted, evaluated or substantively used to analyze the target article's data. Record model variant, variables or predictions, analysis locator and result, including failed predictions. Passing mentions do not qualify."
+  },
+  "evidence_contract": {
+    "apply_all_rules": "Apply global rules, the exact kind rule and every entry criterion together. Missing criteria never become positive evidence. These rules generate proposals, not authenticated human reviews.",
+    "source_identity": "Verify target article and version before using a source. Retain parent manifest and source references, source locator, inspected coverage and a short excerpt or faithful paraphrase for every decision.",
+    "evidence_bases": {"full_text": "Identity-verified readable article body with relevant methods/results actually inspected. Only located claims qualify; document extraction and coverage gaps.", "verified_abstract": "An abstract retrieved from an identity-matched primary record. Explicit operations or relations permit provisional proposals only; no unreported methods, absence or exhaustive-coverage claims.", "stored_abstract": "Unverified catalog text is a retrieval lead only. Use needs_human with a verification request and no affirmative labels.", "title_only": "Title/citation information cannot support substantive labels. Use needs_human with actual retrieval attempts and a specific next step.", "unavailable": "No usable article content was accessed. Use needs_human, preserve actual attempts and gaps, and propose no affirmative labels."},
+    "phase_record": "For each label identify experiment/phase, population, operation sequence, antecedents, responses, consequence arrangement, relevant parameters, outcome and comparison. Record unknown details instead of supplying task defaults.",
+    "roles": ["focal", "training", "comparison"],
+    "role_rule": "Affirmative output permits only focal, training and comparison. Put background-only discussion in rationale, outside label arrays. Incidental preliminary training stays in the operations/rationale account; training becomes substantive only when its operations or effects are analyzed.",
+    "findings": ["implemented", "observed", "tested_not_demonstrated"],
+    "finding_rule": "Principles and phenomena require observed defining results. Processes may remain implemented with a null outcome. Measures distinguish implemented inputs from observed outputs. Models may record implementation or tested_not_demonstrated predictions while preserving their actual evaluation. A tested_not_demonstrated principle or phenomenon belongs only in rationale, not affirmative label arrays. Absence and discussion are rationale content, never additional finding enum values.",
+    "dispositions": ["supported", "provisional", "needs_human"],
+    "disposition_rule": "supported requires sufficient verified full_text evidence and no unresolved gaps. provisional permits explicit verified_abstract support or identified full_text limitations, with gaps stated. needs_human covers missing evidence, unresolved scope/taxonomy and unresolved interpretations. Insufficiency and contradiction are reasons in rationale/gaps, not additional dispositions.",
+    "ledger_binding": "Dispositions map to review.decision, evidence bases to evidence_basis, roles to label.role and findings to label.finding. Use each label's evidence_reference for the admissible source_id. Put experiment/phase, candidate holds and competing interpretations in rationale/gaps or the parent's evidence account; do not add unsupported fields to ledger label objects.",
+    "unresolved_boundary_rule": "Every unresolved_boundary=true entry is a staged label candidate held as needs_human, excluded from affirmative processes/principles/other_tags arrays and from promotion. Freezing the codebook does not clear candidate holds. Preserve candidate evidence and alternatives in rationale/gaps. Parent/qualified human review must document a revised boundary or case adjudication; model agreement cannot clear the hold. False denotes a proposed usable boundary, not consensus; unresolved article-specific ambiguity also requires needs_human. Independently supported unflagged labels may remain in the review arrays, but unresolved candidate gaps prevent a supported review decision.",
+    "null_and_conflict_rule": "Record null, opposite and mixed results by phase and population. Do not infer whole-article absence from a failed test, incomplete text or retrieval failure. Preserve inconsistent evidence; do not force one article-wide direction.",
+    "no_quotas": "No minimum process, principle or other label count. Explain empty categories in rationale/gaps as insufficient source, no supported label located, vocabulary gap or not applicable under the documented scope; these reasons are not extra disposition values.",
+    "forbidden_shortcuts": ["timing topic => Discrimination", "reward or food delivery => Reinforcement", "background discussion => implemented process", "deprivation or prefeeding operation => principle", "task name => successful phenomenon", "AI agreement => human review"],
+    "export_rule": "Keep supported and provisional proposals distinct from held needs_human candidates. Never place unsupported, contradicted, background-only or unresolved candidates in affirmative label arrays. Stored abstracts, title-only evidence and unavailable sources yield no affirmative labels. Codebook freeze is not promotion of candidates or authorization to change corpus data or exclusions."
+  },
+  "overlap_rules": [
+    "Use the most specific supported term for the same operation or relation. Do not automatically add generic parents, synonyms or every component. Broader labels may represent other documented phases or a distinct analysis, with their own evidence.",
+    "Treat Delayed Matching to Sample > Matching to Sample > Conditional Discrimination > Discrimination Learning as a specificity sequence for the same training episode. Do not infer Stimulus Equivalence or Discrimination from any member.",
+    "Treat Schedule: Concurrent Variable-Interval and Schedule: Concurrent Chains as specific concurrent arrangements. Mixed/multiple, chain/tandem and conjunctive/interlocking distinguish different contingency features; they are not interchangeable.",
+    "For compound schedules, preserve component values in the operations record. Add component schedule tags only when component performance is separately analyzed or the component is studied in its own phase. A conjunctive FI-FR arrangement does not automatically produce three tags.",
+    "Use Schedule: Continuous for an every-response/FR-1 operation; do not duplicate it with Schedule: Fixed Ratio for that operation. Use specific DRH/DRL/DRO schedules instead of Differential Reinforcement for the same schedule. Shaping and Response Differentiation require their additional response-selection operations.",
+    "Use a demonstrated specific reinforcement or punishment principle instead of its generic parent for the same relation. Conditioned and positive/negative distinctions can both be coded only when acquisition history and consequence sign are separately supported. A process never automatically supplies a principle.",
+    "Treat Token Economy: Token Reinforcement as the earning contingency and Token Economy as the wider earning/exchange system. Code both only when each is a distinct analyzed feature; tokens do not automatically establish Conditioned Reinforcement.",
+    "Use the specific contrast subtype or memory subtype when justified; preserve unresolved distinctions as needs_human. Do not stack Bias and Response Bias or Discrimination and Stimulus Control as interchangeable duplicates.",
+    "Generalization Gradient and Stimulus Generalization can coexist only when distribution shape and the transfer relation are separately analyzed. Measures and phenomena may coexist when measurement and defining result each have evidence.",
+    "Legacy taxonomy merges are retrieval/normalization leads only. They cannot add an unsupported principle, turn Signal-Detection Theory into an implemented process, turn generic matching into Matching Law, or turn functional similarity into formal equivalence."
+  ],
+  "references": [
+    {"id": "R1", "title": "Distinguishing between discriminative and motivational functions of stimuli", "authors": "J. Michael", "year": 1982, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1333126/", "verified_locator": "Abstract", "inspection": "Primary conceptual article abstract read on PMC; full paper not inspected.", "use": "Distinguishes changes in reinforcer effectiveness and evoked behavior from discriminative availability. Does not validate this taxonomy's principle kind."},
+    {"id": "R2", "title": "Conditional discrimination vs. matching to sample: an expansion of the testing paradigm", "authors": "M. Sidman and W. Tailby", "year": 1982, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1333115/", "verified_locator": "Abstract", "inspection": "Primary empirical abstract read in the browser's indexed PMC result; direct page returned a bot check. No full-text access claim.", "use": "Trained conditional relations and emergent equivalence relations require different evidence; historical matching terminology needs care."},
+    {"id": "R3", "title": "The analysis of behavioral momentum", "authors": "J. A. Nevin, C. Mandell and J. R. Atak", "year": 1983, "url": "https://pubmed.ncbi.nlm.nih.gov/16812312/", "verified_locator": "Abstract", "inspection": "Primary empirical abstract read in the browser's indexed PubMed result; direct page returned a bot check. No full-text access claim.", "use": "Persistence assessed after disruption is distinct from baseline response rate and from the model used to describe it."},
+    {"id": "R4", "title": "Segmentation and the pairing hypothesis", "authors": "O. Bragason", "year": 2004, "url": "https://pubmed.ncbi.nlm.nih.gov/15240049/", "verified_locator": "Abstract, Experiment 1 arrangement", "inspection": "Primary empirical abstract read on PubMed; full paper not inspected.", "use": "Interdependent component intervals can share a combined duration; the term is not confined to dependent concurrent alternatives."},
+    {"id": "R5", "title": "Interlocking schedules: the relationship between response and time requirements", "authors": "D. P. Rider", "year": 1977, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1333612/", "verified_locator": "Abstract", "inspection": "Primary empirical abstract read in the browser's indexed PMC result; full paper not inspected.", "use": "Time-response interlocking differs from schedules yoked to the resulting ratio or interval distributions. Exact implementation still requires target methods."},
+    {"id": "R6", "title": "Conditioned inhibition of fear resulting from negative CS-US contingencies", "authors": "R. A. Rescorla", "year": 1969, "url": "https://www.appstate.edu/~steelekm/classes/psy5150/Documents/Rescorla1969.pdf", "verified_locator": "Printed p. 504, abstract and opening paragraphs", "inspection": "Primary empirical paper text read from an openly accessible university-hosted PDF; only the indicated passage used.", "use": "Retardation and summation tests assess inhibitory properties; a cue's low response rate alone is insufficient."},
+    {"id": "R7", "title": "Stimulus-reinforcer contingencies and local behavioral contrast", "authors": "B. Schwartz", "year": 1978, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1332758/", "verified_locator": "Abstract", "inspection": "Primary empirical abstract read in the browser's indexed PMC result; direct opening failed. No full-text access claim.", "use": "Provides a specific behavioral-contrast use of additivity theory; does not make every additive statistical model an instance."}
+  ],
+  "labels": {
+    "Additivity Theory": {
+      "kind": "model", "working_definition": "An explicit account of behavioral contrast combining response contributions attributed to distinct controlling relations.",
+      "inclusion_criteria": ["Identify the source's additive account and predicted response contributions.", "Locate an analysis or test connecting those predictions to the article's data."],
+      "exclusions": ["An additive regression, summing scores, or merely observing contrast."],
+      "nearest_confusions": [{"label": "Behavioral Contrast", "distinction": "The response pattern is different from the account tested to explain it."}],
+      "unresolved_boundary": true, "notes": "R7 checks one usage. Versions differ; needs_human to establish the admitted model family before promotion."
+    },
+    "Adjunctive Behavior": {
+      "kind": "phenomenon", "working_definition": "Collateral behavior whose elevation or temporal organization is reported in relation to an intermittent event schedule without being the response explicitly required for those events.",
+      "inclusion_criteria": ["Locate the collateral response, event schedule and within-interval pattern.", "Require a comparison supporting schedule-related induction or organization."],
+      "exclusions": ["Any incidental activity between consequences; directly scheduled behavior alone."],
+      "nearest_confusions": [{"label": "Aggression", "distinction": "An aggressive form alone does not show schedule induction."}],
+      "unresolved_boundary": true, "notes": "The induction-versus-correlation boundary needs_human; do not infer an adjunctive mechanism from temporal location."
+    },
+    "Aggression": {
+      "kind": "phenomenon", "working_definition": "Observed attacking, threatening or other source-defined aggressive behavior directed at an identified target.",
+      "inclusion_criteria": ["Identify operationally scored acts and targets.", "Locate their occurrence, distribution or change in the reported results."],
+      "exclusions": ["An aggression diagnosis, questionnaire topic or presumed hostile motivation without behavioral findings."],
+      "nearest_confusions": [{"label": "Adjunctive Behavior", "distinction": "Schedule induction needs evidence beyond aggressive topography."}],
+      "unresolved_boundary": false, "notes": "Specify direct observation versus reported behavior and preserve the source's response definition; do not infer function from form."
+    },
+    "Alternative Reinforcement": {
+      "kind": "process", "working_definition": "Arranging consequences for an identified alternative response or activity relative to a target response.",
+      "inclusion_criteria": ["Describe target and alternative response opportunities.", "Locate the alternative consequence contingency and the target contingency in the same phase."],
+      "exclusions": ["Alternative FR/FI schedule completion rules; unspecified access to rewards."],
+      "nearest_confusions": [{"label": "Differential Reinforcement", "distinction": "Requires differential consequence allocation, not merely an additional option."}, {"label": "Noncontingent Reinforcement", "distinction": "Delivery independent of the alternative response is a different operation."}],
+      "unresolved_boundary": true, "notes": "DRA versus broader alternative-consequence arrangements is not fixed by the map; needs_human."
+    },
+    "Anticipatory Contrast": {
+      "kind": "phenomenon", "working_definition": "Behavior in an earlier unchanged component varies oppositely with the value or conditions of a subsequently encountered component.",
+      "inclusion_criteria": ["Identify ordered components and the changed later condition.", "Locate earlier-component response comparisons showing the inverse change."],
+      "exclusions": ["Any expectation of reward; behavior changing only after the transition."],
+      "nearest_confusions": [{"label": "Local Contrast", "distinction": "Local contrast describes transition-local effects; anticipatory contrast specifically depends on upcoming conditions."}],
+      "unresolved_boundary": false, "notes": "Retain order, cueing and outcome values; do not claim an anticipation mechanism from the label."
+    },
+    "Auditory Stimulus": {
+      "kind": "measure", "working_definition": "A specified sound used as an experimental input or analyzed stimulus dimension.",
+      "inclusion_criteria": ["Identify sound properties or categories and their procedural role.", "Locate deliberate presentation, manipulation or stimulus-based analysis."],
+      "exclusions": ["Incidental equipment noise without a studied role."],
+      "nearest_confusions": [{"label": "Discriminative Stimulus", "distinction": "Auditory modality does not establish a discriminative role or effect."}],
+      "unresolved_boundary": false, "notes": "Retain frequency, intensity and duration when reported, without inventing missing parameters."
+    },
+    "Autoshaping": {
+      "kind": "process", "working_definition": "Presenting a localized cue followed by an outcome without requiring the cue-directed response to obtain that outcome.",
+      "inclusion_criteria": ["Identify cue-outcome sequence and response independence.", "Locate cue-directed responding as the acquisition or test target."],
+      "exclusions": ["Manual shaping by successive approximations; response-contingent food alone."],
+      "nearest_confusions": [{"label": "Shaping", "distinction": "Shaping changes consequences based on response approximations."}, {"label": "Omission Training", "distinction": "Omission adds response-produced cancellation or postponement of the outcome."}],
+      "unresolved_boundary": false, "notes": "Code implementation even without acquired cue-directed responding. Record negative-automaintenance omission phases separately."
+    },
+    "Aversive Stimuli": {
+      "kind": "measure", "working_definition": "Specified events studied as aversive inputs, with the claimed aversive function recorded separately from physical properties.",
+      "inclusion_criteria": ["Identify event, parameters and substantive experimental role.", "Distinguish source-designated aversiveness from demonstrated escape, avoidance or punishing effects."],
+      "exclusions": ["Assuming aversiveness from unpleasant wording or inferring punishment from stimulus delivery."],
+      "nearest_confusions": [{"label": "Positive Punishment", "distinction": "Punishment requires a response-reducing contingent relation."}],
+      "unresolved_boundary": true, "notes": "The map mixes a functional term with a measure kind; needs_human when aversiveness is only presumed. All candidates remain held under the global rule."
+    },
+    "Aversive Stimuli: Electric Shock": {
+      "kind": "measure", "working_definition": "Electric shock delivered or varied as a substantive experimental input.",
+      "inclusion_criteria": ["Locate actual shock delivery or manipulation in a phase.", "Record intensity, duration, delivery site and contingency when available."],
+      "exclusions": ["Shock discussed only; automatic punishment or aversiveness claims from its physical identity."],
+      "nearest_confusions": [{"label": "Aversive Stimuli", "distinction": "This is the specific physical input; do not automatically add the generic label."}],
+      "unresolved_boundary": true, "notes": "Physical shock is identifiable, but the canonical prefix asserts aversiveness; needs_human to approve a physical-input interpretation without claiming function."
+    },
+    "Avoidance": {
+      "kind": "principle", "working_definition": "A reported relation in which responding is acquired or maintained by preventing, postponing or reducing future aversive events.",
+      "inclusion_criteria": ["Identify how the response alters future event occurrence.", "Locate acquisition or maintenance evidence and a relevant contingency or exposure comparison."],
+      "exclusions": ["A scheduled avoidance opportunity with no demonstrated relation; ending an event already occurring."],
+      "nearest_confusions": [{"label": "Escape", "distinction": "Escape terminates or reduces an ongoing event."}, {"label": "Discriminated Avoidance", "distinction": "That process specifies a warning-signal arrangement even if avoidance fails."}],
+      "unresolved_boundary": false, "notes": "Use instead of generic Negative Reinforcement for the same supported avoidance relation; state limits of causal evidence."
+    },
+    "Behavioral Chaining": {
+      "kind": "process", "working_definition": "Teaching or arranging linked response steps in which completing one step changes conditions for the next, leading to a terminal outcome.",
+      "inclusion_criteria": ["Identify ordered response steps and transitions.", "Locate the training or maintenance operations linking them, including forward, backward or whole-task arrangements if specified."],
+      "exclusions": ["A sequence of observed acts without arranged links; multiple sessions alone."],
+      "nearest_confusions": [{"label": "Schedule: Chain", "distinction": "A chain schedule specifies successive signaled schedule components rather than any task-analysis teaching sequence."}],
+      "unresolved_boundary": false, "notes": "Do not infer conditioned reinforcement of intermediate steps merely because a chain was arranged."
+    },
+    "Behavioral Contrast": {
+      "kind": "phenomenon", "working_definition": "Responding in an unchanged component changes inversely with a change in consequence conditions in another component.",
+      "inclusion_criteria": ["Identify the unchanged and changed components and baseline.", "Locate opposite-direction response change in the unchanged component."],
+      "exclusions": ["Any between-condition rate difference or ordinary change within the manipulated component."],
+      "nearest_confusions": [{"label": "Local Contrast", "distinction": "Local contrast isolates the pattern near component transitions."}, {"label": "Anticipatory Contrast", "distinction": "Anticipatory contrast isolates dependence on upcoming conditions."}],
+      "unresolved_boundary": false, "notes": "Prefer a supported subtype for the same pattern; specify positive or negative contrast."
+    },
+    "Behavioral Momentum": {
+      "kind": "phenomenon", "working_definition": "A reported pattern of differential persistence after disruption associated with prior reinforcement conditions.",
+      "inclusion_criteria": ["Identify baseline behavior, histories and disruptor.", "Locate persistence comparisons relative to baseline, rather than just absolute response rates."],
+      "exclusions": ["Calling a high-probability request sequence momentum; citing momentum theory without a persistence result."],
+      "nearest_confusions": [{"label": "Resistance to Extinction", "distinction": "A defined extinction-persistence measure need not demonstrate the momentum pattern."}],
+      "unresolved_boundary": true, "notes": "R3 anchors one empirical use. Phenomenon, theory and intervention usages diverge; needs_human, with no silent model retyping."
+    },
+    "Behavioral Variability": {
+      "kind": "phenomenon", "working_definition": "Reported variation or systematic change in the distribution of response forms, locations or sequences.",
+      "inclusion_criteria": ["Identify the response dimension and variability metric or distribution.", "Locate results showing the pattern across relevant observations or conditions."],
+      "exclusions": ["Measurement noise, different subjects, or a variability contingency with no reported pattern."],
+      "nearest_confusions": [{"label": "Response Generalization", "distinction": "Generalization requires transfer to response variants beyond the specifically trained response."}],
+      "unresolved_boundary": false, "notes": "Low variability or reduced variability may be a focal result; describe its direction and do not assume reinforcement of variability."
+    },
+    "Bias": {
+      "kind": "phenomenon", "working_definition": "A reported systematic behavioral preference or deviation from an explicitly stated neutral reference.",
+      "inclusion_criteria": ["Identify behavioral alternatives, reference and bias statistic or comparison.", "Locate the resulting directional deviation."],
+      "exclusions": ["Sampling bias, estimator bias, author bias or unequal choice without a meaningful reference."],
+      "nearest_confusions": [{"label": "Response Bias", "distinction": "Response-specific criterion or allocation bias is the more specific candidate when supported."}],
+      "unresolved_boundary": true, "notes": "No general-versus-response bias boundary is established by the taxonomy; needs_human and no duplicate synonymous tags."
+    },
+    "Blocking": {
+      "kind": "phenomenon", "working_definition": "Reduced acquisition or expression of control by an added cue after prior training of another cue that predicts the same outcome.",
+      "inclusion_criteria": ["Locate prior cue training, compound training and added-cue test.", "Require reduced added-cue responding relative to an appropriate comparison without that predictive history."],
+      "exclusions": ["Physical response blocking; weak compound-cue responding without the prior-training comparison."],
+      "nearest_confusions": [{"label": "Overshadowing", "distinction": "Overshadowing does not depend on prior predictive training of the companion cue."}],
+      "unresolved_boundary": false, "notes": "Record test and controls; the result does not identify a unique associative mechanism."
+    },
+    "Changeover": {
+      "kind": "process", "working_definition": "Switching between response alternatives through an identified action and its arranged transition contingencies.",
+      "inclusion_criteria": ["Identify alternatives and the action or sequence that changes the active alternative.", "Locate the switching arrangement as an analyzed or manipulated operation."],
+      "exclusions": ["A raw count of switches alone; an experimenter changing conditions between phases."],
+      "nearest_confusions": [{"label": "Changeover Delay", "distinction": "The post-switch eligibility interval is a parameter, not the switching series."}],
+      "unresolved_boundary": true, "notes": "The label also names an observed event or measure; preserve process kind and request needs_human where the series is not established."
+    },
+    "Changeover Delay": {
+      "kind": "measure", "working_definition": "A specified interval after switching alternatives during which a consequence cannot be obtained under the stated rule.",
+      "inclusion_criteria": ["Identify switch event, duration and affected contingency.", "Locate the interval as a manipulated or substantively analyzed parameter."],
+      "exclusions": ["Any delay between outcomes or a delay following an ordinary response."],
+      "nearest_confusions": [{"label": "Delay of Reinforcement", "distinction": "That delay links a qualifying response to its outcome, not necessarily to a changeover."}],
+      "unresolved_boundary": false, "notes": "Record what resets the delay and whether timing is scheduled or obtained."
+    },
+    "Choice": {
+      "kind": "phenomenon", "working_definition": "Observed selection or allocation among identified available behavioral alternatives.",
+      "inclusion_criteria": ["Identify options and opportunities to select them.", "Locate observed selections or allocation results, including indifference when reported."],
+      "exclusions": ["A choice task named without results; forced exposure to only one option presented as preference."],
+      "nearest_confusions": [{"label": "Response Allocation", "distinction": "Allocation specifically describes the distribution of activity across options or time."}],
+      "unresolved_boundary": false, "notes": "Record forced versus free trials and do not infer matching, maximizing or bias from choice alone."
+    },
+    "Compound Stimuli": {
+      "kind": "measure", "working_definition": "Two or more identifiable stimulus elements presented together as a combined experimental input.",
+      "inclusion_criteria": ["Identify elements and their joint presentation.", "Locate compound manipulation or analysis relevant to behavior."],
+      "exclusions": ["Several stimuli used on separate trials; incidental coexistence in the room."],
+      "nearest_confusions": [{"label": "Conditional Discrimination", "distinction": "Conditional control requires a conditional contingency, not simply multiple stimulus elements."}],
+      "unresolved_boundary": false, "notes": "Specify simultaneous or overlapping presentation; unfamiliar sequential-compound usage requires case adjudication."
+    },
+    "Conditional Discrimination": {
+      "kind": "process", "working_definition": "Arranging a discrimination in which the response-consequence relation for one stimulus depends on another stimulus or context.",
+      "inclusion_criteria": ["Identify conditional cue, discrimination stimuli and responses.", "Locate the contingency mapping that changes with the conditional cue."],
+      "exclusions": ["One cue always predicts the same correct response regardless of context; differential accuracy alone."],
+      "nearest_confusions": [{"label": "Matching to Sample", "distinction": "Sample-comparison procedures are a specific arrangement."}, {"label": "Discrimination", "distinction": "The principle requires differential behavioral results."}],
+      "unresolved_boundary": false, "notes": "An implemented conditional procedure need not yield conditional performance or equivalence. R2 supports that distinction."
+    },
+    "Conditioned Excitation": {
+      "kind": "principle", "working_definition": "A relation in which a cue acquires the capacity to evoke or increase specified responding following cue-outcome experience.",
+      "inclusion_criteria": ["Identify cue-outcome training and target response.", "Locate acquired cue control relative to pretraining or an appropriate comparison."],
+      "exclusions": ["Pairing operations alone; any elevated motor activity or neural excitation."],
+      "nearest_confusions": [{"label": "Conditioned Reinforcement", "distinction": "That relation concerns a learned consequence strengthening the response that produces it."}],
+      "unresolved_boundary": false, "notes": "State the conditioned response and comparison; do not infer an unobserved excitatory strength parameter."
+    },
+    "Conditioned Inhibition": {
+      "kind": "principle", "working_definition": "A learned cue relation that opposes an excitatory conditioned response under an appropriate inhibitory test.",
+      "inclusion_criteria": ["Identify inhibitory training, target cue and conditioned response.", "Locate controlled summation and retardation evidence, or record exactly which test and alternatives remain unresolved."],
+      "exclusions": ["Little responding to an unreinforced cue, motor suppression or extinction alone."],
+      "nearest_confusions": [{"label": "Conditioned Suppression", "distinction": "Suppression of ongoing operant behavior may reflect excitatory aversive conditioning."}, {"label": "Latent Inhibition", "distinction": "Preexposure-related retardation does not alone establish an inhibitory cue."}],
+      "unresolved_boundary": true, "notes": "R6 verifies distinct inhibitory tests. The threshold for partial or alternative tests needs_human; preserve test-specific support without declaring inhibition by fiat."
+    },
+    "Conditioned Punishment": {
+      "kind": "principle", "working_definition": "A consequence acquires a response-reducing function through a documented learning history.",
+      "inclusion_criteria": ["Identify contingent consequence and evidence of reduced future target responding.", "Locate evidence connecting its punishing function to acquired history, rather than assuming it from the event's name."],
+      "exclusions": ["Token loss or a warning alone; pairings without a subsequent punishing-function test."],
+      "nearest_confusions": [{"label": "Response Cost", "distinction": "Removing tokens is an operation and does not itself demonstrate acquired punishment."}],
+      "unresolved_boundary": false, "notes": "Record pairing or other learning history and comparison separately from response suppression."
+    },
+    "Conditioned Reinforcement": {
+      "kind": "principle", "working_definition": "A consequence acquires a response-increasing or response-maintaining function through a documented learning history.",
+      "inclusion_criteria": ["Locate the acquired history and contingent consequence operation.", "Require an increase or maintenance comparison supporting the learned reinforcing function."],
+      "exclusions": ["Tokens, praise, cue-food pairings or chain links without functional evidence."],
+      "nearest_confusions": [{"label": "Conditioned Excitation", "distinction": "Evoked responding to a cue does not show that producing it reinforces another response."}],
+      "unresolved_boundary": false, "notes": "Evidence of established exchange history may be relevant but cannot replace evidence of reinforcing function."
+    },
+    "Conditioned Suppression": {
+      "kind": "phenomenon", "working_definition": "A learned cue is accompanied by reduced ongoing behavior relative to an identified baseline or comparison period.",
+      "inclusion_criteria": ["Identify cue training and the independently maintained behavior measured.", "Locate suppression during the cue against comparison responding."],
+      "exclusions": ["Direct physical interruption by shock, generic punishment effects or an untested suppression procedure."],
+      "nearest_confusions": [{"label": "Conditioned Inhibition", "distinction": "Operant suppression is not evidence that the cue inhibits Pavlovian excitation."}],
+      "unresolved_boundary": false, "notes": "Report ratio definition or other suppression metric; do not infer fear as an independently measured mechanism."
+    },
+    "Conditioned Taste Aversion": {
+      "kind": "process", "working_definition": "Arranging taste exposure followed by an illness-producing or other aversive treatment, with subsequent taste-directed behavior examined.",
+      "inclusion_criteria": ["Identify taste, post-ingestive treatment and exposure sequence.", "Locate a taste-consumption, rejection or preference assessment linked to that history."],
+      "exclusions": ["Innate taste rejection; taste preference measurement without the conditioning operations."],
+      "nearest_confusions": [{"label": "Reinforcer Devaluation", "distinction": "Taste-aversion training can be a devaluation method only when that role is explicitly arranged."}],
+      "unresolved_boundary": false, "notes": "Preserve process kind: code the implemented sequence and state whether aversion was demonstrated."
+    },
+    "Delay": {
+      "kind": "measure", "working_definition": "An explicitly defined temporal separation between two specified study events.",
+      "inclusion_criteria": ["Identify start and end events and units.", "Locate a manipulation or analysis of that separation."],
+      "exclusions": ["Routine passage of time or a timestamp without an experimental role."],
+      "nearest_confusions": [{"label": "Delay of Reinforcement", "distinction": "Use the specific label when endpoints are response and consequence."}, {"label": "Interstimulus Interval", "distinction": "Use the specific label for an interval defined between stimuli."}],
+      "unresolved_boundary": false, "notes": "A fallback for supported intervals lacking a more specific label, not permission to tag every duration."
+    },
+    "Delay Discounting": {
+      "kind": "phenomenon", "working_definition": "Reported decrease in an outcome's inferred value or choice-equivalent amount as its delay increases.",
+      "inclusion_criteria": ["Identify outcome amounts, delays and valuation or choice measure.", "Locate delay-related value reduction across conditions or a reported discounting function."],
+      "exclusions": ["Any delayed reward, delay-related lower response rate, or a task yielding no discounting pattern."],
+      "nearest_confusions": [{"label": "Probability Discounting", "distinction": "That pattern varies outcome probability rather than delay."}],
+      "unresolved_boundary": false, "notes": "Keep hypothetical and delivered outcomes distinct; a fitted parameter needs its data and interpretation."
+    },
+    "Delay of Reinforcement": {
+      "kind": "measure", "working_definition": "The programmed or obtained time between a qualifying response and its scheduled reinforcing consequence.",
+      "inclusion_criteria": ["Identify response, consequence and interval endpoints.", "Locate delay manipulation or analysis and any intervening events."],
+      "exclusions": ["Time until a response becomes eligible on an interval schedule; response latency."],
+      "nearest_confusions": [{"label": "Schedule: Fixed Interval", "distinction": "An FI waits for eligibility and then a response; it does not specify a post-response delay."}],
+      "unresolved_boundary": false, "notes": "The conventional label does not independently establish Reinforcement as a principle."
+    },
+    "Delay-Reduction Hypothesis": {
+      "kind": "model", "working_definition": "An explicit account relating a cue's value or choice effects to the reduction in expected time to an outcome signaled by that cue relative to its temporal context.",
+      "inclusion_criteria": ["Identify the model version, temporal reference and predicted relation.", "Locate fitting, prediction testing or substantive model-based analysis of the article's data."],
+      "exclusions": ["Simply shortening a delay or calling a cue a conditioned reinforcer."],
+      "nearest_confusions": [{"label": "Delay Discounting", "distinction": "Observed delay-related value loss is not the delay-reduction account."}],
+      "unresolved_boundary": false, "notes": "Preserve variant and variables; no invented formula or equation-presence verdict."
+    },
+    "Delayed Matching to Sample": {
+      "kind": "process", "working_definition": "A sample-comparison selection procedure with an identified interval after sample removal before comparisons become available.",
+      "inclusion_criteria": ["Locate sample, removal, retention interval and comparisons.", "Identify the programmed sample-dependent selection relation."],
+      "exclusions": ["A delayed consequence after matching; sample remaining present throughout the choice."],
+      "nearest_confusions": [{"label": "Matching to Sample", "distinction": "The generic procedure does not require the sample-absent interval."}, {"label": "Short-Term Memory", "distinction": "A retention phenomenon requires behavioral results, not just a delay task."}],
+      "unresolved_boundary": false, "notes": "Record interval values and performance separately; do not infer remembering or equivalence."
+    },
+    "Deprivation": {
+      "kind": "principle", "working_definition": "A demonstrated relation between restricted access to an event or activity and changed effectiveness of that event as a consequence and/or related responding, with the supported relation specified.",
+      "inclusion_criteria": ["Locate access restriction and a less-restricted or other informative comparison.", "Require result evidence relating restriction to consequence effectiveness or relevant behavior; state which effect was actually measured."],
+      "exclusions": ["Food restriction, target body weight or time without water reported only as subject maintenance."],
+      "nearest_confusions": [{"label": "Motivating Operations", "distinction": "A full motivational interpretation additionally distinguishes value-altering and behavior-altering effects."}, {"label": "Satiation", "distinction": "Satiation concerns prior access or consumption rather than restricted access."}],
+      "unresolved_boundary": true, "notes": "Canonical principle kind retained despite operational usage. R1 informs the distinction. Required relation threshold needs_human; restriction alone never suffices."
+    },
+    "Differential Outcomes": {
+      "kind": "process", "working_definition": "Assigning distinct outcomes to different correct responses or stimulus-response relations within a task.",
+      "inclusion_criteria": ["Identify at least two relations and their distinct outcomes.", "Locate the consistent outcome mapping in the implemented task."],
+      "exclusions": ["Different participants getting different rewards; correct versus incorrect feedback alone."],
+      "nearest_confusions": [{"label": "Differential Reinforcement", "distinction": "Selective delivery versus non-delivery need not involve distinct outcomes for different correct relations."}],
+      "unresolved_boundary": false, "notes": "Code operations without requiring a differential-outcomes performance benefit."
+    },
+    "Differential Reinforcement": {
+      "kind": "process", "working_definition": "Allocating consequences differently according to an explicit response class, dimension, rate or absence criterion.",
+      "inclusion_criteria": ["Identify selected and unselected responses or intervals.", "Locate differential delivery rules and any concurrent extinction or other contingency."],
+      "exclusions": ["Different outcomes occurring by chance; consequence delivery with no selection criterion."],
+      "nearest_confusions": [{"label": "Shaping", "distinction": "Shaping advances the reinforced criterion through successive approximations."}, {"label": "Response Differentiation", "distinction": "That process selects a particular measurable response property."}],
+      "unresolved_boundary": false, "notes": "Use specific DRH/DRL/DRO labels when supported; do not infer the Reinforcement principle from the procedure's name."
+    },
+    "Differential Suppression": {
+      "kind": "process", "working_definition": "Arranging different suppressive contingencies or treatments across identified responses or stimulus conditions.",
+      "inclusion_criteria": ["Specify conditions, target responses and differing operations intended to suppress them.", "Locate the differential arrangement and measured responses by condition."],
+      "exclusions": ["Unequal response reductions without a differential operation; generic response suppression."],
+      "nearest_confusions": [{"label": "Conditioned Suppression", "distinction": "That phenomenon is an observed cue-related reduction in ongoing behavior."}, {"label": "Punishment", "distinction": "A demonstrated contingent response-reducing relation needs separate results."}],
+      "unresolved_boundary": true, "notes": "The term can name an outcome rather than a series of operations; needs_human to settle admissible process uses."
+    },
+    "Discrete Trial Teaching": {
+      "kind": "process", "working_definition": "Instruction organized into repeated bounded trials with an antecedent or instruction, response opportunity, programmed consequence and intertrial reset.",
+      "inclusion_criteria": ["Locate an instructional target and repeated teaching-trial sequence.", "Identify prompting, feedback or consequence rules and trial boundaries."],
+      "exclusions": ["A laboratory task with separate trials but no instructional teaching arrangement."],
+      "nearest_confusions": [{"label": "Discrete Trials", "distinction": "The broader format does not by itself specify a teaching intervention."}],
+      "unresolved_boundary": false, "notes": "Training outcomes are separate; record actual operations even if the article uses a different teaching name."
+    },
+    "Discrete Trials": {
+      "kind": "process", "working_definition": "Organizing behavior opportunities into explicitly initiated and terminated trial episodes separated by a reset or interval.",
+      "inclusion_criteria": ["Identify trial initiation, response opportunity and ending/reset.", "Locate this structure as a substantive arranged task feature."],
+      "exclusions": ["Continuous responding later divided into analysis bins; sessions alone."],
+      "nearest_confusions": [{"label": "Discrete Trial Teaching", "distinction": "Teaching adds an instructional sequence and target."}],
+      "unresolved_boundary": false, "notes": "Do not automatically co-tag every specific trial-based procedure; apply the distinct-analysis rule."
+    },
+    "Discriminated Avoidance": {
+      "kind": "process", "working_definition": "Arranging a warning cue during which a specified response can prevent or postpone a forthcoming aversive event.",
+      "inclusion_criteria": ["Identify warning cue, event and avoidance response window.", "Locate the response-dependent prevention or postponement rule."],
+      "exclusions": ["Unsignaled postponement schedules; terminating an event only after it begins."],
+      "nearest_confusions": [{"label": "Avoidance", "distinction": "The principle requires evidence that the prevention relation changes or maintains behavior."}],
+      "unresolved_boundary": false, "notes": "Implementation does not automatically establish avoidance, discrimination or negative reinforcement principles."
+    },
+    "Discrimination": {
+      "kind": "principle", "working_definition": "A reported relation in which behavior differs systematically between specified stimulus conditions under a documented learning or contingency arrangement.",
+      "inclusion_criteria": ["Identify contrasting stimulus conditions and relevant histories or contingencies.", "Locate differential responding, accuracy or generalization-test results and the comparison."],
+      "exclusions": ["A timing topic, stimulus presentation, training intention or task name without differential behavior."],
+      "nearest_confusions": [{"label": "Stimulus Control", "distinction": "Overlaps substantially; stimulus control may describe broader dependence on stimulus properties."}, {"label": "Discrimination Learning", "distinction": "The process identifies training operations irrespective of success."}],
+      "unresolved_boundary": true, "notes": "The distinction from Stimulus Control needs_human before promotion. Never derive this label automatically from temporal measures."
+    },
+    "Discrimination Learning": {
+      "kind": "process", "working_definition": "Training different responses or consequence relations in the presence of different stimulus conditions.",
+      "inclusion_criteria": ["Identify stimulus alternatives and their response-consequence mappings.", "Locate the exposure or training sequence intended to establish differential behavior."],
+      "exclusions": ["A difference in performance without discrimination-training operations."],
+      "nearest_confusions": [{"label": "Discrimination", "distinction": "The principle needs differential behavior in results."}, {"label": "Successive Discrimination", "distinction": "That subtype presents the contrasting conditions separately in succession."}],
+      "unresolved_boundary": false, "notes": "Prefer the supported conditional, successive or matching subtype for the same phase."
+    },
+    "Discriminative Stimulus": {
+      "kind": "measure", "working_definition": "A specified cue assigned or assessed as signaling a particular response-consequence availability relation.",
+      "inclusion_criteria": ["Identify the cue and signaled contingency relative to other conditions.", "Locate manipulation or analysis of that cue's role; record whether discriminative control was demonstrated."],
+      "exclusions": ["Any light, tone or instruction without a signaled contingency; motivational effects inferred to be discriminative."],
+      "nearest_confusions": [{"label": "Motivating Operations", "distinction": "Changes in consequence effectiveness differ from signals of availability; see R1."}],
+      "unresolved_boundary": false, "notes": "As a measure, a programmed candidate cue is permissible with its unconfirmed function explicit; it cannot supply the Stimulus Control principle."
+    },
+    "Error Correction": {
+      "kind": "process", "working_definition": "A specified response to an error that supplies corrective information, prompting or a repeated opportunity under a programmed sequence.",
+      "inclusion_criteria": ["Identify the error criterion and event it triggers.", "Locate correction, repetition and return-to-task rules."],
+      "exclusions": ["Scoring errors, correcting data, or reporting wrong answers without a corrective operation."],
+      "nearest_confusions": [{"label": "Errorless Learning", "distinction": "Errorless procedures arrange support to prevent errors before they occur."}],
+      "unresolved_boundary": false, "notes": "Name the actual correction sequence; do not infer learning or punishment from feedback alone."
+    },
+    "Errorless Learning": {
+      "kind": "process", "working_definition": "Arranging early task conditions or prompts to minimize errors and systematically transferring performance to the target conditions.",
+      "inclusion_criteria": ["Locate preventive support such as prompts or easy stimulus contrasts.", "Identify planned fading or transfer steps and performance monitoring."],
+      "exclusions": ["A participant simply makes no errors; correcting errors after they occur."],
+      "nearest_confusions": [{"label": "Stimulus Fading", "distinction": "Fading changes stimulus properties and can serve purposes beyond error prevention."}],
+      "unresolved_boundary": false, "notes": "A few errors do not negate implementation; report observed errors separately from the procedure label."
+    },
+    "Escape": {
+      "kind": "principle", "working_definition": "A reported relation in which terminating or reducing an ongoing aversive event increases or maintains the response producing that change.",
+      "inclusion_criteria": ["Identify ongoing event and response-dependent termination or reduction.", "Locate acquisition or maintenance results and an informative comparison."],
+      "exclusions": ["An opportunity to leave without functional evidence; preventing an event that has not begun."],
+      "nearest_confusions": [{"label": "Avoidance", "distinction": "Avoidance prevents or postpones future events."}],
+      "unresolved_boundary": false, "notes": "Prefer this specific relation over generic Negative Reinforcement for the same result."
+    },
+    "Extinction": {
+      "kind": "process", "working_definition": "Discontinuing an established response-consequence relation, or presenting a previously conditioned cue without its associated outcome, in a documented test or intervention phase.",
+      "inclusion_criteria": ["Identify relevant prior relation or training history.", "Locate withholding or contingency discontinuation during opportunities for the response or cue exposure."],
+      "exclusions": ["Declining behavior alone, a session ending, or omission of a consequence that had never followed that response."],
+      "nearest_confusions": [{"label": "Omission Training", "distinction": "Omission makes the response cancel or postpone an otherwise scheduled event."}, {"label": "Resistance to Extinction", "distinction": "That measure quantifies persistence during the operation."}],
+      "unresolved_boundary": false, "notes": "State operant or Pavlovian arrangement. Record persistence, bursts or no change without treating extinction as erasure."
+    },
+    "Generalization Gradient": {
+      "kind": "phenomenon", "working_definition": "A reported distribution of behavior across ordered values of a stimulus dimension relative to training conditions.",
+      "inclusion_criteria": ["Identify training values and multiple ordered test values.", "Locate the response-by-stimulus distribution or its estimated shape."],
+      "exclusions": ["One transfer probe or a gradient-testing procedure with no results."],
+      "nearest_confusions": [{"label": "Stimulus Generalization", "distinction": "Transfer to other stimuli is a relation; a gradient describes its distribution and can be flat."}, {"label": "Peak Shift", "distinction": "Peak shift additionally displaces the maximum relative to the trained values."}],
+      "unresolved_boundary": false, "notes": "Flat, asymmetric and inverted patterns remain describable gradients; specify actual shape."
+    },
+    "Gustatory Stimulus": {
+      "kind": "measure", "working_definition": "A taste or taste property deliberately presented, varied or analyzed as an experimental input.",
+      "inclusion_criteria": ["Identify taste substance, concentration or category.", "Locate its sensory role in manipulation or analysis."],
+      "exclusions": ["Food used solely as a consequence with no substantive taste role."],
+      "nearest_confusions": [{"label": "Reinforcer Quality", "distinction": "Outcome identity or composition can be studied without isolating taste as a cue."}],
+      "unresolved_boundary": false, "notes": "Do not infer taste from a pellet's mere presence or equate taste exposure with taste-aversion training."
+    },
+    "Habituation": {
+      "kind": "principle", "working_definition": "A reported decrement in responding related to repeated stimulus exposure, with evidence distinguishing the relation from competing causes of decline.",
+      "inclusion_criteria": ["Identify repeated stimulus exposures and response trajectory.", "Locate comparisons or recovery/specificity tests addressing fatigue, sensory adaptation and changing consequences."],
+      "exclusions": ["Any decline across a session, prefeeding alone or extinction after consequence withdrawal."],
+      "nearest_confusions": [{"label": "Satiation", "distinction": "Consumption-related changes in consequence effectiveness require different evidence."}, {"label": "Extinction", "distinction": "Extinction specifies discontinued training contingencies."}],
+      "unresolved_boundary": true, "notes": "Evidence sufficiency for alternative explanations varies; needs_human for the accepted threshold. Do not infer habituation as a hidden mechanism."
+    },
+    "Imitation": {
+      "kind": "phenomenon", "working_definition": "Observed correspondence between a model's action and a subsequent observer action under conditions supporting a modeling relation.",
+      "inclusion_criteria": ["Identify model act, observer opportunity and correspondence criterion.", "Locate results against baseline or a comparison addressing independent response production."],
+      "exclusions": ["Model presentation alone; coincident similar actions or increased general activity."],
+      "nearest_confusions": [{"label": "Response Generalization", "distinction": "Transfer among response variants need not depend on an observed model."}],
+      "unresolved_boundary": true, "notes": "Novel imitation, trained matching and social facilitation may be conflated; needs_human to preserve the source's narrower claim."
+    },
+    "Imprinting": {
+      "kind": "phenomenon", "working_definition": "A reported persistent orientation, following or preference pattern associated with specified early exposure to an object or organism.",
+      "inclusion_criteria": ["Identify developmental timing, exposure object and exposure history.", "Locate later selective behavior and a comparison supporting the exposure-related pattern."],
+      "exclusions": ["Early rearing conditions alone; assuming irreversibility or an innate mechanism."],
+      "nearest_confusions": [{"label": "Stimulus Control", "distinction": "General stimulus-dependent behavior does not establish the developmental exposure pattern."}],
+      "unresolved_boundary": true, "notes": "Species, sensitive-period and filial/sexual usages need source-specific definition and needs_human."
+    },
+    "Interoceptive Stimulus": {
+      "kind": "measure", "working_definition": "An internal bodily condition or experimentally produced internal cue used as a stimulus variable.",
+      "inclusion_criteria": ["Identify manipulated state, dose or measured bodily cue.", "Locate its role as a task stimulus or analyzed cue condition."],
+      "exclusions": ["Drug administration solely as treatment; inferring a private state from an effect."],
+      "nearest_confusions": [{"label": "Motivating Operations", "distinction": "A bodily cue need not change outcome effectiveness or evoke related behavior."}],
+      "unresolved_boundary": false, "notes": "Separate operational state induction from claims about subjective experience or discriminative function."
+    },
+    "Interresponse Time": {
+      "kind": "measure", "working_definition": "Elapsed time between successive specified response events.",
+      "inclusion_criteria": ["Identify response event boundaries and time units.", "Locate IRT measurement, distribution analysis or a programmed IRT criterion."],
+      "exclusions": ["Time between trials, response duration or reciprocal response rate without IRT measurement."],
+      "nearest_confusions": [{"label": "Response Rate", "distinction": "Responses per time aggregate events; they are not an IRT distribution."}],
+      "unresolved_boundary": false, "notes": "Record onset-to-onset versus offset-to-onset conventions and handling of first responses."
+    },
+    "Interstimulus Interval": {
+      "kind": "measure", "working_definition": "A specified interval between reference points of two stimulus presentations.",
+      "inclusion_criteria": ["Identify both stimuli and start/end reference points.", "Locate interval manipulation or substantive analysis."],
+      "exclusions": ["Assuming onset-to-onset and offset-to-onset intervals are equivalent."],
+      "nearest_confusions": [{"label": "Intertrial Interval", "distinction": "Intertrial timing separates trial episodes, not necessarily the two stimuli under study."}],
+      "unresolved_boundary": false, "notes": "Preserve delay/trace/overlap details and source timing conventions."
+    },
+    "Intertrial Interval": {
+      "kind": "measure", "working_definition": "A programmed or measured interval separating successive trial episodes.",
+      "inclusion_criteria": ["Identify trial-ending and next-trial reference events.", "Locate the interval as a manipulated or analyzed parameter."],
+      "exclusions": ["Any pause within a trial or incidental session scheduling detail."],
+      "nearest_confusions": [{"label": "Delay", "distinction": "Use this specific label when the interval is explicitly between trials."}],
+      "unresolved_boundary": false, "notes": "Report whether outcomes and time-outs are included in the interval."
+    },
+    "Latent Inhibition": {
+      "kind": "phenomenon", "working_definition": "Reduced subsequent conditioning to a previously exposed cue relative to a comparable cue or group without that preexposure.",
+      "inclusion_criteria": ["Identify nonreinforced preexposure followed by conditioning.", "Locate slower or weaker subsequent conditioned responding relative to the preexposure control."],
+      "exclusions": ["Nonreinforced preexposure alone; low responding without the acquisition comparison."],
+      "nearest_confusions": [{"label": "Conditioned Inhibition", "distinction": "Latent-inhibition retardation does not establish an actively inhibitory cue."}, {"label": "Habituation", "distinction": "Habituation concerns change during repeated exposure rather than later conditioning."}],
+      "unresolved_boundary": false, "notes": "Preserve context changes and exposure conditions; do not assert a unique attention or association mechanism."
+    },
+    "Local Contrast": {
+      "kind": "phenomenon", "working_definition": "Contrast in responding localized near a transition between schedule components and related to the neighboring component's conditions.",
+      "inclusion_criteria": ["Identify component transition and neighboring contingencies.", "Locate within-component temporal results and a comparison showing the contrast effect near the transition."],
+      "exclusions": ["Whole-component contrast with no local analysis; any early response burst."],
+      "nearest_confusions": [{"label": "Behavioral Contrast", "distinction": "The broader label does not require temporal localization."}],
+      "unresolved_boundary": false, "notes": "Specify whether preceding or following conditions are implicated; R7 provides one empirical use."
+    },
+    "Magazine Training": {
+      "kind": "process", "working_definition": "Arranging outcome delivery and feeder access to establish approach to or consumption from the delivery apparatus.",
+      "inclusion_criteria": ["Identify dispenser events and approach/access opportunities.", "Locate actual familiarization or feeder-training operations."],
+      "exclusions": ["A feeder listed in apparatus; assuming all operant subjects received magazine training."],
+      "nearest_confusions": [{"label": "Autoshaping", "distinction": "Autoshaping concerns cue-directed responding under cue-outcome pairings."}],
+      "unresolved_boundary": false, "notes": "Usually retain as preliminary training evidence unless training itself is a substantive analyzed component."
+    },
+    "Matching Law": {
+      "kind": "model", "working_definition": "An explicit relation predicting response or time allocation from reinforcement allocation, including a stated simple or generalized matching formulation.",
+      "inclusion_criteria": ["Identify matching variant, allocation variables and predicted relation.", "Locate fitting, evaluation or substantive use of that account with the article's data."],
+      "exclusions": ["Matching-to-sample performance; any correlation between behavior and outcomes."],
+      "nearest_confusions": [{"label": "Matching to Sample", "distinction": "That process is sample-dependent stimulus selection."}, {"label": "Undermatching", "distinction": "A slope pattern is a result, not the model itself."}],
+      "unresolved_boundary": false, "notes": "Do not treat an alias or the word matching as enough; preserve bias, sensitivity and fitting conventions."
+    },
+    "Matching to Sample": {
+      "kind": "process", "working_definition": "Presenting a sample and comparison options with a programmed sample-dependent relation determining the qualifying comparison response.",
+      "inclusion_criteria": ["Identify sample, comparisons and response mapping.", "Locate implemented identity or arbitrary sample-comparison trials."],
+      "exclusions": ["Matching response ratios to outcome ratios; simple sorting without a sample-dependent relation."],
+      "nearest_confusions": [{"label": "Delayed Matching to Sample", "distinction": "Use that subtype for an explicit sample-absent retention interval."}, {"label": "Stimulus Equivalence", "distinction": "Trained matching performance does not establish emergent equivalence."}],
+      "unresolved_boundary": false, "notes": "This is a procedural working usage; R2 illustrates historical terminology differences. Nonmatching/oddity tasks are not silently renamed."
+    },
+    "Measurement: Duration": {
+      "kind": "measure", "working_definition": "Elapsed time from the onset to the offset of a specified behavior or event, operationally measured or manipulated.",
+      "inclusion_criteria": ["Identify the event and onset/offset definitions.", "Locate duration values or a duration-based manipulation/analysis."],
+      "exclusions": ["Latency between distinct events; routine session length with no substantive role."],
+      "nearest_confusions": [{"label": "Reaction Time", "distinction": "Reaction time runs from a triggering event to response initiation."}],
+      "unresolved_boundary": false, "notes": "State behavior versus stimulus duration and distinguish duration from count and rate."
+    },
+    "Melioration": {
+      "kind": "model", "working_definition": "An explicit allocation account in which behavior shifts toward alternatives with higher locally obtained return rates.",
+      "inclusion_criteria": ["Identify how local returns and allocation changes are defined.", "Locate predictions, fitting or model-based analysis against article data."],
+      "exclusions": ["Improvement in performance or equal allocation alone."],
+      "nearest_confusions": [{"label": "Optimization", "distinction": "Overall return maximization can differ from improving local returns."}, {"label": "Momentary Maximizing", "distinction": "Momentary maximizing concerns the next response's immediate expected payoff."}],
+      "unresolved_boundary": false, "notes": "State the evaluated time scale and source model; do not infer the account from matching alone."
+    },
+    "Momentary Maximizing": {
+      "kind": "model", "working_definition": "An explicit account choosing the alternative with the greatest currently estimated immediate payoff or reinforcement probability.",
+      "inclusion_criteria": ["Identify the momentary payoff computation and selection prediction.", "Locate a substantive test or analysis of those predictions using behavioral data."],
+      "exclusions": ["Calling behavior optimal without an immediate-payoff rule."],
+      "nearest_confusions": [{"label": "Melioration", "distinction": "Melioration compares locally obtained returns over an allocation interval."}, {"label": "Optimization", "distinction": "Optimization may evaluate an extended horizon."}],
+      "unresolved_boundary": false, "notes": "Preserve state assumptions, response history and temporal resolution of the tested account."
+    },
+    "Motivating Operations": {
+      "kind": "principle", "working_definition": "A reported relation in which an environmental operation changes consequence effectiveness and evokes or abates behavior historically producing that consequence.",
+      "inclusion_criteria": ["Identify the operation, consequence and relevant behavioral history.", "Locate evidence for value-altering and behavior-altering effects, distinguishing those effects from changed availability or discriminative cueing."],
+      "exclusions": ["Deprivation, prefeeding or restricted access alone; higher responding alone interpreted as two independently demonstrated effects."],
+      "nearest_confusions": [{"label": "Discriminative Stimulus", "distinction": "A cue can signal availability without altering effectiveness."}, {"label": "Deprivation", "distinction": "Restricted access is one candidate operation, not automatic evidence for a full motivational relation."}],
+      "unresolved_boundary": true, "notes": "R1 informs this provisional relation rule. Keep principle kind; partial evidence, punishment-related extensions and adequacy of value tests need needs_human."
+    },
+    "Negative Punishment": {
+      "kind": "principle", "working_definition": "A reported relation in which response-contingent removal or loss of an event or access reduces subsequent responding.",
+      "inclusion_criteria": ["Identify the removal/loss contingency and target response.", "Locate reduced future responding with baseline or comparison evidence linking reduction to the contingency."],
+      "exclusions": ["A token fine or time-out operation alone; withholding a previously delivered consequence as extinction."],
+      "nearest_confusions": [{"label": "Negative Reinforcement", "distinction": "Both can involve removal, but reinforcement increases or maintains the response."}],
+      "unresolved_boundary": false, "notes": "Negative denotes removal, not moral valence. Use specific process tags separately when their operations are substantive."
+    },
+    "Negative Reinforcement": {
+      "kind": "principle", "working_definition": "A reported relation in which response-contingent removal, reduction, postponement or prevention of an event increases or maintains subsequent responding.",
+      "inclusion_criteria": ["Identify the response-dependent environmental change.", "Locate increased or maintained responding and informative baseline, contingency or exposure comparisons."],
+      "exclusions": ["An aversive event, relief description or escape opportunity without a functional result."],
+      "nearest_confusions": [{"label": "Negative Punishment", "distinction": "Punishment reduces the response producing removal."}, {"label": "Avoidance", "distinction": "Use the specific prevention/postponement relation when supported."}],
+      "unresolved_boundary": false, "notes": "Escape and Avoidance are preferred specific relations for the same evidence; generic wording does not replace the comparison."
+    },
+    "Noncontingent Reinforcement": {
+      "kind": "process", "working_definition": "Delivering specified events independently of the target response, often under a time-based or continuous-access arrangement.",
+      "inclusion_criteria": ["Identify event delivery rule and target response.", "Locate explicit response independence and actual implementation."],
+      "exclusions": ["A DRO contingency; delayed response-dependent delivery; vague claims that rewards were available."],
+      "nearest_confusions": [{"label": "Schedule: Fixed Time", "distinction": "FT is a specific periodic response-independent arrangement."}, {"label": "Schedule: Differential Reinforcement of Other Behavior", "distinction": "DRO depends on absence of the target response."}],
+      "unresolved_boundary": false, "notes": "Conventional name retained; response-independent delivery does not itself prove reinforcing function. Prefer FT/VT for the same fully specified schedule."
+    },
+    "Observing Response": {
+      "kind": "measure", "working_definition": "An identified response that produces access to information-bearing stimuli about an ongoing contingency, measured or manipulated as such.",
+      "inclusion_criteria": ["Identify observing action and resulting stimulus access.", "Locate its measurement or requirement and whether it changes the primary outcome contingency."],
+      "exclusions": ["Assuming looking at a stimulus is an observing response; primary outcome-producing responses without an information-access role."],
+      "nearest_confusions": [{"label": "Response Produced Stimuli", "distinction": "Response-produced events need not provide information about the contingency."}],
+      "unresolved_boundary": false, "notes": "Retain any change in primary outcome probability as a confound; do not infer conditioned reinforcement or uncertainty reduction."
+    },
+    "Olfactory Stimulus": {
+      "kind": "measure", "working_definition": "An odor or olfactory property presented, manipulated or analyzed as an experimental input.",
+      "inclusion_criteria": ["Identify odorant or odor category and delivery conditions.", "Locate a substantive cue manipulation or odor-based analysis."],
+      "exclusions": ["Possible ambient smells or food odor not studied as a stimulus."],
+      "nearest_confusions": [{"label": "Gustatory Stimulus", "distinction": "Taste and odor are different sensory inputs; do not infer one from the other."}],
+      "unresolved_boundary": false, "notes": "Preserve mixed sensory cues when both roles are documented."
+    },
+    "Omission Training": {
+      "kind": "process", "working_definition": "Arranging for a specified response to cancel or postpone an otherwise scheduled outcome.",
+      "inclusion_criteria": ["Identify the otherwise scheduled event.", "Locate the target-response cancellation or postponement contingency and timing."],
+      "exclusions": ["Simply discontinuing all outcomes; forgetting to deliver an event."],
+      "nearest_confusions": [{"label": "Extinction", "distinction": "Extinction removes the prior response-outcome relation; omission makes responding prevent a scheduled event."}, {"label": "Schedule: Differential Reinforcement of Other Behavior", "distinction": "DRO explicitly defines absence intervals or checks; overlap requires identifying the actual rule."}],
+      "unresolved_boundary": false, "notes": "For an explicit absence-interval DRO operation prefer that schedule; retain omission for response-cancellation tests such as negative automaintenance."
+    },
+    "Optimization": {
+      "kind": "model", "working_definition": "An explicit account predicting behavior from maximization or minimization of a stated objective under specified constraints.",
+      "inclusion_criteria": ["Identify objective, constraints, decision variables and horizon.", "Locate a behavioral prediction or data analysis using that account."],
+      "exclusions": ["Numerical optimizer used only to fit another model; calling treatment optimal."],
+      "nearest_confusions": [{"label": "Momentary Maximizing", "distinction": "That specific account optimizes immediate expected return per choice."}, {"label": "Melioration", "distinction": "Improving local returns may fail to optimize total return."}],
+      "unresolved_boundary": false, "notes": "Preserve the exact objective; descriptive agreement does not prove organisms calculate it."
+    },
+    "Overmatching": {
+      "kind": "phenomenon", "working_definition": "Response or time allocation varies more extremely with reinforcement allocation than the matching benchmark predicts.",
+      "inclusion_criteria": ["Identify allocation variables and benchmark.", "Locate sensitivity greater than one under a specified generalized-matching convention, or equivalent comparative evidence across allocations."],
+      "exclusions": ["Strong preference at one ratio; a bias intercept mistaken for sensitivity."],
+      "nearest_confusions": [{"label": "Undermatching", "distinction": "Undermatching shows weaker rather than stronger allocation sensitivity."}],
+      "unresolved_boundary": false, "notes": "State uncertainty and fit convention; do not relabel noisy estimates as decisive overmatching."
+    },
+    "Overshadowing": {
+      "kind": "phenomenon", "working_definition": "Weaker conditioned control by one element trained in compound than by that element trained under a comparable element-alone condition.",
+      "inclusion_criteria": ["Identify compound and element-alone training histories.", "Locate target-element test results supporting the reduction."],
+      "exclusions": ["Unequal responding to two elements without an appropriate training comparison; a salient cue alone."],
+      "nearest_confusions": [{"label": "Blocking", "distinction": "Blocking specifically involves prior predictive training of the companion cue."}],
+      "unresolved_boundary": false, "notes": "Retain salience and modality differences; do not claim one explanatory mechanism from the pattern."
+    },
+    "Peak Procedure": {
+      "kind": "process", "working_definition": "Arranging timed reinforced trials and extended nonreinforced probe trials to measure the temporal distribution of responding around an expected outcome time.",
+      "inclusion_criteria": ["Identify the reference interval and reinforced trial sequence.", "Locate longer probe trials without the expected outcome and time-resolved response measurement."],
+      "exclusions": ["Any temporal task or any response curve with a peak."],
+      "nearest_confusions": [{"label": "Peak Shift", "distinction": "Peak shift describes displacement along a stimulus generalization dimension."}],
+      "unresolved_boundary": false, "notes": "An implemented peak procedure does not automatically establish Discrimination or a correctly centered peak."
+    },
+    "Peak Shift": {
+      "kind": "phenomenon", "working_definition": "A generalization-test response maximum displaced from a trained positive stimulus, typically away from a contrasting negative stimulus.",
+      "inclusion_criteria": ["Identify trained stimuli and ordered test dimension.", "Locate a response maximum shifted relative to the trained reference and its comparison."],
+      "exclusions": ["An altered peak time in a timing task without a stimulus-generalization analysis; testing for a shift without observing it."],
+      "nearest_confusions": [{"label": "Generalization Gradient", "distinction": "A gradient can exist without displacement of its maximum."}],
+      "unresolved_boundary": false, "notes": "Report displacement direction and uncertainty; unusual source usages require case adjudication."
+    },
+    "Positive Punishment": {
+      "kind": "principle", "working_definition": "A reported relation in which response-contingent addition of an event reduces subsequent responding.",
+      "inclusion_criteria": ["Identify the added event and target-response contingency.", "Locate reduced future responding and a relevant comparison linking the change to the contingency."],
+      "exclusions": ["Shock, reprimand or other intended punisher delivery without a functional result."],
+      "nearest_confusions": [{"label": "Conditioned Suppression", "distinction": "Cue-related suppression need not depend on a response-produced consequence."}],
+      "unresolved_boundary": false, "notes": "Positive means addition. Immediate interruption alone is not reduced future response probability."
+    },
+    "Positive Reinforcement": {
+      "kind": "principle", "working_definition": "A reported relation in which response-contingent addition of an event increases or maintains subsequent responding.",
+      "inclusion_criteria": ["Identify the added event and target-response contingency.", "Locate acquisition or maintenance evidence with baseline, removal, contingency or other informative comparison and conditions."],
+      "exclusions": ["Reward, food, praise or programmed delivery alone; cue-outcome pairings independent of responding."],
+      "nearest_confusions": [{"label": "Noncontingent Reinforcement", "distinction": "That process delivers events independently of the target response."}],
+      "unresolved_boundary": false, "notes": "Maintenance must be supported by reported behavioral evidence, not assumed because training was completed."
+    },
+    "Post-Reinforcement Pause": {
+      "kind": "phenomenon", "working_definition": "A reported interval of little or no target responding after a consequence and before responding resumes.",
+      "inclusion_criteria": ["Identify consequence offset/onset reference and next-response definition.", "Locate observed pauses or their distribution under specified conditions."],
+      "exclusions": ["A mandatory response-disabled time-out; assuming an FR schedule produced pauses."],
+      "nearest_confusions": [{"label": "Interresponse Time", "distinction": "IRT spans successive responses, not specifically the post-consequence period."}],
+      "unresolved_boundary": false, "notes": "Report enforced versus freely emitted portions of the pause and whether consumption time is included."
+    },
+    "Power Law": {
+      "kind": "model", "working_definition": "An explicit power-function account relating specified behavioral or environmental quantities, with source-defined exponent and scaling terms.",
+      "inclusion_criteria": ["Identify dependent and independent quantities and the exact model form.", "Locate model fitting, comparison or behavioral prediction evaluation."],
+      "exclusions": ["Statistical power, exponentiation in an unrelated calculation or a log plot alone."],
+      "nearest_confusions": [{"label": "Matching Law", "distinction": "A power-form matching relation should retain its more specific model identity."}],
+      "unresolved_boundary": true, "notes": "Psychophysical, temporal and distributional power laws are not interchangeable; admitted scope needs_human."
+    },
+    "Probability Discounting": {
+      "kind": "phenomenon", "working_definition": "Reported reduction in an outcome's inferred value as its probability of receipt decreases.",
+      "inclusion_criteria": ["Identify outcome probability, amount and value/choice assessment.", "Locate probability-related value reduction or a supported discounting function."],
+      "exclusions": ["Any probabilistic schedule; risk preferences at one probability without a value-reduction comparison."],
+      "nearest_confusions": [{"label": "Delay Discounting", "distinction": "Delay discounting varies temporal distance rather than probability."}],
+      "unresolved_boundary": false, "notes": "Report probability conventions, hypothetical versus delivered outcomes and null or reverse patterns separately."
+    },
+    "Punishment": {
+      "kind": "principle", "working_definition": "A reported relation in which a response-dependent consequence reduces the future occurrence of that response under specified conditions.",
+      "inclusion_criteria": ["Identify response and contingent environmental change.", "Locate decreased responding and an informative consequence comparison."],
+      "exclusions": ["An intended punisher, behavior reduction alone, or withholding reinforcement without another punishing contingency."],
+      "nearest_confusions": [{"label": "Positive Punishment", "distinction": "Use the specific addition subtype when demonstrated."}, {"label": "Negative Punishment", "distinction": "Use the specific removal subtype when demonstrated."}],
+      "unresolved_boundary": false, "notes": "Use the generic label only when the functional relation is supported but subtype cannot be justified, or for a distinct general analysis."
+    },
+    "Reaction Time": {
+      "kind": "measure", "working_definition": "Elapsed time from a specified initiating stimulus or event to initiation of a specified response.",
+      "inclusion_criteria": ["Identify trigger, response initiation and timing units.", "Locate recorded latency values or a latency-based analysis."],
+      "exclusions": ["Response completion duration; the time a stimulus was displayed without latency recording."],
+      "nearest_confusions": [{"label": "Measurement: Duration", "distinction": "Duration measures an event from its own onset to offset."}],
+      "unresolved_boundary": false, "notes": "Preserve anticipatory-response and omission handling where reported."
+    },
+    "Reinforcement": {
+      "kind": "principle", "working_definition": "A reported relation in which a response-dependent consequence increases or maintains the future occurrence of that response under specified conditions.",
+      "inclusion_criteria": ["Identify response and contingent environmental change.", "Locate increased or maintained responding with a relevant comparison and result locator."],
+      "exclusions": ["The word reward, any schedule name, consequence delivery alone or introductory theory."],
+      "nearest_confusions": [{"label": "Positive Reinforcement", "distinction": "Use the addition subtype when supported."}, {"label": "Negative Reinforcement", "distinction": "Use the removal/prevention subtype when supported."}],
+      "unresolved_boundary": false, "notes": "No process+principle quota. A conventional reinforcer designation in methods does not satisfy this relation rule."
+    },
+    "Reinforcer Devaluation": {
+      "kind": "process", "working_definition": "Changing prior access to or experience with an identified outcome to reduce its value, followed by an assessment relevant to that outcome.",
+      "inclusion_criteria": ["Identify outcome-specific prefeeding, aversion training or another explicit value-changing operation.", "Locate the devaluation sequence and subsequent value or response test."],
+      "exclusions": ["Extinction alone; simply reducing delivered amount; interpreting lower responding without a devaluation operation."],
+      "nearest_confusions": [{"label": "Satiation", "distinction": "The principle requires a demonstrated access-consumption relation, not just the operation."}, {"label": "Conditioned Taste Aversion", "distinction": "Taste-aversion training may be a devaluation method but is not identical to every devaluation study."}],
+      "unresolved_boundary": false, "notes": "Code implementation even if the manipulation check fails; explicitly report failed devaluation and avoid claiming outcome-value control."
+    },
+    "Reinforcer Magnitude": {
+      "kind": "measure", "working_definition": "Amount, size, number or duration of an identified consequence manipulated or analyzed as its magnitude.",
+      "inclusion_criteria": ["Identify the consequence and magnitude dimension with units.", "Locate its manipulation or substantive analysis."],
+      "exclusions": ["A response count, event frequency or quality difference mislabeled as amount."],
+      "nearest_confusions": [{"label": "Reinforcer Rate", "distinction": "Rate concerns deliveries per time, not amount per delivery."}, {"label": "Reinforcer Quality", "distinction": "Quality concerns identity or composition rather than quantity alone."}],
+      "unresolved_boundary": false, "notes": "Retain scheduled versus obtained magnitude and mark putative reinforcing status where untested."
+    },
+    "Reinforcer Quality": {
+      "kind": "measure", "working_definition": "An identified consequence's type, composition or qualitative properties manipulated or analyzed apart from amount or rate.",
+      "inclusion_criteria": ["Identify outcome categories or composition and comparison.", "Locate manipulation or analysis of those properties."],
+      "exclusions": ["Calling a consequence high quality without an operational comparison; amount alone."],
+      "nearest_confusions": [{"label": "Reinforcer Magnitude", "distinction": "Magnitude is quantity; a concentration change may affect both and needs an explicit rationale."}],
+      "unresolved_boundary": false, "notes": "Preference is an outcome, not a synonym for quality; preserve mixed-property manipulations."
+    },
+    "Reinforcer Rate": {
+      "kind": "measure", "working_definition": "Number of consequence deliveries per specified time, scheduled or obtained.",
+      "inclusion_criteria": ["Identify counted consequence, time denominator and units.", "Locate rate manipulation, measurement or relative-rate analysis."],
+      "exclusions": ["Outcome probability per trial without a time basis; magnitude per event."],
+      "nearest_confusions": [{"label": "Response Rate", "distinction": "Response rate counts behavior rather than consequence deliveries."}],
+      "unresolved_boundary": false, "notes": "Separate programmed and obtained rates, local and overall windows, and numerator from relative-rate denominators."
+    },
+    "Reinstatement": {
+      "kind": "phenomenon", "working_definition": "Recovery of previously reduced conditioned or operant responding after re-exposure to the relevant outcome without renewed target-response training.",
+      "inclusion_criteria": ["Locate acquisition, reduction/extinction and outcome re-exposure phases.", "Require a later response recovery comparison with the reduced baseline or a no-re-exposure control."],
+      "exclusions": ["Retraining the target response; any return of responding without the re-exposure event."],
+      "nearest_confusions": [{"label": "Renewal", "distinction": "Renewal specifically relates return to a context change."}, {"label": "Resurgence", "distinction": "Resurgence follows worsening conditions for an alternative response."}],
+      "unresolved_boundary": false, "notes": "Drug-prime or cue-induced variants require source-specific justification; ambiguous relapse triggers need case adjudication."
+    },
+    "Remembering": {
+      "kind": "phenomenon", "working_definition": "Current performance demonstrably related to an earlier event or learned relation that is no longer directly available at test.",
+      "inclusion_criteria": ["Identify earlier information, intervening conditions and current retrieval task.", "Locate retention-sensitive performance with a reference for accuracy or prior exposure."],
+      "exclusions": ["Any learned behavior, a retention task without results, or inferred storage mechanisms."],
+      "nearest_confusions": [{"label": "Short-Term Memory", "distinction": "Short-term retention requires the source's specified short-delay scope."}, {"label": "Working Memory", "distinction": "Working-memory usage often adds task-specific updating or manipulation demands."}],
+      "unresolved_boundary": true, "notes": "Breadth relative to all learned behavior and the memory subtypes needs_human; do not triple-tag a single retention result."
+    },
+    "Renewal": {
+      "kind": "phenomenon", "working_definition": "Return of previously reduced responding when testing occurs outside the context in which extinction or reduction was learned.",
+      "inclusion_criteria": ["Identify acquisition, reduction and test contexts.", "Locate recovery associated with the context transition against end-of-reduction or same-context comparison."],
+      "exclusions": ["Context change alone; spontaneous recovery after time alone; new response training."],
+      "nearest_confusions": [{"label": "Reinstatement", "distinction": "Reinstatement involves outcome re-exposure, which must not be confused with context change."}],
+      "unresolved_boundary": false, "notes": "Record ABA/ABC/AAB or the actual context sequence without assuming a particular renewal subtype."
+    },
+    "Repeated Acquisition": {
+      "kind": "process", "working_definition": "Repeatedly replacing the response sequence or discrimination to be learned so that acquisition can be examined across new sets.",
+      "inclusion_criteria": ["Identify the new sequence or mapping introduced each cycle.", "Locate repeated acquisition opportunities and cycle-specific performance measurement."],
+      "exclusions": ["Repeating trials on a permanently fixed mapping; ordinary maintenance sessions."],
+      "nearest_confusions": [{"label": "Reversal Learning", "distinction": "Reversal specifically exchanges previously established mappings."}],
+      "unresolved_boundary": false, "notes": "Specify what resets and what remains constant; do not infer improved learning across cycles."
+    },
+    "Resistance to Extinction": {
+      "kind": "measure", "working_definition": "An operational measure of how long or how much responding persists during a documented extinction phase.",
+      "inclusion_criteria": ["Identify prior contingency, extinction operation and response measure.", "Locate persistence metric such as responses, time to criterion or change relative to baseline."],
+      "exclusions": ["High baseline response rate alone; persistence under another disruptor with no extinction test."],
+      "nearest_confusions": [{"label": "Behavioral Momentum", "distinction": "Momentum is a proposed persistence pattern across reinforcement histories, not every extinction metric."}],
+      "unresolved_boundary": false, "notes": "Do not compare absolute totals across unequal baselines or observation windows without noting those differences."
+    },
+    "Response Allocation": {
+      "kind": "phenomenon", "working_definition": "A reported distribution of responses, engagement or time across identified alternatives or activities.",
+      "inclusion_criteria": ["Identify alternatives and common observation opportunity.", "Locate allocation proportions, distributions or changes across conditions."],
+      "exclusions": ["Available alternatives alone; a single response count with no allocation analysis."],
+      "nearest_confusions": [{"label": "Choice", "distinction": "Choice can describe selections; allocation describes the distribution of activity across opportunities."}],
+      "unresolved_boundary": false, "notes": "Distinguish response-based and time-based allocation; do not automatically add matching or bias."
+    },
+    "Response Bias": {
+      "kind": "phenomenon", "working_definition": "A systematic tendency toward a response alternative or decision criterion beyond the reference predicted from relevant stimulus or consequence conditions.",
+      "inclusion_criteria": ["Identify response alternatives, reference and bias parameter or comparison.", "Locate observed asymmetric responding with discriminability or payoff conditions stated."],
+      "exclusions": ["Any unequal responding; sensitivity slope confused with bias; sampling bias."],
+      "nearest_confusions": [{"label": "Bias", "distinction": "The generic label has an unsettled overlapping scope."}, {"label": "Stimulus Discriminability", "distinction": "Discriminability measures separation of stimulus classes, not a criterion preference."}],
+      "unresolved_boundary": true, "notes": "Signal-detection criterion, matching intercept and position preference are distinct operationalizations; needs_human for admissible scope."
+    },
+    "Response Bout": {
+      "kind": "phenomenon", "working_definition": "A reported clustering of responses into episodes separated by longer pauses than those within episodes.",
+      "inclusion_criteria": ["Identify response series and bout-separation rule or fitted episode structure.", "Locate temporal evidence of within-bout and between-bout organization."],
+      "exclusions": ["Calling any block of trials a bout; a two-component fit without evidence that it represents bouts."],
+      "nearest_confusions": [{"label": "Interresponse Time", "distinction": "IRTs are measurements that may support, but do not themselves establish, bout structure."}],
+      "unresolved_boundary": false, "notes": "Record thresholds and model assumptions; do not assert discrete latent states as directly observed facts."
+    },
+    "Response Cost": {
+      "kind": "process", "working_definition": "Making a specified response produce loss of an already available token, point, resource or entitlement.",
+      "inclusion_criteria": ["Identify target response, resource and loss amount.", "Locate the contingent deduction operation and ownership/access baseline."],
+      "exclusions": ["Response effort, opportunity cost, or non-delivery of an unearned reward."],
+      "nearest_confusions": [{"label": "Negative Punishment", "distinction": "The principle needs evidence that the contingent loss reduces behavior."}],
+      "unresolved_boundary": false, "notes": "Code the deduction even if behavior does not decrease; record debt or negative-balance rules explicitly."
+    },
+    "Response Differentiation": {
+      "kind": "process", "working_definition": "Selecting a specified response property through consequences contingent on values of that property.",
+      "inclusion_criteria": ["Identify response dimension such as force, location or duration.", "Locate the consequence criterion separating selected from unselected values."],
+      "exclusions": ["Merely measuring different response forms or discriminating between stimuli."],
+      "nearest_confusions": [{"label": "Shaping", "distinction": "Shaping additionally changes the selected approximation criterion over steps."}, {"label": "Response Topography", "distinction": "Topography is the measured form rather than the selection operation."}],
+      "unresolved_boundary": false, "notes": "Specify the selected distribution or tolerance; outcome differentiation is separately reported."
+    },
+    "Response Effort": {
+      "kind": "measure", "working_definition": "Operationally specified physical work or response requirements manipulated or measured as the cost of performing an action.",
+      "inclusion_criteria": ["Identify force, distance, work, response requirement or other explicit effort variable.", "Locate its manipulation or analysis and units or categories."],
+      "exclusions": ["Calling a task difficult; treating every ratio schedule automatically as an effort measure."],
+      "nearest_confusions": [{"label": "Response Cost", "distinction": "Response cost removes a resource after responding rather than increasing work to perform it."}],
+      "unresolved_boundary": false, "notes": "Response number and physical work are not equivalent; preserve the source's chosen operationalization."
+    },
+    "Response Generalization": {
+      "kind": "principle", "working_definition": "A reported relation in which training one response is followed by transfer to specified response variants that were not directly trained in that relation.",
+      "inclusion_criteria": ["Identify trained response and untrained variants.", "Locate pre/post or control comparisons supporting transfer while separating direct reinforcement of the variants."],
+      "exclusions": ["Variability alone, responses already directly trained, or transfer only across stimuli."],
+      "nearest_confusions": [{"label": "Behavioral Variability", "distinction": "Variation need not follow training of another response."}, {"label": "Stimulus Generalization", "distinction": "That relation varies stimulus conditions rather than response forms."}],
+      "unresolved_boundary": true, "notes": "Functional versus topographical response-class boundaries affect what counts as untrained; needs_human when the class definition is unsettled."
+    },
+    "Response Produced Stimuli": {
+      "kind": "measure", "working_definition": "Sensory events generated by an identified response and manipulated or analyzed as experimental variables.",
+      "inclusion_criteria": ["Identify producing response and resulting stimulus.", "Locate control, removal, variation or analysis of that stimulus's role."],
+      "exclusions": ["Assuming all proprioceptive feedback is studied; every consequence merely because it follows a response."],
+      "nearest_confusions": [{"label": "Observing Response", "distinction": "An observing response specifically produces information-bearing stimulus access."}],
+      "unresolved_boundary": false, "notes": "Preserve the canonical spelling. The event's occurrence does not establish discriminative or reinforcing function."
+    },
+    "Response Rate": {
+      "kind": "measure", "working_definition": "Count of a defined response divided by an explicit observation time.",
+      "inclusion_criteria": ["Identify response counting rule and time denominator.", "Locate measured or analyzed rate values."],
+      "exclusions": ["Raw counts without a time basis; percent correct; presumed response strength."],
+      "nearest_confusions": [{"label": "Response Strength", "distinction": "Strength is a broader interpreted construct; a rate alone does not establish it."}],
+      "unresolved_boundary": false, "notes": "Distinguish overall and running rates, excluded pauses and periods when responding was unavailable."
+    },
+    "Response Strength": {
+      "kind": "phenomenon", "working_definition": "A source-defined pattern of behavioral persistence, probability or other performance explicitly used to characterize strength under specified comparisons.",
+      "inclusion_criteria": ["Identify the operational indicator and claimed dimension of strength.", "Locate the behavioral comparison supporting that restricted description."],
+      "exclusions": ["An invisible force, higher rate alone interpreted as general strength, or theory without behavioral results."],
+      "nearest_confusions": [{"label": "Behavioral Momentum", "distinction": "Momentum isolates persistence under disruption relative to reinforcement history."}, {"label": "Response Rate", "distinction": "Rate is a particular measure and can dissociate from persistence."}],
+      "unresolved_boundary": true, "notes": "No unitary strength construct is endorsed; needs_human to decide whether a more specific supported measure or phenomenon is sufficient."
+    },
+    "Response Topography": {
+      "kind": "measure", "working_definition": "Observable form, location, force, movement or configuration of a response, operationally recorded or manipulated.",
+      "inclusion_criteria": ["Identify physical response properties and coding categories or units.", "Locate a substantive topography manipulation or analysis."],
+      "exclusions": ["A response merely named to identify the task; inferred behavioral function."],
+      "nearest_confusions": [{"label": "Response Differentiation", "distinction": "Differentiation arranges consequences selecting the property."}],
+      "unresolved_boundary": false, "notes": "Shared form does not prove shared function; retain source scoring definitions."
+    },
+    "Resurgence": {
+      "kind": "phenomenon", "working_definition": "Return of a previously reinforced and subsequently reduced response when reinforcement conditions for an alternative behavior worsen.",
+      "inclusion_criteria": ["Identify target acquisition, target reduction with alternative reinforcement, and the later alternative change.", "Locate target-response recovery relative to its reduced level or an appropriate comparison."],
+      "exclusions": ["Any relapse; target retraining; outcome re-exposure alone."],
+      "nearest_confusions": [{"label": "Reinstatement", "distinction": "Reinstatement follows outcome re-exposure rather than worsening alternative conditions."}, {"label": "Renewal", "distinction": "Renewal is tied to context change; record confounds if both occur."}],
+      "unresolved_boundary": false, "notes": "Specify how alternative conditions worsen and whether target extinction continues; no assumed latent response mechanism."
+    },
+    "Reversal Learning": {
+      "kind": "process", "working_definition": "Reversing previously established stimulus-response or response-outcome mappings and examining performance under the new mapping.",
+      "inclusion_criteria": ["Identify the original mapping and prior exposure.", "Locate the actual reversal and subsequent response opportunities."],
+      "exclusions": ["Withdrawing an intervention in an ABAB design without reversing learned mappings; any condition change."],
+      "nearest_confusions": [{"label": "Repeated Acquisition", "distinction": "Repeated acquisition can introduce wholly new sequences rather than reversed mappings."}],
+      "unresolved_boundary": false, "notes": "Implementation need not yield successful reversal; record perseveration and learning separately."
+    },
+    "Satiation": {
+      "kind": "principle", "working_definition": "A demonstrated relation in which prior access to or consumption of an event reduces its effectiveness as a consequence and/or related responding, with the measured effect specified.",
+      "inclusion_criteria": ["Identify consumption/access operation and a relevant less-exposed comparison.", "Locate evidence linking access to reduced consequence effectiveness or related behavior, addressing competing performance explanations."],
+      "exclusions": ["Prefeeding, free access or a late-session decline alone; declaring fullness from behavior without an operational measure."],
+      "nearest_confusions": [{"label": "Reinforcer Devaluation", "distinction": "Devaluation is the arranged value-changing operation, whether it works or not."}, {"label": "Habituation", "distinction": "Repeated-exposure decrements can have different relations and require differentiating evidence."}],
+      "unresolved_boundary": true, "notes": "Principle kind retained. The access operation and its demonstrated relation must remain separate; adequacy of the relation test needs_human."
+    },
+    "Schedule: Alternating": {
+      "kind": "process", "working_definition": "A programmed succession between two or more schedule arrangements, with the alternation rule explicitly described.",
+      "inclusion_criteria": ["Identify component contingencies and what triggers alternation.", "Locate stimulus signaling, order and response dependence of transitions."],
+      "exclusions": ["An alternative schedule in which either of two requirements can earn an outcome; any change between experimental phases."],
+      "nearest_confusions": [{"label": "Schedule: Multiple", "distinction": "Multiple schedules correlate components with distinct cues."}, {"label": "Schedule: Mixed", "distinction": "Mixed schedules lack component-correlated cues."}],
+      "unresolved_boundary": true, "notes": "Alternating is not alternative. Scope relative to mixed/multiple schedules is unsettled; needs_human rather than using this as an undefined fallback."
+    },
+    "Schedule: Chain": {
+      "kind": "process", "working_definition": "Successive schedule components must be completed in order, each correlated with a distinct stimulus, with the terminal component producing the terminal outcome.",
+      "inclusion_criteria": ["Identify component order and completion contingencies.", "Locate component-specific stimuli, transition rules and terminal outcome."],
+      "exclusions": ["Unsignaled component sequences; independently reinforced components that merely alternate."],
+      "nearest_confusions": [{"label": "Schedule: Tandem", "distinction": "Tandem sequences lack distinctive component stimuli."}, {"label": "Behavioral Chaining", "distinction": "Task-step teaching need not implement distinct schedule components."}],
+      "unresolved_boundary": false, "notes": "Record link schedules in evidence; do not infer conditioned reinforcement of link transitions."
+    },
+    "Schedule: Concurrent": {
+      "kind": "process", "working_definition": "Two or more schedule-governed response alternatives are available within the same choice period, with allocation or switching possible.",
+      "inclusion_criteria": ["Identify alternatives and their consequence rules.", "Locate joint availability or a changeover arrangement permitting allocation between them."],
+      "exclusions": ["Different schedules in separate groups or nonoverlapping components; multiple outcomes on one response without alternatives."],
+      "nearest_confusions": [{"label": "Schedule: Multiple", "distinction": "Multiple components operate successively under distinct cues."}, {"label": "Schedule: Concurrent Chains", "distinction": "Concurrent chains add choice-dependent entry into terminal links."}],
+      "unresolved_boundary": false, "notes": "Independence of scheduling is not required; specify independent/dependent arrangements and prefer supported concurrent subtypes."
+    },
+    "Schedule: Concurrent Chains": {
+      "kind": "process", "working_definition": "Concurrent initial-link alternatives produce entry into respective terminal-link schedules ending in outcomes.",
+      "inclusion_criteria": ["Identify concurrent initial-link choices and entry contingencies.", "Locate terminal-link arrangements, cues and return to initial links."],
+      "exclusions": ["Concurrent simple schedules with no terminal-link phase; a single chain without initial-link choice."],
+      "nearest_confusions": [{"label": "Schedule: Chain", "distinction": "A chain need not start with concurrently available alternatives."}],
+      "unresolved_boundary": false, "notes": "Do not automatically add Concurrent, Chain, Choice, Matching Law or Conditioned Reinforcement; each needs distinct evidence."
+    },
+    "Schedule: Concurrent Variable-Interval": {
+      "kind": "process", "working_definition": "Concurrently available alternatives each arrange consequence eligibility after variable intervals, with qualifying responses collecting available outcomes.",
+      "inclusion_criteria": ["Identify concurrent response alternatives and VI rules on each.", "Locate interval values/distributions and outcome collection or changeover rules."],
+      "exclusions": ["Successively alternating VI components; concurrent VI with a non-VI alternative presented as all-VI."],
+      "nearest_confusions": [{"label": "Schedule: Concurrent", "distinction": "The broader arrangement does not require VI contingencies on the alternatives."}],
+      "unresolved_boundary": false, "notes": "Record independent versus dependent programming. Compound subtype replaces generic Concurrent for the same arrangement."
+    },
+    "Schedule: Conjunctive": {
+      "kind": "process", "working_definition": "Consequence delivery requires satisfaction of all specified component requirements within a shared schedule cycle.",
+      "inclusion_criteria": ["Identify each requirement, such as elapsed time and response count.", "Locate the all-requirements rule, reset points and event that releases delivery."],
+      "exclusions": ["Either requirement being sufficient; simply combining a time measure and response count in analysis."],
+      "nearest_confusions": [{"label": "Schedule: Interlocking", "distinction": "Interlocking dynamically couples remaining time and response requirements."}, {"label": "Schedule: Tandem", "distinction": "Tandem requires component completion in a specified sequence."}],
+      "unresolved_boundary": false, "notes": "Record whether the final event is a response or timer; do not assume all conjunctive schedules require a last response after time elapses."
+    },
+    "Schedule: Continuous": {
+      "kind": "process", "working_definition": "Every qualifying instance of a defined response produces the specified consequence under the programmed contingency.",
+      "inclusion_criteria": ["Identify response and consequence.", "Locate an every-response or FR-1 delivery rule."],
+      "exclusions": ["Continuous access to food, a constantly present stimulus, or continuous response-independent delivery."],
+      "nearest_confusions": [{"label": "Schedule: Fixed Ratio", "distinction": "FR-1 overlaps; use Continuous for the same every-response operation."}],
+      "unresolved_boundary": false, "notes": "Continuous here concerns contingency coverage, not uninterrupted physical stimulation."
+    },
+    "Schedule: Differential Reinforcement of High Rates": {
+      "kind": "process", "working_definition": "Delivering consequences contingent on meeting a specified high-rate or short-interresponse-time criterion.",
+      "inclusion_criteria": ["Identify target response and numerical or operational rate/IRT threshold.", "Locate the comparison window and consequence rule, including failures and resets."],
+      "exclusions": ["High response rates observed under FR/VR schedules without a high-rate requirement."],
+      "nearest_confusions": [{"label": "Schedule: Differential Reinforcement of Low Rates", "distinction": "DRL selects low rates or longer spacing."}],
+      "unresolved_boundary": false, "notes": "Record full-session, interval or IRT variant; implementation does not require rate increases."
+    },
+    "Schedule: Differential Reinforcement of Low Rates": {
+      "kind": "process", "working_definition": "Delivering consequences contingent on a response rate below a stated criterion or response spacing beyond a minimum interval.",
+      "inclusion_criteria": ["Identify response, rate ceiling or minimum spacing and window.", "Locate consequence delivery and premature-response/reset rules."],
+      "exclusions": ["Any low observed rate; delivering after time without a rate/spacing contingency."],
+      "nearest_confusions": [{"label": "Schedule: Fixed Interval", "distinction": "FI responses before eligibility normally do not reset the interval; spaced-response DRL generally depends on response spacing."}],
+      "unresolved_boundary": false, "notes": "Record spaced-response, interval or session variants and do not substitute one implementation for another."
+    },
+    "Schedule: Differential Reinforcement of Other Behavior": {
+      "kind": "process", "working_definition": "Delivering a consequence conditional on absence of an identified target response throughout a specified interval or at a specified check.",
+      "inclusion_criteria": ["Identify target response and absence criterion.", "Locate interval or momentary checks, resetting rules and delivery conditions."],
+      "exclusions": ["Response-independent time delivery; requiring a specified alternative response as the sole qualifying criterion."],
+      "nearest_confusions": [{"label": "Noncontingent Reinforcement", "distinction": "Noncontingent delivery does not depend on target-response absence."}, {"label": "Omission Training", "distinction": "An explicit DRO absence criterion is more specific than generic cancellation."}],
+      "unresolved_boundary": false, "notes": "Other behavior does not mean a particular alternative was reinforced or strengthened. Preserve momentary versus whole-interval variants."
+    },
+    "Schedule: Fixed Interval": {
+      "kind": "process", "working_definition": "The first qualifying response after a fixed elapsed interval produces the consequence, with the interval anchored to a specified reset event.",
+      "inclusion_criteria": ["Identify interval start/reset and constant duration.", "Locate the response requirement after eligibility and treatment of earlier responses."],
+      "exclusions": ["Timer-only delivery; a fixed response-to-outcome delay; duration holding requirements."],
+      "nearest_confusions": [{"label": "Schedule: Fixed Time", "distinction": "FT delivery does not require the post-interval response."}],
+      "unresolved_boundary": false, "notes": "Do not infer scalloping, pausing or temporal discrimination from the arranged schedule."
+    },
+    "Schedule: Fixed Ratio": {
+      "kind": "process", "working_definition": "Consequence delivery follows a fixed number of qualifying responses per schedule cycle.",
+      "inclusion_criteria": ["Identify response count requirement and qualifying response class.", "Locate count accumulation, delivery and reset rules."],
+      "exclusions": ["A fixed time interval, a rate target or a maximum number of trials."],
+      "nearest_confusions": [{"label": "Schedule: Variable Ratio", "distinction": "VR varies the required response count across deliveries."}, {"label": "Schedule: Continuous", "distinction": "Use Continuous for the same every-response/FR-1 operation."}],
+      "unresolved_boundary": false, "notes": "Record ratio size and separate any limited hold, timeout or chained requirements."
+    },
+    "Schedule: Fixed Time": {
+      "kind": "process", "working_definition": "Delivering events after fixed elapsed intervals independently of the target response.",
+      "inclusion_criteria": ["Identify event, constant interval and reset anchor.", "Locate response-independent delivery in the implemented phase."],
+      "exclusions": ["An FI schedule requiring a response; DRO depending on response absence."],
+      "nearest_confusions": [{"label": "Schedule: Fixed Interval", "distinction": "FI requires a qualifying response after time has elapsed."}],
+      "unresolved_boundary": false, "notes": "A conventional reinforcement-schedule name does not establish an operant reinforcement relation."
+    },
+    "Schedule: Interdependent": {
+      "kind": "process", "working_definition": "Explicitly coupling schedule components so that one component's state, allocation or completion constrains another component's requirement or outcome availability.",
+      "inclusion_criteria": ["Identify coupled components and the dependency rule.", "Locate how a timer, assignment, completion or obtained event constrains the other component."],
+      "exclusions": ["Simply sharing a participant or session; assuming all concurrent schedules are interdependent; group contingencies without schedule-level definition."],
+      "nearest_confusions": [{"label": "Schedule: Interlocking", "distinction": "Interlocking specifies a within-cycle time-response coupling."}, {"label": "Schedule: Concurrent", "distinction": "Concurrent alternatives may be independently or dependently programmed."}],
+      "unresolved_boundary": true, "notes": "R4 verifies a fixed-total-duration example. Different dependencies are not a single settled subtype; needs_human with the actual scheduling algorithm."
+    },
+    "Schedule: Interlocking": {
+      "kind": "process", "working_definition": "Coupling elapsed time and response requirements within a consequence cycle so that the remaining requirement changes according to their specified relation.",
+      "inclusion_criteria": ["Identify time and response variables and their functional coupling.", "Locate the within-cycle updating and delivery/reset rules."],
+      "exclusions": ["Independent time and count requirements both needing completion; a between-session adjustment alone."],
+      "nearest_confusions": [{"label": "Schedule: Conjunctive", "distinction": "Conjunctive requirements may both be required without dynamically changing one another."}, {"label": "Schedule: Interdependent", "distinction": "Interdependence is broader and has unsettled variants."}],
+      "unresolved_boundary": false, "notes": "R5 confirms distinct interlocking and yoked comparison arrangements; require the target paper's coupling rule, not its label alone."
+    },
+    "Schedule: Limited Hold": {
+      "kind": "process", "working_definition": "Making an otherwise available consequence obtainable only within a specified response window after eligibility begins.",
+      "inclusion_criteria": ["Identify base schedule or event creating availability.", "Locate window duration, required response and what happens when the window expires."],
+      "exclusions": ["Any trial duration limit; a delay after a response; timeout after consequence delivery."],
+      "nearest_confusions": [{"label": "Changeover Delay", "distinction": "A changeover delay postpones eligibility; a limited hold ends it."}],
+      "unresolved_boundary": false, "notes": "This schedule modifier can accompany a base schedule when each is substantively analyzed; record missed-opportunity handling."
+    },
+    "Schedule: Mixed": {
+      "kind": "process", "working_definition": "Successively operating component schedules without distinct stimuli correlated with which component is active.",
+      "inclusion_criteria": ["Identify component contingencies and successive transitions.", "Locate the absence of programmed component-specific signaling, based on inspected methods rather than silence in an abstract."],
+      "exclusions": ["Distinctly signaled components; simultaneous alternatives; an unspecified mixture of procedures."],
+      "nearest_confusions": [{"label": "Schedule: Multiple", "distinction": "Multiple schedules explicitly signal active components."}, {"label": "Schedule: Tandem", "distinction": "Tandem components must be completed in sequence to reach a terminal outcome."}],
+      "unresolved_boundary": false, "notes": "Record any temporal or incidental cues; no distinct programmed cue does not prove that subjects cannot discriminate components."
+    },
+    "Schedule: Multiple": {
+      "kind": "process", "working_definition": "Successively operating component schedules with distinct stimuli correlated with the active component.",
+      "inclusion_criteria": ["Identify component schedule rules and transition arrangement.", "Locate component-correlated stimuli and consequence availability in each component."],
+      "exclusions": ["Unsignaled alternation; concurrent availability; any study using several schedules."],
+      "nearest_confusions": [{"label": "Schedule: Mixed", "distinction": "Mixed schedules do not distinctly signal the active component."}, {"label": "Schedule: Chain", "distinction": "Chain links must be completed in order to reach the terminal outcome."}],
+      "unresolved_boundary": false, "notes": "Distinct cues establish the arrangement, not a demonstrated Discrimination principle or contrast result."
+    },
+    "Schedule: Progressive Ratio": {
+      "kind": "process", "working_definition": "Increasing the required response count across successive consequence opportunities according to a stated progression.",
+      "inclusion_criteria": ["Identify count sequence or progression rule.", "Locate increment, reset and stopping criteria in the implemented phase."],
+      "exclusions": ["A fixed ratio increased only between unrelated conditions; more responding observed over time."],
+      "nearest_confusions": [{"label": "Schedule: Fixed Ratio", "distinction": "FR maintains the count requirement across cycles within its condition."}],
+      "unresolved_boundary": false, "notes": "Record session rules and breakpoint definition; a breakpoint does not automatically demonstrate motivation, value or satiation."
+    },
+    "Schedule: Second-Order": {
+      "kind": "process", "working_definition": "Treating completion of a component schedule as a unit governed by a higher-order schedule determining terminal outcome delivery.",
+      "inclusion_criteria": ["Identify component-unit contingency and higher-order requirement.", "Locate unit completion events, any brief stimuli and terminal delivery rule."],
+      "exclusions": ["Second-order Pavlovian cue pairing; any two sequential schedules without a unit-governing rule."],
+      "nearest_confusions": [{"label": "Schedule: Chain", "distinction": "A chain is an ordered progression of links; second-order scheduling explicitly schedules component completions as units."}],
+      "unresolved_boundary": false, "notes": "Do not require brief stimuli when the reported variant lacks them; record whether they accompany unit and terminal completions."
+    },
+    "Schedule: Tandem": {
+      "kind": "process", "working_definition": "Successive component requirements must be completed in order for a terminal outcome, without distinct stimuli signaling component changes.",
+      "inclusion_criteria": ["Identify ordered requirements and response/time transition rules.", "Locate terminal-only outcome structure and unsignaled component transitions."],
+      "exclusions": ["Independently reinforced unsignaled components; distinctly signaled chain links."],
+      "nearest_confusions": [{"label": "Schedule: Chain", "distinction": "Chain components have distinct correlated stimuli."}, {"label": "Schedule: Mixed", "distinction": "Mixed schedules alternate components without a required completion sequence toward one terminal outcome."}],
+      "unresolved_boundary": false, "notes": "Support unsignaled status from inspected procedure details; absence of signaling details alone is insufficient."
+    },
+    "Schedule: Variable Interval": {
+      "kind": "process", "working_definition": "The first qualifying response after a varying elapsed interval produces the consequence, with intervals generated by a stated series or distribution.",
+      "inclusion_criteria": ["Identify varying intervals, reset and eligibility rule.", "Locate the post-interval response requirement and sampling procedure where reported."],
+      "exclusions": ["Variable-time response-independent delivery; variable ratio counts; variability in obtained intervals alone."],
+      "nearest_confusions": [{"label": "Schedule: Variable Time", "distinction": "VT does not require a response when the timer expires."}],
+      "unresolved_boundary": false, "notes": "The legacy map merges random-interval terms here; preserve the exact generating rule and do not claim random and variable algorithms are identical."
+    },
+    "Schedule: Variable Ratio": {
+      "kind": "process", "working_definition": "Consequence delivery follows varying numbers of qualifying responses according to a specified count sequence or distribution.",
+      "inclusion_criteria": ["Identify varying response-count requirements.", "Locate count sampling, delivery and reset rules."],
+      "exclusions": ["Variable time between deliveries caused by changing response rate under an FR; interval-based eligibility."],
+      "nearest_confusions": [{"label": "Schedule: Variable Interval", "distinction": "VI eligibility depends on elapsed time, not accumulated response count."}],
+      "unresolved_boundary": false, "notes": "Do not infer a distribution from the mean. Random-ratio variants require retaining the per-response probability rule and checking its fit."
+    },
+    "Schedule: Variable Time": {
+      "kind": "process", "working_definition": "Delivering events after variable elapsed intervals independently of the target response.",
+      "inclusion_criteria": ["Identify interval series/distribution and reset event.", "Locate response-independent delivery when the interval expires."],
+      "exclusions": ["VI delivery requiring a response; variation in obtained spacing alone."],
+      "nearest_confusions": [{"label": "Schedule: Variable Interval", "distinction": "VI requires a response after eligibility."}, {"label": "Noncontingent Reinforcement", "distinction": "The broad process does not specify a variable-time rule."}],
+      "unresolved_boundary": false, "notes": "Record exact random/variable timing algorithm if available; no implied reinforcement principle."
+    },
+    "Shaping": {
+      "kind": "process", "working_definition": "Changing consequence criteria across successive approximations so that progressively different response values meet the target requirement.",
+      "inclusion_criteria": ["Identify initial, intermediate and target response criteria or an explicit progression rule.", "Locate differential consequences and criterion changes contingent on progress."],
+      "exclusions": ["A fixed response criterion, generic skill teaching, or responding gradually improving by itself."],
+      "nearest_confusions": [{"label": "Response Differentiation", "distinction": "Differentiation can maintain one response-property criterion without successive advancement."}, {"label": "Autoshaping", "distinction": "Autoshaping uses cue-outcome presentations without contingent approximation selection."}],
+      "unresolved_boundary": false, "notes": "Record the actual progression and whether the terminal response developed; do not fill in conventional training steps."
+    },
+    "Short-Term Memory": {
+      "kind": "phenomenon", "working_definition": "Reported retention or loss of event-specific information across a source-defined brief interval after the event is no longer directly available.",
+      "inclusion_criteria": ["Identify information, retention interval and retrieval response.", "Locate retention-sensitive performance against a meaningful accuracy or exposure reference."],
+      "exclusions": ["Any delay or matching task without retention results; inferred short-term storage capacity without a measure."],
+      "nearest_confusions": [{"label": "Working Memory", "distinction": "Working-memory usage may emphasize trial-specific updating or manipulation; task names alone do not settle the distinction."}, {"label": "Remembering", "distinction": "Remembering has broader, unsettled temporal scope."}],
+      "unresolved_boundary": true, "notes": "No universal duration cutoff is imposed; temporal and functional subtype boundaries require needs_human."
+    },
+    "Signal Detection": {
+      "kind": "process", "working_definition": "Arranging signal-present and comparison/noise conditions with report alternatives that permit detection outcomes such as hits and false alarms to be distinguished.",
+      "inclusion_criteria": ["Identify signal conditions, report responses and trial contingencies.", "Locate an implemented detection procedure and its observable response categories."],
+      "exclusions": ["Applying signal-detection theory only as a model; a d-prime statistic without the relevant procedure; any simple discrimination task by name alone."],
+      "nearest_confusions": [{"label": "Stimulus Discriminability", "distinction": "Discriminability is the measured separation or sensitivity."}, {"label": "Response Bias", "distinction": "Bias is a resulting preference or criterion pattern."}],
+      "unresolved_boundary": true, "notes": "Canonical process kind conflicts with legacy theory aliases; needs_human. Preserve theory-only use outside affirmative process tags rather than silently retyping."
+    },
+    "Spatial Stimulus": {
+      "kind": "measure", "working_definition": "Location, distance, direction or spatial configuration used as a substantive stimulus variable.",
+      "inclusion_criteria": ["Identify spatial dimension and reference frame.", "Locate location-based manipulation or analysis relevant to the task."],
+      "exclusions": ["Apparatus has dimensions or keys are somewhere; location not studied as a cue."],
+      "nearest_confusions": [{"label": "Visual Stimulus", "distinction": "Spatial relations need not be visual, and visual identity need not depend on location."}],
+      "unresolved_boundary": false, "notes": "Record egocentric/allocentric or other source-defined frame only when stated."
+    },
+    "Stimulus Classes": {
+      "kind": "principle", "working_definition": "A reported relation in which multiple stimuli share a defined behavioral function or support transfer under specified conditions.",
+      "inclusion_criteria": ["Identify proposed members and the common functional relation.", "Locate behavioral tests supporting shared function or transfer beyond an investigator's grouping."],
+      "exclusions": ["Stimuli grouped by appearance or name without behavioral evidence; assuming class membership from shared outcomes alone."],
+      "nearest_confusions": [{"label": "Stimulus Equivalence", "distinction": "Formal equivalence requires its defining emergent relations, not simply common function."}, {"label": "Stimulus Generalization", "distinction": "Similarity-based transfer does not automatically establish a separately tested functional class."}],
+      "unresolved_boundary": true, "notes": "Perceptual, functional and equivalence classes have different evidential boundaries; principle classification needs_human for an explicit admitted relation."
+    },
+    "Stimulus Control": {
+      "kind": "principle", "working_definition": "A reported relation in which specified stimulus conditions systematically alter the probability, form or distribution of behavior under documented histories.",
+      "inclusion_criteria": ["Identify stimulus manipulation/comparison and response dimension.", "Locate differential behavior or transfer tests linking that dimension to stimulus conditions."],
+      "exclusions": ["A stimulus being present; a trained cue with no performance evidence; a timing topic alone."],
+      "nearest_confusions": [{"label": "Discrimination", "distinction": "The two principle labels overlap; contrast-of-conditions versus broader control is a proposed distinction requiring review."}, {"label": "Discriminative Stimulus", "distinction": "The measure records the cue and its assigned role, not the demonstrated relation."}],
+      "unresolved_boundary": true, "notes": "Overlap with Discrimination requires needs_human; do not duplicate a single differential-response result under both by default."
+    },
+    "Stimulus Discriminability": {
+      "kind": "measure", "working_definition": "An operational estimate of how distinctly stimulus conditions are resolved in behavior, using a stated sensitivity or performance metric.",
+      "inclusion_criteria": ["Identify compared stimulus conditions and measurement method.", "Locate sensitivity, threshold, psychometric separation or explicitly defined discrimination-accuracy estimates."],
+      "exclusions": ["Calling stimuli different or salient; physical distance alone without a specified discriminability role."],
+      "nearest_confusions": [{"label": "Response Bias", "distinction": "Criterion or response preference can change independently of stimulus sensitivity."}],
+      "unresolved_boundary": false, "notes": "Name the metric and assumptions; accuracy alone may confound bias and sensitivity, which must be recorded."
+    },
+    "Stimulus Equivalence": {
+      "kind": "principle", "working_definition": "A demonstrated stimulus relation meeting the functional tests for reflexivity, symmetry and transitivity through untrained or appropriately controlled relations.",
+      "inclusion_criteria": ["Identify trained relations and which probe relations were untrained.", "Locate results addressing reflexivity, symmetry and transitivity, including valid combined tests, and state any prerequisites assumed rather than tested."],
+      "exclusions": ["Matching acquisition, physical similarity, common naming or common consequence alone; functional-equivalence aliases without formal relation evidence."],
+      "nearest_confusions": [{"label": "Stimulus Classes", "distinction": "Common functional classes do not necessarily satisfy formal equivalence properties."}, {"label": "Matching to Sample", "distinction": "The training procedure can be implemented without equivalence emerging."}],
+      "unresolved_boundary": true, "notes": "R2 supports separating trained and emergent relations. Adequacy of partial/combined tests and legacy functional-equivalence aliases needs_human."
+    },
+    "Stimulus Fading": {
+      "kind": "process", "working_definition": "Systematically changing a stimulus or prompt property over steps to transfer performance to a target stimulus condition.",
+      "inclusion_criteria": ["Identify initial and target stimulus properties.", "Locate gradual changes and progression/transfer rules."],
+      "exclusions": ["A stimulus becoming dim due to equipment drift; abrupt cue removal alone; changing the response criterion only."],
+      "nearest_confusions": [{"label": "Shaping", "distinction": "Shaping changes selected response approximations; fading changes stimulus support."}, {"label": "Errorless Learning", "distinction": "Errorless learning specifies error-prevention arrangements and need not rely on stimulus fading alone."}],
+      "unresolved_boundary": false, "notes": "Record physical, temporal or other faded properties and whether transfer succeeded."
+    },
+    "Stimulus Generalization": {
+      "kind": "principle", "working_definition": "A reported relation in which behavior established under specified stimuli occurs under other tested stimulus values without direct training of each tested relation.",
+      "inclusion_criteria": ["Identify training stimuli, test stimuli and their relevant relation/dimension.", "Locate transfer responding and a baseline or reference supporting generalization beyond direct training."],
+      "exclusions": ["Several stimuli all directly trained; any performance change following a context change; probe procedure without transfer results."],
+      "nearest_confusions": [{"label": "Response Generalization", "distinction": "Response generalization varies response forms rather than stimulus conditions."}, {"label": "Generalization Gradient", "distinction": "A gradient describes distribution shape across values and needs its own results."}],
+      "unresolved_boundary": false, "notes": "State what was untrained and whether probes themselves acquired consequences; do not infer generality beyond tested values."
+    },
+    "Stimulus Substitution": {
+      "kind": "phenomenon", "working_definition": "A reported correspondence in response form or function suggesting that a conditioned cue comes to occasion behavior resembling that occasioned by its associated outcome.",
+      "inclusion_criteria": ["Identify cue-outcome history and both response profiles.", "Locate comparative results showing the claimed correspondence, with differences preserved."],
+      "exclusions": ["A theory citation, any conditioned response, or assuming that conditioned and unconditioned responses must be identical."],
+      "nearest_confusions": [{"label": "Conditioned Excitation", "distinction": "Acquired cue responding need not resemble the outcome-elicited response."}],
+      "unresolved_boundary": true, "notes": "The term often names a theory rather than an observed pattern; needs_human to establish the permissible phenomenon interpretation."
+    },
+    "Successive Discrimination": {
+      "kind": "process", "working_definition": "Presenting contrasting stimulus conditions separately in succession with different response-consequence mappings.",
+      "inclusion_criteria": ["Identify separated stimulus presentations and their order/selection rule.", "Locate the different mappings and response opportunities under each condition."],
+      "exclusions": ["Simultaneous comparison arrays alone; any sequence of trials with the same discrimination condition."],
+      "nearest_confusions": [{"label": "Conditional Discrimination", "distinction": "Conditionality concerns one cue changing another cue's contingency, which is a separate procedural feature."}],
+      "unresolved_boundary": false, "notes": "Code the arranged succession independently of demonstrated differential responding."
+    },
+    "Tactile Stimulus": {
+      "kind": "measure", "working_definition": "Touch, pressure, texture or another explicitly tactile input manipulated or analyzed as a stimulus variable.",
+      "inclusion_criteria": ["Identify contact stimulus and relevant physical properties.", "Locate deliberate presentation or a substantive tactile analysis."],
+      "exclusions": ["Routine handling or possible lever contact without a studied sensory role."],
+      "nearest_confusions": [{"label": "Response Effort", "distinction": "Mechanical work is not equivalent to the tactile cue provided by contact."}],
+      "unresolved_boundary": false, "notes": "Separate sensory cue properties from required force and from aversive function."
+    },
+    "Temporal Stimulus": {
+      "kind": "measure", "working_definition": "Elapsed time, duration, temporal position or temporal pattern explicitly arranged or assessed as a cue variable.",
+      "inclusion_criteria": ["Identify reference events and the temporal dimension presented or tested.", "Locate time-based cue conditions and the response used to assess them."],
+      "exclusions": ["A timing-related title, any schedule interval, or ordinary timestamps without a cue-analysis role."],
+      "nearest_confusions": [{"label": "Measurement: Duration", "distinction": "Duration can be an outcome measure without serving as the stimulus being judged."}, {"label": "Discrimination", "distinction": "A temporal input does not establish differential responding to it."}],
+      "unresolved_boundary": false, "notes": "No automatic timing-to-discrimination mapping; treat proposed temporal cues and demonstrated control separately."
+    },
+    "Time-Out": {
+      "kind": "process", "working_definition": "Arranging a bounded period during which access to an ongoing reinforcing environment or specified consequence availability is suspended, followed by reinstatement of access.",
+      "inclusion_criteria": ["Identify what availability/access is removed and the triggering rule.", "Locate duration, response opportunities during the period and return-to-access rule."],
+      "exclusions": ["Any pause, intertrial interval or delay; response suppression without suspended access."],
+      "nearest_confusions": [{"label": "Negative Punishment", "distinction": "A response-contingent timeout is a punishing relation only if future responding decreases."}, {"label": "Extinction", "distinction": "Extinction discontinues a prior contingency and does not necessarily involve a bounded suspension period."}],
+      "unresolved_boundary": false, "notes": "Record contingent versus scheduled timeout and what counts as the time-in baseline."
+    },
+    "Time-Place Learning": {
+      "kind": "process", "working_definition": "Arranging different outcome locations or response opportunities conditional on time of day, elapsed time or a specified temporal position.",
+      "inclusion_criteria": ["Identify locations, temporal conditions and their joint outcome mapping.", "Locate the exposure sequence and a time-location performance assessment."],
+      "exclusions": ["A spatial task merely conducted at a fixed hour; separate timing and location measures with no joint mapping."],
+      "nearest_confusions": [{"label": "Spatial Stimulus", "distinction": "Location alone does not define a time-dependent location contingency."}, {"label": "Temporal Stimulus", "distinction": "Time cueing alone lacks the joint place mapping."}],
+      "unresolved_boundary": false, "notes": "Preserve process kind and record acquisition, failed performance and timing-mechanism interpretations separately."
+    },
+    "Token Economy": {
+      "kind": "process", "working_definition": "Arranging a system in which specified behavior earns tokens that can be accumulated and exchanged under defined rules for other events or resources.",
+      "inclusion_criteria": ["Identify earning contingencies, token representation and balances.", "Locate actual exchange opportunities, requirements and backup outcomes."],
+      "exclusions": ["Points with no exchange arrangement; a token-economy recommendation without implementation."],
+      "nearest_confusions": [{"label": "Token Economy: Token Reinforcement", "distinction": "The child label isolates the response-to-token earning contingency."}],
+      "unresolved_boundary": false, "notes": "Code the system when substantively studied; do not infer acquired token value or Conditioned Reinforcement from exchange availability alone."
+    },
+    "Token Economy: Token Reinforcement": {
+      "kind": "process", "working_definition": "Making specified responses produce tokens under a stated earning rule within a documented exchangeable-token arrangement.",
+      "inclusion_criteria": ["Identify response, token and token-production contingency.", "Locate the tokens' exchange arrangement and the earning operation being studied."],
+      "exclusions": ["Any numerical score, free token distribution or exchange operations without response-contingent earning."],
+      "nearest_confusions": [{"label": "Conditioned Reinforcement", "distinction": "An acquired reinforcing function needs behavioral relation evidence beyond token earning."}, {"label": "Token Economy", "distinction": "The parent represents the wider earning/exchange system."}],
+      "unresolved_boundary": false, "notes": "Name retained as process. Co-tag the parent only for a separately analyzed system-level feature or distinct phase."
+    },
+    "Unconditioned Stimulus": {
+      "kind": "measure", "working_definition": "An identified event assigned the unconditioned-stimulus role in a conditioning arrangement, with evidence about its unlearned eliciting function separately recorded.",
+      "inclusion_criteria": ["Identify event, parameters and elicited response or source-designated US role.", "Locate its actual presentation/manipulation and relevant conditioning sequence."],
+      "exclusions": ["Assuming every food or shock event is a US; classifying any operant consequence as a US without a conditioning role."],
+      "nearest_confusions": [{"label": "Aversive Stimuli", "distinction": "Aversiveness and unconditioned elicitation are different functions."}, {"label": "Conditioned Excitation", "distinction": "That principle concerns acquired cue control, not the input's assigned role."}],
+      "unresolved_boundary": true, "notes": "The measure kind preserves role coding, but unlearned function may be assumed rather than tested; needs_human for that boundary."
+    },
+    "Undermatching": {
+      "kind": "phenomenon", "working_definition": "Response or time allocation varies less extremely with reinforcement allocation than the matching benchmark predicts.",
+      "inclusion_criteria": ["Identify allocation variables and matching benchmark.", "Locate sensitivity below one under a stated generalized-matching convention or equivalent evidence across allocation conditions."],
+      "exclusions": ["Indifference at one equal-payoff condition; a bias intercept alone; a model test without the pattern."],
+      "nearest_confusions": [{"label": "Overmatching", "distinction": "Overmatching shows sensitivity greater than the matching benchmark."}],
+      "unresolved_boundary": false, "notes": "Report estimate uncertainty. Reversed relations or degenerate fits require adjudication rather than routine undermatching coding."
+    },
+    "Visual Stimulus": {
+      "kind": "measure", "working_definition": "A specified light, image, color, form or other visual property used as an experimental input.",
+      "inclusion_criteria": ["Identify visual properties/categories and task role.", "Locate deliberate presentation, manipulation or visual-stimulus analysis."],
+      "exclusions": ["Incidental room lighting, a visible apparatus or a screen mentioned only as equipment."],
+      "nearest_confusions": [{"label": "Spatial Stimulus", "distinction": "Location can be varied independently of visual identity."}, {"label": "Discriminative Stimulus", "distinction": "Visual modality does not establish a discriminative role or result."}],
+      "unresolved_boundary": false, "notes": "Record relevant dimensions without inventing salience or visual control."
+    },
+    "Working Memory": {
+      "kind": "phenomenon", "working_definition": "Reported performance depending on temporarily retained, task-relevant information under a source-defined updating, manipulation or trial-specific retention demand.",
+      "inclusion_criteria": ["Identify temporary information and the task operation requiring its use.", "Locate retention-dependent performance and comparisons that distinguish the claim from a fixed learned response rule."],
+      "exclusions": ["Any delayed task, a working-memory topic or an asserted internal store without behavioral evidence."],
+      "nearest_confusions": [{"label": "Short-Term Memory", "distinction": "Brief retention can occur without the additional demands intended by some working-memory usages."}, {"label": "Remembering", "distinction": "Remembering is broader and should not be added as a duplicate label."}],
+      "unresolved_boundary": true, "notes": "Animal-learning and cognitive task usages may differ; needs_human to select the admitted operational scope without imposing one tradition as consensus."
+    }
+  }
+}

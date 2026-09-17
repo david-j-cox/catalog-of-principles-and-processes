@@ -1,0 +1,641 @@
+import { createServerClient, parseCookieHeader, serializeCookieHeader } from '@supabase/ssr';
+import { createClient } from '@supabase/supabase-js';
+
+const MAX_BODY_BYTES = 128 * 1024;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const EDITABLE_FIELDS = new Set([
+  'title', 'authors', 'url', 'journal', 'year', 'volume', 'issue', 'pages',
+  'abstract', 'process', 'processes', 'principles', 'static-equation',
+  'static-equation-definitions', 'recursive-equation', 'recursive-equation-definitions',
+]);
+const COOKIE_NAMES = ['__Host-catalog-auth', 'catalog-auth'];
+const CSP = [
+  "default-src 'self'", "base-uri 'none'", "object-src 'none'", "frame-ancestors 'none'",
+  "form-action 'self'", "script-src 'self' https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/",
+  "script-src-attr 'none'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/ data:",
+  "img-src 'self' data: https:", "connect-src 'self'", "worker-src 'none'",
+].join('; ');
+
+class HttpError extends Error {
+  constructor(status, code, message, headers = {}) {
+    super(message);
+    this.status = status;
+    this.code = code;
+    this.headers = headers;
+  }
+}
+
+function fail(status, code, message, headers) {
+  throw new HttpError(status, code, message, headers);
+}
+
+function configurationError() {
+  fail(503, 'CONFIGURATION_ERROR', 'The authentication service is not configured safely.');
+}
+
+function isLoopback(hostname) {
+  return ['localhost', '127.0.0.1', '[::1]'].includes(hostname);
+}
+
+function configuredOrigin(value, development) {
+  if (typeof value !== 'string') configurationError();
+  let url;
+  try { url = new URL(value); } catch { configurationError(); }
+  if (url.origin !== value || url.username || url.password || url.search || url.hash ||
+      (url.protocol !== 'https:' && !(development && isLoopback(url.hostname) && url.protocol === 'http:')) ||
+      (isLoopback(url.hostname) && !development)) configurationError();
+  return url;
+}
+
+// Also used by the deployment preflight; no secret values appear in its errors.
+export function validateConfiguration(env = {}, { rateLimiter } = {}) {
+  const development = env.ENVIRONMENT === 'development';
+  if (env.ENVIRONMENT && !['development', 'production'].includes(env.ENVIRONMENT)) configurationError();
+  if (env.PRIVACY_READY !== undefined && !['true', 'false', ''].includes(env.PRIVACY_READY)) configurationError();
+  if (env.ENABLE_GITHUB_AUTH !== undefined && !['true', 'false', true, false, ''].includes(env.ENABLE_GITHUB_AUTH)) {
+    configurationError();
+  }
+  const githubEnabled = env.ENABLE_GITHUB_AUTH === 'true' || env.ENABLE_GITHUB_AUTH === true;
+  const origin = env.APP_ORIGIN ? configuredOrigin(env.APP_ORIGIN, development).origin : null;
+  if (env.READONLY_PREVIEW !== undefined && !['true', 'false', ''].includes(env.READONLY_PREVIEW)) configurationError();
+  // Preview deployments cannot enable accounts, even if live bindings are added accidentally.
+  if (env.READONLY_PREVIEW === 'true') {
+    return { mode: 'readonly', authEnabled: false, githubEnabled: false, origin, development };
+  }
+  const hasUrl = Boolean(env.SUPABASE_URL);
+  const hasKey = Boolean(env.SUPABASE_PUBLISHABLE_KEY);
+  if (!hasUrl && !hasKey) {
+    if (githubEnabled) configurationError();
+    return { mode: 'readonly', authEnabled: false, githubEnabled: false, origin, development };
+  }
+  if (!hasUrl || !hasKey || !origin) configurationError();
+  const supabaseUrl = configuredOrigin(env.SUPABASE_URL, development).origin;
+  // Accept only the modern public key. Legacy JWT keys could accidentally be service-role keys.
+  if (typeof env.SUPABASE_PUBLISHABLE_KEY !== 'string' ||
+      !/^sb_publishable_[A-Za-z0-9_-]+$/.test(env.SUPABASE_PUBLISHABLE_KEY)) configurationError();
+  const limiter = env.AUTH_LIMITER || (development ? rateLimiter : null);
+  if (!limiter || typeof limiter.limit !== 'function') configurationError();
+  const localDevelopment = development && isLoopback(new URL(origin).hostname);
+  if (!localDevelopment && env.PRIVACY_READY !== 'true') {
+    return { mode: 'readonly', authEnabled: false, githubEnabled: false, origin, development, privacyPending: true };
+  }
+  return { mode: 'live', authEnabled: true, githubEnabled, origin, development, supabaseUrl, limiter };
+}
+
+function json(value, status = 200, headers = {}) {
+  return new Response(JSON.stringify(value), {
+    status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers },
+  });
+}
+
+function errorResponse(error) {
+  if (error instanceof HttpError) {
+    return json({ error: { code: error.code, message: error.message } }, error.status, error.headers);
+  }
+  return json({ error: { code: 'INTERNAL_ERROR', message: 'The request could not be completed.' } }, 500);
+}
+
+function secureResponse(response, request, cookies = [], env = {}) {
+  const headers = new Headers(response.headers);
+  if (env.READONLY_PREVIEW === 'true') headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  headers.set('Content-Security-Policy', CSP);
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('X-Frame-Options', 'DENY');
+  headers.set('Referrer-Policy', 'no-referrer');
+  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+  headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+  headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+  if (new URL(request.url).protocol === 'https:') headers.set('Strict-Transport-Security', 'max-age=31536000');
+  if (isApiPath(new URL(request.url).pathname) || cookies.length || response.status >= 400) {
+    headers.set('Cache-Control', 'private, no-store');
+    headers.set('CDN-Cache-Control', 'no-store');
+    headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+    headers.set('Pragma', 'no-cache');
+    headers.set('Expires', '0');
+    headers.append('Vary', 'Cookie');
+    headers.delete('ETag');
+    headers.delete('Last-Modified');
+  } else if (headers.get('Content-Type')?.includes('text/html')) {
+    headers.set('Cache-Control', 'no-cache');
+  }
+  for (const cookie of cookies) headers.append('Set-Cookie', cookie);
+  return new Response(request.method === 'HEAD' ? null : response.body, { status: response.status, headers });
+}
+
+function isApiPath(path) {
+  // Include case and encoded variants so a static SPA fallback never swallows an API request.
+  let decoded;
+  try { decoded = decodeURIComponent(path); } catch { return true; }
+  return /^\/api(?:[\/\\]|$)/i.test(decoded);
+}
+
+function cookieBelongsTo(name, base) {
+  return name === base || name === `${base}-code-verifier` ||
+    (name.startsWith(`${base}.`) && /^\d+$/.test(name.slice(base.length + 1))) ||
+    (name.startsWith(`${base}-code-verifier.`) && /^\d+$/.test(name.slice(base.length + 15)));
+}
+
+function isVerifierCookie(key) {
+  return COOKIE_NAMES.some(base => cookieBelongsTo(key, base) && key.startsWith(`${base}-code-verifier`));
+}
+
+function createCookieStore(request, { deferSessionWrites = false } = {}) {
+  const secure = new URL(request.url).protocol === 'https:';
+  const name = secure ? COOKIE_NAMES[0] : COOKIE_NAMES[1];
+  const values = new Map();
+  const pending = new Map();
+  let closed = false;
+  let sessionCommitted = !deferSessionWrites;
+  const header = request.headers.get('Cookie') || '';
+  if (header.length > 32768) fail(431, 'HEADERS_TOO_LARGE', 'The cookie header is too large.');
+  for (const { name: key, value } of parseCookieHeader(header)) {
+    if (!COOKIE_NAMES.some(base => cookieBelongsTo(key, base))) continue;
+    values.set(key, value);
+  }
+  function set(key, value, options = {}) {
+    if (closed || !COOKIE_NAMES.some(base => cookieBelongsTo(key, base))) return;
+    const removing = options.maxAge === 0 || (options.expires && new Date(options.expires).getTime() <= Date.now());
+    if (removing) values.delete(key);
+    else values.set(key, value);
+    const maxAge = removing ? 0 : Math.min(Math.max(Number(options.maxAge) || 2592000, 1), 34560000);
+    pending.set(key, serializeCookieHeader(key, removing ? '' : value, {
+      path: '/', httpOnly: true, sameSite: 'lax', secure, maxAge: Math.floor(maxAge),
+      ...(removing ? { expires: new Date(0) } : {}),
+    }));
+  }
+  return {
+    name,
+    options: { name, path: '/', httpOnly: true, sameSite: 'lax', secure },
+    getAll: () => [...values].filter(([key]) => cookieBelongsTo(key, name)).map(([key, value]) => ({ name: key, value })),
+    setAll: cookies => { for (const cookie of cookies) set(cookie.name, cookie.value, cookie.options); },
+    hasVerifier: () => [...values.keys()].some(key => key === `${name}-code-verifier` || key.startsWith(`${name}-code-verifier.`)),
+    clear() {
+      for (const key of new Set([...values.keys(), ...pending.keys(), ...COOKIE_NAMES,
+        ...COOKIE_NAMES.map(base => `${base}-code-verifier`)])) set(key, '', { maxAge: 0 });
+    },
+    clearVerifier() {
+      for (const key of new Set([...values.keys(), ...pending.keys()])) {
+        if (isVerifierCookie(key)) set(key, '', { maxAge: 0 });
+      }
+    },
+    commitSession() { if (!closed) sessionCommitted = true; },
+    finish() {
+      closed = true;
+      // Failed OAuth exchanges must not overwrite or delete the browser's established session.
+      return [...pending].filter(([key]) => sessionCommitted || isVerifierCookie(key)).map(([, value]) => value);
+    },
+  };
+}
+
+async function bounded(operation, milliseconds, controller, timeoutStatus = 504) {
+  let timer;
+  try {
+    return await Promise.race([
+      Promise.resolve().then(operation),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => {
+          controller?.abort();
+          reject(new HttpError(timeoutStatus, 'TIMEOUT', 'The request timed out. Please try again.'));
+        }, milliseconds);
+      }),
+    ]);
+  } finally { clearTimeout(timer); }
+}
+
+async function readJson(request, timeoutMs) {
+  if (!/^application\/json(?:\s*;\s*charset\s*=\s*"?utf-8"?)?\s*$/i.test(request.headers.get('Content-Type') || '') ||
+      (request.headers.get('Content-Encoding') && request.headers.get('Content-Encoding') !== 'identity')) {
+    fail(415, 'JSON_REQUIRED', 'Send an application/json request body.');
+  }
+  const declared = request.headers.get('Content-Length');
+  if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > MAX_BODY_BYTES)) {
+    fail(413, 'BODY_TOO_LARGE', 'The request body exceeds 128 KB.');
+  }
+  if (!request.body) fail(400, 'INVALID_JSON', 'A JSON object is required.');
+  const reader = request.body.getReader();
+  try {
+    const text = await bounded(async () => {
+      const decoder = new TextDecoder('utf-8', { fatal: true });
+      let result = '';
+      let bytes = 0;
+      while (true) {
+        const part = await reader.read();
+        if (part.done) break;
+        bytes += part.value.byteLength;
+        if (bytes > MAX_BODY_BYTES) fail(413, 'BODY_TOO_LARGE', 'The request body exceeds 128 KB.');
+        result += decoder.decode(part.value, { stream: true });
+      }
+      return result + decoder.decode();
+    }, timeoutMs, null, 408);
+    const result = JSON.parse(text);
+    if (!isObject(result)) fail(400, 'INVALID_JSON', 'A JSON object is required.');
+    return result;
+  } catch (error) {
+    if (error instanceof HttpError) throw error;
+    fail(400, 'INVALID_JSON', 'A valid UTF-8 JSON object is required.');
+  } finally {
+    // Do not await a potentially uncooperative upload stream on the error path.
+    reader.cancel().catch(() => {});
+  }
+}
+
+function isObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function fields(value, allowed) {
+  if (!isObject(value) || Object.keys(value).some(key => !allowed.includes(key))) {
+    fail(400, 'INVALID_INPUT', 'The request contains unsupported fields.');
+  }
+}
+
+function string(value, maximum, { empty = false } = {}) {
+  if (typeof value !== 'string' || value.length > maximum || (!empty && !value.trim()) || value.includes('\u0000')) {
+    fail(400, 'INVALID_INPUT', 'A field has an invalid value.');
+  }
+  return value.trim();
+}
+
+function uuid(value) {
+  if (typeof value !== 'string' || !UUID.test(value)) fail(400, 'INVALID_ID', 'A valid UUID is required.');
+  return value.toLowerCase();
+}
+
+function email(value) {
+  const result = string(value, 254).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(result)) fail(400, 'INVALID_EMAIL', 'Enter a valid email address.');
+  return result;
+}
+
+function proposalInput(body) {
+  fields(body, ['articleId', 'baseVersion', 'kind', 'patch', 'evidence', 'outcome', 'requestId']);
+  if (!['edit', 'review', 'new'].includes(body.kind)) fail(400, 'INVALID_INPUT', 'Choose a valid proposal kind.');
+  fields(body.patch, [...EDITABLE_FIELDS]);
+  fields(body.evidence, ['basis', 'locator', 'source_url', 'rationale']);
+  if (!['full_text', 'abstract', 'metadata', 'not_accessed'].includes(body.evidence.basis)) {
+    fail(400, 'INVALID_INPUT', 'Choose a valid evidence basis.');
+  }
+  string(body.evidence.locator, 2000, { empty: true });
+  string(body.evidence.rationale, 10000);
+  {
+    const source = string(body.evidence.source_url, 2048);
+    let parsed;
+    try { parsed = new URL(source); } catch { fail(400, 'INVALID_INPUT', 'The evidence URL is invalid.'); }
+    if (!['https:', 'http:'].includes(parsed.protocol) || parsed.username || parsed.password) {
+      fail(400, 'INVALID_INPUT', 'The evidence URL is invalid.');
+    }
+  }
+  if (body.kind === 'new') {
+    if (body.articleId !== null || body.baseVersion !== null) fail(400, 'INVALID_INPUT', 'New proposals require null articleId and baseVersion.');
+  } else {
+    uuid(body.articleId);
+    if (!Number.isSafeInteger(body.baseVersion) || body.baseVersion < 1) fail(400, 'INVALID_INPUT', 'A positive baseVersion is required.');
+  }
+  if (body.kind === 'review') {
+    if (!['agree', 'disagree', 'insufficient'].includes(body.outcome) || Object.keys(body.patch).length) {
+      fail(400, 'INVALID_INPUT', 'Reviews require an outcome and an empty patch.');
+    }
+  } else if (body.outcome !== null || !Object.keys(body.patch).length) {
+    fail(400, 'INVALID_INPUT', 'Edits and new entries require a patch and a null outcome.');
+  }
+  return {
+    p_article_id: body.articleId === null ? null : uuid(body.articleId),
+    p_base_version: body.baseVersion, p_kind: body.kind, p_patch: body.patch,
+    p_evidence: body.evidence, p_outcome: body.outcome, p_request_id: uuid(body.requestId),
+  };
+}
+
+function databaseError(error) {
+  const code = typeof error?.code === 'string' ? error.code : '';
+  if (['42501', 'PT403'].includes(code)) fail(403, code, 'You do not have permission to perform this action.');
+  if (['28000', '28P01', 'PGRST301', 'PGRST302', 'PGRST303', 'PT401'].includes(code)) {
+    fail(401, code, 'Sign in to continue.');
+  }
+  if (['23505', '23P01', '40001', '40P01', '55000', 'PT409'].includes(code)) {
+    fail(409, code, 'This action conflicts with the current record or an earlier submission. Reload before trying again.');
+  }
+  if (['P0002', 'PT404'].includes(code)) fail(404, code, 'The requested record was not found.');
+  if (code.startsWith('22') || ['23502', '23503', '23514', 'P0001', 'PT400', 'PT422'].includes(code)) {
+    fail(code === 'PT422' ? 422 : 400, code, 'The submitted values did not pass validation.');
+  }
+  if (code === '57014') fail(504, code, 'The database request timed out. Please try again.');
+  if (code === 'P0429') fail(429, code, 'The contribution limit has been reached. Please try again later.', { 'Retry-After': '3600' });
+  if (code === 'PT429') fail(429, code, 'Too many requests. Try again shortly.', { 'Retry-After': '60' });
+  fail(503, 'DATABASE_UNAVAILABLE', 'The catalog service is temporarily unavailable.');
+}
+
+function authError(error, credentialStatus = 400) {
+  if (error?.status === 429) fail(429, 'RATE_LIMITED', 'Too many requests. Try again shortly.', { 'Retry-After': '60' });
+  if (!error?.status || error.status >= 500 || error.name === 'AuthRetryableFetchError') {
+    fail(503, 'AUTH_UNAVAILABLE', 'The authentication service is temporarily unavailable.');
+  }
+  fail(credentialStatus, 'AUTH_FAILED', 'Authentication failed. Request a new code or sign in again.');
+}
+
+// Public RPCs must project public data in SQL. This removes accidental identity metadata as defense in depth.
+function publicData(value) {
+  if (Array.isArray(value)) return value.map(publicData);
+  if (!isObject(value)) return value;
+  const forbidden = /(?:email|token|secret|password|user_metadata|app_metadata)/i;
+  return Object.fromEntries(Object.entries(value).filter(([key]) => !forbidden.test(key)).map(([key, item]) => [key, publicData(item)]));
+}
+
+function oneRecord(value) {
+  return Array.isArray(value) ? (value.length === 1 ? value[0] : null) : value;
+}
+
+export function createWorker(dependencies = {}) {
+  const timeoutMs = dependencies.timeoutMs ?? 15000;
+  const bodyTimeoutMs = dependencies.bodyTimeoutMs ?? 5000;
+  const upstreamTimeoutMs = dependencies.upstreamTimeoutMs ?? 8000;
+
+  return {
+    async fetch(request, env = {}) {
+      let cookies;
+      const controller = new AbortController();
+      try {
+        const url = new URL(request.url);
+        if (!isApiPath(url.pathname)) {
+          if (!['GET', 'HEAD'].includes(request.method)) fail(405, 'METHOD_NOT_ALLOWED', 'This method is not allowed.', { Allow: 'GET, HEAD' });
+          if (!env.ASSETS?.fetch) fail(503, 'ASSETS_UNAVAILABLE', 'The catalog assets are unavailable.');
+          const response = await bounded(() => env.ASSETS.fetch(request), timeoutMs, controller);
+          return secureResponse(response, request, [], env);
+        }
+        const route = matchRoute(url.pathname);
+        if (!route) fail(404, 'NOT_FOUND', 'API route not found.');
+        if (!route.methods.includes(request.method)) fail(405, 'METHOD_NOT_ALLOWED', 'This method is not allowed.', { Allow: route.methods.join(', ') });
+        const config = validateConfiguration(env, dependencies);
+        // Do not serve authenticated APIs on preview aliases or an untrusted Host header.
+        if (config.authEnabled && url.origin !== config.origin) fail(403, 'ORIGIN_MISMATCH', 'Use the configured application origin.');
+        cookies = createCookieStore(request, { deferSessionWrites: route.name === 'callback' });
+        const response = await bounded(() => handle(route, request, env, config, cookies, controller), timeoutMs, controller);
+        return secureResponse(response, request, cookies.finish(), env);
+      } catch (error) {
+        return secureResponse(errorResponse(error), request, cookies?.finish() || [], env);
+      } finally { controller.abort(); }
+    },
+  };
+
+  async function handle(route, request, env, config, cookies, controller) {
+    const { name, id } = route;
+    const url = new URL(request.url);
+    if (name === 'config') return json({ mode: config.mode, authEnabled: config.authEnabled, githubEnabled: config.githubEnabled });
+    if (name === 'health') return json({ status: 'ok', mode: config.mode });
+    if (config.mode === 'readonly') {
+      if (name === 'logout' && config.origin) {
+        if (request.headers.get('Origin') !== config.origin || url.origin !== config.origin) {
+          fail(403, 'ORIGIN_MISMATCH', 'The request origin is not allowed.');
+        }
+        fields(await readJson(request, bodyTimeoutMs), []);
+        cookies.clear();
+        return json({ ok: true });
+      }
+      if (name === 'session') return json({ user: null });
+      if (name === 'contributors') return json([]);
+      if (name === 'catalog' || name === 'article') return staticCatalog(name, id, env, url, controller);
+      if (config.privacyPending) {
+        fail(503, 'PRIVACY_NOT_READY', 'Account registration and contributions are unavailable until the privacy notice is finalized.');
+      }
+      fail(503, 'READ_ONLY', 'Contributions and authentication are unavailable in read-only mode.');
+    }
+    const mutation = ['POST', 'PATCH', 'PUT', 'DELETE'].includes(request.method);
+    if (mutation && request.headers.get('Origin') !== config.origin) fail(403, 'ORIGIN_MISMATCH', 'The request origin is not allowed.');
+    if (['github', 'callback'].includes(name) && !config.githubEnabled) fail(404, 'AUTH_DISABLED', 'GitHub sign-in is disabled.');
+    if (name === 'github') {
+      const site = request.headers.get('Sec-Fetch-Site');
+      let refererOrigin;
+      try { refererOrigin = new URL(request.headers.get('Referer')).origin; } catch { /* Legacy clients need a same-origin Referer. */ }
+      if (site !== 'same-origin' && (site || refererOrigin !== config.origin)) {
+        fail(403, 'ORIGIN_MISMATCH', 'Start GitHub sign-in from this application.');
+      }
+    }
+    const publicRead = ['catalog', 'article', 'contributors', 'search'].includes(name);
+    if (!publicRead) await rateLimit(config, 'ip', request.headers.get('CF-Connecting-IP') || 'unknown', controller);
+    const body = mutation ? await readJson(request, bodyTimeoutMs) : null;
+    let server;
+    async function client() {
+      if (!server) {
+        const factory = dependencies.createServerClient || createServerClient;
+        server = factory(config.supabaseUrl, env.SUPABASE_PUBLISHABLE_KEY, {
+          cookieOptions: cookies.options,
+          cookies: { getAll: cookies.getAll, setAll: cookies.setAll },
+          auth: { flowType: 'pkce', autoRefreshToken: false, detectSessionInUrl: false },
+          global: { fetch: upstreamFetch(controller) },
+        });
+      }
+      return server;
+    }
+    async function rpc(name, args, sdk = server) {
+      if (controller.signal.aborted) fail(504, 'TIMEOUT', 'The request timed out. Please try again.');
+      const { data, error } = await sdk.rpc(name, args);
+      if (error) databaseError(error);
+      return data;
+    }
+    async function identity(required = true) {
+      const sdk = await client();
+      const { data, error } = await sdk.auth.getUser();
+      if (error) {
+        if (error.name === 'AuthSessionMissingError' || ['session_not_found', 'refresh_token_not_found', 'refresh_token_already_used', 'bad_jwt'].includes(error.code) || [401, 403].includes(error.status)) {
+          cookies.clear();
+          if (!required) return null;
+          fail(401, 'UNAUTHENTICATED', 'Sign in to continue.');
+        }
+        authError(error, 401);
+      }
+      if (!data?.user?.id) {
+        if (!required) return null;
+        fail(401, 'UNAUTHENTICATED', 'Sign in to continue.');
+      }
+      if (data.user.is_anonymous === true) {
+        cookies.clear();
+        if (!required) return null;
+        fail(401, 'UNAUTHENTICATED', 'Sign in with email or GitHub to continue.');
+      }
+      const profile = oneRecord(await rpc('catalog_session_profile'));
+      if (!profile || (profile.id && profile.id !== data.user.id)) {
+        fail(403, 'PROFILE_UNAVAILABLE', 'An authorized catalog profile is required.');
+      }
+      // No role, name or credit is accepted from request input or Auth user_metadata.
+      return {
+        id: data.user.id, email: data.user.email || null,
+        displayName: profile.displayName ?? profile.display_name ?? '',
+        publicCredit: (profile.publicCredit ?? profile.public_credit) === true,
+        role: profile.role,
+      };
+    }
+    if (publicRead) {
+      const query = name === 'search' ? string(url.searchParams.get('q'), 200) : null;
+      const factory = dependencies.createClient || createClient;
+      const anon = factory(config.supabaseUrl, env.SUPABASE_PUBLISHABLE_KEY, {
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+        global: { fetch: upstreamFetch(controller) },
+      });
+      const data = await rpc(name === 'catalog' ? 'catalog_index' : name === 'article' ? 'catalog_article' :
+        name === 'search' ? 'catalog_search' : 'catalog_contributors',
+        name === 'article' ? { p_id: uuid(id) } : name === 'search' ? { p_query: query } : undefined, anon);
+      if (name === 'article') {
+        const article = oneRecord(data);
+        if (!article) fail(404, 'NOT_FOUND', 'Article not found.');
+        return json(publicData(article));
+      }
+      if (!Array.isArray(data)) fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
+      if (name === 'search') {
+        const ids = data.map(item => typeof item === 'string' ? item : item?.id);
+        if (ids.some(id => typeof id !== 'string' || !UUID.test(id))) {
+          fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
+        }
+        return json(ids);
+      }
+      return json(publicData(data));
+    }
+    if (name === 'session') return json({ user: await identity(false) });
+    if (name === 'email' || name === 'verify') {
+      fields(body, name === 'email' ? ['email'] : ['email', 'token']);
+      const address = email(body.email);
+      await rateLimit(config, 'email', address, controller);
+      const sdk = await client();
+      if (name === 'email') {
+        const { error } = await sdk.auth.signInWithOtp({ email: address, options: { shouldCreateUser: true } });
+        if (error) {
+          // Match the success response for account-specific rejections to avoid account enumeration.
+          if (![400, 401, 403, 422].includes(error.status)) authError(error);
+        }
+        return json({ ok: true });
+      }
+      const token = string(body.token, 10);
+      if (!/^\d{6,10}$/.test(token)) fail(400, 'INVALID_TOKEN', 'Enter the email verification code.');
+      try {
+        const { error } = await sdk.auth.verifyOtp({ email: address, token, type: 'email' });
+        if (error) authError(error);
+        return json({ user: await identity() });
+      } catch (error) { cookies.clear(); throw error; }
+    }
+    if (name === 'github') {
+      const sdk = await client();
+      const { data, error } = await sdk.auth.signInWithOAuth({
+        provider: 'github', options: { redirectTo: `${config.origin}/api/auth/callback`, skipBrowserRedirect: true },
+      });
+      if (error) authError(error);
+      let redirect;
+      try { redirect = new URL(data?.url); } catch { fail(503, 'AUTH_UNAVAILABLE', 'GitHub sign-in is unavailable.'); }
+      if (redirect.origin !== config.supabaseUrl || redirect.pathname !== '/auth/v1/authorize') {
+        fail(503, 'AUTH_UNAVAILABLE', 'GitHub sign-in is unavailable.');
+      }
+      return new Response(null, { status: 303, headers: { Location: redirect.href } });
+    }
+    if (name === 'callback') {
+      const codes = url.searchParams.getAll('code');
+      if (url.searchParams.has('error') || codes.length !== 1 || !/^[A-Za-z0-9._~-]{1,2048}$/.test(codes[0]) || !cookies.hasVerifier()) {
+        fail(400, 'AUTH_FAILED', 'GitHub sign-in could not be verified. Start sign-in again.');
+      }
+      try {
+        const sdk = await client();
+        const { error } = await sdk.auth.exchangeCodeForSession(codes[0]);
+        if (error) authError(error);
+        await identity();
+        cookies.commitSession();
+        return new Response(null, { status: 303, headers: { Location: `${config.origin}/` } });
+      } finally { cookies.clearVerifier(); }
+    }
+    if (name === 'logout') {
+      fields(body, []);
+      try {
+        const user = await identity(false);
+        if (user) {
+          const { error } = await server.auth.signOut({ scope: 'local' });
+          if (error) authError(error);
+        }
+        return json({ ok: true });
+      } finally { cookies.clear(); }
+    }
+    const user = await identity();
+    await rateLimit(config, 'user', user.id, controller);
+    if (name === 'proposals' && request.method === 'GET') return json(await rpc('my_proposals'));
+    if (name === 'proposals') return json(await rpc('submit_proposal', proposalInput(body)), 201);
+    if (name === 'moderation' || name === 'decision') {
+      if (user.role !== 'moderator' && user.role !== 'admin') fail(403, 'FORBIDDEN', 'Moderator access is required.');
+      if (name === 'moderation') return json(await rpc('moderation_queue'));
+      fields(body, ['decision', 'note']);
+      if (!['accept', 'reject'].includes(body.decision)) fail(400, 'INVALID_INPUT', 'Choose accept or reject.');
+      return json(await rpc('decide_proposal', { p_id: uuid(id), p_decision: body.decision, p_note: string(body.note, 4000, { empty: true }) }));
+    }
+    if (name === 'profile') {
+      fields(body, ['displayName', 'publicCredit']);
+      if (typeof body.publicCredit !== 'boolean') fail(400, 'INVALID_INPUT', 'publicCredit must be a boolean.');
+      await rpc('update_catalog_profile', {
+        p_display_name: string(body.displayName, 100, { empty: !body.publicCredit }), p_public_credit: body.publicCredit,
+      });
+      return json({ user: await identity() });
+    }
+    fail(404, 'NOT_FOUND', 'API route not found.');
+  }
+
+  function upstreamFetch(controller) {
+    return (input, init = {}) => {
+      if (controller.signal.aborted) return Promise.reject(new HttpError(504, 'TIMEOUT', 'The request timed out. Please try again.'));
+      const upstream = new AbortController();
+      const signals = [controller.signal, init.signal, input instanceof Request ? input.signal : null].filter(Boolean);
+      const listeners = signals.map(signal => {
+        const abort = () => upstream.abort();
+        if (signal.aborted) abort();
+        else signal.addEventListener('abort', abort, { once: true });
+        return [signal, abort];
+      });
+      // Keep cancellation connected until the whole handler finishes, including response-body reads.
+      upstream.signal.addEventListener('abort', () => {
+        for (const [signal, listener] of listeners) signal.removeEventListener('abort', listener);
+      }, { once: true });
+      return bounded(() => (dependencies.fetch || globalThis.fetch)(input, { ...init, signal: upstream.signal }), upstreamTimeoutMs, upstream);
+    };
+  }
+
+  async function rateLimit(config, group, identity, controller) {
+    if (controller.signal.aborted) fail(504, 'TIMEOUT', 'The request timed out. Please try again.');
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(identity));
+    const key = `catalog:${group}:${[...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('')}`;
+    let result;
+    try { result = await bounded(() => config.limiter.limit({ key }), 1000, null); }
+    catch { fail(503, 'RATE_LIMIT_UNAVAILABLE', 'The request cannot be processed safely right now.'); }
+    if (result?.success === false) fail(429, 'RATE_LIMITED', 'Too many requests. Try again shortly.', { 'Retry-After': '60' });
+    if (result?.success !== true) fail(503, 'RATE_LIMIT_UNAVAILABLE', 'The request cannot be processed safely right now.');
+  }
+
+  async function staticCatalog(name, id, env, url, controller) {
+    const path = name === 'catalog' ? '/catalog-index.json' : `/articles/${uuid(id)}.json`;
+    if (!env.ASSETS?.fetch) fail(503, 'ASSETS_UNAVAILABLE', 'The catalog assets are unavailable.');
+    const response = await bounded(() => env.ASSETS.fetch(new Request(new URL(path, url.origin))), upstreamTimeoutMs, controller);
+    if (response.status === 404 && name === 'article') fail(404, 'NOT_FOUND', 'Article not found.');
+    if (!response.ok || !response.headers.get('Content-Type')?.includes('application/json')) {
+      fail(503, 'ASSETS_UNAVAILABLE', 'The catalog assets are unavailable.');
+    }
+    let data;
+    try { data = await response.json(); } catch { fail(503, 'ASSETS_UNAVAILABLE', 'The catalog assets are unavailable.'); }
+    if (name === 'catalog' ? !Array.isArray(data) : !isObject(data) || data.id !== id.toLowerCase()) {
+      fail(503, 'ASSETS_UNAVAILABLE', 'The catalog assets are invalid.');
+    }
+    return json(publicData(data));
+  }
+}
+
+function matchRoute(path) {
+  const routes = {
+    '/api/config': ['config', ['GET']], '/api/health': ['health', ['GET']],
+    '/api/session': ['session', ['GET']], '/api/auth/email': ['email', ['POST']],
+    '/api/auth/verify': ['verify', ['POST']], '/api/auth/github': ['github', ['GET']],
+    '/api/auth/callback': ['callback', ['GET']], '/api/auth/logout': ['logout', ['POST']],
+    '/api/catalog': ['catalog', ['GET']], '/api/contributors': ['contributors', ['GET']], '/api/search': ['search', ['GET']],
+    '/api/proposals': ['proposals', ['GET', 'POST']], '/api/moderation': ['moderation', ['GET']],
+    '/api/profile': ['profile', ['PATCH']],
+  };
+  if (Object.hasOwn(routes, path)) return { name: routes[path][0], methods: routes[path][1] };
+  const article = /^\/api\/articles\/([^/]+)$/.exec(path);
+  if (article) return { name: 'article', methods: ['GET'], id: article[1] };
+  const decision = /^\/api\/proposals\/([^/]+)\/decision$/.exec(path);
+  if (decision) return { name: 'decision', methods: ['POST'], id: decision[1] };
+  return null;
+}
+
+export const fetch = (request, env, context) => defaultWorker.fetch(request, env, context);
+const defaultWorker = createWorker();
+export default { fetch };

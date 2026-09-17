@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "status": "paused_user_usage_conservation_and_pipeline_redesign",
+  "continuation_automation": "complete-catalog-corpus-review",
+  "run_dir": "reports/corpus-review/corpus-v1-2026-09-13",
+  "expected_records": 11920,
+  "run_id": "f53fc5a6-5cd6-49c3-a1b9-585fae18a6b2",
+  "source_sha256": "54864f3eaf701f55c700660258b776521b46d55e9daa51f1fb6b92f23192823f",
+  "protocol": "docs/corpus-review/protocol.md",
+  "codebook": "docs/corpus-review/codebook.json",
+  "active_agents": [],
+  "active_cli_attempts": [],
+  "execution_state": "Paused after three verified local-PDF source-first cycles. Native main A/B/C each 91; 0 supported, 9 provisional, 82 needs_human, 11,829 pending, 0 errors. Selected distinct dispositions after linked upgrades and seven earlier C revisions: 91 assessed, 7 provisional, 84 needs_human. Six provisional proposals are suspended by targeted-recheck holds, including new Green and Blough schedule-criteria holds. Schlosberg cleanly records non-empirical/needs_human with empty labels. All reviewer processes exited, source-only agents closed, and locks are absent. Hourly automation is PAUSED to conserve usage; no reset credit was consumed. No source/human/public data changes or publication.",
+  "source_upgrade": {
+    "run_dir": "reports/corpus-review/corpus-v1-local-2026-09-13",
+    "run_id": "d58b65d5-efbc-402d-a050-846feb3eedc5",
+    "target_ids": [
+      "2f6a2468-e76e-4d8e-aba3-a8413965aec6",
+      "6438736a-f9f7-4781-a7c7-11ba48e3a6bd",
+      "929e8c9c-f0d2-45cf-964a-996e323b9130"
+    ],
+    "inventory": "local-pdfs/inventory-20260913.json",
+    "body_inspections": "local-pdfs/body-inspections-20260913-v6.json",
+    "local_root": "/Users/davidjcox/Dropbox/Articles/JEAB",
+    "A": 3,
+    "B": 3,
+    "C": 3,
+    "disposition": "Canonical linked ledger:2provisional,1needs_human. Parent-selected versions:1provisional,2needs_human; see C_revisions.",
+    "note": "Same frozen11920record denominator; these three UUIDs already have main-run reviews and add no distinct articles. Inspection/inventory paths are relative to the MAIN run. Preserve both immutable upgrade plans and all old evidence/results. Only explicitly targeted linked upgrades; no wholesale second corpus pass.",
+    "parent_receipts": [
+      "assignments/parent-verification.json",
+      "assignments/bijou-dinsmoor-parent-verification-20260913.json"
+    ]
+  },
+  "verified_counts": {
+    "A": 91,
+    "B": 91,
+    "C": 91,
+    "adjudicated": 91,
+    "pending": 11829,
+    "supported": 0,
+    "provisional": 9,
+    "needs_human": 82,
+    "invalid_artifacts": 0,
+    "complete": false
+  },
+  "latest_version_distinct_counts": {
+    "adjudicated": 91,
+    "supported": 0,
+    "provisional": 7,
+    "needs_human": 84,
+    "pending": 11829,
+    "pending_targeted_rechecks": 6,
+    "note": "Recorded selected dispositions across three linked upgrades and seven earlier C revisions, plus three new native C outputs. Six of seven provisional proposals have parent-quality holds and cannot be used without recheck. Counts are not parent-approved scientific labels or human validation. Selected evidence tiers: 14 full_text, 6 nominal verified_abstract (one unusable placeholder), 54 stored_abstract, 17 title_only."
+  },
+  "last_complete_cycle": "6f22a6e8-18ee-401c-a1e6-a657ce03373e",
+  "next_manifest_id_at_checkpoint": null,
+  "next_action": "PAUSED. Do not resume the hourly article-by-article pipeline automatically. First replace it with a costed tiered design: batched source-aware first-pass coverage for all records; second blind review only for uncertain/high-impact records and a stratified QC sample; adversarial C only for disagreements or publication-threshold decisions; qualified-human gold-standard validation. If the old ledger is resumed for audit work, first complete the six targeted C rechecks, including Green and Blough, and parent-check them. Preserve all original artifacts and never publish or count held labels as validated.",
+  "verification": "Native main status independently revalidated at 91 valid A/B/C with no errors. Three new full-text cycles and exact A/B/C seals/hashes validated; parent read all 21 source pages and all three C outputs. Green and Blough were placed on new criterion-level holds; Schlosberg C was accepted as a clean non-empirical/needs_human proposal, not human signoff. Twelve body inspections are in immutable v6. All processes/agents ended and locks are absent. Automation is PAUSED; no reset credit, commit, database write, deployment or publication.",
+  "source_access_note": "Twelve complete body inspections in v6; all 12 have A/B/C versions in main or linked ledger. This wake added three main full-text UUIDs from 21 original JEAB pages. Native 91 tiers: 11 full_text, 6 nominal verified_abstract (one figure-only placeholder rejected), 57 stored_abstract, 17 title_only. Selected tiers after linked upgrades/revisions: 14 full_text, 6 nominal verified_abstract, 54 stored_abstract, 17 title_only. No OpenAlex, PubMed, Wiley login, purchase, or new external request was used in these three cycles.",
+  "quality_receipts": [
+    "assignments/diagnostic-001-parent-verification.json",
+    "assignments/diagnostic-002-retry.json",
+    "assignments/diagnostic-002-parent-verification.json",
+    "assignments/live-cycles-parent-verification.json",
+    "assignments/heartbeat-20260913-parent-verification.json",
+    "assignments/azrin-parent-verification-20260913.json",
+    "assignments/hoffman-fleshler-parent-verification-20260913.json",
+    "../corpus-v1-local-2026-09-13/assignments/bijou-dinsmoor-parent-verification-20260913.json",
+    "assignments/5ac66014-7e82-4974-9060-b576095940d0-parent-verification-20260913-1450.json",
+    "assignments/46f1cdee-88ac-4fa6-896a-43f7582c6988-parent-verification-20260913-1450.json",
+    "assignments/67cf9a46-6ff2-433c-a29c-6466b89efe9b-parent-verification-20260913-1450.json",
+    "assignments/titration-failed-A-repair-20260913-1450.json",
+    "assignments/cross-record-quality-holds-20260913-1450.json",
+    "assignments/source-bytes-verified-20260913-1450.json",
+    "assignments/bbfec4aa-4d1d-45c0-950e-e32ff06f3d80-parent-verification-20260913-1450.json",
+    "assignments/recount-20260913-1450.json",
+    "assignments/source-inspection-parent-verification-20260913-1620.json",
+    "assignments/pause-checkpoint-20260913-1620.json"
+  ],
+  "legacy_coverage": {
+    "total": 11920,
+    "public": 11360,
+    "excluded": 560,
+    "recorded_ai_attempts_total": 817,
+    "recorded_ai_attempts_public": 623,
+    "public_without_recorded_ai_attempt": 10737,
+    "old_paired_audit_records": 480
+  },
+  "C_revisions": [
+    {
+      "id": "db6b6afe-00ff-4044-8f9f-49379966c591",
+      "run_dir": "reports/corpus-review/corpus-v1-2026-09-13",
+      "path": "review-revisions/C/db6b6afe-00ff-4044-8f9f-49379966c591-parent-recheck-20260913.json",
+      "sha256": "7fc4dccdc03ae9fb942be19795f4e7f4e65c92273ca8b6c23dc94de8c410e353",
+      "decision": "needs_human",
+      "parent_receipt": "assignments/azrin-parent-verification-20260913.json"
+    },
+    {
+      "id": "6438736a-f9f7-4781-a7c7-11ba48e3a6bd",
+      "run_dir": "reports/corpus-review/corpus-v1-local-2026-09-13",
+      "path": "review-revisions/C/6438736a-f9f7-4781-a7c7-11ba48e3a6bd-parent-recheck-20260913.json",
+      "sha256": "acf5dad7503fb27f5063ffd5701c6955fdb266da710d846d82be1abd918b28ad",
+      "decision": "needs_human",
+      "parent_receipt": "assignments/bijou-dinsmoor-parent-verification-20260913.json"
+    },
+    {
+      "id": "929e8c9c-f0d2-45cf-964a-996e323b9130",
+      "run_dir": "reports/corpus-review/corpus-v1-local-2026-09-13",
+      "path": "review-revisions/C/929e8c9c-f0d2-45cf-964a-996e323b9130-parent-recheck-20260913.json",
+      "sha256": "4857b63bc9e6c6c0579c3cfb62c59cb6ff6c6faad5c611f1391a159783aa4526",
+      "decision": "needs_human",
+      "parent_receipt": "assignments/bijou-dinsmoor-parent-verification-20260913.json"
+    },
+    {
+      "id": "5ac66014-7e82-4974-9060-b576095940d0",
+      "run_dir": "reports/corpus-review/corpus-v1-2026-09-13",
+      "path": "review-revisions/C/5ac66014-7e82-4974-9060-b576095940d0-parent-recheck-20260913-1450.json",
+      "sha256": "de3065ed302b68569881732174b402ddb3a32efcbeda62da18ef04ba5425cf27",
+      "decision": "needs_human",
+      "parent_receipt": "assignments/5ac66014-7e82-4974-9060-b576095940d0-parent-verification-20260913-1450.json"
+    },
+    {
+      "id": "46f1cdee-88ac-4fa6-896a-43f7582c6988",
+      "run_dir": "reports/corpus-review/corpus-v1-2026-09-13",
+      "path": "review-revisions/C/46f1cdee-88ac-4fa6-896a-43f7582c6988-parent-recheck-20260913-1450.json",
+      "sha256": "fff3e8c64c3a22b727e99597ba3ed99a59fddbafe4e5c3f65dec1741672287e9",
+      "decision": "needs_human",
+      "parent_receipt": "assignments/46f1cdee-88ac-4fa6-896a-43f7582c6988-parent-verification-20260913-1450.json"
+    },
+    {
+      "id": "67cf9a46-6ff2-433c-a29c-6466b89efe9b",
+      "run_dir": "reports/corpus-review/corpus-v1-2026-09-13",
+      "path": "review-revisions/C/67cf9a46-6ff2-433c-a29c-6466b89efe9b-parent-recheck-20260913-1450.json",
+      "sha256": "a8f100f77119b1a68432895dc1f54aab4cb24a61bffacf32339946df220d9744",
+      "decision": "needs_human",
+      "parent_receipt": "assignments/67cf9a46-6ff2-433c-a29c-6466b89efe9b-parent-verification-20260913-1450.json"
+    },
+    {
+      "id": "bbfec4aa-4d1d-45c0-950e-e32ff06f3d80",
+      "run_dir": "reports/corpus-review/corpus-v1-2026-09-13",
+      "path": "review-revisions/C/bbfec4aa-4d1d-45c0-950e-e32ff06f3d80-parent-recheck-20260913-1450.json",
+      "sha256": "e327c3299a7d0728554fd6b2963e00ee23bf1692f4c3ac267e274ea2aaa560c8",
+      "decision": "needs_human",
+      "parent_receipt": "assignments/bbfec4aa-4d1d-45c0-950e-e32ff06f3d80-parent-verification-20260913-1450.json"
+    }
+  ],
+  "prepared_next_ids": [],
+  "parent_quality_holds": [
+    {
+      "id": "2f6a2468-e76e-4d8e-aba3-a8413965aec6",
+      "run_dir": "reports/corpus-review/corpus-v1-local-2026-09-13",
+      "status": "targeted_recheck_required_before_use",
+      "reason": "Latest cross-record audit: original selected C retains incidental magazine/CRF training and extinction with acknowledged missing contingencies; check all criteria, maintenance-comparison interpretation and disposition against exact source packet. Previous parent check does not clear this newer hold."
+    },
+    {
+      "id": "30e4aab3-9bab-42c2-8883-4ac634b6619a",
+      "run_dir": "reports/corpus-review/corpus-v1-2026-09-13",
+      "status": "targeted_recheck_required_before_use",
+      "reason": "Latest cross-record audit: original provisional C explicitly identifies substantive unresolved shock-label boundary; recheck disposition under frozen rule and other criteria. Previous parent check does not clear this newer hold."
+    },
+    {
+      "id": "1e32d109-2f42-48cd-b49e-5d239a54d584",
+      "run_dir": "reports/corpus-review/corpus-v1-2026-09-13",
+      "status": "targeted_recheck_required_before_use",
+      "reason": "Latest cross-record audit: abstract C retains token earning, delay and latency tags while acknowledging unspecified response contingency/endpoints/latency definitions. Check every criterion against original abstract; provisional is not permission to retain criterion-missing labels."
+    },
+    {
+      "id": "fe3288ec-14a2-4dc1-83e5-b561947d5df6",
+      "run_dir": "reports/corpus-review/corpus-v1-2026-09-13",
+      "status": "targeted_recheck_required_before_use",
+      "reason": "Latest cross-record audit: Response Topography justification relies on unextracted Table2 definitions. Check whether actual supplied prose independently satisfies definitions before retaining tag; do not infer from missing table. This is a verification hold, not a finding of no topography evidence."
+    },
+    {
+      "id": "d257a314-64cc-4491-b063-7cafabeb49ba",
+      "run_dir": "reports/corpus-review/corpus-v1-2026-09-13",
+      "status": "targeted_recheck_required_before_use",
+      "reason": "Parent source/C audit: C retained Continuous, FI, VI, FR and VR mainly from schedule names while acknowledging missing interval/count generation and delivery/reset mechanics. VR data were imported from Burdick (1958), and Reinforcer Rate/Response Allocation plus incidental Auditory Stimulus also require criterion-level recheck. Preserve original C; do not use its labels until a fresh C-only recheck and parent verification."
+    },
+    {
+      "id": "3dcd32f9-dc81-42b6-a32b-dec2cbabf1eb",
+      "run_dir": "reports/corpus-review/corpus-v1-2026-09-13",
+      "status": "targeted_recheck_required_before_use",
+      "reason": "Parent source/C audit: C retained Variable Interval from source-named schedules despite the absence of the codebook-required interval sampling, eligibility and reset mechanics. Recheck every label against the two distinct experiments and preserve theoretical discussion as discussion rather than observed behavior. Preserve original C; do not use its labels until a fresh C-only recheck and parent verification."
+    }
+  ],
+  "continuation_automation_status": "PAUSED"
+}

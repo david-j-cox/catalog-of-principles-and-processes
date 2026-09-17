@@ -1,0 +1,61 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "catalog-of-behavioral-principles-and-processes",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-09-12",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "none"
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "ENABLE_GITHUB_AUTH": "false",
+    "PRIVACY_READY": "false"
+  },
+  "ratelimits": [
+    {
+      "name": "AUTH_LIMITER",
+      "namespace_id": "29120901",
+      "simple": { "limit": 20, "period": 60 }
+    }
+  ],
+  "dev": { "ip": "127.0.0.1", "port": 8787, "local_protocol": "http" },
+  "env": {
+    "preview": {
+      "name": "catalog-of-behavioral-principles-and-processes-preview",
+      "account_id": "7365f3badb59a6c9d247bae566824e0a",
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": {
+        "ENVIRONMENT": "production",
+        "APP_ORIGIN": "https://catalog-of-behavioral-principles-and-processes-preview.behavioral-process-catalog.workers.dev",
+        "READONLY_PREVIEW": "true",
+        "ENABLE_GITHUB_AUTH": "false",
+        "PRIVACY_READY": "false"
+      },
+      "ratelimits": [],
+      "observability": {
+        "enabled": true,
+        "logs": { "enabled": true, "head_sampling_rate": 0.1 },
+        "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+      }
+    },
+    "development": {
+      "name": "catalog-of-behavioral-principles-and-processes-development",
+      "vars": {
+        "ENVIRONMENT": "development",
+        "APP_ORIGIN": "http://127.0.0.1:8787",
+        "ENABLE_GITHUB_AUTH": "false",
+        "PRIVACY_READY": "false"
+      },
+      "ratelimits": [
+        { "name": "AUTH_LIMITER", "namespace_id": "29120902", "simple": { "limit": 60, "period": 60 } }
+      ]
+    }
+  }
+}

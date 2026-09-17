@@ -34,6 +34,12 @@ venv.bak/
 .env.development.local
 .env.test.local
 .env.production.local
+.dev.vars
+.dev.vars.*
+.wrangler/
+supabase/.temp/
+test-results/
+playwright-report/
 
 # Database
 *.db
@@ -149,6 +155,9 @@ DataToAdd/
 data_colleciton_template.xlsx
 # transient validation batch script
 .validation/batch.mjs
+
+# Private source copies and staged AI judgments; publish only reviewed, licensed exports.
+reports/corpus-review/
 
 # The validation pipeline is source, not scratch: the *.py rule above had left
 # apply_batch/gen_batch/preflight untracked and unrecoverable.

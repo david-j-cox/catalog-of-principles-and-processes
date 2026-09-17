@@ -1,0 +1,18 @@
+{
+  "fixture": {
+    "title": "Operant Extinction After Fixed-Interval Schedules with Young Children",
+    "doi": "https://doi.org/10.1901/jeab.1958.1-25",
+    "processes": [
+      "Extinction",
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ]
+  },
+  "detailHeader": "AI coded\nOperant Extinction After Fixed-Interval Schedules with Young Children\n\n1958 · JEAB · Vol. 1 · Issue 1 · 25-29",
+  "disabledBefore": true,
+  "connectVisible": true,
+  "source": "Local working-tree interface on 2026-09-12",
+  "authentication": "Simulated connected state with outbound network blocked; no credentials used and no contribution submitted."
+}
