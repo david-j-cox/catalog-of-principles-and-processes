@@ -171,5 +171,7 @@ reports/corpus-review/
 
 # Local evidence cache holds publisher text; only evidence/manifest.jsonl is committed.
 evidence/*
-!evidence/manifest.jsonl
+!evidence/ids.json
+!evidence/index.json
 !evidence/attempts.jsonl
+!evidence/library-wanted.tsv

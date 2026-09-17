@@ -1,0 +1,20 @@
+[
+ "reports/ai_first_pass/batch_001_indices_4_216.jsonl",
+ "reports/ai_first_pass/batch_002_indices_218_286.jsonl",
+ "reports/ai_first_pass/batch_003_indices_287_327.jsonl",
+ "reports/ai_first_pass/batch_004_indices_328_368.jsonl",
+ "reports/ai_first_pass/batch_005_indices_369_408.jsonl",
+ "reports/ai_first_pass/batch_006_indices_409_448.jsonl",
+ "reports/ai_first_pass/batch_007_indices_191_469.jsonl",
+ "reports/ai_first_pass/batch_008_indices_470_509.jsonl",
+ "reports/ai_first_pass/batch_009_indices_510_580.jsonl",
+ "reports/ai_first_pass/batch_010_indices_582_663.jsonl",
+ "reports/ai_first_pass/batch_011_indices_665_813.jsonl",
+ "reports/ai_first_pass/batch_012_indices_817_863.jsonl",
+ "reports/ai_first_pass_audit/audit_001_002.jsonl",
+ "reports/ai_first_pass_audit/audit_003_004.jsonl",
+ "reports/ai_first_pass_audit/audit_005_006.jsonl",
+ "reports/ai_first_pass_audit/audit_007_008.jsonl",
+ "reports/ai_first_pass_audit/audit_009_010.jsonl",
+ "reports/ai_first_pass_audit/audit_011_012.jsonl"
+]
