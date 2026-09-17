@@ -1,4 +1,15 @@
-# Overnight validation runbook
+# Overnight validation runbook (RETIRED 2026-09-17)
+
+The launchd heartbeat and the Workflow-driven cycle below are retired. The heartbeat
+never completed a cycle non-interactively (Bash allowlist and the dynamic-workflow gate;
+see .validation/heartbeat.log). The launchd job is unloaded and its plist removed from
+~/Library/LaunchAgents. Full-coverage coding now runs in interactive sessions against a
+JSONL ledger; see `.validation/COVERAGE.md` once written. The scripts referenced below
+(gen_batch.py, apply_batch.py, tpl_*.mjs) remain for the equation track and history.
+
+---
+
+# Original runbook
 
 Autonomous, checkpointed validation of the catalog. One "cycle" = one batch of entries
 reviewed by the EAB single-reviewer (+escalation) workflow, applied, and committed.

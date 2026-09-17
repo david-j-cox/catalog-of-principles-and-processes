@@ -109,10 +109,21 @@ starting at step 1 (preflight has already returned GO). Commit the cycle and rel
 the lock before you finish. Do not push." \
   --permission-mode acceptEdits >> "$LOG" 2>&1
 RC=$?
-if grep -qE "EPERM|operation not permitted|An unknown error occurred" <(tail -40 "$LOG"); then
+TAIL=$(tail -40 "$LOG")
+if grep -qE "EPERM|operation not permitted|An unknown error occurred" <<< "$TAIL"; then
   echo "$(stamp) CYCLE FAILED - claude cannot read the repo under launchd (macOS TCC)." >> "$LOG"
   echo "$(stamp) CYCLE FIX: grant Full Disk Access to /Users/davidjcox/.local/bin/claude," >> "$LOG"
   echo "$(stamp) CYCLE      or move the repo out of ~/Documents. Auth is fine; file access is not." >> "$LOG"
+elif grep -qE "Review dynamic workflow before running" <<< "$TAIL"; then
+  echo "$(stamp) CYCLE FAILED - step 3 blocked: dynamic workflows need interactive review," >> "$LOG"
+  echo "$(stamp) CYCLE      which a -p run cannot give. No entries were reviewed." >> "$LOG"
+  echo "$(stamp) CYCLE FIX: allow dynamic workflows for this project, or register the batch" >> "$LOG"
+  echo "$(stamp) CYCLE      as a saved workflow so it can be invoked by name." >> "$LOG"
+elif grep -qE "requires approval|Claude requested permissions" <<< "$TAIL"; then
+  echo "$(stamp) CYCLE FAILED - a runbook command was denied by the permission layer." >> "$LOG"
+  echo "$(stamp) CYCLE      acceptEdits pre-approves file edits only, not Bash. No entries were reviewed." >> "$LOG"
+  echo "$(stamp) CYCLE FIX: allow the runbook's commands in .claude/settings.local.json:" >> "$LOG"
+  echo "$(stamp) CYCLE      gen_batch.py, apply_batch.py, set_cooldown.py, git add, git commit." >> "$LOG"
 else
   echo "$(stamp) cycle finished rc=$RC" >> "$LOG"
 fi

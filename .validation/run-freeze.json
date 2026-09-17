@@ -1,0 +1,12 @@
+{
+  "frozen_at": "2026-09-17T22:25:44+00:00",
+  "commit": "c54a8e65546c471c83b8cf587de06cf80633b7e6",
+  "records": 11920,
+  "sha256": {
+    "data.json": "54864f3eaf701f55c700660258b776521b46d55e9daa51f1fb6b92f23192823f",
+    ".validation/taxonomy.json": "f9071d5e1fe98fcdcb76c3526009e35640b1f45ca436be7c6758e77dd69bfbc8",
+    ".validation/label_kinds.json": "22cde6c72b0bf163f6cd96ca3f4de5d7b70e8c900a77e05fb87773ce896ded76",
+    "docs/corpus-review/codebook.json": "03f4a711741e52d3d0832c041aac267c0d8c570d0c2bc058a379416fbea4fd52"
+  },
+  "note": "Denominator and vocabulary for the full-coverage run. Record order in data.json is the JSONL idx."
+}
