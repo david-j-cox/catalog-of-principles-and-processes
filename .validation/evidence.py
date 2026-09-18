@@ -466,6 +466,74 @@ def stage_oa(args):
     save(IDS, ids); save(INDEX, index)
 
 
+# ----------------------------------------------------------------------------- dropbox
+def stage_dropbox(args):
+    """Download the online-only library files named in library-wanted.tsv through the
+    Dropbox API, extract their text, and delete the PDF. Token from DROPBOX_TOKEN or
+    .dev.vars; it is never logged. Root defaults to /Articles."""
+    import csv
+    token = os.environ.get('DROPBOX_TOKEN')
+    if not token and os.path.exists(os.path.join(ROOT, '.dev.vars')):
+        for line in open(os.path.join(ROOT, '.dev.vars')):
+            if line.startswith('DROPBOX_TOKEN='):
+                token = line.split('=', 1)[1].strip().strip('"\'')
+    if not token:
+        sys.exit('DROPBOX_TOKEN is not set (export it, or add DROPBOX_TOKEN=... to .dev.vars)')
+    ids = load(IDS, {}); index = load(INDEX, {}); d = data()
+    rows = list(csv.DictReader(open(WANTED), delimiter='\t'))
+    rows = [r for r in rows if rank(index, r['uuid']) < TIER_RANK['ocr_text']]
+    if args.limit:
+        rows = rows[:args.limit]
+    print(f'dropbox: {len(rows)} files to fetch', flush=True)
+    ok = 0
+    for n, row in enumerate(rows, 1):
+        u = row['uuid']; rec = d[ids[u]['idx']]
+        path = args.dropbox_root.rstrip('/') + '/' + row['file']
+        raw = os.path.join(EV, 'raw', u + '.dropbox.pdf')
+        arg = json.dumps({'path': path}, ensure_ascii=True)
+        r = subprocess.run(['curl', '-s', '--max-time', '180', '-o', raw, '-w', '%{http_code}',
+                            '-H', 'Authorization: Bearer ' + token, '-H', 'Dropbox-API-Arg: ' + arg,
+                            'https://content.dropboxapi.com/2/files/download'], capture_output=True, text=True)
+        code = r.stdout.strip()
+        if code != '200' or not os.path.exists(raw) or open(raw, 'rb').read(5) != b'%PDF-':
+            note = open(raw, 'r', errors='ignore').read(200) if os.path.exists(raw) else ''
+            log_attempt(u, 'dropbox', path, f'http {code}', note=note[:120])
+            if os.path.exists(raw):
+                os.unlink(raw)
+            if code == '401':
+                sys.exit('token rejected or expired (401); generate a new one')
+            if code == '429':
+                time.sleep(10)
+            continue
+        text = pdf_text(raw); tier = 'full_text'
+        if len(text.strip()) < MIN_BODY_CHARS:
+            out = raw[:-4] + '.ocr.pdf'
+            rr = subprocess.run(['ocrmypdf', '--skip-text', '-q', raw, out], capture_output=True, text=True)
+            if rr.returncode == 0:
+                text = pdf_text(out); tier = 'ocr_text'
+                os.unlink(out)
+        head = norm_title(text[:6000])
+        ident = None
+        if ids[u].get('doi') and ids[u]['doi'] in text.lower():
+            ident = 'doi-in-text'
+        elif norm_title(rec['title'])[:50] in head:
+            ident = 'filename-title+first-page-title'
+        file_hash = sha(open(raw, 'rb').read())
+        os.unlink(raw)
+        if ident and len(text.strip()) >= MIN_BODY_CHARS:
+            put(index, u, tier, 'library-dropbox', ident, text, file=row['file'], file_sha256=file_hash)
+            log_attempt(u, 'dropbox', path, tier, chars=len(text), file_sha256=file_hash)
+            ok += 1
+        else:
+            log_attempt(u, 'dropbox', path, 'identity-or-length-failed', chars=len(text), file_sha256=file_hash)
+        if n % 25 == 0:
+            save(INDEX, index)
+            print(f'  {n}/{len(rows)}, {ok} added', flush=True)
+        time.sleep(0.3)
+    save(INDEX, index)
+    print(f'dropbox: {ok} records promoted to full text; PDFs deleted, text under evidence/text/')
+
+
 # ----------------------------------------------------------------------------- report
 def stage_report(args):
     ids = load(IDS, {}); index = load(INDEX, {}); d = data()
@@ -488,9 +556,10 @@ def stage_report(args):
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument('stage', choices=['ids', 'pmc', 'local', 'meta', 'oa', 'report', 'all'])
+    ap.add_argument('stage', choices=['ids', 'pmc', 'local', 'meta', 'oa', 'dropbox', 'report', 'all'])
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--library', default='~/Dropbox/Articles')
+    ap.add_argument('--dropbox-root', default='/Articles', help='Dropbox path of the Articles folder')
     a = ap.parse_args()
     stages = ['ids', 'pmc', 'local', 'meta', 'oa', 'report'] if a.stage == 'all' else [a.stage]
     for s in stages:
