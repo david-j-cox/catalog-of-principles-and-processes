@@ -293,9 +293,14 @@ def cmd_batch(a):
     if a.stage == 'first':
         todo = [i for i in inc if not L.has_first(i)]
     else:
-        todo = [i for i in inc if L.has_first(i) and not L.has_audit(i)]
+        # every first pass gets audited, including ones that excluded the record as
+        # non-empirical: that decision removes it from the catalog and needs a second look
+        todo = sorted(set(i for i in inc if L.has_first(i)) | set(L.first)) 
+        todo = [i for i in todo if not L.has_audit(i)]
     if a.tier:
         todo = [i for i in todo if L.tier(i) == a.tier]
+    if a.journal:
+        todo = [i for i in todo if L.data[i]['journal'] in a.journal.split(',')]
     todo.sort(key=lambda i: (TIERS.index(L.tier(i)), i))
     todo = todo[:a.size]
     if not todo:
@@ -411,6 +416,7 @@ if __name__ == '__main__':
     b.add_argument('--size', type=int, default=200)
     b.add_argument('--per-worker', type=int, default=0)
     b.add_argument('--tier', choices=TIERS)
+    b.add_argument('--journal', help='comma-separated journal codes, e.g. JEAB')
     sub.add_parser('import')
     a = ap.parse_args()
     globals()['cmd_' + a.cmd](a)

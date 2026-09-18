@@ -120468,7 +120468,8 @@
       "Matching Law",
       "Bias",
       "Reinforcer Rate",
-      "Discriminative Stimulus"
+      "Discriminative Stimulus",
+      "Overmatching"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -120492,7 +120493,8 @@
       "Matching Law",
       "Bias",
       "Reinforcer Rate",
-      "Discriminative Stimulus"
+      "Discriminative Stimulus",
+      "Overmatching"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -121616,7 +121618,6 @@
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2648523/",
     "process": [
       "Discrete Trials",
-      "Schedule: Alternating",
       "Positive Reinforcement",
       "Delay Discounting",
       "Choice",
@@ -121634,8 +121635,7 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [
-      "Discrete Trials",
-      "Schedule: Alternating"
+      "Discrete Trials"
     ],
     "principles": [
       "Positive Reinforcement"
@@ -123575,7 +123575,8 @@
       "Choice",
       "Bias",
       "Response Allocation",
-      "Reinforcer Magnitude"
+      "Reinforcer Magnitude",
+      "Undermatching"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -123593,12 +123594,13 @@
       "Choice",
       "Bias",
       "Response Allocation",
-      "Reinforcer Magnitude"
+      "Reinforcer Magnitude",
+      "Undermatching"
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "full_text"
   },
   {
@@ -123626,7 +123628,6 @@
       "Changeover",
       "Positive Reinforcement",
       "Negative Reinforcement",
-      "Reinforcement",
       "Matching Law",
       "Response Allocation",
       "Choice",
@@ -123652,8 +123653,7 @@
     ],
     "principles": [
       "Positive Reinforcement",
-      "Negative Reinforcement",
-      "Reinforcement"
+      "Negative Reinforcement"
     ],
     "topics": [
       "Matching Law",
@@ -124568,7 +124568,6 @@
       "Discrete Trials",
       "Schedule: Continuous",
       "Positive Reinforcement",
-      "Deprivation",
       "Delay Discounting",
       "Choice",
       "Delay of Reinforcement",
@@ -124587,8 +124586,7 @@
       "Schedule: Continuous"
     ],
     "principles": [
-      "Positive Reinforcement",
-      "Deprivation"
+      "Positive Reinforcement"
     ],
     "topics": [
       "Delay Discounting",
@@ -219380,7 +219378,10 @@
     ],
     "doi": "10.1016/j.beproc.2010.12.001",
     "url": "https://doi.org/10.1016/j.beproc.2010.12.001",
-    "process": [],
+    "process": [
+      "Response Rate",
+      "Measurement: Duration"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -219389,8 +219390,15 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Response Rate",
+      "Measurement: Duration"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "71d96126-ba62-42cc-9d0b-49b6a2ed9661",
@@ -219416,7 +219424,11 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "4ff73e53-3a35-498b-8210-541ee7bd0e60",
@@ -219542,7 +219554,12 @@
     ],
     "doi": "10.1016/j.beproc.2010.12.009",
     "url": "https://doi.org/10.1016/j.beproc.2010.12.009",
-    "process": [],
+    "process": [
+      "Olfactory Stimulus",
+      "Unconditioned Stimulus",
+      "Aversive Stimuli",
+      "Measurement: Duration"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -219551,8 +219568,17 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Olfactory Stimulus",
+      "Unconditioned Stimulus",
+      "Aversive Stimuli",
+      "Measurement: Duration"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "ae944ff8-ff2b-467a-9aff-dc43f2eae47d",
@@ -219678,17 +219704,37 @@
     ],
     "doi": "10.1016/j.beproc.2010.12.013",
     "url": "https://doi.org/10.1016/j.beproc.2010.12.013",
-    "process": [],
+    "process": [
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Positive Reinforcement",
+      "Visual Stimulus",
+      "Response Rate",
+      "Response Allocation"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "There is evidence that visual stimuli used to signal drug delivery in self-administration procedures have primary reinforcing properties, and that drugs of abuse enhance the reinforcing properties of such stimuli. Here, we explored the relationships between locomotor activity, responding for a visual stimulus, and self-administration of methamphetamine (METH). Rats were classified as high or low responders based on activity levels in a novel locomotor chamber and were subsequently tested for responding to produce a visual stimulus followed by self-administration of a low dose of METH (0.025 mg/kg/infusion) paired with the visual stimulus. High responder rats responded more for the visual stimulus than low responder rats indicating that the visual stimulus was reinforcing and that operant responding for a visual stimulus has commonalities with locomotor activity in a novel environment. Similarly, high responder rats responded more for METH paired with a visual stimulus than low responder rats. Because of the reinforcing properties of the visual stimulus, it was not possible to determine if the rats were responding to produce the visual stimulus, METH or the combination. We speculate that responding to produce sensory reinforcers may be a measure of sensation seeking. These results indicate that visual stimuli have unconditioned reinforcing effects which may have a significant role in acquisition of drug self-administration, a role that is not yet well understood.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Interval",
+      "Extinction"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Response Rate",
+      "Response Allocation"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "0e6d620a-083d-4cba-b421-f2a385dc759a",
@@ -219704,17 +219750,57 @@
     ],
     "doi": "10.1016/j.beproc.2011.01.002",
     "url": "https://doi.org/10.1016/j.beproc.2011.01.002",
-    "process": [],
+    "process": [
+      "Conditional Discrimination",
+      "Matching to Sample",
+      "Successive Discrimination",
+      "Error Correction",
+      "Schedule: Fixed Ratio",
+      "Schedule: Fixed Interval",
+      "Time-Out",
+      "Stimulus Equivalence",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Spatial Stimulus",
+      "Visual Stimulus",
+      "Reaction Time",
+      "Response Bias",
+      "Intertrial Interval"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Symmetry has been difficult to observe in nonhumans mainly because they seem to perceive stimuli as a conjunction of visual, spatial, and temporal characteristics. When such characteristics are controlled, symmetry does emerge in nonhumans (cf. Frank and Wasserman, 2005; Urcuioli, 2008). Recently, however, Garcia and Benjumea (2006) reported symmetry in pigeons without controlling for temporal order. The present experiments explored their paradigm and the ingredients for their success. Experiments 1 and 2 sought to replicate their findings and to examine different symmetry measures. We found evidence for symmetry using non-reinforced choice probe tests, a latency-based test, and a reinforced consistent versus inconsistent manipulation. Experiment 3 adapted their procedure to successive matching to evaluate their contention that a choice between at least two comparisons is necessary for symmetry to emerge. Contrary to their prediction, symmetry was observed following go/no-go training. Our results confirm Garcia and Benjumea's findings, extend them to other test and training procedures, and once again demonstrate symmetry in the absence of language.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Conditional Discrimination",
+      "Matching to Sample",
+      "Successive Discrimination",
+      "Error Correction",
+      "Schedule: Fixed Ratio",
+      "Schedule: Fixed Interval",
+      "Time-Out"
+    ],
+    "principles": [
+      "Stimulus Equivalence",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Spatial Stimulus",
+      "Visual Stimulus",
+      "Reaction Time",
+      "Response Bias",
+      "Intertrial Interval"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "1621bb66-430a-46eb-b341-70e6b8360db0",
@@ -219729,17 +219815,49 @@
     ],
     "doi": "10.1016/j.beproc.2011.01.001",
     "url": "https://doi.org/10.1016/j.beproc.2011.01.001",
-    "process": [],
+    "process": [
+      "Conditional Discrimination",
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Stimulus Generalization",
+      "Visual Stimulus",
+      "Discriminative Stimulus",
+      "Reinforcer Magnitude",
+      "Intertrial Interval",
+      "Compound Stimuli"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Learning of the relational same/different (S/D) concept has been demonstrated to be largely dependent upon stimulus sets containing more than two items for pigeons and old-world monkeys. Stimulus arrays containing several images for use in same/different discrimination procures (e.g. 16 identical images vs. 16 nonidentical images) have been shown to facilitate and even be necessary for learning of relational concepts (Flemming et al., 2007; Wasserman et al., 2001; Young et al., 1997). In the present study, we investigate the threshold at which a new world primate, the capuchin (Cebus apella) may be able to make such a discrimination. Utilizing a method of increasing entropy, rather than conventional procedures of decreasing entropy, we demonstrate unique evidence that capuchin monkeys are readily capable of making 2-item relational S/D conditional discriminations. In another experiment, we examine the supposed level of difficulty in making S/D discriminations by rhesus monkeys (Macaca mulatta). Whereas pigeons (Columba livia) and baboons (Papio papio) have shown marked difficulty simultaneously discriminating same from different arrays at all when composed of fewer than 8 items each, rhesus monkeys seem to understand that pairs of stimuli connote sameness and difference just the same (Flemming et al., 2007). With sustained accurate performance of 2-item S/D discriminations, both experienced and task-na\u00efve rhesus monkeys appear quite certain in their conceptual knowledge of same and different. We conclude that learning of the same/different relational concept may be less dependent upon high levels of entropy contrast than originally hypothesized for nonhuman primates.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Conditional Discrimination",
+      "Discrimination Learning",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Stimulus Generalization"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Discriminative Stimulus",
+      "Reinforcer Magnitude",
+      "Intertrial Interval",
+      "Compound Stimuli"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "8ccaf32d-d1e3-4221-9167-573b6839cb40",
@@ -220083,17 +220201,43 @@
     ],
     "doi": "10.1016/j.beproc.2011.02.006",
     "url": "https://doi.org/10.1016/j.beproc.2011.02.006",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Variable-Interval",
+      "Discrete Trials",
+      "Positive Reinforcement",
+      "Choice",
+      "Response Allocation",
+      "Reinforcer Magnitude",
+      "Delay of Reinforcement",
+      "Delay Discounting",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Nicotine has been found to produce dose-dependent increases in impulsive choice (preference for smaller, sooner reinforcers relative to larger, later reinforcers) in rats. Such increases could be produced by either of two behavioral mechanisms: (1) an increase in delay discounting (i.e., exacerbating the impact of differences in reinforcer delays) which would increase the value of a sooner reinforcer relative to a later one, or (2) a decrease in magnitude sensitivity (i.e., diminishing the impact of differences in reinforcer magnitudes) which would increase the value of a smaller reinforcer relative to a larger one. To isolate which of these two behavioral mechanisms was likely responsible for nicotine's effect on impulsive choice, we manipulated reinforcer delay and magnitude using a concurrent, variable interval (VI 30s, VI 30s) schedule of reinforcement with 2 groups of Long-Evans rats (n=6 per group). For one group, choices were made between a 1-s delay and a 9-s delay to 2 food pellets. For a second group, choices were made between 1 pellet and 3 pellets. Nicotine (vehicle, 0.03, 0.1, 0.3, 0.56 and 0.74 mg/kg) produced dose-dependent decreases in preference for large versus small magnitude reinforcers and had no consistent effect on preference for short versus long delays. This suggests that nicotine decreases sensitivity to reinforcer magnitude.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Variable-Interval",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Response Allocation",
+      "Reinforcer Magnitude",
+      "Delay of Reinforcement",
+      "Delay Discounting",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "ad21a0bc-273e-4e6f-96bd-93e4050a4fad",
@@ -220119,7 +220263,11 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "712001d7-e2ab-4508-8ef7-4dbd33e9313c",
@@ -220164,17 +220312,45 @@
     ],
     "doi": "10.1016/j.beproc.2011.01.012",
     "url": "https://doi.org/10.1016/j.beproc.2011.01.012",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Autoshaping",
+      "Schedule: Limited Hold",
+      "Positive Reinforcement",
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Intertrial Interval",
+      "Bias"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Delay discounting describes the decline in the value of a reinforcer as the delay to that reinforcer increases. A review of the available studies revealed that steep delay discounting is positively correlated with problem or pathological gambling. One hypothesis regarding this correlation derives from the discounting equation proposed by Mazur (1989). According to the equation, steeper discounting renders the difference between fixed-delayed rewards and gambling-like variable-delayed rewards larger; with the latter being more valuable. The present study was designed to test this prediction by first assessing rats' impulsive choices across four delays to a larger-later reinforcer. A second condition quantified strength of preference for mixed- over fixed-delays, with the duration of the latter adjusted between sessions to achieve indifference. Strength of preference for the mixed-delay alternative is given by the fixed delay at indifference (lower fixed-delay values reflect stronger preferences). Percent impulsive choice was not correlated with the value of the fixed delay at indifference and, therefore, the prediction of the hyperbolic model of gambling was not supported. A follow-up assessment revealed a significant decrease in impulsive choice after the second condition. This shift in impulsive choice could underlie the failure to observe the predicted correlation between impulsive choice and degree of preference for mixed- over fixed delays.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials",
+      "Autoshaping",
+      "Schedule: Limited Hold"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Intertrial Interval",
+      "Bias"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "69fc3e6d-0805-45ee-a755-c13db737dc0b",
@@ -220199,7 +220375,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "3778d9c5-709e-407c-83e8-a8090c756652",
@@ -220224,7 +220405,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "other",
+    "evidence-tier": "full_text"
   },
   {
     "id": "2137a133-4afd-44ce-ac14-1c0cb7d2af82",
@@ -220241,17 +220427,41 @@
     ],
     "doi": "10.1016/j.beproc.2011.02.011",
     "url": "https://doi.org/10.1016/j.beproc.2011.02.011",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Variable-Interval",
+      "Positive Reinforcement",
+      "Matching Law",
+      "Response Allocation",
+      "Choice",
+      "Reinforcer Magnitude",
+      "Reinforcer Rate",
+      "Bias"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "We conducted a residual meta-analysis to test the assumptions of the generalized matching law that effects of relative reinforcer magnitude on response allocation in concurrent schedules can be described by a power function and are independent from the effects of relative reinforcer rate. We identified five studies which varied magnitude ratios over at least four levels and six studies in which reinforcer rate and magnitude ratios were varied factorially. The generalized matching law provided a reasonably good description of the data, accounting for 77.1% and 90.1% of the variance in the two sets of studies. Results of polynomial regressions showed that there were no systematic patterns in pooled residuals as a function of predicted log response ratios for data sets in which relative magnitude was varied. For data sets in which relative rate and magnitude were varied factorially, there was a significant negative cubic pattern in the pooled residuals, suggesting that obtained response allocation was less extreme than predicted for conditions with extreme predicted values. However, subsequent analyses showed that this result was associated with results from conditions in one study in which the product of the rate and magnitude ratios was 63:1, and in which response allocation may have been attenuated by a ceiling effect. When data from these conditions were omitted, there were no significant components in the residuals. Although the number of available studies was small, results provide tentative support for the assumptions of the generalized matching law that effects of reinforcer magnitude ratios on choice can be described by a power function and are independent from reinforcer rate ratios.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Variable-Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Matching Law",
+      "Response Allocation",
+      "Choice",
+      "Reinforcer Magnitude",
+      "Reinforcer Rate",
+      "Bias"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "9a682bd9-53af-4790-acbc-e96ca052addf",
@@ -220345,17 +220555,51 @@
     ],
     "doi": "10.1016/j.beproc.2011.01.010",
     "url": "https://doi.org/10.1016/j.beproc.2011.01.010",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Fixed Ratio",
+      "Schedule: Mixed",
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Interval",
+      "Conditioned Reinforcement",
+      "Positive Reinforcement",
+      "Choice",
+      "Response Allocation",
+      "Response Effort",
+      "Changeover Delay",
+      "Intertrial Interval",
+      "Delay-Reduction Hypothesis"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Human choice behavior was assessed in a concurrent-chain schedule, where two equal initial links (IL) each led to a distinct terminal-link (TL). One TL was associated with a fixed ratio schedule of reinforcement, while the other was associated with a bi-valued mixed ratio schedule of reinforcement, whose arithmetic mean equaled the Fixed TL schedule. The fixed component (FR50; FR25; FR5) was arranged to be equal to the alternative mixed component in each condition (FR1/99; FR1/49; FR1/9), and choice behavior was measured by proportion of responses to each IL. In addition, the IL duration varied across conditions (VI 30s; VI 15s; FI 1s). Preference for the mixed option was observed with longer durations (e.g., when IL=VI 30s and TL=FR1/99). Participants were relatively indifferent in other conditions, though the results suggested a monotonic increase in preference as either durations or programmed efforts increased. It is concluded that both choice and the conditioned reinforcement value of the mixed option is contextually based, so that the value of a stimulus correlated with an immediate reward (i.e., FR 1) is enhanced the greater the temporal context in which the FR1 is embedded.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Fixed Ratio",
+      "Schedule: Mixed",
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Conditioned Reinforcement",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Response Allocation",
+      "Response Effort",
+      "Changeover Delay",
+      "Intertrial Interval",
+      "Delay-Reduction Hypothesis"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "385eeaab-5158-462b-97cc-9a05afd47830",
@@ -220988,17 +221232,39 @@
     ],
     "doi": "10.1016/j.beproc.2011.04.006",
     "url": "https://doi.org/10.1016/j.beproc.2011.04.006",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Positive Reinforcement",
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Reinforcer Quality"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Individual discounting rates for different types of delayed reward are typically assumed to reflect a single, underlying trait of impulsivity. Recently, we showed that discounting rates are orders of magnitude steeper for directly consumable liquid rewards than for monetary rewards (Jimura et al., 2009), raising the question of whether discounting rates for different types of reward covary at the individual level. Accordingly, the present study examined the relation between discounting of hypothetical money and real liquid rewards in young adults (Experiment 1) and older adults (Experiment 2). At the group level, young adults discounted monetary rewards more steeply than the older adults, but there was no significant age difference with respect to liquid rewards. At the individual level, the rates at which young and older participants discounted each reward type were stable over a two- to fifteen-week interval (rs>70), but there was no significant correlation between the rates at which they discounted the two reward types. These results suggest that although similar decision-making processes may underlie the discounting of different types of rewards, the rates at which individuals discount money and directly consumable rewards may reflect separate, stable traits, rather than a single trait of impulsivity.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Reinforcer Quality"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "528c223d-37a7-478a-9a11-2039111e9977",
@@ -221041,7 +221307,14 @@
     ],
     "doi": "10.1016/j.beproc.2011.05.004",
     "url": "https://doi.org/10.1016/j.beproc.2011.05.004",
-    "process": [],
+    "process": [
+      "Conditioned Excitation",
+      "Stimulus Control",
+      "Spatial Stimulus",
+      "Visual Stimulus",
+      "Auditory Stimulus",
+      "Unconditioned Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -221049,9 +221322,21 @@
     "abstract": "The present experiments were conducted to explore the nature of conditioned sexual proceptivity in female quail. Females exposed to males subsequently approached the area where the males were previously housed (Experiment 1). This increased preference for the male's area reflected an increase in female sexual proceptivity and not an increase in non-directed locomotor activity (Experiment 2). These findings provide the first evidence that female quail show conditioned responses that may be considered to be proceptive responses toward male conspecifics. The proceptive responses are expressed as tonic changes in preference for areas where males have been observed in the past rather than as specific phasic conditioned responses.",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Conditioned Excitation",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Spatial Stimulus",
+      "Visual Stimulus",
+      "Auditory Stimulus",
+      "Unconditioned Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "3f2dee2e-e264-487c-a8ad-649f0dab2748",
@@ -221152,17 +221437,39 @@
     ],
     "doi": "10.1016/j.beproc.2011.05.002",
     "url": "https://doi.org/10.1016/j.beproc.2011.05.002",
-    "process": [],
+    "process": [
+      "Alternative Reinforcement",
+      "Schedule: Fixed Ratio",
+      "Discrete Trials",
+      "Positive Reinforcement",
+      "Choice",
+      "Reinforcer Magnitude",
+      "Response Allocation"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The availability of alternative reinforcers reduces drug taking. Escalating alternative reinforcer values have been used to initiate and maintain abstinence from drug use. A reset in reinforcer value has been added to the schedule of alternative reinforcer presentation to discourage relapse. The purpose of this preliminary study was to test the influence of escalating and escalating and resetting alternative reinforcer value on cigarette choice in the human laboratory. Fourteen daily cigarette smokers completed this experiment, which required one practice and three experimental sessions. During each experimental session, subjects made six choices between smoking a cigarette and receiving money, available under Constant, Escalating or Escalating and Resetting conditions. The total number of cigarettes chosen and puffs taken, but not the maximum consecutive number of cigarettes choices, was decreased in the Escalating condition relative to the Constant condition. The maximum number of consecutive cigarettes chosen was decreased in the Escalating and Resetting condition relative to the Constant condition. The proportion of money earned was increased in the Escalating condition relative to the Constant and Escalating and Resetting conditions. These initial findings indicate that whereas an escalating alternative reinforcer schedule reduces cigarette smoking overall, an escalating and resetting alternative reinforcer schedule may reduce repeated cigarette smoking (i.e., relapse).",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Alternative Reinforcement",
+      "Schedule: Fixed Ratio",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Reinforcer Magnitude",
+      "Response Allocation"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "6f05f6ca-bb2f-4a38-9c61-02039e78162e",
@@ -221481,7 +221788,9 @@
     ],
     "doi": "10.1016/j.beproc.2011.06.006",
     "url": "https://doi.org/10.1016/j.beproc.2011.06.006",
-    "process": [],
+    "process": [
+      "Measurement: Duration"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -221490,8 +221799,14 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Measurement: Duration"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "991daacf-b078-48b5-96af-2ca0fba67860",
@@ -221672,17 +221987,43 @@
     ],
     "doi": "10.1016/j.beproc.2011.08.002",
     "url": "https://doi.org/10.1016/j.beproc.2011.08.002",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Visual Stimulus",
+      "Discriminative Stimulus",
+      "Response Effort",
+      "Choice"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Highlights \u25ba We tested six rooks (Corvus frugilegus) in an object choice task. \u25ba A human experimenter indicated hidden food with gaze cues in two experiments. \u25ba In each experiment, one subject learned to find the food. \u25ba When we increased the effort for the birds, they tended to rely on gaze cues.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Discriminative Stimulus",
+      "Response Effort",
+      "Choice"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "c62f4c4c-2e8d-4a0a-ac85-79a83806393d",
@@ -221726,17 +222067,43 @@
     ],
     "doi": "10.1016/j.beproc.2011.08.003",
     "url": "https://doi.org/10.1016/j.beproc.2011.08.003",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Positive Reinforcement",
+      "Delay Discounting",
+      "Probability Discounting",
+      "Choice",
+      "Interresponse Time",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Auditory Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "A first-person shooter video game was adapted for the study of choice between smaller sooner and larger later outcomes. Participants chose when to fire a weapon that increased in damage potential over a 10s interval, an escalating interest situation. Across two experiments, participants demonstrated sensitivity to the nature of the mathematical function that defined the relationship between waiting and damage potential. In Experiment 1, people tended to wait longer when doing so allowed them to eliminate targets more quickly. In Experiment 2, people tended to wait longer to increase the probability of a constant magnitude outcome than to increase the magnitude of a 100% certain outcome that was matched for the same expected value (i.e., probability times magnitude). The two experiments demonstrated sensitivity to the way in which an outcome improves when the outcome is continuously available. The results also demonstrate that this new video game task is useful for generating sensitivity to delay to reinforcement over time scales that are typically used in nonhuman animal studies.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Delay Discounting",
+      "Probability Discounting",
+      "Choice",
+      "Interresponse Time",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Auditory Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "4c6b43de-b9bb-4487-8a19-484c4c57ce21",
@@ -222383,17 +222750,34 @@
     ],
     "doi": "10.1016/j.beproc.2011.10.014",
     "url": "https://doi.org/10.1016/j.beproc.2011.10.014",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Delay Discounting",
+      "Choice",
+      "Reinforcer Magnitude",
+      "Delay of Reinforcement"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The main purpose of this study was to determine whether the magnitude effect is present in cases where delayed sequences of rewards are discounted. The magnitude effect refers to the inverse relationship between the amount of a reward and the steepness of temporal discounting. This study was conducted with a computer program to estimate the indifference points, which served as indicators of the present subjective value of delayed sequences of small and large rewards. In the indifference point the subjective value of a single, immediate reward was equal to the subjective value of the delayed sequence (or to the value of a single delayed reward). As a control condition, we added an experimental task involving choices between single immediate and single delayed rewards. The experiment showed that the sequences of large rewards are discounted less steeply than are the sequences of small rewards. This finding suggests that the magnitude effect is present within the delayed sequences of rewards. In addition, when outcomes are relatively large, the results suggest that a single reward is discounted less steeply than the sequence of a total nominal value equal to this single reward. However, for relatively small rewards, the difference is not statistically significant. The less steep discounting of sequences of large rewards may explain the reward-bundling effect, which refers to less steep discounting of longer sequences than of shorter ones: longer sequences usually have greater overall nominal value. The present study was conducted on hypothetical rewards, and the results should be validated using real rewards.",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Discrete Trials"
+    ],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Delay Discounting",
+      "Choice",
+      "Reinforcer Magnitude",
+      "Delay of Reinforcement"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "2fbdb475-1752-418b-88dd-026f2b93bf22",
@@ -222571,17 +222955,45 @@
     ],
     "doi": "10.1016/j.beproc.2011.10.005",
     "url": "https://doi.org/10.1016/j.beproc.2011.10.005",
-    "process": [],
+    "process": [
+      "Reversal Learning",
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Remembering",
+      "Choice",
+      "Visual Stimulus",
+      "Intertrial Interval",
+      "Optimization"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Foraging in a variable environment presents a classic problem of decision making with incomplete information. Animals must track the changing environment, remember the best options and make choices accordingly. While several experimental studies have explored the idea that sampling behavior reflects the amount of environmental change, we take the next logical step in asking how change influences memory. We explore the hypothesis that memory length should be tied to the ecological relevance and the value of the information learned, and that environmental change is a key determinant of the value of memory. We use a dynamic programming model to confirm our predictions and then test memory length in a factorial experiment. In our experimental situation we manipulate rates of change in a simple foraging task for blue jays over a 36 h period. After jays experienced an experimentally determined change regime, we tested them at a range of retention intervals, from 1 to 72 h. Manipulated rates of change influenced learning and sampling rates: subjects sampled more and learned more quickly in the high change condition. Tests of retention revealed significant interactions between retention interval and the experienced rate of change. We observed a striking and surprising difference between the high and low change treatments at the 24h retention interval. In agreement with earlier work we find that a circadian retention interval is special, but we find that the extent of this 'specialness' depends on the subject's prior experience of environmental change. Specifically, experienced rates of change seem to influence how subjects balance recent information against past experience in a way that interacts with the passage of time.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Reversal Learning",
+      "Discrimination Learning",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination"
+    ],
+    "topics": [
+      "Remembering",
+      "Choice",
+      "Visual Stimulus",
+      "Intertrial Interval",
+      "Optimization"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "e5c9fa89-c5f2-43a0-91c8-de9470096e9c",
@@ -223571,7 +223983,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "60812ab0-aaab-4949-8b45-3a9a21739bfd",
@@ -223597,7 +224014,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "3a351d86-561d-49e2-b404-26d5fd373843",
@@ -223627,7 +224049,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "8e16a4bc-9370-4e07-8d9c-852635231a0d",
@@ -223669,17 +224096,37 @@
     ],
     "doi": "10.1016/j.beproc.2012.03.008",
     "url": "https://doi.org/10.1016/j.beproc.2012.03.008",
-    "process": [],
+    "process": [
+      "Extinction",
+      "Conditioned Excitation",
+      "Stimulus Control",
+      "Aversive Stimuli: Electric Shock",
+      "Unconditioned Stimulus",
+      "Measurement: Duration"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Behavioral analyses of genetically modified and inbred strains of mice have revealed neural systems and molecules that are involved in memory formation. Many of these studies have examined memories that form in contextual fear conditioning, in which an organism learns that a particular context signals the occurrence of a footshock. During fear extinction, nonreinforced exposure to the context results in the loss of the conditioned fear response. The study of extinction has been instrumental for behavioral and molecular theories of memory. However, many of the transgenic, knockout, and inbred strains of mice that have been widely studied in memory have behavioral deficits in contextual fear conditioning, which makes the study of extinction in these mice particularly challenging. Here we explore several strategies for studying extinction in C57BL/6 and DBA/2 mice, two strains known to differ in contextual fear conditioning. First, we attempt to equate performance prior to extinction through several extensive conditioning protocols. Second, we examine extinction in subsets of mice matched for initial levels of context conditioning. Third, we examine within-strain effects of variables known to affect extinction. Differences between the strains persisted across extensive conditioning and extinction protocols, but both strains were sensitive to session duration and context manipulations during extinction. We describe the implications of our results for behavioral and neurobiological approaches to extinction, and we examine the general challenges in studying extinction in subjects that differ in learning or performance prior to extinction.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Extinction"
+    ],
+    "principles": [
+      "Conditioned Excitation",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Unconditioned Stimulus",
+      "Measurement: Duration"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "24c7cb75-27ed-4b37-875f-f85fe10f6838",
@@ -223731,7 +224178,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "e261cb7a-4494-4f4a-ba46-a89f534ad6e5",
@@ -223831,7 +224283,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "54738c55-19aa-445f-a762-8bfd7c22709d",
@@ -223923,17 +224380,43 @@
     ],
     "doi": "10.1016/j.beproc.2012.02.012",
     "url": "https://doi.org/10.1016/j.beproc.2012.02.012",
-    "process": [],
+    "process": [
+      "Extinction",
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Response Bout",
+      "Interresponse Time",
+      "Response Rate",
+      "Resistance to Extinction",
+      "Reinforcer Magnitude"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Extinction performance is often used to assess underlying psychological processes without the interference of reinforcement. For example, in the extinction/reinstatement paradigm, motivation to seek drug is assessed by measuring responding elicited by drug-associated cues without drug reinforcement. However, extinction performance is governed by several psychological processes that involve motivation, memory, learning, and motoric functions. These processes are confounded when overall response rate is used to measure performance. Based on evidence that operant responding occurs in bouts, this paper proposes an analytic procedure that separates extinction performance into several behavioral components: (1-3) the baseline bout initiation rate, within-bout response rate, and bout length at the onset of extinction; (4-6) their rates of decay during extinction; (7) the time between extinction onset and the decline of responding; (8) the asymptotic response rate at the end of extinction; (9) the refractory period after each response. Data that illustrate the goodness of fit of this analytic model are presented. This paper also describes procedures to isolate behavioral components contributing to extinction performance and make inferences about experimental effects on these components. This microscopic behavioral analysis allows the mapping of different psychological processes to distinct behavioral components implicated in extinction performance, which may further our understanding of the psychological effects of neurobiological treatments.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Extinction",
+      "Schedule: Multiple",
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Response Bout",
+      "Interresponse Time",
+      "Response Rate",
+      "Resistance to Extinction",
+      "Reinforcer Magnitude"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "dc36dae2-4280-4868-bbba-7561703e7083",
@@ -224504,17 +224987,55 @@
     ],
     "doi": "10.1016/j.beproc.2012.02.017",
     "url": "https://doi.org/10.1016/j.beproc.2012.02.017",
-    "process": [],
+    "process": [
+      "Conditional Discrimination",
+      "Discrimination Learning",
+      "Differential Outcomes",
+      "Magazine Training",
+      "Extinction",
+      "Discrimination",
+      "Stimulus Control",
+      "Conditioned Excitation",
+      "Auditory Stimulus",
+      "Visual Stimulus",
+      "Tactile Stimulus",
+      "Compound Stimuli",
+      "Reinforcer Quality",
+      "Unconditioned Stimulus",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Four experiments using mice examined acquisition of Pavlovian biconditional discriminations in which two stimulus compounds were paired with food (AX+ and BY+) and two were not (AY- and BX-). Temporally asynchronous compounds were generated by using contextual stimuli (Experiment 1) and 15-s discrete visual cues (Experiments 2A, 2B and 3) to disambiguate when embedded noise or tone stimuli would be paired with food. When food pellets followed both reinforced compounds, successful acquisition was obtained in Experiment 1 but not in Experiments 2A and 2B even though the order of trials was modeled after that used in Experiment 1. However, when differential outcomes followed the reinforced compounds in Experiment 3, acquisition was obtained with discrete cue stimulus compounds. The implications of these results for modulatory models of conditional discrimination learning in animals are discussed.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Conditional Discrimination",
+      "Discrimination Learning",
+      "Differential Outcomes",
+      "Magazine Training",
+      "Extinction"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Control",
+      "Conditioned Excitation"
+    ],
+    "topics": [
+      "Auditory Stimulus",
+      "Visual Stimulus",
+      "Tactile Stimulus",
+      "Compound Stimuli",
+      "Reinforcer Quality",
+      "Unconditioned Stimulus",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "ea3861e2-4aa2-4f16-97aa-e05eb8c95f5d",
@@ -224584,17 +225105,34 @@
     ],
     "doi": "10.1016/j.beproc.2012.03.003",
     "url": "https://doi.org/10.1016/j.beproc.2012.03.003",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Delay Discounting",
+      "Choice",
+      "Delay",
+      "Reinforcer Magnitude"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The present study examined whether equivalent discounting of delayed rewards is observed with different experimental procedures. If the underlying decision-making process is the same, then similar patterns of results should be observed regardless of procedure, and similar estimates of the subjective value of future rewards (i.e., indifference points) should be obtained. Two experiments compared discounting on three types of procedure: adjusting-delay (AD), adjusting-immediate-amount (AIA), and adjusting-delayed-amount (ADA). For the two procedures for which discounting functions can be established (i.e., AD and AIA), a hyperboloid provided good fits to the data at both the group and individual levels, and individuals' discounting on one procedure tended to be correlated with their discounting on the other. Notably, the AIA procedure produced the more consistent estimates of the degree of discounting, and in particular, discounting on the AIA procedure was unaffected by the order in which choices were presented. Regardless of which of the three procedures was used, however, similar patterns of results were obtained: Participants systematically discounted the value of delayed rewards, and robust magnitude effects were observed. Although each procedure may have its own advantages and disadvantages, use of all three types of procedure in the present study provided converging evidence for common decision-making processes underlying the discounting of delayed rewards.",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Discrete Trials"
+    ],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Delay Discounting",
+      "Choice",
+      "Delay",
+      "Reinforcer Magnitude"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "c161f77c-33aa-48c3-bfa4-d1e492a3733d",
@@ -224611,17 +225149,55 @@
     ],
     "doi": "10.1016/j.beproc.2012.03.005",
     "url": "https://doi.org/10.1016/j.beproc.2012.03.005",
-    "process": [],
+    "process": [
+      "Conditional Discrimination",
+      "Discrimination Learning",
+      "Magazine Training",
+      "Extinction",
+      "Discrimination",
+      "Stimulus Control",
+      "Conditioned Excitation",
+      "Stimulus Generalization",
+      "Visual Stimulus",
+      "Auditory Stimulus",
+      "Compound Stimuli",
+      "Interstimulus Interval",
+      "Reinforcer Quality",
+      "Unconditioned Stimulus",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Four experiments in rats examined whether occasion setters and target CSs play qualitatively different roles in occasion-setting discriminations. Two visual occasion setters, A and B, signalled reinforcement of two auditory target CSs, x and y, with sucrose and oil (A\u2026x\u2192suc, B\u2026y\u2192oil, A-, B-, x-, y-); in addition two transfer CSs w and z were paired with sucrose and oil (w\u2192suc, z\u2192oil). When w and z were substituted for x and y (A\u2026w, B\u2026w, A\u2026z, B\u2026z) more responding was observed when both stimuli had been paired with the same outcome (Experiments 1 and 3a). No effect was observed when two visual \"pseudo-occasion setters\", C and D (paired with sucrose and oil in a trace relation to the US:C\u2026\u2192suc, D\u2026\u2192oil), were substituted for the occasion setters A and B (C\u2026x, D\u2026x, C\u2026y, D\u2026y; Experiments 2, 3b and 4). These results could not be explained in terms of Pavlovian summation: responding to combinations of Pavlovian CSs paired with same or different outcomes was either the same, or lower when both stimuli had been paired with the same outcome (Experiment 4). Implications of these results for theories of occasion setting and configural learning are discussed.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Conditional Discrimination",
+      "Discrimination Learning",
+      "Magazine Training",
+      "Extinction"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Control",
+      "Conditioned Excitation",
+      "Stimulus Generalization"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Auditory Stimulus",
+      "Compound Stimuli",
+      "Interstimulus Interval",
+      "Reinforcer Quality",
+      "Unconditioned Stimulus",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "a3fb3cc5-9ab1-4d56-bc32-4d9c801b6534",
@@ -224778,17 +225354,53 @@
     ],
     "doi": "10.1016/j.beproc.2012.03.018",
     "url": "https://doi.org/10.1016/j.beproc.2012.03.018",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Schedule: Variable Ratio",
+      "Time-Out",
+      "Stimulus Fading",
+      "Conditioned Inhibition",
+      "Conditioned Excitation",
+      "Stimulus Control",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Spatial Stimulus",
+      "Visual Stimulus",
+      "Compound Stimuli",
+      "Discriminative Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "A variant of the standard conditioned inhibition procedure was used to evaluate landmark-based spatial search in a touchscreen preparation. Pigeons were given compound trials with one landmark (A) positioned in a consistent spatial relationship to a hidden goal and another landmark (B) positioned randomly with respect to A and the hidden goal (AB+). On half of the non-reinforced inhibitory trials, A was paired with landmark X (AX-) and on the remaining trials B was paired with Y (BY-). All subjects were also given reinforced trials with a transfer excitor (T+). During conditioned inhibition training, subjects showed no change in overall responding during AX- trials but did show a decrease in the number of pecks to the goal location signaled by A. During non-reinforced summation tests with landmark T, X had a greater suppressive effect than did Y on overall responding but the percentage of pecks at the goal did not differ unless X was positioned near the expected goal signaled by T. These data demonstrate that the effectiveness of a stimulus trained as an inhibitor is dependent on the strength of the association between its training excitor (A) and the US, as well as, the spatial arrangement of stimuli during testing.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Schedule: Variable Ratio",
+      "Time-Out",
+      "Stimulus Fading"
+    ],
+    "principles": [
+      "Conditioned Inhibition",
+      "Conditioned Excitation",
+      "Stimulus Control",
+      "Discrimination",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Spatial Stimulus",
+      "Visual Stimulus",
+      "Compound Stimuli",
+      "Discriminative Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "c5108ee1-8b0b-4dfb-949c-f4cdaca8258f",
@@ -224831,17 +225443,45 @@
     ],
     "doi": "10.1016/j.beproc.2012.04.001",
     "url": "https://doi.org/10.1016/j.beproc.2012.04.001",
-    "process": [],
+    "process": [
+      "Extinction",
+      "Discrete Trials",
+      "Stimulus Control",
+      "Conditioned Excitation",
+      "Conditioned Suppression",
+      "Renewal",
+      "Visual Stimulus",
+      "Unconditioned Stimulus",
+      "Aversive Stimuli",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "One experiment with human participants determined the extent to which recovery of extinguished responding with a context switch was due to a failure to retrieve contextually controlled learning, or some other process such as participants learning that context changes signal reversals in the meaning of stimulus-outcome relationships. In a video game, participants learned to suppress mouse clicking in the presence of a stimulus that predicted an attack. Then, that stimulus underwent extinction in a different context (environment within the game). Following extinction, suppression was recovered and then extinguished again during testing in the conditioning context. In a final test, participants that were tested in the context where extinction first took place showed less of a recovery than those tested in a neutral context, but they showed a recovery of suppression nevertheless. A change in context tended to cause a change in the meaning of the stimulus, leading to recovery in both the neutral and extinction contexts. The extinction context attenuated that recovery, perhaps by enabling retrieval of the learning that took place in extinction. Recovery outside an extinction context is due to a failure of the context to enable the learning acquired during extinction, but only in part.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Extinction",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Stimulus Control",
+      "Conditioned Excitation"
+    ],
+    "topics": [
+      "Conditioned Suppression",
+      "Renewal",
+      "Visual Stimulus",
+      "Unconditioned Stimulus",
+      "Aversive Stimuli",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "3201e88b-0d40-486c-a5ef-5d135cf7c924",
@@ -224968,17 +225608,47 @@
     ],
     "doi": "10.1016/j.beproc.2012.04.005",
     "url": "https://doi.org/10.1016/j.beproc.2012.04.005",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Discrimination Learning",
+      "Discrimination",
+      "Stimulus Control",
+      "Delay Discounting",
+      "Probability Discounting",
+      "Choice",
+      "Temporal Stimulus",
+      "Visual Stimulus",
+      "Delay",
+      "Reinforcer Magnitude"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "This study examined the relations among measures of impulsivity and timing. Impulsivity was assessed using delay and probability discounting, and self-report impulsivity (as measured by the Barratt Impulsiveness Scale; BIS-11). Timing was assessed using temporal perception as measured on a temporal bisection task and time perspective (as measured by the Zimbardo Time Perspective Inventory). One hundred and forty three college students completed these measures in a computer laboratory. The degree of delay discounting was positively correlated with the mean and range of the temporal bisection procedure. The degree of delay and probability discounting were also positively correlated. Self-reported motor impulsiveness on the BIS-11 was positively correlated with present hedonism and negatively correlated with future orientation on the ZTPI. Self-reported non-planning on the BIS-11 was positively correlated with fatalism on the ZTPI. These results show that people who overestimate the passage of time (perceive time as passing more quickly) hold less value in delayed rewards. They also confirm previous results regarding the relation between delay and probability discounting, as well as highlight similarities in self-report measures of impulsivity and time perspective.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials",
+      "Discrimination Learning"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Delay Discounting",
+      "Probability Discounting",
+      "Choice",
+      "Temporal Stimulus",
+      "Visual Stimulus",
+      "Delay",
+      "Reinforcer Magnitude"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "84b49652-68f7-4c75-9480-5238877204b5",
@@ -225672,7 +226342,11 @@
     ],
     "doi": "10.1016/j.beproc.2012.06.005",
     "url": "https://doi.org/10.1016/j.beproc.2012.06.005",
-    "process": [],
+    "process": [
+      "Reinforcer Quality",
+      "Choice",
+      "Gustatory Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -225681,8 +226355,16 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Reinforcer Quality",
+      "Choice",
+      "Gustatory Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "1372afcc-57b7-4655-aee5-589796d6723f",
@@ -225871,17 +226553,43 @@
     ],
     "doi": "10.1016/j.beproc.2012.07.005",
     "url": "https://doi.org/10.1016/j.beproc.2012.07.005",
-    "process": [],
+    "process": [
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Ratio",
+      "Schedule: Continuous",
+      "Discrete Trials",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Visual Stimulus",
+      "Discriminative Stimulus",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Superstitious behaviors have been studied extensively in adults and non-human species, but have not been systematically assessed in children. The purpose of the study is to develop and validate a method of measuring superstitious tendencies in young children based on an established learning paradigm. In two studies, 3-5-year-olds tapped a computer to make a target image appear. On half the trials, a sensory stimulus appeared at a random time before the target. Superstitious tendencies were measured by change in tapping during the presence of the sensory stimulus. Children's proportion of tapping increased during the presence of the sensory stimulus, indicating that children associated the sensory stimulus with the appearance of the target image, even though the two stimuli were not causally related. Implications for the development of superstitious tendencies and children's causal knowledge are discussed.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Ratio",
+      "Schedule: Continuous",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Discriminative Stimulus",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "ced1f047-fda2-4997-9c80-6e091f60620e",
@@ -226455,7 +227163,13 @@
     ],
     "doi": "10.1016/j.beproc.2012.09.001",
     "url": "https://doi.org/10.1016/j.beproc.2012.09.001",
-    "process": [],
+    "process": [
+      "Delay Discounting",
+      "Probability Discounting",
+      "Choice",
+      "Delay",
+      "Reinforcer Magnitude"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -226464,8 +227178,18 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Delay Discounting",
+      "Probability Discounting",
+      "Choice",
+      "Delay",
+      "Reinforcer Magnitude"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "d72adcbd-f4c8-4c64-a56a-b8ac6d81c06e",
@@ -226647,7 +227371,12 @@
     ],
     "doi": "10.1016/j.beproc.2012.10.001",
     "url": "https://doi.org/10.1016/j.beproc.2012.10.001",
-    "process": [],
+    "process": [
+      "Conditioned Excitation",
+      "Auditory Stimulus",
+      "Spatial Stimulus",
+      "Choice"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -226655,9 +227384,19 @@
     "abstract": "The use of a virtual reality environment (VRE) enables behavioral scientists to create different spatial contexts in which human participants behave freely, while still confined to the laboratory. In this article, VRE was used to study conditioned place preference (CPP) and aversion (CPA). In Experiment 1, half of the participants were asked to visit a house for 2 min with consonant music and then they were asked to visit an alternate house with static noise for 2 min, whereas the remaining participants did the visits in reverse order. In Experiment 2, we used the same design as Experiment 1, except for replacing consonant music with dissonant music. After conditioning in both experiments, the participants were given a choice between spending time in the two houses. In Experiment 1, participants spent more time in the house associated with the consonant music, thus showing a CPP toward that house. In Experiment 2, participants spent less time in the house associated with the dissonant music, thus showing a CPA for that house. These results support VRE as a tool to extend research on CPP/CPA in humans.",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Conditioned Excitation"
+    ],
+    "topics": [
+      "Auditory Stimulus",
+      "Spatial Stimulus",
+      "Choice"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "bd14a6d5-6fc1-4fdb-a7aa-1b2d035d6d45",
@@ -226782,17 +227521,43 @@
     ],
     "doi": "10.1016/j.beproc.2012.10.011",
     "url": "https://doi.org/10.1016/j.beproc.2012.10.011",
-    "process": [],
+    "process": [
+      "Reversal Learning",
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Intertrial Interval",
+      "Temporal Stimulus",
+      "Spatial Stimulus",
+      "Choice"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Discrimination reversal tasks have been used as a measure of species flexibility in dealing with changes in reinforcement contingency. The simultaneous-discrimination, midsession reversal task is one in which one stimulus (S1) is correct for the first 40 trials of an 80-trial session and the other stimulus (S2) is correct for the remaining trials. After many sessions of training with this task, pigeons show a curious pattern of choices. They begin to respond to S2 well before the reversal point (they make anticipatory errors) and they continue to respond to S1 well after the reversal (they make perseverative errors). That is, they appear to be using the passage of time or number of trials into the session as a cue to reverse. We tested the hypothesis that these errors resulted in part from a memory deficit (the inability to remember over the intertrial interval, ITI, both the choice on the preceding trial and the outcome of that choice) by manipulating the duration of the ITI (1.5, 5, and 10 s). We found support for the hypothesis as pigeons with a short 1.5-s ITI showed close to optimal win-stay/lose-shift accuracy.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Reversal Learning",
+      "Discrimination Learning",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Intertrial Interval",
+      "Temporal Stimulus",
+      "Spatial Stimulus",
+      "Choice"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "4142c394-007b-4130-859c-77e4dadf53cb",
@@ -227081,17 +227846,43 @@
     ],
     "doi": "10.1016/j.beproc.2012.11.004",
     "url": "https://doi.org/10.1016/j.beproc.2012.11.004",
-    "process": [],
+    "process": [
+      "Signal Detection",
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Visual Stimulus",
+      "Discriminative Stimulus",
+      "Spatial Stimulus",
+      "Intertrial Interval"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Repeated exposure to distraction requires attentional effort to restore task performance. However, the impact of repeated distracter exposure and exertion of attentional effort on new learning has not been examined. In the present experiment, rats were trained in a two-lever sustained attention task. Rats then continued to train, for 12 sessions, in this task either with or without a flashing houselight distracter throughout the session. The flashing houselight transiently decreased attentional performance. Trials that were part of a new light-location discrimination task were then interspersed within the sustained attention task sessions. The frequency of these new light-location discrimination trials increased with additional training. Rats exposed to the distracter exhibited higher accuracy levels during some blocks of sessions in the new light-location discrimination task trials and in the remaining sustained attention task trials compared to rats that were not exposed to the distracter. The effects of repeated distracter exposure are interpreted in the context of an \"occasion-setting\" model that has been used to describe performance in this task.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Signal Detection",
+      "Discrimination Learning",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Discriminative Stimulus",
+      "Spatial Stimulus",
+      "Intertrial Interval"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "7429a92c-5def-4292-9bc3-38349877f273",
@@ -227142,7 +227933,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "f7a27ec9-6dc0-4a9a-98f7-b7aac7184237",
@@ -227159,17 +227955,41 @@
     ],
     "doi": "10.1016/j.beproc.2012.11.002",
     "url": "https://doi.org/10.1016/j.beproc.2012.11.002",
-    "process": [],
+    "process": [
+      "Delayed Matching to Sample",
+      "Discrete Trials",
+      "Discrimination",
+      "Short-Term Memory",
+      "Remembering",
+      "Visual Stimulus",
+      "Spatial Stimulus",
+      "Delay"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Seven adult human participants were tested in change detection tasks for object and location memory with large and small sets of four different stimulus types. Blocked tests demonstrated that participants performed similarly in separate object and location tests with matched parameters and displays. In mixed tests, participants were informed that they would be tested with either object changes or location changes; surprisingly, they were nearly as accurate remembering both objects and locations as when either was tested alone. By contrast, in the large-set condition, performance was lower than baseline on surprise probe test trials in which participants were tested (on 13% of trials) with the change type opposite to the present block (e.g., location probe trials during the object change block). These probe-test results were further supported by the reduction in probe-baseline differences when tested with small sets (6) of these item types. Small sets required remembering locations and objects to resolve object-location confounds. Together these results show that humans can remember both objects and locations with little loss of accuracy when instructed to do so, but do not learn these contextual associations without instruction.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Delayed Matching to Sample",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Discrimination"
+    ],
+    "topics": [
+      "Short-Term Memory",
+      "Remembering",
+      "Visual Stimulus",
+      "Spatial Stimulus",
+      "Delay"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "fc76cefb-3934-4c8a-b095-30e5a166ccb9",
@@ -227189,17 +228009,53 @@
     ],
     "doi": "10.1016/j.beproc.2012.10.006",
     "url": "https://doi.org/10.1016/j.beproc.2012.10.006",
-    "process": [],
+    "process": [
+      "Matching to Sample",
+      "Discrete Trials",
+      "Error Correction",
+      "Time-Out",
+      "Discrimination Learning",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Generalization",
+      "Visual Stimulus",
+      "Reaction Time",
+      "Observing Response",
+      "Short-Term Memory",
+      "Stimulus Discriminability",
+      "Intertrial Interval"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The study of visual memory has repeatedly shown qualitatively similar visual short-term memory (VSTM) systems between human and many nonhuman species. In studies of human VSTM using change detection, increasing visual object complexity has an inverse effect on accuracy. In the current study, we assessed the functional relationship between visual object complexity and memory performance in visual change detection in pigeons and humans. Visual object complexity was quantified for each object type within each species using visual target search. Change detection performance was inversely related to object complexity in both species, suggesting that pigeon VSTM, like human VSTM, is limited by visual object complexity. Human participants were able to use a verbal-labeling strategy to mitigate some of the effect of visual object complexity, suggesting a qualitative difference in how the two species may solve certain visual discriminations. Considering the visual complexity of novel objects may also help explain previous failures to transfer relational rules to novel visual objects.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Matching to Sample",
+      "Discrete Trials",
+      "Error Correction",
+      "Time-Out",
+      "Discrimination Learning"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Generalization"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Reaction Time",
+      "Observing Response",
+      "Short-Term Memory",
+      "Stimulus Discriminability",
+      "Intertrial Interval"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "02e20ab1-c2ce-4673-aa4b-4a51ad280d28",
@@ -227387,17 +228243,39 @@
     ],
     "doi": "10.1016/j.beproc.2012.11.001",
     "url": "https://doi.org/10.1016/j.beproc.2012.11.001",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Visual Stimulus",
+      "Reaction Time",
+      "Stimulus Discriminability"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Do young children understand the numerical value of empty sets prior to developing a concept of symbolic zero? Are empty sets represented as mental magnitudes? In order to investigate these questions, we tested 4-year old children and adults with a numerical ordering task in which the goal was to select two stimuli in ascending numerical order with occasional empty set stimuli. Both children and adults showed distance effects for empty sets. Children who were unable to order the symbol zero (e.g., 0<1), but who successfully ordered countable integers (e.g., 2<4) nevertheless showed distance effects with empty sets. These results suggest that empty sets are represented on the same numerical continuum as non-empty sets and that children represent empty sets numerically prior to understanding symbolic zero.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Reaction Time",
+      "Stimulus Discriminability"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "463b9578-7a5b-4bec-8e58-79ffeda0e186",
@@ -227414,17 +228292,49 @@
     ],
     "doi": "10.1016/j.beproc.2012.11.006",
     "url": "https://doi.org/10.1016/j.beproc.2012.11.006",
-    "process": [],
+    "process": [
+      "Successive Discrimination",
+      "Discrimination Learning",
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Discrimination",
+      "Stimulus Control",
+      "Stimulus Generalization",
+      "Positive Reinforcement",
+      "Stimulus Classes",
+      "Visual Stimulus",
+      "Response Rate",
+      "Compound Stimuli"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Identifying critical features that control categorization of complex polymorphous pictures by animals remains a challenging and important problem. Toward this goal, experiments were conducted to isolate the properties controlling the categorization of two pictorial categories by pigeons. Pigeons were trained in a go/no-go task to categorize black and white line drawings of birds and mammals. They were then tested with a variety of familiar and novel exemplars of these categories to examine the features controlling this categorization. These tests suggested the pigeons were segregating and using the principal axis of orientation of the animal figures as the primary means of discriminating each category, although other categorical and item-specific cues were likely involved. This perceptual/cognitive reduction of the categorical stimulus space to a few visual features or dimensions is likely a characteristic of this species' processing of complex pictorial discrimination problems and is a critical property for theoretical accounts of this behavior.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Successive Discrimination",
+      "Discrimination Learning",
+      "Schedule: Variable Interval",
+      "Extinction"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Control",
+      "Stimulus Generalization",
+      "Positive Reinforcement",
+      "Stimulus Classes"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Response Rate",
+      "Compound Stimuli"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "451a33af-ff20-400a-8a01-906e685ca22c",
@@ -227439,7 +228349,11 @@
     ],
     "doi": "10.1016/j.beproc.2012.11.009",
     "url": "https://doi.org/10.1016/j.beproc.2012.11.009",
-    "process": [],
+    "process": [
+      "Habituation",
+      "Stimulus Generalization",
+      "Auditory Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -227447,9 +228361,18 @@
     "abstract": "Prior work with Wright and others demonstrated that rhesus monkeys recognized the relative relationships of notes in common melodies. As an extension of tests of pattern similarities, tamarins were habituated to 3-sound unit patterns in an AAB or ABB form that were human phonemes, piano notes, or monkey calls. The subjects were tested with novel sounds in each category constructed either to match the prior pattern or to violate the prior habituated pattern. The monkeys attended significantly more to a violation of their habituated pattern to a new pattern when human phonemes were used, and there was a trend difference in attention toward pattern violations with melodies. Monkey call patterns generated a variety of behavioral responses, were less likely to show habituation, and did not generate a strong attention reaction to changes in the patterns. Monkeys can extract abstract rules and patterns from auditory stimuli but the stimuli, by their nature, may generate competing responses which block processing of abstract regularities.",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Habituation",
+      "Stimulus Generalization"
+    ],
+    "topics": [
+      "Auditory Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "38610491-7ada-45ad-be02-1efe29c31774",
@@ -227571,17 +228494,55 @@
     ],
     "doi": "10.1016/j.beproc.2012.11.012",
     "url": "https://doi.org/10.1016/j.beproc.2012.11.012",
-    "process": [],
+    "process": [
+      "Delayed Matching to Sample",
+      "Conditional Discrimination",
+      "Shaping",
+      "Discrete Trials",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control",
+      "Stimulus Generalization",
+      "Delay",
+      "Visual Stimulus",
+      "Interstimulus Interval",
+      "Intertrial Interval",
+      "Remembering",
+      "Short-Term Memory",
+      "Working Memory"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "We examined the role of the hippocampus in list-memory processing. Three rhesus monkeys that had extensive experience in this task and had demonstrated full abstract-concept learning and excellent list memory performance (Katz et al., 2002; Wright et al., 2003) received bilateral neurotoxic hippocampal lesions and were re-tested in the serial list memory task. Effects of delays on memory performance were measured in all monkeys, whereas the effects of proactive interference were assessed in only one. Despite a slight change in performance of one of the three animals during re-learning of the same/different task, selective hippocampal damage had little or no effects on list memory accuracy. In addition, the hippocampal damage did not impact serial list position functions (SPFs) but slightly altered the dynamic of the SPF curves. Finally, even more remarkable was that accurate memory performance of one animal remained intact despite the use of small set size of 8 items that created high proactive interference across lists thereby eliminating any use of familiarity judgments to support performance. Together the findings indicate that, with short list items and extensive training in the task (i.e., reference memory), monkeys with selective hippocampal lesions may be able to use alternative memory processes (i.e., working memory) that are mediated by structures other than the hippocampus.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Delayed Matching to Sample",
+      "Conditional Discrimination",
+      "Shaping",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control",
+      "Stimulus Generalization"
+    ],
+    "topics": [
+      "Delay",
+      "Visual Stimulus",
+      "Interstimulus Interval",
+      "Intertrial Interval",
+      "Remembering",
+      "Short-Term Memory",
+      "Working Memory"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "51d5d703-3c2b-4fe4-a957-84b435d627a5",
@@ -227652,17 +228613,36 @@
     ],
     "doi": "10.1016/j.beproc.2012.11.005",
     "url": "https://doi.org/10.1016/j.beproc.2012.11.005",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Delay Discounting",
+      "Probability Discounting",
+      "Choice",
+      "Delay",
+      "Reinforcer Magnitude"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The world is full of choices where outcomes are both delayed and probabilistic. Whilst the delay discounting framework provides a platform for examining the relationship between dimensions of time and probability, the majority of research has considered these factors in isolation, or made assumptions about their equivalence. In order to address these issues, we present a novel measurement approach for assessing the discounting of delayed and uncertain outcomes. We conducted two experiments which compared discounting on three types of delay discounting task (standard, uncertain outcome, and uncertain amount) and examined the robustness of using a delayed and uncertain outcome's certainty equivalent relative to its expected value as a method for measuring discount rates. Both experiments demonstrated that discounting is best modelled by a hyperbolic function that describes subjective values relative to their certain equivalents. Moreover, when modelled this way, clear differences emerged between the different aspects of uncertainty (outcome vs. amount) dependent on whether outcomes were delayed gains or losses. This was true for both group and individual delay discounting data, as well as for both outcomes that were uncertain with respect to whether they would occur or not and outcomes that were uncertain with respect to what their magnitude would be when they occurred.",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Discrete Trials"
+    ],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Delay Discounting",
+      "Probability Discounting",
+      "Choice",
+      "Delay",
+      "Reinforcer Magnitude"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "6fbd9421-1045-4891-bb56-c349213d90ea",
@@ -227705,17 +228685,59 @@
     ],
     "doi": "10.1016/j.beproc.2012.11.007",
     "url": "https://doi.org/10.1016/j.beproc.2012.11.007",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Chain",
+      "Schedule: Tandem",
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Time",
+      "Changeover",
+      "Conditioned Reinforcement",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Choice",
+      "Delay-Reduction Hypothesis",
+      "Delay",
+      "Delay of Reinforcement",
+      "Changeover Delay",
+      "Visual Stimulus",
+      "Delay Discounting",
+      "Response Allocation"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "A concurrent-chains procedure was used to examine choice between a segmented (two- or three-terminal-link segments schedules) and an unsegmented schedule (simple schedule) in terminal links with equal interreinforcement intervals. In most such experiments, preference for the unsegmented schedule has been found, but in a recent study with humans (Alessandri et al., 2010) a reversal in preference was found when, in the segmented schedule, the terminal link segmenting stimulus was presented briefly and closer to food delivery such that the early terminal link stimulus was temporally closer to the food delivery. In Experiment 1, an attempt to replicate this latter effect with pigeons was unsuccessful but this outcome was consistent with an account in terms of a self-control contingency involving conditioned reinforcers. According to this account, the unsegmented alternative consisted of an immediate, smaller presentation of a conditioned reinforcer (i.e., the impulsive, and thus usually the preferred, option in several experiments) and the segmented schedule led to a delayed, larger conditioned reinforcer (i.e., the self-control option). In Experiment 2, a reversal of preference toward the segmented schedule was found when a delay was added to both terminal links between the reinforced initial-link response and the onset of the corresponding terminal link stimulus. This result is consistent with a similar effect found with primary reinforcers in the self-control literature suggesting the utility of self-control as an account of preferences for unsegmented terminal links of concurrent chains schedules.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Chain",
+      "Schedule: Tandem",
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Time",
+      "Changeover"
+    ],
+    "principles": [
+      "Conditioned Reinforcement",
+      "Positive Reinforcement",
+      "Discrimination"
+    ],
+    "topics": [
+      "Choice",
+      "Delay-Reduction Hypothesis",
+      "Delay",
+      "Delay of Reinforcement",
+      "Changeover Delay",
+      "Visual Stimulus",
+      "Delay Discounting",
+      "Response Allocation"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "77179a72-1243-403f-9d58-4f0236718bba",
@@ -227790,17 +228812,43 @@
     ],
     "doi": "10.1016/j.beproc.2012.12.002",
     "url": "https://doi.org/10.1016/j.beproc.2012.12.002",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Conditional Discrimination",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Choice",
+      "Delay Discounting",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Choosing to wait for a better outcome (delay choice) and sustaining the delay prior to that outcome (delay maintenance) are both prerequisites for successful self-control in intertemporal choices. However, most existing experimental methods test these skills in isolation from each other, and no significant correlation has been observed in performance across these tasks. In this study we introduce a new paradigm, the hybrid delay task, which combines an initial delay choice with a subsequent delay maintenance stage. This allows testing how often choosing to wait is paired with the actual ability to do so. We tested 18 capuchin monkeys (Cebus apella) from two laboratories in various conditions, and we found that subjects frequently chose the delayed reward but then failed to wait for it, due to poor delay maintenance. However, performance improved with experience and different behavioral responses for error correction were evident. These findings have far reaching implications: if such a high error rate was observed also in other species (possibly including Homo sapiens), this may indicate that delay choice tasks that make use of salient, prepotent stimuli do not reliably assess generalized self-control, insofar as choosing to wait does not entail always being able to do so.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials",
+      "Conditional Discrimination"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination"
+    ],
+    "topics": [
+      "Choice",
+      "Delay Discounting",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "df9f2e7b-c029-42d9-87db-cb9de2683fd3",
@@ -227816,17 +228864,49 @@
     ],
     "doi": "10.1016/j.beproc.2012.12.003",
     "url": "https://doi.org/10.1016/j.beproc.2012.12.003",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Ratio",
+      "Schedule: Concurrent",
+      "Discrete Trials",
+      "Schedule: Chain",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Choice",
+      "Response Effort",
+      "Intertrial Interval",
+      "Visual Stimulus",
+      "Optimization",
+      "Response Allocation"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "We investigated suboptimal choice between different work requirements in pigeons (Columba livia), namely the sunk cost effect, an irrational tendency to persist with an initial investment, despite the availability of a better option. Pigeons chose between two keys, one with a fixed work requirement to food of 20 pecks (left key), and the other with a work requirement to food which varied across conditions (center key). On some trials within each session, such choices were preceded by an investment of 35 pecks on the center key, whereas on others they were not. On choice trials preceded by the investment, the pigeons tended to stay and complete the schedule associated with the center key, even when the number of pecks to obtain reward was greater than for the concurrently available left key. This result indicates that pigeons, like humans, commit the sunk cost effect. With higher work requirements, this preference was extended to trials where there was no initial investment, so an overall preference for the key associated with more work was evident, consistent with the work ethic effect. We conclude that a more general work ethic effect is amplified by the effect of the prior investment, that is, the sunk cost effect.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Ratio",
+      "Schedule: Concurrent",
+      "Discrete Trials",
+      "Schedule: Chain"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination"
+    ],
+    "topics": [
+      "Choice",
+      "Response Effort",
+      "Intertrial Interval",
+      "Visual Stimulus",
+      "Optimization",
+      "Response Allocation"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "faf8dd77-fcf8-4c4e-b8a0-c4dff46c2600",
@@ -228299,7 +229379,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "other",
+    "evidence-tier": "full_text"
   },
   {
     "id": "a832a39e-f6bf-435a-a243-f490000af79d",
@@ -228357,7 +229442,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "other",
+    "evidence-tier": "full_text"
   },
   {
     "id": "3a1ab37f-c2cb-4581-b326-7a6fb8a6373c",
@@ -228723,17 +229813,47 @@
     ],
     "doi": "10.1016/j.beproc.2013.03.005",
     "url": "https://doi.org/10.1016/j.beproc.2013.03.005",
-    "process": [],
+    "process": [
+      "Delayed Matching to Sample",
+      "Conditional Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Discrimination",
+      "Remembering",
+      "Reinforcer Magnitude",
+      "Delay",
+      "Visual Stimulus",
+      "Intertrial Interval",
+      "Stimulus Discriminability"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The present study investigated effects of signaled reinforcer magnitude in a delayed identity matching-to-sample procedure. Four individuals with intellectual disabilities were trained on conditional discrimination with three geometric stimuli as sample and comparison stimuli. Retention intervals ranged from 0.1 to 16s. The magnitude of the reinforcer (different durations of access to a video game) was signaled by the background color of the screen. Matching accuracy was overall higher when the larger reinforcer was signaled, independently of retention intervals.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Delayed Matching to Sample",
+      "Conditional Discrimination"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Discrimination"
+    ],
+    "topics": [
+      "Remembering",
+      "Reinforcer Magnitude",
+      "Delay",
+      "Visual Stimulus",
+      "Intertrial Interval",
+      "Stimulus Discriminability"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "52e24035-4e97-4959-9917-baa1a7e3b7af",
@@ -228989,7 +230109,11 @@
     ],
     "doi": "10.1016/j.beproc.2013.04.005",
     "url": "https://doi.org/10.1016/j.beproc.2013.04.005",
-    "process": [],
+    "process": [
+      "Habituation",
+      "Spatial Stimulus",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -228997,9 +230121,18 @@
     "abstract": "Habituation is a common form of non-associative learning in which the organism gradually decreases its response to repeated stimuli. The decrease in exploratory activity of many animal species during exposure to a novel open field arena is a widely studied habituation paradigm. However, a theoretical framework to quantify how the novelty of the arena is learned during habituation is currently missing. Drosophila melanogaster display a high mean absolute activity and a high probability for directional persistence when first introduced to a novel arena. Both measures decrease during habituation to the arena. Here, we propose a phenomenological model of habituation for Drosophila exploration based on two principles: Drosophila form a spatial representation of the arena edge as a set of connected local patches, and repeated exposure to these patches is essential for the habituation of the novelty. The level of exposure depends on the number of visitations and is quantified by a variable referred to as \"coverage\". This model was tested by comparing predictions against the experimentally measured behavior of wild type Drosophila. The novelty habituation of wild type Canton-S depends on coverage and is specifically independent of the arena radius. Our model describes the time dependent locomotor activity, \u0394D, of Canton-S using an experimentally established stochastic process Pn(\u0394D), which depends on the coverage. The quantitative measures of exploration and habituation were further applied to three mutant genotypes. Consistent with a requirement for vision in novelty habituation, blind no receptor potential A(7) mutants display a failure in the decay of probability for directional persistence and mean absolute activity. The rutabaga(2080) habituation mutant also shows defects in these measures. The kurtz(1) non-visual arrestin mutant demonstrates a rapid decay in these measures, implying reduced motivation. The model and the habituation measures offer a powerful framework for understanding mechanisms associated with open field habituation.",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Habituation"
+    ],
+    "topics": [
+      "Spatial Stimulus",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "65f23996-2979-4091-8838-8babcc2bd886",
@@ -229652,17 +230785,55 @@
     ],
     "doi": "10.1016/j.beproc.2013.05.014",
     "url": "https://doi.org/10.1016/j.beproc.2013.05.014",
-    "process": [],
+    "process": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Schedule: Variable Time",
+      "Time-Out",
+      "Discrete Trials",
+      "Negative Reinforcement",
+      "Escape",
+      "Motivating Operations",
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Response Effort",
+      "Response Rate",
+      "Aversive Stimuli"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "A procedure to study human operant conditioning is described using a timeout from a high-force requirement as reinforcer when a high force response was required. Experiment 1 reported evidence that a timeout from a high-force requirement acted as a reinforcer and a second experiment demonstrated sensitivity to delay to escape from the force requirement as a parameter of choice in a self-control paradigm. The results of the two experiments indicate a functional similarity between unconditioned reinforcers (e.g., food) used in nonhuman subjects and the present reinforcer, demonstrating that the present procedure is well-suited to study operant conditioning in humans.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Schedule: Variable Time",
+      "Time-Out",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Negative Reinforcement",
+      "Escape",
+      "Motivating Operations"
+    ],
+    "topics": [
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Response Effort",
+      "Response Rate",
+      "Aversive Stimuli"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "1fe6e8dc-c09b-4cec-b4fa-b1845aee2e34",
@@ -229957,7 +231128,13 @@
     ],
     "doi": "10.1016/j.beproc.2013.06.004",
     "url": "https://doi.org/10.1016/j.beproc.2013.06.004",
-    "process": [],
+    "process": [
+      "Avoidance",
+      "Positive Punishment",
+      "Aversive Stimuli: Electric Shock",
+      "Spatial Stimulus",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -229965,9 +231142,20 @@
     "abstract": "The illicit use of anabolic androgenic steroids (AAS) has gained popularity among adolescents in the last decade. However, although it is known that exposure to AAS impairs cognition in adult animal models, the cognitive effects during adolescence remain undetermined. An inhibitory avoidance task (IAT) was used to assess the effect of AAS (17\u03b1-methyltestosterone; 17\u03b1-meT--7.5 mg/kg) in male and female periadolescent rats. A single injection of 17\u03b1-meT immediately before the footshock produced significant impairment of inhibitory avoidance learning in males but not females. Generalized anxiety, locomotion, and risk assessment behaviors (RAB) were not affected. Our results show that exposure to a single pharmacological dose of 17\u03b1-meT during periadolescence exerts sex-specific cognitive effects without affecting anxiety. Thus, disruption of the hormonal milieu during this early developmental period might have negative impact on learning and memory.",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Avoidance",
+      "Positive Punishment"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Spatial Stimulus",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "77d8d8ea-df3c-4446-a82a-823bdc6702c2",
@@ -230123,17 +231311,43 @@
     ],
     "doi": "10.1016/j.beproc.2013.07.006",
     "url": "https://doi.org/10.1016/j.beproc.2013.07.006",
-    "process": [],
+    "process": [
+      "Extinction",
+      "Conditioned Excitation",
+      "Stimulus Control",
+      "Renewal",
+      "Conditioned Suppression",
+      "Aversive Stimuli: Electric Shock",
+      "Auditory Stimulus",
+      "Unconditioned Stimulus",
+      "Spatial Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "This paper addresses sources contributing to the differences in the degree of recovery from extinction observed with different renewal paradigms. In two lick suppression experiments with rats, we assessed the role of the associative status of the acquisition context in both the weakness of AAC renewal and the sometimes observed weaker renewal resulting from an ABC design relative to an ABA design. In Experiment 1, we observed that AAC renewal relative to an AAA control group was small unless Context A had undergone associative deflation (i.e., extinction of Context A). Deflation of Context A not only decreased behavioral control by the CS in the AAA condition, but increased it in the AAC condition, thereby implicating a comparator process in addition to associative summation between the CS and test context. In Experiment 2, an excitatory acquisition context was found to enhance the difference between ABC and ABA renewal. Associative deflation of the acquisition context decreased ABA renewal more than ABC renewal. Thus, the associative value of the acquisition context (A) was more positively related to the level of renewal when the target CS (X) was tested in this context than when it was tested in a neutral but equally familiar context (C), consistent with the frequently observed greater renewal in an ABA condition than an ABC condition arising from associative summation of the CS and test context. These findings demonstrate that the excitatory status of the acquisition context influences the observed degree of renewal.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Extinction"
+    ],
+    "principles": [
+      "Conditioned Excitation",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Renewal",
+      "Conditioned Suppression",
+      "Aversive Stimuli: Electric Shock",
+      "Auditory Stimulus",
+      "Unconditioned Stimulus",
+      "Spatial Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "bcbe220a-06ef-4370-9535-94cbe5b2f446",
@@ -230382,17 +231596,43 @@
     ],
     "doi": "10.1016/j.beproc.2013.07.013",
     "url": "https://doi.org/10.1016/j.beproc.2013.07.013",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Schedule: Fixed Ratio",
+      "Positive Reinforcement",
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Response Effort",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "In delay discounting, choice is between two reinforcers that differ in amount and delay, and the subjective value of either reinforcer decreases as a function of delay to its receipt. The steepness of the discounting function is thought to reflect the degree of impulsive choice. Many factors can influence impulsive choice, including the addition of a constant delay or response requirement to the smaller sooner (SS) and larger later (LL) reinforcers. A delay-discounting procedure developed by Evenden and Ryan (1996) is commonly used in behavioral research, yet effects of adding a response requirement to both alternatives with this procedure has not been examined. If different delay-discounting procedures are measuring the same phenomenon, preference reversals should occur with the Evenden and Ryan procedure as they do with other procedures with an added response requirement. The current experiment used an Evenden and Ryan procedure, and choice was examined when the response requirement was a small, intermediate, and large fixed ratio (FR). Fewer LL choices occurred with the small FR, and more LL choices occurred with the intermediate and large FR. The present experiment extends preference-reversal findings to a different and commonly used delay-discounting procedure.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials",
+      "Schedule: Fixed Ratio"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Response Effort",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "70954e5f-2978-4bcb-bc54-2fc35e069817",
@@ -230817,17 +232057,39 @@
     ],
     "doi": "10.1016/j.beproc.2013.07.019",
     "url": "https://doi.org/10.1016/j.beproc.2013.07.019",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Positive Reinforcement",
+      "Delay Discounting",
+      "Probability Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Delay discounting (DD) and probability discounting (PD) refer to the reduction in the subjective value of outcomes as a function of delay and uncertainty, respectively. Elevated measures of discounting are associated with a variety of maladaptive behaviors, and confidence in the validity of these measures is imperative. The present research examined (1) the statistical equivalence of discounting measures when rewards were hypothetical or real, and (2) their 1-week reliability. While previous research has partially explored these issues using the low threshold of nonsignificant difference, the present study fully addressed this issue using the more-compelling threshold of statistical equivalence. DD and PD measures were collected from 28 healthy adults using real and hypothetical $50 rewards during each of two experimental sessions, one week apart. Analyses using area-under-the-curve measures revealed a general pattern of statistical equivalence, indicating equivalence of real/hypothetical conditions as well as 1-week reliability. Exceptions are identified and discussed.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Delay Discounting",
+      "Probability Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "921e046d-c8db-423b-ae0a-cddd609a1918",
@@ -231121,17 +232383,39 @@
     ],
     "doi": "10.1016/j.beproc.2013.09.014",
     "url": "https://doi.org/10.1016/j.beproc.2013.09.014",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Positive Reinforcement",
+      "Choice",
+      "Response Effort",
+      "Reinforcer Magnitude",
+      "Reaction Time",
+      "Power Law"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "When humans and other animals make decisions in their natural environments prospective rewards have to be weighed against costs. It is well established that increasing costs lead to devaluation or discounting of reward. While our knowledge about discount functions for time and probability costs is quite advanced, little is known about how physical effort discounts reward. In the present study we compared three different models in a binary choice task in which human participants had to squeeze a handgrip to earn monetary rewards: a linear, a hyperbolic, and a parabolic model. On the group as well as the individual level, the concave parabolic model explained most variance of the choice data, thus contrasting with the typical hyperbolic discounting of reward value by delay. Research on effort discounting is not only important to basic science but also holds the potential to quantify aberrant motivational states in neuropsychiatric disorders.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Response Effort",
+      "Reinforcer Magnitude",
+      "Reaction Time",
+      "Power Law"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "2cf65217-3c7c-420a-a54c-0eaaa4ed4eec",
@@ -231314,7 +232598,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "95d0e490-6037-4dff-83f7-1ada344c855f",
@@ -231332,17 +232621,57 @@
     ],
     "doi": "10.1016/j.beproc.2013.08.015",
     "url": "https://doi.org/10.1016/j.beproc.2013.08.015",
-    "process": [],
+    "process": [
+      "Magazine Training",
+      "Discrete Trials",
+      "Schedule: Variable Time",
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Conditioned Excitation",
+      "Positive Reinforcement",
+      "Stimulus Generalization",
+      "Discrimination",
+      "Auditory Stimulus",
+      "Visual Stimulus",
+      "Temporal Stimulus",
+      "Compound Stimuli",
+      "Intertrial Interval",
+      "Unconditioned Stimulus",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Previous research suggests animals may integrate temporal information into mental representations, or temporal maps. We examined the parameters under which animals integrate temporal information in three appetitive conditioning experiments. In Experiment 1 the temporal relationship between 2 auditory cues was established during sensory preconditioning (SPC). Subsequently, rats were given first order conditioning (FOC) with one of the cues. Results showed integration of the order of cues between the SPC and FOC training phases. In subsequent experiments we tested the hypothesis that quantitative temporal information can be integrated across phases. In Experiment 2, SPC of two short auditory cues superimposed on a longer auditory cue was followed by FOC of either one of the short cues, or of the long cue at different times in the cue. Contrary to our predictions we did not find evidence of integration of temporal information across the phases of the experiment and instead responding to the SPC cues in Experiment 2 appeared to be dominated by generalization from the FOC cues. In Experiment 3 shorter auditory cues were superimposed on a longer duration light cue but with asynchronous onset and offset of the superimposed cues. There is some evidence consistent with the hypothesis that quantitative discrimination of whether reward should be expected during the early or later parts of a cue could be integrated across experiences. However, the pattern of responding within cues was not indicative of integration of quantitative temporal information. Generalization of expected times of reward during FOC seems to be the dominant determinant of within-cue response patterns in these experiments. Consequently, while we clearly demonstrated the integration of temporal order in the modulation of this dominant pattern we did not find strong evidence of integration of precise quantitative temporal information. This article is part of a Special Issue entitled: Associative and Temporal Learning.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Magazine Training",
+      "Discrete Trials",
+      "Schedule: Variable Time",
+      "Schedule: Variable Interval",
+      "Extinction"
+    ],
+    "principles": [
+      "Conditioned Excitation",
+      "Positive Reinforcement",
+      "Stimulus Generalization",
+      "Discrimination"
+    ],
+    "topics": [
+      "Auditory Stimulus",
+      "Visual Stimulus",
+      "Temporal Stimulus",
+      "Compound Stimuli",
+      "Intertrial Interval",
+      "Unconditioned Stimulus",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "636b756a-50a7-4a2a-b868-8996fa836d99",
@@ -231359,17 +232688,51 @@
     ],
     "doi": "10.1016/j.beproc.2013.08.006",
     "url": "https://doi.org/10.1016/j.beproc.2013.08.006",
-    "process": [],
+    "process": [
+      "Magazine Training",
+      "Discrete Trials",
+      "Schedule: Continuous",
+      "Extinction",
+      "Conditioned Excitation",
+      "Resistance to Extinction",
+      "Auditory Stimulus",
+      "Unconditioned Stimulus",
+      "Intertrial Interval",
+      "Temporal Stimulus",
+      "Measurement: Duration",
+      "Reinforcer Rate",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Two appetitive conditioning experiments with rats examined time-based and trial-based accounts of the partial reinforcement extinction effect (PREE). In the PREE, the loss of responding that occurs in extinction is slower when the conditioned stimulus (CS) has been paired with a reinforcer on some of its presentations (partially reinforced) instead of every presentation (continuously reinforced). According to a time-based or \"time-accumulation\" view (e.g., Gallistel and Gibbon, 2000), the PREE occurs because the organism has learned in partial reinforcement to expect the reinforcer after a larger amount of time has accumulated in the CS over trials. In contrast, according to a trial-based view (e.g., Capaldi, 1967), the PREE occurs because the organism has learned in partial reinforcement to expect the reinforcer after a larger number of CS presentations. Experiment 1 used a procedure that equated partially and continuously reinforced groups on their expected times to reinforcement during conditioning. A PREE was still observed. Experiment 2 then used an extinction procedure that allowed time in the CS and the number of trials to accumulate differentially through extinction. The PREE was still evident when responding was examined as a function of expected time units to the reinforcer, but was eliminated when responding was examined as a function of expected trial units to the reinforcer. There was no evidence that the animal responded according to the ratio of time accumulated during the CS in extinction over the time in the CS expected before the reinforcer. The results thus favor a trial-based account over a time-based account of extinction and the PREE. This article is part of a Special Issue entitled: Associative and Temporal Learning.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Magazine Training",
+      "Discrete Trials",
+      "Schedule: Continuous",
+      "Extinction"
+    ],
+    "principles": [
+      "Conditioned Excitation"
+    ],
+    "topics": [
+      "Resistance to Extinction",
+      "Auditory Stimulus",
+      "Unconditioned Stimulus",
+      "Intertrial Interval",
+      "Temporal Stimulus",
+      "Measurement: Duration",
+      "Reinforcer Rate",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "51406f71-1694-4951-83e3-65835a187516",
@@ -231385,17 +232748,51 @@
     ],
     "doi": "10.1016/j.beproc.2013.09.008",
     "url": "https://doi.org/10.1016/j.beproc.2013.09.008",
-    "process": [],
+    "process": [
+      "Shaping",
+      "Schedule: Fixed Ratio",
+      "Schedule: Fixed Interval",
+      "Schedule: Multiple",
+      "Discrete Trials",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control",
+      "Temporal Stimulus",
+      "Visual Stimulus",
+      "Discriminative Stimulus",
+      "Intertrial Interval",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The processes involved in the acquisition of simultaneous temporal processing are currently less understood. For example, it is unclear whether scalar property emerges early during simultaneous temporal acquisition. Using an information-processing model which accounts for the amount of information that each temporal process provides in regard to reward time, we predicted that scalar property would emerge early during the acquisition process, but that subjects should take about 27% longer (more trials) to acquire the long duration than the short duration. To evaluate these predictions, we performed individual-trials analyses to identify changes in timing behavior when rats simultaneously acquire two criterion durations, either 10s and 20s (group 10/20) or 20s and 40s (group 20/40). To analyze the individual trials we used a change-point algorithm to identify changes in rats' wait time. For each individual rat, and for each criterion duration, analyses indicated that simultaneous temporal acquisition is characterized by a sudden change in waiting to a wait-time proportional to the associated criterion. The results failed to indicate group differences in regard to the number of trials it takes for the change in wait-time to occur, but that in both groups, it took longer (more trials) to acquire the long duration than the shorter one, not significantly different from the theoretical prediction. These results are discussed in the framework of an information-processing model informing both associative and temporal learning, thus providing a bridge between the two fields. This article is part of a Special Issue entitled: Associative and Temporal Learning.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Shaping",
+      "Schedule: Fixed Ratio",
+      "Schedule: Fixed Interval",
+      "Schedule: Multiple",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Temporal Stimulus",
+      "Visual Stimulus",
+      "Discriminative Stimulus",
+      "Intertrial Interval",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "41b0a298-b694-43a9-ba31-214a5a42761f",
@@ -231413,17 +232810,63 @@
     ],
     "doi": "10.1016/j.beproc.2013.09.004",
     "url": "https://doi.org/10.1016/j.beproc.2013.09.004",
-    "process": [],
+    "process": [
+      "Magazine Training",
+      "Discrete Trials",
+      "Schedule: Variable Time",
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Peak Procedure",
+      "Reinforcer Devaluation",
+      "Conditioned Taste Aversion",
+      "Conditioned Excitation",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control",
+      "Visual Stimulus",
+      "Auditory Stimulus",
+      "Unconditioned Stimulus",
+      "Intertrial Interval",
+      "Temporal Stimulus",
+      "Reinforcer Quality",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Approaches to the study of associative learning and interval timing have traditionally diverged on methodological and theoretical levels of analysis. However, more recent attempts have been made to explain one class of phenomena in terms of the other using various single-process approaches. In this paper we suggest that an interactive dual-process approach might more accurately reflect underlying behavioral and neural processes. We will argue that timing in Pavlovian conditioning is best understood in terms of an abstract temporal code that is not a feature of the predictive stimulus (i.e., the conditioned stimulus, CS), per se. Rather, we assume that the time between the CS and the unconditioned stimulus (US) is encoded in the form of an abstract representation of this temporal interval produced as an output of a central multiple-oscillator interval timing system. As such, associations can then develop between the CS and this abstract temporal code in much the same way that the CS develops associations with different features of the US. To support the dual-process approach, we first show that exposure to a Pavlovian zero contingency procedure results in a failure to acquire new associations, not a failure to express learning due to some temporally defined performance mask. We also consider evidence that supports the abstract temporal coding idea in a US preexposure task, and, finally, present some evidence to encourage the dissociation between basic associative and temporal learning processes by exploring reward devaluation effects in a peak timing task.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Magazine Training",
+      "Discrete Trials",
+      "Schedule: Variable Time",
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Peak Procedure",
+      "Reinforcer Devaluation",
+      "Conditioned Taste Aversion"
+    ],
+    "principles": [
+      "Conditioned Excitation",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Auditory Stimulus",
+      "Unconditioned Stimulus",
+      "Intertrial Interval",
+      "Temporal Stimulus",
+      "Reinforcer Quality",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "6ce4a289-e574-4161-b2fe-31903ec53cb2",
@@ -231496,17 +232939,45 @@
     ],
     "doi": "10.1016/j.beproc.2013.07.018",
     "url": "https://doi.org/10.1016/j.beproc.2013.07.018",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Interval",
+      "Extinction",
+      "Discrete Trials",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Temporal Stimulus",
+      "Response Rate",
+      "Visual Stimulus",
+      "Delay of Reinforcement",
+      "Reinforcer Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "This study examined how operant behavior adapted to an abrupt but regular change in the timing of reinforcement. Pigeons were trained on a fixed interval (FI) 15-s schedule of reinforcement during half of each experimental session, and on an FI 45-s (Experiment 1), FI 60-s (Experiment 2), or extinction schedule (Experiment 3) during the other half. FI performance was well characterized by a mixture of two gamma-shaped distributions of responses. When a longer FI schedule was in effect in the first half of the session (Experiment 1), a constant interference by the shorter FI was observed. When a shorter FI schedule was in effect in the first half of the session (Experiments 1, 2, and 3), the transition between schedules involved a decline in responding and a progressive rightward shift in the mode of the response distribution initially centered around the short FI. These findings are discussed in terms of the constraints they impose to quantitative models of timing, and in relation to the implications for information-based models of associative learning. This article is part of a Special Issue entitled: Associative and Temporal Learning.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Interval",
+      "Extinction",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Temporal Stimulus",
+      "Response Rate",
+      "Visual Stimulus",
+      "Delay of Reinforcement",
+      "Reinforcer Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "81510665-c84b-40b5-9cca-5ba67cc123c8",
@@ -231522,17 +232993,49 @@
     ],
     "doi": "10.1016/j.beproc.2013.09.003",
     "url": "https://doi.org/10.1016/j.beproc.2013.09.003",
-    "process": [],
+    "process": [
+      "Peak Procedure",
+      "Schedule: Fixed Interval",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Habituation",
+      "Temporal Stimulus",
+      "Visual Stimulus",
+      "Auditory Stimulus",
+      "Intertrial Interval",
+      "Response Rate",
+      "Latent Inhibition",
+      "Working Memory"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Interruptions and unfamiliar events (distracters) during a timed signal disrupt (delay) timing in humans and other animals. We hypothesized that repeated exposure to a stimulus may reduce its subsequent time-disrupting properties. To test this hypothesis rats were trained in a reversed peak-interval (RPI) procedure, in which dark timing trials were separated by illuminated inter-trial intervals. Rats were then repeatedly exposed to an auditory stimulus (noise) in either dark (DARK group), or illuminated chambers (LIGHT group); control rats were not exposed to the noise (NOVEL group). Afterwards, the time-resetting properties of the noise were tested by presenting it unexpectedly during the (dark) RPI trials. The noise reset timing in NOVEL rats, but stopped timing in DARK rats, suggesting that preexposure reduces the time-resetting effects of distracters. However, in LIGHT rats, the noise stopped timing when the presented early in the RPI trial, but reset when presented late, suggesting that exposure to noise was only partly effective in overriding other relevant variables, such as distracter location. These results suggest that the effect of distracter preexposure on the reset of an internal clock depends on complex associative and temporal interactions which require further investigations. This article is part of a Special Issue entitled: Associative and Temporal Learning.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Peak Procedure",
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement",
+      "Habituation"
+    ],
+    "topics": [
+      "Temporal Stimulus",
+      "Visual Stimulus",
+      "Auditory Stimulus",
+      "Intertrial Interval",
+      "Response Rate",
+      "Latent Inhibition",
+      "Working Memory"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "8d26972b-9532-49ea-bc6d-97833096f4c4",
@@ -231550,17 +233053,43 @@
     ],
     "doi": "10.1016/j.beproc.2013.07.023",
     "url": "https://doi.org/10.1016/j.beproc.2013.07.023",
-    "process": [],
+    "process": [
+      "Conditional Discrimination",
+      "Discrete Trials",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Generalization",
+      "Temporal Stimulus",
+      "Visual Stimulus",
+      "Response Bias",
+      "Generalization Gradient"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "To contrast the classic version of the Scalar Expectancy Theory (SET) with the Behavioral Economic Model (BEM), we examined the effects of trial frequency on human temporal judgments. Mathematical analysis showed that, in a temporal bisection task, SET predicts that participants should show almost exclusive preference for the response associated with the most frequent duration, whereas BEM predicts that, even though participants will be biased, they will still display temporal control. Participants learned to emit one response (R[S]) after a 1.0-s stimulus and another (R[L]) after a 1.5-s stimulus. Then the effects of varying the frequencies of the 1.0-s and 1.5-s stimuli were assessed. Results were more consistent with BEM than with SET. Overall, this research illustrates how the impact of non-temporal factors on temporal discrimination may help us to contrast associative models such as BEM with cognitive models such as SET. Deciding between these two classes of models has important implications regarding the relations between associative learning and timing. This article is part of a Special Issue entitled: Associative and Temporal Learning.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Conditional Discrimination",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Generalization"
+    ],
+    "topics": [
+      "Temporal Stimulus",
+      "Visual Stimulus",
+      "Response Bias",
+      "Generalization Gradient"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "a0d3c8cc-5964-47a3-98e4-7e0920204eb2",
@@ -231577,17 +233106,37 @@
     ],
     "doi": "10.1016/j.beproc.2013.08.012",
     "url": "https://doi.org/10.1016/j.beproc.2013.08.012",
-    "process": [],
+    "process": [
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Interresponse Time",
+      "Reinforcer Rate",
+      "Response Rate",
+      "Delay of Reinforcement"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Contingency, and more particularly temporal contingency, has often figured in thinking about the nature of learning. However, it has never been formally defined in such a way as to make it a measure that can be applied to most animal learning protocols. We use elementary information theory to define contingency in such a way as to make it a measurable property of almost any conditioning protocol. We discuss how making it a measurable construct enables the exploration of the role of different contingencies in the acquisition and performance of classically and operantly conditioned behavior.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Interresponse Time",
+      "Reinforcer Rate",
+      "Response Rate",
+      "Delay of Reinforcement"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "38d2657a-98f5-45e2-b423-03bc5b65761e",
@@ -231639,7 +233188,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "6b2baec1-1332-4f65-b23e-2446dbe098c7",
@@ -231682,17 +233236,53 @@
     ],
     "doi": "10.1016/j.beproc.2013.09.013",
     "url": "https://doi.org/10.1016/j.beproc.2013.09.013",
-    "process": [],
+    "process": [
+      "Peak Procedure",
+      "Schedule: Fixed Interval",
+      "Discrete Trials",
+      "Magazine Training",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Temporal Stimulus",
+      "Auditory Stimulus",
+      "Choice",
+      "Delay Discounting",
+      "Reinforcer Magnitude",
+      "Delay of Reinforcement",
+      "Response Rate",
+      "Intertrial Interval"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The goal of our study was to characterize the relationship between intertemporal choice and interval timing, including determining how drugs that modulate brain serotonin and dopamine levels influence these two processes. In Experiment 1, rats were tested on a standard 40-s peak-interval procedure following administration of fluoxetine (3, 5, or 8 mg/kg) or vehicle to assess basic effects on interval timing. In Experiment 2, rats were tested in a novel behavioral paradigm intended to simultaneously examine interval timing and impulsivity. Rats performed a variant of the bi-peak procedure using 10-s and 40-s target durations with an additional \"defection\" lever that provided the possibility of a small, immediate reward. Timing functions remained relatively intact, and 'patience' across subjects correlated with peak times, indicating a negative relationship between 'patience' and clock speed. We next examined the effects of fluoxetine (5 mg/kg), cocaine (15 mg/kg), or methamphetamine (1 mg/kg) on task performance. Fluoxetine reduced impulsivity as measured by defection time without corresponding changes in clock speed. In contrast, cocaine and methamphetamine both increased impulsivity and clock speed. Thus, variations in timing may mediate intertemporal choice via dopaminergic inputs. However, a separate, serotonergic system can affect intertemporal choice without affecting interval timing directly. This article is part of a Special Issue entitled: Associative and Temporal Learning.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Peak Procedure",
+      "Schedule: Fixed Interval",
+      "Discrete Trials",
+      "Magazine Training"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Temporal Stimulus",
+      "Auditory Stimulus",
+      "Choice",
+      "Delay Discounting",
+      "Reinforcer Magnitude",
+      "Delay of Reinforcement",
+      "Response Rate",
+      "Intertrial Interval"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "9964192e-81c0-4785-a88d-04dbc23ffe09",
@@ -231717,7 +233307,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "c18f7bf9-372f-466c-8c1c-4ecd38247b04",
@@ -231744,7 +233339,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "other",
+    "evidence-tier": "full_text"
   },
   {
     "id": "b671a732-2204-43de-89ca-18f892c9114a",
@@ -231973,17 +233573,43 @@
     ],
     "doi": "10.1016/j.beproc.2013.12.007",
     "url": "https://doi.org/10.1016/j.beproc.2013.12.007",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Discrimination",
+      "Stimulus Control",
+      "Positive Reinforcement",
+      "Visual Stimulus",
+      "Stimulus Discriminability",
+      "Reaction Time",
+      "Intertrial Interval"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "We examined different aspects of the visual search behavior of a pigeon using an open-ended, adaptive testing procedure controlled by a genetic algorithm. The animal had to accurately search for and peck a gray target element randomly located from among a variable number of surrounding darker and lighter distractor elements. Display composition was controlled by a genetic algorithm involving the multivariate configuration of different parameters or genes (number of distractors, element size, shape, spacing, target brightness, and distractor brightness). Sessions were composed of random displays, testing randomized combinations of these genes, and selected displays, representing the varied descendants of displays correctly identified by the pigeon. Testing a larger number of random displays than done previously, it was found that the bird's solution to the search task was highly stable and did not change with extensive experience in the task. The location and shape of this attractor was visualized using multivariate behavioral surfaces in which element size and the number of distractors were the most important factors controlling search accuracy and search time. The resulting visualizations of the bird's search behavior are discussed with reference to the potential of using adaptive, open-ended experimental techniques for investigating animal cognition and their implications for Bond and Kamil's innovative development of virtual ecologies using an analogous methodology. This article is part of a Special Issue entitled: CO3 2013.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Control",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Stimulus Discriminability",
+      "Reaction Time",
+      "Intertrial Interval"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "0c91b7f2-37f1-4e72-a862-425d815ded84",
