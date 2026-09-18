@@ -496,8 +496,10 @@ def stage_dropbox(args):
                             'https://content.dropboxapi.com/2/files/download'], capture_output=True, text=True)
         code = r.stdout.strip()
         if code != '200' or not os.path.exists(raw) or open(raw, 'rb').read(5) != b'%PDF-':
-            note = open(raw, 'r', errors='ignore').read(200) if os.path.exists(raw) else ''
-            log_attempt(u, 'dropbox', path, f'http {code}', note=note[:120])
+            note = open(raw, 'r', errors='ignore').read(600) if os.path.exists(raw) else ''
+            log_attempt(u, 'dropbox', path, f'http {code}', note=note)
+            if n == 1:
+                print(f'first failure: http {code}\n  path: {path}\n  response: {note}', flush=True)
             if os.path.exists(raw):
                 os.unlink(raw)
             if code == '401':
