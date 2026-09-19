@@ -175,3 +175,4 @@ evidence/*
 !evidence/index.json
 !evidence/attempts.jsonl
 !evidence/library-wanted.tsv
+!evidence/demoted.json

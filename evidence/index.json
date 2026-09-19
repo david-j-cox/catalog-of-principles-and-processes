@@ -99949,17 +99949,6 @@
   "text": "evidence/text/f2b1c05a-3f99-4db0-ad36-0f190512e43c.txt",
   "tier": "full_text"
  },
- "f2b3ede7-9fa2-46db-9cf7-5674ea428c7d": {
-  "at": "2026-09-18T10:49:01+00:00",
-  "chars": 25299,
-  "file": "Molar Behaviorism/(1981) Relationship Between Response Rate and Reinforcement Frequency in Variable-Interval Schedules_II. Effect of the Volume of Sucrose Reinforcement, Bradshaw, Ruddle, & Szabadi.pdf",
-  "file_sha256": "dd1f035d95be77892293412ebd3b36bfdb730a139d2d2606119abd66ae8dd14f",
-  "identity": "filename-title+first-page-title",
-  "sha256": "6c226cce719047fbe9415bba022208e9b34e569bf60edc02fd62bb145b84d0eb",
-  "source": "library-dropbox",
-  "text": "evidence/text/f2b3ede7-9fa2-46db-9cf7-5674ea428c7d.txt",
-  "tier": "full_text"
- },
  "f2c038ec-cc3b-4d48-a74a-6726ab46a748": {
   "at": "2026-09-18T01:20:37+00:00",
   "chars": 1256,

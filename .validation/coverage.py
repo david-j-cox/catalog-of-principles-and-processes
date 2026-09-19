@@ -20,6 +20,7 @@ FP_DIR = os.path.join(ROOT, 'reports/ai_first_pass')
 AU_DIR = os.path.join(ROOT, 'reports/ai_first_pass_audit')
 PACKETS = os.path.join(ROOT, 'evidence/packets')
 APPLIED = os.path.join(ROOT, 'reports/applied.json')
+RETRACTED = os.path.join(ROOT, 'reports/retracted.json')   # {idx: {reason, files}}: rows in those files are void
 TIERS = ['full_text', 'ocr_text', 'verified_abstract', 'stored_abstract', 'title_only']
 MAX_TEXT = 80000          # chars of evidence per record in a packet
 PER_WORKER = {'full_text': 10, 'ocr_text': 10, 'verified_abstract': 40, 'stored_abstract': 40, 'title_only': 60}
@@ -35,6 +36,7 @@ def jload(p, default=None):
 
 def rows(pattern):
     out = {}
+    retracted = jload(RETRACTED, {})
     for path in sorted(glob.glob(pattern)):
         for ln, line in enumerate(open(path), 1):
             if line.strip():
@@ -44,6 +46,8 @@ def rows(pattern):
                     print(f'WARNING: bad JSON at {os.path.relpath(path, ROOT)}:{ln}', file=sys.stderr)
                     continue
                 r['_file'] = os.path.relpath(path, ROOT)
+                if r['_file'] in retracted.get(str(r['idx']), {}).get('files', []):
+                    continue               # evidence was wrong; the row is void
                 out[r['idx']] = r          # later files win; duplicates are reported by `state`
     return out
 
