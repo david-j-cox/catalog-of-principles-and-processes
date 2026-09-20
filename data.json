@@ -26067,12 +26067,11 @@
     ],
     "url": "https://doi.org/10.1901/jeab.1966.9-95",
     "process": [
-      "Opernat Coniditoning",
-      "Positive Reinforcement",
-      "Schedule: Fixed Interval",
-      "Reinforcement",
+      "Schedule: Multiple",
       "Schedule: Fixed Ratio",
-      "Shaping"
+      "Schedule: Fixed Interval",
+      "Positive Reinforcement",
+      "Stimulus Control"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -26085,18 +26084,20 @@
       "class-review (unattributed)"
     ],
     "processes": [
-      "Schedule: Fixed Interval",
+      "Schedule: Multiple",
       "Schedule: Fixed Ratio",
-      "Shaping"
+      "Schedule: Fixed Interval"
     ],
     "principles": [
       "Positive Reinforcement",
-      "Reinforcement"
+      "Stimulus Control"
     ],
     "topics": [],
-    "unmapped": [
-      "Opernat Coniditoning"
-    ]
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "dbaf305e-d5ac-440c-9cfc-f5d672be557e",
@@ -26111,10 +26112,10 @@
     "url": "https://doi.org/10.1901/jeab.1966.9-105",
     "process": [
       "Schedule: Fixed Ratio",
-      "Reinforcement",
+      "Extinction",
       "Positive Reinforcement",
-      "Operant Conditioning",
-      "Post-Reinforcement Pause"
+      "Post-Reinforcement Pause",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -26127,18 +26128,21 @@
       "class-review (unattributed)"
     ],
     "processes": [
-      "Schedule: Fixed Ratio"
+      "Schedule: Fixed Ratio",
+      "Extinction"
     ],
     "principles": [
-      "Reinforcement",
       "Positive Reinforcement"
     ],
     "topics": [
-      "Post-Reinforcement Pause"
+      "Post-Reinforcement Pause",
+      "Response Rate"
     ],
-    "unmapped": [
-      "Operant Conditioning"
-    ]
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "3cc796b1-fba7-4307-8f35-16490717c29f",
@@ -26153,9 +26157,9 @@
     "url": "https://doi.org/10.1901/jeab.1966.9-111",
     "process": [
       "Schedule: Variable Interval",
-      "Reinforcement",
       "Positive Reinforcement",
-      "Operant Conditioning"
+      "Adjunctive Behavior",
+      "Gustatory Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -26171,13 +26175,17 @@
       "Schedule: Variable Interval"
     ],
     "principles": [
-      "Reinforcement",
       "Positive Reinforcement"
     ],
-    "topics": [],
-    "unmapped": [
-      "Operant Conditioning"
-    ]
+    "topics": [
+      "Adjunctive Behavior",
+      "Gustatory Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "92298e25-e619-41cb-bf8d-3ff9b4c2b6e0",
@@ -29636,12 +29644,11 @@
     "url": "https://doi.org/10.1901/jeab.1966.9-573",
     "process": [
       "Schedule: Fixed Interval",
-      "Reinforcement",
       "Positive Reinforcement",
-      "Temporal Dependency",
-      "Chained Behavior",
-      "Discrimination Learning",
-      "Delay of Reinforcement"
+      "Stimulus Control",
+      "Discrimination",
+      "Temporal Stimulus",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -29654,20 +29661,22 @@
       "class-review (unattributed)"
     ],
     "processes": [
-      "Schedule: Fixed Interval",
-      "Discrimination Learning"
+      "Schedule: Fixed Interval"
     ],
     "principles": [
-      "Reinforcement",
-      "Positive Reinforcement"
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Discrimination"
     ],
     "topics": [
-      "Delay of Reinforcement"
+      "Temporal Stimulus",
+      "Response Rate"
     ],
-    "unmapped": [
-      "Temporal Dependency",
-      "Chained Behavior"
-    ]
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "8b2f8ad4-df19-4986-8258-3f99fe8efafc",
@@ -29778,11 +29787,13 @@
     ],
     "url": "https://doi.org/10.1901/jeab.1966.9-593",
     "process": [
-      "Three Form-Discrimination Reversal",
-      "Perspective Errors",
-      "Operant Conditioning",
-      "Progressive-Dimensional-Change-Technique",
-      "Discrimination Learning"
+      "Reversal Learning",
+      "Discrimination Learning",
+      "Stimulus Fading",
+      "Errorless Learning",
+      "Discrimination",
+      "Stimulus Control",
+      "Visual Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -29795,16 +29806,23 @@
       "class-review (unattributed)"
     ],
     "processes": [
-      "Discrimination Learning"
+      "Reversal Learning",
+      "Discrimination Learning",
+      "Stimulus Fading",
+      "Errorless Learning"
     ],
-    "principles": [],
-    "topics": [],
-    "unmapped": [
-      "Three Form-Discrimination Reversal",
-      "Perspective Errors",
-      "Operant Conditioning",
-      "Progressive-Dimensional-Change-Technique"
-    ]
+    "principles": [
+      "Discrimination",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "99062c43-1e11-4449-982b-c04115a2193e",
@@ -30067,14 +30085,12 @@
     ],
     "url": "https://doi.org/10.1901/jeab.1966.9-613",
     "process": [
-      "Behavioral Contrast",
-      "Peak Shift",
+      "Successive Discrimination",
       "Discrimination Learning",
-      "Response Suppression",
-      "Operant Conditioning",
-      "Schedule: Variable Interval",
-      "Reinforcement",
-      "Discrimination Performance"
+      "Discrimination",
+      "Stimulus Control",
+      "Behavioral Contrast",
+      "Peak Shift"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -30087,21 +30103,22 @@
       "class-review (unattributed)"
     ],
     "processes": [
-      "Discrimination Learning",
-      "Schedule: Variable Interval"
+      "Successive Discrimination",
+      "Discrimination Learning"
     ],
     "principles": [
-      "Reinforcement"
+      "Discrimination",
+      "Stimulus Control"
     ],
     "topics": [
       "Behavioral Contrast",
       "Peak Shift"
     ],
-    "unmapped": [
-      "Response Suppression",
-      "Operant Conditioning",
-      "Discrimination Performance"
-    ]
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "21954548-abe5-497c-a48b-69d5a2da7d73",
@@ -34078,7 +34095,13 @@
       "Hurwitz, H."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338427/",
-    "process": [],
+    "process": [
+      "Negative Reinforcement",
+      "Avoidance",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate",
+      "Measurement: Duration"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -34087,9 +34110,20 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Negative Reinforcement",
+      "Avoidance"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate",
+      "Measurement: Duration"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "e9a775b0-f239-4e04-829a-0e0169f66633",
@@ -34104,7 +34138,13 @@
       "Levine, S."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338428/",
-    "process": [],
+    "process": [
+      "Negative Reinforcement",
+      "Avoidance",
+      "Aversive Stimuli: Electric Shock",
+      "Interresponse Time",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -34113,9 +34153,20 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Negative Reinforcement",
+      "Avoidance"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Interresponse Time",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "aa915a99-9fec-4c93-805f-0be571dfcfe3",
@@ -34155,7 +34206,19 @@
       "Campbell, E."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338430/",
-    "process": [],
+    "process": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Ratio",
+      "Schedule: Variable Ratio",
+      "Schedule: Concurrent",
+      "Extinction",
+      "Positive Reinforcement",
+      "Positive Punishment",
+      "Stimulus Control",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -34163,10 +34226,28 @@
     "abstract": "The behavior of four monkeys trained on a multiple schedule was differentially sensitive to selected pharmacological agents. The three components of the multiple schedule were: (1) a variable-interval schedule in which responses were reinforced on the average of once per minute; (2) a concurrent schedule in which every tenth response was reinforced and every fifteenth response, on the average, was shocked; and, (3) a neutral stimulus in the presence of which responses were neither reinforced nor shocked. Pentobarbital, chlordiazepoxide, and meprobamate increased responding during each of the components. Scopolamine and d-amphetamine decreased variable-interval performance, had minimal effects on performance during the concurrent-schedule component, and increased responding in the presence of the neutral stimulus. Chlorpromazine decreased variable-interval responding and had slight effects on the responding during the other two components.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Ratio",
+      "Schedule: Variable Ratio",
+      "Schedule: Concurrent",
+      "Extinction"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Positive Punishment",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "9eaeb933-eda2-4b92-a6ee-7e01e3efc52c",
@@ -36159,7 +36240,17 @@
       "Berger, R."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338491/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Ratio",
+      "Schedule: Multiple",
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Noncontingent Reinforcement",
+      "Reinforcement",
+      "Stimulus Control",
+      "Discrimination",
+      "Discriminative Stimulus",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -36167,10 +36258,26 @@
     "abstract": "With the horizontal electrooculographic potential as the operant, four monkeys (Macaca nemestrina) were conditioned to move their eyes at high and low rates by initial use of fixed-ratio schedules of reinforcement, followed by a changeover to multiple schedules of fixed-ratio reinforcement and discriminated differential reinforcement of low rate. These differences in rate of eye movement were not observed in a control animal given the same patterns of discriminative stimuli and deliveries of the reinforcing agent independent of its eye movements.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Ratio",
+      "Schedule: Multiple",
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Noncontingent Reinforcement"
+    ],
+    "principles": [
+      "Reinforcement",
+      "Stimulus Control",
+      "Discrimination"
+    ],
+    "topics": [
+      "Discriminative Stimulus",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "c703b26d-440c-48ec-9f7f-ebca6bc7eba3",
@@ -36183,7 +36290,12 @@
       "Stoddard, L."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338492/",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Stimulus Control",
+      "Discrimination",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -36191,10 +36303,21 @@
     "abstract": "Most children who learned to discriminate opposing 45\u00b0 line tilts on a relational basis\u2014oddity\u2014did not learn the specific direction of the positive tilt. Most children who did not use oddity did discriminate the specific tilt.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning"
+    ],
+    "principles": [
+      "Stimulus Control",
+      "Discrimination"
+    ],
+    "topics": [
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "db14b5bc-036b-448a-9643-0c3fc46b1a59",
@@ -36260,7 +36383,13 @@
       "Hake, D."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338501/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Ratio",
+      "Negative Reinforcement",
+      "Avoidance",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -36268,10 +36397,22 @@
     "abstract": "The relative importance of potential and actual shocks in making shock situations function as negative reinforcers was studied. Shocks were scheduled to occur at the same rate during two stimuli. During one, squirrel monkeys could avoid the shocks; during the other, they were unavoidable. For the two stimuli the potential rate of shocks was the same, but the actual rate was lower during avoidance because of avoidance responding. Fixed-ratio responding was maintained by the change from unavoidable shock to avoidance, indicating that the change was reinforcing when it resulted in a reduction in actual shock rate with no reduction in potential shock rate. Further increases in the rate of potential shock during avoidance had little effect upon the fixed-ratio responding until the rate was increased to the point that the actual shock rate during avoidance was comparable with that during unavoidable shock. At that point, the fixed-ratio response rate decreased nearly to zero. These findings show that actual shocks are more important than potential shocks in determining whether or not a shock situation will function as a negative reinforcer; this explains why the change from unavoidable shock to avoidable shock is reinforcing.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Ratio"
+    ],
+    "principles": [
+      "Negative Reinforcement",
+      "Avoidance"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "92e96827-b312-4ba6-9bcd-038d2bec52c9",
@@ -36284,7 +36425,14 @@
       "Zeiler, M."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338502/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Time",
+      "Schedule: Variable Time",
+      "Noncontingent Reinforcement",
+      "Reinforcement",
+      "Response Rate",
+      "Temporal Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -36292,10 +36440,23 @@
     "abstract": "After response-dependent reinforcement established key-pecking as the predominant response, pigeons received schedules in which reinforcements occurred without reference to responding. These response-independent schedules involved either a reinforcement every 5 min, or reinforcements at irregular intervals that averaged 5 min. The response-independent schedules generated characteristic patterns of responding. The fixed schedule produced positively accelerated responding between reinforcements, and the variable schedule produced either steady rates, erratic, or negatively accelerated patterns. The patterns developed independent of the distribution of responses existing when the schedule was first imposed. The rate of responding varied for the three birds, but, for all, response-independent schedules decreased the rates below the level maintained by response-dependent reinforcement. Although the rate of responding was affected primarily by the events contiguous with reinforcement, the pattern of responding appeared to be determined mainly by the presentation of reinforcements in relation to time.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Time",
+      "Schedule: Variable Time",
+      "Noncontingent Reinforcement"
+    ],
+    "principles": [
+      "Reinforcement"
+    ],
+    "topics": [
+      "Response Rate",
+      "Temporal Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "d1697462-b556-40f6-a81d-ca9ca94ea769",
@@ -36382,7 +36543,14 @@
       "Fazzaro, J."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338504/",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Reversal Learning",
+      "Extinction",
+      "Discrimination",
+      "Observing Response",
+      "Discriminative Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -36390,10 +36558,23 @@
     "abstract": "In a two-choice discrimination situation, a cue-producing response produced the discriminanda for 0.05 sec. The cue-producing responses beyond those normally necessary to identify the discriminanda thus provided only redundant information. Two of the four Capuchin monkeys studied showed a large increase in cue-producing responses during reversal learning and extinction, and they reversed much faster than the two whose cue-producing responses showed little increase. During acquisition of a difficult discrimination, the cue-producing responses of the first two subjects reached a high level and during overtraining gradually reduced to their initial low level. The results were related to Wyckoff's theory of observing behavior and to the notions of uncertainty, reduction, and lack of information as extensions of the concepts of reinforcement and motivation.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning",
+      "Reversal Learning",
+      "Extinction"
+    ],
+    "principles": [
+      "Discrimination"
+    ],
+    "topics": [
+      "Observing Response",
+      "Discriminative Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "72038c81-608e-49ec-a74b-d3b0b8abc6d8",
@@ -37933,7 +38114,20 @@
       "Nevin, J."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338625/",
-    "process": [],
+    "process": [
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Schedule: Differential Reinforcement of Other Behavior",
+      "Successive Discrimination",
+      "Reinforcement",
+      "Stimulus Control",
+      "Discrimination",
+      "Stimulus Generalization",
+      "Generalization Gradient",
+      "Visual Stimulus",
+      "Reinforcer Rate",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -37941,10 +38135,29 @@
     "abstract": "Pigeons were trained to respond with equal variable-interval reinforcement in the presence of a white key and also a white key with a vertical line. They were then trained not to respond to the vertical line by extinguishing the response or by reinforcing its non-occurrence at various frequencies. During training, the rate of key-pecking in the presence of the white key, maintained by a constant variable-interval schedule of reinforcement, depended on the frequency of reinforcement in the presence of the line. When lines of different orientations were presented in a generalization test, birds trained with extinction responded more to other orientations than to the vertical line, whereas those trained with high frequencies of reinforcement for not responding tended to respond equally at all line orientations. Intermediate frequencies of reinforcement gave mixed results.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Schedule: Differential Reinforcement of Other Behavior",
+      "Successive Discrimination"
+    ],
+    "principles": [
+      "Reinforcement",
+      "Stimulus Control",
+      "Discrimination",
+      "Stimulus Generalization"
+    ],
+    "topics": [
+      "Generalization Gradient",
+      "Visual Stimulus",
+      "Reinforcer Rate",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "8236be50-c81f-4153-9f87-4ad0c1ba0eb1",
@@ -37957,7 +38170,23 @@
       "Terrace, H."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338626/",
-    "process": [],
+    "process": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Successive Discrimination",
+      "Discrimination Learning",
+      "Discrimination",
+      "Stimulus Control",
+      "Positive Punishment",
+      "Reinforcement",
+      "Stimulus Generalization",
+      "Behavioral Contrast",
+      "Peak Shift",
+      "Generalization Gradient",
+      "Reinforcer Rate",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -37965,10 +38194,32 @@
     "abstract": "A discrimination between two successively alternating stimuli was trained under conditions that maintained equal frequencies of reinforcement in the presence of each of the discriminative stimuli (S1 and S2) but that also reduced the rate of responding to S2. These conditions included a multiple variable-interval differential-reinforcement-of-low-rate schedule and a multiple variable-interval variable-interval schedule in which responses to S2 were punished. Whenever the rate of responding to S2 was reduced, rate of responding to S1 (behavioral contrast) increased, and the peak of a subsequently obtained generalization gradient did not occur at the expected location (between S1 and S2) but was displaced away from S2, below S1. Discrimination training in which the frequencies of reinforcement earned in S1 and S2 were not equal (variable-interval 1-min variable-interval 5-min training) produced contrast and the peak shift only if the rate of responding to S2 had been reduced, as after non-differential reinforcement in which variable-interval 1-min schedules were correlated with S1 and with S2. It was concluded that a sufficient condition for the occurrence of behavioral contrast and the peak shift was reduction of the rate of responding to one of two alternating discriminative stimuli and that a peak shift will occur only if contrast had occurred during discrimination training.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Successive Discrimination",
+      "Discrimination Learning"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Control",
+      "Positive Punishment",
+      "Reinforcement",
+      "Stimulus Generalization"
+    ],
+    "topics": [
+      "Behavioral Contrast",
+      "Peak Shift",
+      "Generalization Gradient",
+      "Reinforcer Rate",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "3c01c8c9-0204-4019-9fa7-676e32f6e345",
@@ -38047,7 +38298,15 @@
       "Hearst, E."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338628/",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Successive Discrimination",
+      "Stimulus Generalization",
+      "Stimulus Control",
+      "Discrimination",
+      "Generalization Gradient",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38055,10 +38314,24 @@
     "abstract": "Pigeons learned to peck a green key on which parallelogram-shapes were projected; they then received generalization tests in which the orientation of the parallelogram was varied. Nondifferential training produced very little eventual stimulus control along the orientation dimension, but when training included S\u2212 trials (absence of the parallelogram) subjects responded consistently more to certain orientations than to others. Unlike typical results for visual generalization (e.g., line-tilt), the tilt gradients obtained for this complex stimulus were bimodal, supporting predictions on the basis of human perceptual data. However, unimodal gradients could be produced by specific discrimination training along the orientation dimension. Other forms of intradimensional training also produced relatively steep gradients, often characterized by unexpected but consistent secondary peaks. An attempt to obtain inhibitory gradients (S+: green key; S\u2212: parallelogram on a green background) resulted in virtually zero responding all along the shape-orientation dimension; therefore, specific inhibitory control could not be evaluated. All these experiments suggest that definition of this complex stimulus dimension in terms of mere \u201cangular orientation\u201d is inappropriate, and alternative interpretations are discussed.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning",
+      "Successive Discrimination"
+    ],
+    "principles": [
+      "Stimulus Generalization",
+      "Stimulus Control",
+      "Discrimination"
+    ],
+    "topics": [
+      "Generalization Gradient",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "6a052627-499f-484b-a1b0-747e4e504885",
@@ -38071,7 +38344,16 @@
       "Weiss, K."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338629/",
-    "process": [],
+    "process": [
+      "Successive Discrimination",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control",
+      "Conditioned Suppression",
+      "Aversive Stimuli: Electric Shock",
+      "Discriminative Stimulus",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38079,10 +38361,25 @@
     "abstract": "Three experiments were conducted with rats to determine the effects of electric shock on responding during an operant discrimination. In two of these experiments, a conditioned suppression procedure was superimposed upon a stimulus signalling the availability of food reinforcement (SD). Response rates were greatly suppressed, not only in the warning signal periods which preceded each shock, but in the presence of SD, and the stimulus signalling the unavailability of reinforcement (S\u0394) as well. A third experiment, in which a very mild shock was used without a warning signal, demonstrated an increased response rate in SD and S\u0394, although this effect was rather unsystematic. In a similar study, Hearst (1965) found an increased rate in S\u0394 independent of any change in the SD rate. The present study failed to obtain Hearst's effect but illustrated a suppressive effect with a similar procedure.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Successive Discrimination"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Conditioned Suppression",
+      "Aversive Stimuli: Electric Shock",
+      "Discriminative Stimulus",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "30debe92-48c0-476b-b321-eec7df1a9387",
@@ -38096,7 +38393,14 @@
       "Rachlin, H."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338630/",
-    "process": [],
+    "process": [
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Positive Punishment",
+      "Aversive Stimuli: Electric Shock",
+      "Choice",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38104,10 +38408,23 @@
     "abstract": "Pigeons were trained to respond under two conditions with two identical variable-interval schedules of positive reinforcement. While the schedules operated for separate response keys, they were not available concurrently. During one condition, each response was punished with electric shock. During the other condition, shocks were delivered independently of responding. The punishment suppressed responding but the free shocks did not. However, when allowed to choose, the pigeons preferred the condition associated with the lowest rate of shock regardless of whether or not the shock was dependent on responding. In general, shocks exerted their greatest effect on whichever response had the greatest influence on shocks. In this respect, punishment is instrumental in suppressing behavior and the properties of punishment are symmetrical to those of reinforcement. This empirical symmetry dictates a corresponding conceptual symmetry in terms of a positive law of effect accounting for response increments and a negative law accounting for response decrements.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Positive Punishment"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Choice",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "d9814bd8-cd80-4e1b-88f8-f7dd3e4ff275",
@@ -38144,7 +38461,14 @@
       "Cohen, P."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338632/",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Positive Punishment",
+      "Positive Reinforcement",
+      "Aversive Stimuli: Electric Shock",
+      "Delay",
+      "Reaction Time"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38152,10 +38476,23 @@
     "abstract": "A discrete-trial punishment procedure, with rats, was used to examine how delay-of-shock intervals of 0 to 28 sec and shock intensity interact to decrease the frequency and increase the latency of a positively reinforced response. For delay-of-shock intervals of 0, 7, 14, and 28 sec, there was a range of shock intensities, for some subjects, over which the punishing effect of shock was an increasing, monotonic function of shock intensity. For other subjects this transition was abrupt. Functions relating response frequency and latency measures to shock intensity were displaced toward higher values on the shock intensity axis with an increase in delay-of-shock interval. The effects of \u201cgradual\u201d and \u201cabrupt\u201d introduction to \u201csevere\u201d shock, as well as re-exposure to previously used shock intensities, were examined under both the immediate and delay-of-shock conditions. With delay-of-shock intervals of 7, 14, or 28 sec, shock intensities of approximately 0.50 milliamperes or greater were necessary to decrease substantially the number and increase the latency of the lever-pressing response. For the immediate punishment group this intensity was approximately 0.20 ma. These facts were related to Annau and Kamin's (1961) conditioned emotional response experiment in which a shock intensity of 0.49 ma or greater was required to suppress the rate of a positively reinforced response.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Punishment",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Delay",
+      "Reaction Time"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "7e4bc40f-5427-4ce6-bcee-ae1f63db5e33",
@@ -38216,7 +38553,13 @@
       "Miller, L."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338635/",
-    "process": [],
+    "process": [
+      "Avoidance",
+      "Negative Reinforcement",
+      "Response Effort",
+      "Response Rate",
+      "Aversive Stimuli"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38225,9 +38568,20 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Avoidance",
+      "Negative Reinforcement"
+    ],
+    "topics": [
+      "Response Effort",
+      "Response Rate",
+      "Aversive Stimuli"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "5def5bbc-b7b6-49c9-9f6e-2c9b0e658e35",
@@ -38240,7 +38594,14 @@
       "Gentry, W."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338636/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Ratio",
+      "Extinction",
+      "Positive Reinforcement",
+      "Aggression",
+      "Adjunctive Behavior",
+      "Post-Reinforcement Pause"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38248,10 +38609,23 @@
     "abstract": "Pigeons' pecks were conditioned with food reinforcement. Subjects were exposed to sessions of no-reinforcement and of fixed-ratio reinforcement. The pigeons attacked a target animal during the fixed-ratio reinforcement conditions. The attack occurred primarily during the post-reinforcement pause and occurred after almost every instance of reinforcement. Little or no aggressive behavior was demonstrated during periods of no-reinforcement except on the initial days of these conditions. The results indicated that a fixed-ratio schedule of reinforcement has certain characteristics capable of producing aggression.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Ratio",
+      "Extinction"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Aggression",
+      "Adjunctive Behavior",
+      "Post-Reinforcement Pause"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "a2610f01-7166-4ccc-8a0a-fe70139ef910",
@@ -38265,7 +38639,16 @@
       "Morse, W."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338637/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Interval",
+      "Schedule: Variable Interval",
+      "Schedule: Concurrent",
+      "Time-Out",
+      "Positive Reinforcement",
+      "Positive Punishment",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38273,10 +38656,25 @@
     "abstract": "Responding was maintained in two squirrel monkeys under several variations of a 10-min fixed-interval schedule of electric shock presentation. The monkeys were first trained under a 2-min variable-interval schedule of food presentation, and then under a concurrent schedule of food presentation and shock presentation. In one monkey, when shocks (12.6 ma) followed each response during the last minute of an 11-min cycle ending with a timeout period, responding was increased during the first 10 min and suppressed during the last minute of each cycle. When the shock schedule was eliminated, both the enhancement and suppression disappeared, and a steady rate of responding was maintained under the variable-interval schedule. When the food schedule was eliminated, the shock schedule maintained a characteristic fixed-interval pattern of responding during the first 10 min, but suppressed responding during the last minute of each cycle. The fixed-interval pattern of responding was maintained when the timeout period was eliminated and when only one shock could occur at the end of the cycle. In the second monkey, responding under the concurrent food and shock schedule was suppressed when responses produced shocks after 3-min. Under an 11-min cycle, responding continued to be maintained at increasing shock intensities. When the food schedule was eliminated, a fixed-interval pattern of responding was maintained under a 10-min schedule of shock presentation (12.6 ma). Whether response-produced electric shocks suppressed responding or maintained responding depended on the schedule of shock presentation.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Interval",
+      "Schedule: Variable Interval",
+      "Schedule: Concurrent",
+      "Time-Out"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Positive Punishment"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "b20b084a-ab1d-4dcd-b5a6-43a3035181a6",
@@ -38289,7 +38687,15 @@
       "Byrd, L."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338569/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Interval",
+      "Schedule: Second-Order",
+      "Avoidance",
+      "Negative Reinforcement",
+      "Conditioned Punishment",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38297,10 +38703,24 @@
     "abstract": "Key-pressing responses in the cat were maintained under conditions in which brief electric shock was first postponed by responses (avoidance), then periodically presented independently of responses, and finally produced by responses on a fixed-interval schedule of 15 min (FI 15-min). A steady rate of responding occurred under shock avoidance and under response-independent shock; positively accelerated responding was engendered by the FI 15-min schedule. A second experiment studied responding under second-order schedules composed of three FI 5-min components. Responding was suppressed when a stimulus was presented briefly at completion of each FI 5-min component and a shock followed the brief stimulus at completion of the third component. Responding was maintained when each of the first two components was completed either with or without presentation of a brief stimulus and a shock alone was presented at completion of the third FI 5-min component.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Interval",
+      "Schedule: Second-Order"
+    ],
+    "principles": [
+      "Avoidance",
+      "Negative Reinforcement",
+      "Conditioned Punishment"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "e89d9bb1-ca08-446b-a7d3-b8e27355ec5c",
@@ -38314,7 +38734,15 @@
       "Baum, W."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338570/",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Variable-Interval",
+      "Schedule: Concurrent",
+      "Positive Reinforcement",
+      "Reinforcer Magnitude",
+      "Response Rate",
+      "Reaction Time",
+      "Choice"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38322,10 +38750,24 @@
     "abstract": "Pigeons were exposed to two equal, concurrent variable-interval schedules of reinforcement on two response keys. One key was continuously illuminated. Pecking on that key produced reinforcements of constant duration. The other key was normally dark, except that availability of reinforcement was signalled by illuminating the key. The duration of access to a grain reinforcer was varied on the key that signalled reinforcement. Rate of response on the first key, the one that did not signal reinforcement, was found to vary inversely with duration of signalled reinforcement on the other key. The latency between the signal and the peck that produced signalled reinforcement remained about constant. These results show that responding on one key in concurrent variable-interval schedules depends on the reinforcement delivered by both schedules and is independent of responding on the other key.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Variable-Interval",
+      "Schedule: Concurrent"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Reinforcer Magnitude",
+      "Response Rate",
+      "Reaction Time",
+      "Choice"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "5349d406-6394-4454-bb0a-18eb8a7839a3",
@@ -38339,7 +38781,14 @@
       "Azrin, N."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338571/",
-    "process": [],
+    "process": [
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Response Produced Stimuli",
+      "Interresponse Time",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38347,10 +38796,23 @@
     "abstract": "In most studies of operant reinforcement a response-feedback stimulus is used which is so brief that the nature of the responding during it is virtually undetectable. The present study investigated the nature of this responding by lengthening an initially brief feedback stimulus. The key-pecking responses of pigeons were maintained by a variable-interval schedule of food reinforcement. Each response produced a brief stimulus light in addition to the usual auditory response feedback. When the duration of the feedback stimulus light was gradually increased, it was found to control a nearly zero rate of responding. The result was a paced, metronomic-like performance in which the pigeon made a single response, paused until the stimulus terminated, and then responded again. As a result, the overall response rate was greatly reduced; the mean interresponse time approximated the stimulus duration. A plausible interpretation is that brief feedback stimuli acquire control over responding because they coincide with few responses and few reinforcers. These findings show that in addition to their known functions as conditioned-reinforcing stimuli and discriminative stimuli, response-feedback stimuli also exert direct stimulus control: responding is reduced during the feedback stimulus itself.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Response Produced Stimuli",
+      "Interresponse Time",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "e5549b81-3286-4813-92e4-6afae0688fde",
@@ -38475,7 +38937,17 @@
       "Barofsky, I."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338575/",
-    "process": [],
+    "process": [
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Reinforcement",
+      "Deprivation",
+      "Discrimination",
+      "Interresponse Time",
+      "Response Rate",
+      "Reinforcer Rate",
+      "Discriminative Stimulus",
+      "Temporal Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38483,10 +38955,26 @@
     "abstract": "The present experiments demonstrated a reliable within-session increase in rectal temperature (Tre) at 25\u00b0 C during stable differential-reinforcement-of-low-rate (DRL) performance. The thermal response was found to be independent of the DRL value and reinforced DRL performance, but dependent on the state of the animal's deprivation. Exposure to a 35\u00b0-C environment increased the post-session Tre significantly above the 25\u00b0-C post-session Tre for seven of eight subjects. Response and reinforcement rate at 35\u00b0 C was found to be independent of DRL value, although it decreased as DRL value increased at 25\u00b0 C. A discriminative stimulus used to mark the end of the interval increased the reinforcement rate at 25\u00b0 C but provided no advantage at 35\u00b0 C. Measurement of the pattern of responding during DRL performance revealed increases in the proportion of long interresponse times at 35\u00b0 C. Reinforcement rate was found to decrease progressively at 35\u00b0 C, reaching a minimum within 40 to 50 min of the 90-min session. Visual observation of overt behaviors during DRL performance at 35\u00b0 C revealed a reduction in the frequency of overt behavior, characteristic of 25\u00b0-C performance, and a time-dependent increase in the probability of an alternative set of behaviors.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Differential Reinforcement of Low Rates"
+    ],
+    "principles": [
+      "Reinforcement",
+      "Deprivation",
+      "Discrimination"
+    ],
+    "topics": [
+      "Interresponse Time",
+      "Response Rate",
+      "Reinforcer Rate",
+      "Discriminative Stimulus",
+      "Temporal Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "3c3b80e7-fb9a-4d52-ba06-e6b177c2a21a",
@@ -38500,7 +38988,15 @@
       "Lanson, R."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338576/",
-    "process": [],
+    "process": [
+      "Schedule: Continuous",
+      "Schedule: Fixed Interval",
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Positive Reinforcement",
+      "Response Topography",
+      "Behavioral Variability"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38508,10 +39004,24 @@
     "abstract": "The effect of several reinforcement schedules on the variability in topography of a pigeon's key-peck response was determined. The measure of topography was the location of a key peck within a 10-in. wide by 0.75-in. high response key. Food reinforcement was presented from a magazine located below the center of the response key. Variability in response locus decreased to a low value during training in which each response produced reinforcement. Variability increased when fixed intervals, variable intervals, random intervals, or extinction were scheduled.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Continuous",
+      "Schedule: Fixed Interval",
+      "Schedule: Variable Interval",
+      "Extinction"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Response Topography",
+      "Behavioral Variability"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "3c6dfc60-adda-4987-b43f-4d198b287fb7",
@@ -38525,7 +39035,17 @@
       "Millenson, J."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338577/",
-    "process": [],
+    "process": [
+      "Schedule: Variable Interval",
+      "Discrimination Learning",
+      "Positive Reinforcement",
+      "Stimulus Generalization",
+      "Stimulus Control",
+      "Discrimination",
+      "Auditory Stimulus",
+      "Generalization Gradient",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38533,10 +39053,26 @@
     "abstract": "In the presence of one click frequency, the presses of two hungry rats on one of two levers were reinforced with food on variable-interval schedules; in the presence of a different click frequency, presses on the other lever were reinforced. In stimulus generalization tests, a variety of click frequencies were presented and reinforcement withheld. The test stimuli were found to exert control over which of the two levers the rats pressed, but not over the rate of pressing the selected lever. The results were interpreted as further evidence that intermediate rates in generalization gradients may be the result of the alternation of several distinct behavior patterns.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Interval",
+      "Discrimination Learning"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Stimulus Generalization",
+      "Stimulus Control",
+      "Discrimination"
+    ],
+    "topics": [
+      "Auditory Stimulus",
+      "Generalization Gradient",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "36d7fa27-7151-459e-8f70-2a31f48e30fd",
@@ -38632,7 +39168,18 @@
       "Burr, D."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338580/",
-    "process": [],
+    "process": [
+      "Successive Discrimination",
+      "Discrimination Learning",
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Stimulus Generalization",
+      "Discrimination",
+      "Reinforcement",
+      "Generalization Gradient",
+      "Visual Stimulus",
+      "Delay"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38640,10 +39187,27 @@
     "abstract": "Three groups of 12 pigeons each were trained to discriminate between lights of 550 m\u03bc (SD), correlated with 1-min variable-interval reinforcement and 570 m\u03bc (S\u0394), correlated with extinction. Group A was tested for wavelength generalization in extinction 1 min after meeting the discrimination criterion; Group B was tested 24 hr later; Group C was tested 24 hr later after a 3-min (reinforced) warm-up with the SD. The post-discrimination gradient of Group B was significantly flatter and showed significantly greater area shift than that of Groups A and C. The gradient of Group C was similar to that of Group A, indicating that the warm-up eliminated the effect of the delay period.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Successive Discrimination",
+      "Discrimination Learning",
+      "Schedule: Variable Interval",
+      "Extinction"
+    ],
+    "principles": [
+      "Stimulus Generalization",
+      "Discrimination",
+      "Reinforcement"
+    ],
+    "topics": [
+      "Generalization Gradient",
+      "Visual Stimulus",
+      "Delay"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "ebf3f4aa-698b-4c2b-a82d-b3c303466dc7",
@@ -38953,7 +39517,12 @@
       "Touchette, P."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338548/",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Discrimination",
+      "Stimulus Control",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -38961,10 +39530,21 @@
     "abstract": "Severely retarded boys were taught to respond differentially to lines tilted at 45\u00b0 and 135\u00b0. While all subjects could perform the discrimination, the aspect of the stimulus that controlled responding was shown to differ among subjects.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "2a5053cd-778d-4820-b834-66dcc2c0ad48",
@@ -39002,7 +39582,16 @@
       "Beecher, M."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338550/",
-    "process": [],
+    "process": [
+      "Conditional Discrimination",
+      "Discrete Trials",
+      "Stimulus Control",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Auditory Stimulus",
+      "Spatial Stimulus",
+      "Stimulus Discriminability"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39010,10 +39599,25 @@
     "abstract": "The control of responding by the location of tone bursts of 0.2- or 50-msec rise time was investigated in three albino rats. The apparatus consisted of an enclosure with two levers, two loudspeakers (in different locations), and a dipper feeder. The animal was exposed to tone bursts from either one or the other of the two speakers, and the speaker through which the tone bursts were delivered on any particular trial alternated in an irregular manner. Responses on one lever were reinforced with food in the presence of tone bursts from one speaker; responses on the second lever were reinforced with food in the presence of tone bursts from the second speaker. Responding came under the control of the location of 4-kHz tone bursts of 0.2-msec rise time within the first session. At this rise time, animals maintained a stable level of correct responding of greater than 95%. When the rise time was increased to 50 msec the percentage of correct responding fell to an average of 80 to 85%. It was concluded that location of an auditory stimulus is a powerful controller of responding in rats and that the degree of control is dependent upon rise time.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Conditional Discrimination",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Stimulus Control",
+      "Discrimination",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Auditory Stimulus",
+      "Spatial Stimulus",
+      "Stimulus Discriminability"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "aa9b615e-e16e-40d9-ab09-9c5f84c61ecd",
@@ -39092,7 +39696,18 @@
       "Gay, R."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338552/",
-    "process": [],
+    "process": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Behavioral Contrast",
+      "Anticipatory Contrast",
+      "Reinforcer Rate",
+      "Response Rate",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39100,10 +39715,27 @@
     "abstract": "The key pecks of four pigeons were reinforced on a variable-interval 5-min schedule which operated in each of the four components of a multiple schedule, indicated by red, green, yellow, and blue stimuli and presented in such an order that the red stimulus always preceded the yellow and the green stimulus always preceded the blue. After establishing baseline rates, the reinforcement schedule associated with the blue and yellow components was altered so that one was now an extinction schedule and the other was a variable-interval 1-min schedule. In a second experimental stage, the blue stimulus was interchanged with the yellow so that the red stimulus preceded the blue and the green stimulus preceded the yellow. In both experimental stages the response rate in the variable-interval 5-min component that preceded the extinction component was higher than the response rate in the variable-interval 5-min component that preceded the variable-interval 1-min component. The results were discussed in relation to the importance of stimulus ordering in experiments concerned with investigating behavioral contrast.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Extinction"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Behavioral Contrast",
+      "Anticipatory Contrast",
+      "Reinforcer Rate",
+      "Response Rate",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "369dee90-20ee-4452-b044-0e08033799b5",
@@ -39116,7 +39748,17 @@
       "Davison, M."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338553/",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Concurrent Variable-Interval",
+      "Schedule: Mixed",
+      "Schedule: Fixed Interval",
+      "Positive Reinforcement",
+      "Choice",
+      "Matching Law",
+      "Reinforcer Rate",
+      "Response Allocation"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39124,10 +39766,26 @@
     "abstract": "Pigeons were trained on a two-link concurrent chain schedule in which responses on two keys were reinforced according to independent variable-interval schedules by the production of a change in key color. Further responses on the key on which the stimulus change had been produced gave a single food reinforcement and a return to concurrent variable-interval conditions. On one key the terminal link was a two-valued mixed-interval schedule, while on the other, the terminal link was a fixed-interval schedule. When the mixed-interval values were kept constant and the fixed-interval values varied, relative response rates in the initial concurrent links matched relative reinforcement rates in the terminal links when these were computed from cubic transformations of the reciprocals of the intervals comprising the terminal link schedules.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Concurrent Variable-Interval",
+      "Schedule: Mixed",
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Matching Law",
+      "Reinforcer Rate",
+      "Response Allocation"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "9ccfc6ac-b205-4d6e-87ff-0042da914c53",
@@ -39140,7 +39798,17 @@
       "Schwartz, B."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338554/",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Fixed Interval",
+      "Schedule: Fixed Ratio",
+      "Positive Reinforcement",
+      "Choice",
+      "Reinforcer Magnitude",
+      "Response Allocation",
+      "Response Rate",
+      "Delay of Reinforcement"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39148,10 +39816,26 @@
     "abstract": "In concurrent, two-member chains, the completion of one or the other of two initial percentage fixed-interval 90-sec links produced a terminal link in which the completion of a fixed ratio produced food reinforcement. The fixed ratios and the duration of reinforcement in the terminal links were varied. Relative response rate in initial links was proportional to the relative reinforcement duration per ratio response (reinforcement duration divided by fixed ratio) in terminal links. The rate of responding in the terminal fixed-ratio links was insensitive to both ratio size and reinforcement duration and therefore did not vary sufficiently to distinguish between responses per reinforcement and immediacy of reinforcement as controlling variables in terminal links.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Fixed Interval",
+      "Schedule: Fixed Ratio"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Reinforcer Magnitude",
+      "Response Allocation",
+      "Response Rate",
+      "Delay of Reinforcement"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "5bb26dce-8eb2-436d-a332-7ac371d00975",
@@ -39164,7 +39848,17 @@
       "Zimmerman, D."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338555/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Interval",
+      "Schedule: Concurrent",
+      "Schedule: Variable Interval",
+      "Schedule: Variable Ratio",
+      "Extinction",
+      "Conditioned Reinforcement",
+      "Positive Reinforcement",
+      "Response Produced Stimuli",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39172,10 +39866,26 @@
     "abstract": "Rats responded on a fixed-interval schedule during which a 3-sec stimulus preceded each water reinforcement. The stimulus was then scheduled concurrently for responses on the same lever according to either a variable ratio. Although water reinforcement continued on a fixed-interval schedule, the pattern of responding became typical of a variable-interval or variable-ratio schedule. When the 3-sec stimulus was presented on a variable-interval or variable-ratio schedule, but was omitted on the fixed-interval schedule, the response rate decreased. When the stimulus occurred after the same time periods as those of the variable-interval schedule, but at least 7-sec after the last response, the rate decreased. The rate became higher when the fixed-interval schedule was discontinued and each presentation of the 3-sec stimulus was followed by water on a variable-interval schedule. When both water and the 3-sec stimulus were discontinued for a period of time, resulting in extinction of the lever response, and the 3-sec stimulus alone then presented on a variable-interval or variable-ratio schedule after lever responses, rate increased and then gradually decreased.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Interval",
+      "Schedule: Concurrent",
+      "Schedule: Variable Interval",
+      "Schedule: Variable Ratio",
+      "Extinction"
+    ],
+    "principles": [
+      "Conditioned Reinforcement",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Response Produced Stimuli",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "c3f886eb-ba12-4ec6-81a3-959d77111a37",
@@ -39213,7 +39923,16 @@
       "Stubbs, A."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338557/",
-    "process": [],
+    "process": [
+      "Schedule: Second-Order",
+      "Schedule: Fixed Interval",
+      "Schedule: Tandem",
+      "Positive Reinforcement",
+      "Conditioned Reinforcement",
+      "Delay",
+      "Response Produced Stimuli",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39221,10 +39940,25 @@
     "abstract": "Pigeons performed on second-order schedules of reinforcement consisting of four fixed-interval components. Only the terminal component ended with food. Performance was studied both when a brief stimulus followed the completion of each of the first three fixed intervals (brief-stimulus schedule) and when the stimulus was omitted (tandem schedule). Variations in the temporal contiguity of the last presentation of the stimulus and the presentation of food indicated that the shorter the delay, the greater was the enhancement of rate of responding in comparison with tandem performance. A positively accelerated pattern of responding within fixed-interval components was a function of the contiguity of the brief stimulus and reinforcement; this pattern was absent for all tandem-schedule performance.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Second-Order",
+      "Schedule: Fixed Interval",
+      "Schedule: Tandem"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Conditioned Reinforcement"
+    ],
+    "topics": [
+      "Delay",
+      "Response Produced Stimuli",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "83093668-760f-4c71-8217-57a9a41fcff0",
@@ -39237,7 +39971,13 @@
       "Gardner, W."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338558/",
-    "process": [],
+    "process": [
+      "Autoshaping",
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Visual Stimulus",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39245,10 +39985,22 @@
     "abstract": "Bobwhite quail were given extended auto-shaping, a procedure in which response-key illumination or color change is paired with response-independent food presentations. Continuation of the auto-shaping procedure yielded increased responding across sessions, although responses were never instrumental in producing food. The quail were shifted directly from the auto-shaping procedure to a variable-interval 60-sec schedule of reinforcement. All three birds were approaching stable response rates by the fifth session on the variable-interval schedule.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Autoshaping",
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "17e8d662-a1ec-4aa6-8f2e-b53061a726c6",
@@ -39262,7 +40014,15 @@
       "Rilling, M."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338559/",
-    "process": [],
+    "process": [
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Time-Out",
+      "Positive Reinforcement",
+      "Negative Punishment",
+      "Interresponse Time",
+      "Reinforcer Rate",
+      "Measurement: Duration"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39270,10 +40030,24 @@
     "abstract": "Three pigeons were trained under a differential-reinforcement-of-low-rate schedule of 20 sec, and then exposed to a schedule under which responses terminating interresponse times less than 20 sec produced timeout and responses terminating interresponse times greater than 20 sec produced reinforcement. Response-produced timeouts selectively decreased the probability of short interresponse times and thereby produced a higher frequency of reinforcement. The suppressive effect of timeout was independent of timeout duration, with timeouts of 5, 10, or 20 sec. Similar effects were found when the minimum interresponse time that could be terminated by response-produced reinforcement was increased to 30 sec. The suppressive effects of timeout on responding maintained by these schedules were similar to previous reports in which responding was punished with electric shock.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Time-Out"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Negative Punishment"
+    ],
+    "topics": [
+      "Interresponse Time",
+      "Reinforcer Rate",
+      "Measurement: Duration"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "babc1cfb-c06a-4630-a7f4-76d0a49a4216",
@@ -39312,7 +40086,13 @@
       "Miller, L."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338561/",
-    "process": [],
+    "process": [
+      "Conditioned Excitation",
+      "Conditioned Suppression",
+      "Compound Stimuli",
+      "Aversive Stimuli",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39321,9 +40101,20 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Conditioned Excitation"
+    ],
+    "topics": [
+      "Conditioned Suppression",
+      "Compound Stimuli",
+      "Aversive Stimuli",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "6d0421c0-811c-46bc-b085-3414943e4813",
@@ -39336,7 +40127,14 @@
       "McKearney, J."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338562/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Interval",
+      "Extinction",
+      "Avoidance",
+      "Negative Reinforcement",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39344,10 +40142,23 @@
     "abstract": "In squirrel monkeys responding under a schedule in which responding postponed the delivery of electric shock, the presentation of response-dependent shock under a fixed-interval (FI) schedule increased the rate of responding. When the schedule of shock-postponement was eliminated, so that the only shocks delivered were those produced by responses under the FI schedule, a pattern of positively accelerated responding developed and was maintained over an extended period. When responses did not produce shocks (extinction), responding decreased. When shocks were again presented under the FI schedule, the previous pattern of responding quickly redeveloped. In general, response rates were directly related to the intensity of the shock presented, and inversely related to the duration of the fixed-interval. These results raise fundamental questions about the traditional classification of stimuli as reinforcers or punishers. The basic similarities among FI schedules of food presentation, shock termination, and shock presentation strengthen the conclusion that the schedule under which an event is presented and the characteristics of the behavior at the time the event is presented, are of overriding importance in determining the effect of that event on behavior.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Interval",
+      "Extinction"
+    ],
+    "principles": [
+      "Avoidance",
+      "Negative Reinforcement"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "326c370c-a268-469b-9816-9759eeab1c6c",
@@ -39413,7 +40224,16 @@
       "Weiner, H."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338595/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Interval",
+      "Schedule: Fixed Ratio",
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Response Cost",
+      "Positive Reinforcement",
+      "Negative Punishment",
+      "Post-Reinforcement Pause",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39421,10 +40241,25 @@
     "abstract": "Both high and relatively constant rates of responding without post-reinforcement pauses and lower rates with pauses after reinforcement are produced by human subjects under fixed-interval (FI) schedules. Such FI rates and patterns may be controlled when subjects are provided with different histories of conditioning and different conditions of response cost (reinforcement penalties per response). Subjects with a conditioning history under ratio schedules typically produce high and relatively constant rates of responding under FI schedules; this responding does not change systematically with changes in FI value. In contrast, subjects with a history under schedules which produce little or no responding between reforcements [such as differential-reinforcement-of-low-rate (DRL) schedules] tend to pause after reinforcement and respond at low rates under FI schedules, whether or not they also have ratio conditioning histories; cost increases the likelihood of this type of performance. For DRL-history subjects, post-reinforcement pauses increase and response rates decrease as FI values increase.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Interval",
+      "Schedule: Fixed Ratio",
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Response Cost"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Negative Punishment"
+    ],
+    "topics": [
+      "Post-Reinforcement Pause",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "dcbb9cd7-c674-487e-889c-4db70dcfaf87",
@@ -39437,7 +40272,13 @@
       "Neuringer, A."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338597/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Interval",
+      "Positive Reinforcement",
+      "Delay of Reinforcement",
+      "Choice",
+      "Delay"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39445,10 +40286,22 @@
     "abstract": "When interreinforcement intervals were equated, pigeons demonstrated little or no preference between reinforcement after a delay interval and reinforcement presented on a fixed-interval schedule. The small preferences sometimes found for the fixed interval (a) were considerably smaller than when the delay and fixed intervals differed in duration, and (b) were caused by the absence of light during the delay. These results suggest that the effects of delayed reinforcement on prior responding can be reproduced by imposing a temporally equal fixed-interval schedule in place of the delay; and, therefore, that the time between a response and reinforcement controls the probability of that response, whether other responses intervene or not.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Delay of Reinforcement",
+      "Choice",
+      "Delay"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "5111858a-029f-40b9-85f7-2225cb91c0a1",
@@ -39461,7 +40314,15 @@
       "Davison, M."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338598/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Ratio",
+      "Schedule: Second-Order",
+      "Schedule: Fixed Interval",
+      "Time-Out",
+      "Positive Reinforcement",
+      "Interresponse Time",
+      "Reaction Time"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39469,10 +40330,24 @@
     "abstract": "Three rats were trained on a schedule in which every sixth response produced a timeout of 5 sec minimum duration, and food was delivered at the onset of timeout. Successive interresponse times were measured under these conditions, and also when behavior was maintained by second-order fixed-ratio and fixed-interval schedules. Under the second-order schedules, each six-response fixed-ratio component was followed by a timeout, and occasionally food was delivered at the onset of a timeout. In the fixed-ratio schedule, the successive interresponse times showed a decrease followed by an increase before food delivery, but this systematic variation in interresponse times was not found when the performance was under second-order reinforcement. Under both second-order schedules the latencies of successive components, and the successive interresponse times within each component, showed a decrease as food delivery was approached.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Ratio",
+      "Schedule: Second-Order",
+      "Schedule: Fixed Interval",
+      "Time-Out"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Interresponse Time",
+      "Reaction Time"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "49871d35-ba4f-4fda-90ca-e03d7c97837b",
@@ -39485,7 +40360,15 @@
       "Killeen, P."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338599/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Ratio",
+      "Schedule: Tandem",
+      "Positive Reinforcement",
+      "Post-Reinforcement Pause",
+      "Reinforcer Rate",
+      "Response Rate",
+      "Interresponse Time"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39493,10 +40376,24 @@
     "abstract": "Two variables often confounded in fixed-ratio schedules are reinforcement frequency and response requirement. These variables were isolated by a technique that yoked the distributions of reinforcements in time for one group of pigeons to those of pigeons responding on various fixed-ratio schedules. The contingencies for the yoked birds were then manipulated by adding various tandem fixed-ratio requirements to their schedules. Post-reinforcement pause was approximately equal for the yoked and ratio pigeons, and was relatively insensitive to changes in the tandem requirement. Terminal response rate increased with increases in the tandem requirement, even though reinforcement rate was invariant. This increase was attributed to the progressive interference of the tandem requirement with the differential reinforcement of long interresponse times.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Ratio",
+      "Schedule: Tandem"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Post-Reinforcement Pause",
+      "Reinforcer Rate",
+      "Response Rate",
+      "Interresponse Time"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "851081b7-4846-4ea5-9987-1afd2f37ed64",
@@ -39510,7 +40407,14 @@
       "Rachlin, H."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338600/",
-    "process": [],
+    "process": [
+      "Shaping",
+      "Schedule: Fixed Ratio",
+      "Schedule: Fixed Interval",
+      "Escape",
+      "Negative Reinforcement",
+      "Aversive Stimuli: Electric Shock"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39518,10 +40422,23 @@
     "abstract": "After learning to peck a key when each peck removed a slowly increasing series of electric shocks, pigeons were placed on fixed-ratio and fixed-interval escape schedules. The resulting behavior was comparable to that of other species on ratio and interval escape schedules. Thus, while the pigeon apparently requires special techniques for the initial shaping of a key-peck response with negative reinforcement, this response, once obtained, can be subjected to intermittent schedules of negative reinforcement with no great difficulty.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Shaping",
+      "Schedule: Fixed Ratio",
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Escape",
+      "Negative Reinforcement"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "ae362a0d-355a-4f01-a60b-3a5a1a74e018",
@@ -39534,7 +40451,17 @@
       "Shimp, C."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338601/",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Variable-Interval",
+      "Schedule: Concurrent",
+      "Positive Reinforcement",
+      "Interresponse Time",
+      "Delay of Reinforcement",
+      "Matching Law",
+      "Choice",
+      "Discriminative Stimulus",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -39542,10 +40469,26 @@
     "abstract": "The relative lengths of two concurrently reinforced interresponse times were varied in an experiment in which three pigeons obtained food by pecking on a single key. Visual discriminative stimuli accompanied the two time intervals in which reinforcements were scheduled according to a one-minute variable-interval. The steady-state relative frequency of an interresponse time approximately equalled the complement of its relative length, that is, its relative harmonic length. Thus, lengths of interresponse times and delays of reinforcement have the same effect on the relative frequencies of interresponse times and choices in one-key and two-key concurrent variable-interval schedules, respectively. A second experiment generalized further the functional equivalence between the effects of these one-key and two-key concurrent schedules by revealing that the usual matching-to-relative-immediacy in two-key concurrent schedules is undisturbed if reinforcement depends upon the occurrence of a response at the end of the delay interval, as it does in the one-key schedules. The results of both experiments are consistent with a quantitative theory of concurrent operant behavior.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Variable-Interval",
+      "Schedule: Concurrent"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Interresponse Time",
+      "Delay of Reinforcement",
+      "Matching Law",
+      "Choice",
+      "Discriminative Stimulus",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "cae3c909-2df7-4b6e-9048-23ca9e85f4fa",
@@ -40541,7 +41484,13 @@
       "Schneider, B."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338670/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Interval",
+      "Reinforcement",
+      "Post-Reinforcement Pause",
+      "Response Rate",
+      "Reinforcer Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -40549,10 +41498,22 @@
     "abstract": "The behavior of pigeons on six geometrically spaced fixed-interval schedules ranging from 16 to 512 sec is described as a two-state process. In the first state, which begins immediately after reinforcement, response rate is low and constant. At some variable time after reinforcement there is an abrupt transition to a high and approximately constant rate. The point of rapid transition occurs, on the average, at about two-thirds of the way through the interval. Response rate in the second state is an increasing, negatively accelerated function of rate of reinforcement in the second state.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Reinforcement"
+    ],
+    "topics": [
+      "Post-Reinforcement Pause",
+      "Response Rate",
+      "Reinforcer Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "5fdcdea6-6581-4ee6-8a6e-ac6ee19054a0",
@@ -40566,7 +41527,13 @@
       "Innis, N."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338671/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Interval",
+      "Reinforcement",
+      "Post-Reinforcement Pause",
+      "Response Rate",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -40574,10 +41541,22 @@
     "abstract": "Experiments with pigeons and rats showed that: (1) When a brief blackout was presented in lieu of reinforcement at the end of 25% of intervals on a fixed-interval 2-min schedule, response rate was reliably and persistently higher during the following 2-min intervals (omission effect). This effect was largely due to a decrease in time to first response after reinforcement omission. (2) When blackout duration was varied, within sessions, over the range 2 to 32 sec, time to first response was inversely related to the duration of the preceding blackout, for pigeons, and for rats during the first few sessions after the transition from FI 2-min to FI 2-min with reinforcement omission. Post-blackout pause was independent of blackout duration for rats at asymptote. These results were interpreted in terms of differential depressive effects of reinforcement and blackout on subsequent responding.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Reinforcement"
+    ],
+    "topics": [
+      "Post-Reinforcement Pause",
+      "Response Rate",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "bcf80d8b-c729-439f-8c89-9ef30e7f29b9",
@@ -40592,7 +41571,14 @@
       "Stauber, K."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338672/",
-    "process": [],
+    "process": [
+      "Schedule: Multiple",
+      "Schedule: Fixed Interval",
+      "Response Cost",
+      "Positive Reinforcement",
+      "Negative Punishment",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -40600,10 +41586,23 @@
     "abstract": "In three experiments, human subjects were trained on a five-component multiple schedule with different fixed intervals of monetary reinforcement scheduled in the different components. Subjects uninstructed about the fixed-interval schedules manifested high and generally equivalent rates regardless of the particular component. By comparison, subjects given instructions about the schedules showed orderly progressions of rates and temporal patterning as a function of the interreinforcement intervals, particularly when feedback about reinforcement was delivered but also when reinforcement-feedback was withheld. Administration of the instructions-reinforcement combination to subjects who had already developed poorly differentiated behavior, however, did not make their behavior substantially better differentiated. When cost was imposed for responding, both instructed and uninstructed subjects showed low and differentiated rates regardless of their prior histories. It was concluded that instructions can have major influences on the establishment and maintenance of human operant behavior.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Multiple",
+      "Schedule: Fixed Interval",
+      "Response Cost"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Negative Punishment"
+    ],
+    "topics": [
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "ced81234-65e0-48ab-8d56-e0adc9def638",
@@ -40617,7 +41616,14 @@
       "Marr, M."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338673/",
-    "process": [],
+    "process": [
+      "Schedule: Second-Order",
+      "Schedule: Fixed Interval",
+      "Conditioned Reinforcement",
+      "Positive Reinforcement",
+      "Response Rate",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -40625,10 +41631,23 @@
     "abstract": "Key-pecking behavior in the pigeon was maintained under second-order schedules in which food was presented after a variable number of 2-min fixed-interval components were completed. When either the same stimulus (Exp. I) or different stimuli (Exp. II) appeared on the key during consecutive components, and a stimulus that was occasionally paired with food was presented briefly at completion of each component, (1) patterns of positively accelerated responding were maintained during the components, and, (2) mean response rates were generally as high during the initial components of a sequence as during the later components. In both experiments, when the food-paired stimulus was omitted and either no stimulus or a stimulus never paired with food was presented at completion of each component, mean rates of responding increased, but patterns of positively accelerated responding were not maintained during individual components. When a food-paired stimulus was not presented at completion of the components, mean response rates in Exp. I were low during the initial components of a sequence and gradually increased during subsequent components; in Exp. II mean response rates were variable, and pauses and abrupt changes in response rates were typical.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Second-Order",
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Conditioned Reinforcement",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Response Rate",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "d4647f1b-bec8-4eed-b824-e890fe815d03",
@@ -40641,7 +41660,15 @@
       "Fantino, E."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338674/",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Variable Interval",
+      "Reinforcement",
+      "Choice",
+      "Matching Law",
+      "Delay-Reduction Hypothesis",
+      "Reinforcer Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -40649,10 +41676,24 @@
     "abstract": "Pigeons' responses in the presence of two concurrently available (initial-link) stimuli produced one of two different (terminal-link) stimuli. The rate of reinforcement in the presence of one terminal-link stimulus was three times that of the other. Three different pairs of identical but independent variable-interval schedules controlled entry into the terminal links. When the intermediate pair was in effect, the pigeons distributed their (choice) responses in the presence of the concurrently available stimuli of the initial links in the same proportion as reinforcements were distributed in the mutually exclusive terminal links. This finding was consistent with those of earlier studies. When either the pair of larger or smaller variable-interval schedules was in effect, however, proportions of choice responses did not match proportions of reinforcements. In addition, matching was not obtained when entry into the terminal links was controlled by unequal variable-interval schedules. A formulation consistent with extant data states that choice behavior is dependent upon the amount of reduction in the expected time to primary reinforcement, as signified by entry into one terminal link, relative to the amount of reduction in expected time to reinforcement signified by entry into the other terminal link.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Matching Law",
+      "Delay-Reduction Hypothesis",
+      "Reinforcer Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "11e7420f-a43f-4c19-bac0-4b06ffead240",
@@ -40665,7 +41706,14 @@
       "Catania, A."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338675/",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Variable-Interval",
+      "Extinction",
+      "Reinforcement",
+      "Changeover Delay",
+      "Behavioral Contrast",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -40673,10 +41721,23 @@
     "abstract": "In an analysis of interactions between concurrent performances, variable-interval reinforcement was scheduled, in various sequences, for both keys, for only one key, or for neither key of a two-key pigeon chamber. With changeover delays of 0.5 or 1.0 sec, and with each key's reinforcements discriminated on the basis of key-correlated feeder stimuli, reinforcement of pecks on one key reduced the pecking maintained by reinforcement on the other key. The decrease in pecking early after reinforcement was discontinued on one key was not substantially affected by whether pecks on the other key were reinforced, but after reinforcement was discontinued on both keys, reinstatement of reinforcement for one key sometimes produced transient increases in pecking on the other key. Correlating the availability of right-key reinforcements with a stimulus, which maintained right-key reinforcement while reducing right-key pecking to negligible levels, demonstrated that these interactions depended on concurrent reinforcement, not concurrent responding. Thus, reinforcement of a response, but not necessarily the occurrence of the response, inhibits other reinforced responses. Compared with accounts in terms of excitatory effects of extinction, often invoked in treatments of behavioral contrast, this inhibitory account has the advantage of dealing only with observed dimensions of behavior.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Variable-Interval",
+      "Extinction"
+    ],
+    "principles": [
+      "Reinforcement"
+    ],
+    "topics": [
+      "Changeover Delay",
+      "Behavioral Contrast",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "a0ed9a88-fcdf-412e-a783-b1a294cafb00",
@@ -40833,7 +41894,17 @@
       "Vom Saal, W."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338679/",
-    "process": [],
+    "process": [
+      "Schedule: Variable Interval",
+      "Discrimination Learning",
+      "Stimulus Control",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Blocking",
+      "Compound Stimuli",
+      "Auditory Stimulus",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -40841,10 +41912,26 @@
     "abstract": "To learn whether prior discrimination training based on one stimulus would block learning about a subsequently added stimulus, rats were first trained to press a bar on a variable-interval schedule of food reinforcement. Occasional stimuli were presented during which no reinforcement was available. Responding became suppressed in the presence of these stimuli. Stimuli could be noise, light, or a compound of noise plus light. A group trained with noise in Phase 1, then trained with the compound in Phase 2, showed less suppression to light in a subsequent test than a group that had the same compound training in Phase 2 but only variable-interval training in Phase 1. This showed that prior training with noise blocked the development of control by light during compound training. Two further groups showed that noise training following compound training did not have the same effect on control by light.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Interval",
+      "Discrimination Learning"
+    ],
+    "principles": [
+      "Stimulus Control",
+      "Discrimination",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Blocking",
+      "Compound Stimuli",
+      "Auditory Stimulus",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "88bce0ba-2d1c-44f5-83fd-5ed9993af18c",
@@ -40858,7 +41945,11 @@
       "Weibel, J."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338680/",
-    "process": [],
+    "process": [
+      "Stimulus Control",
+      "Aggression",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -40867,9 +41958,18 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Aggression",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "599ba707-b8c7-44e0-9846-d98ca3cf550a",
@@ -40883,7 +41983,14 @@
       "Peck, S."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338681/",
-    "process": [],
+    "process": [
+      "Extinction",
+      "Avoidance",
+      "Negative Reinforcement",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate",
+      "Resistance to Extinction"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -40891,10 +41998,23 @@
     "abstract": "In the first of two experiments, running-wheel activity and unsignaled (Sidman) avoidance were studied in gerbils and albino rats. All gerbils ran at higher rates than any of the four rats studied. Under the avoidance procedure, four rats developed effective responding; the other two performed much less successfully. While avoidance developed more slowly in the gerbils, all showed asymptotic performance as effective as the four superior rats. The rats showed a consistent warm-up effect, receiving 60% to 80% of the total shocks in the initial third of the session. The gerbils displayed no warm-up, with shocks being evenly distributed over the session. Warm-up in the rats was not related to either response rate or to how effectively the animal was avoiding. When shock was removed, extinction occurred more rapidly in the rats than the gerbils. In the second experiment, which involved two-way shuttle avoidance, gerbils and albino mice quickly acquired the response. All animals met a criterion of 90% avoidance over 80 trials.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Extinction"
+    ],
+    "principles": [
+      "Avoidance",
+      "Negative Reinforcement"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate",
+      "Resistance to Extinction"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "2f2d521f-a07e-4d1b-9390-d456a78b11ea",
@@ -40909,7 +42029,13 @@
       "Adams, H."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338682/",
-    "process": [],
+    "process": [
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Positive Punishment",
+      "Aversive Stimuli: Electric Shock",
+      "Response Topography"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -40917,10 +42043,22 @@
     "abstract": "Under a variable-interval food reinforcement schedule, some of a pigeon's pecking responses land on the wall area adjacent to the response key. These off-key pecks increase in frequency when key responses produce shocks and decrease when shock is removed.ImagesFig. 1.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Positive Punishment"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Response Topography"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "eae56bdb-cd8f-4e7c-801b-b26204e50bd2",
@@ -40935,7 +42073,17 @@
       "Yarczower, M."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338683/",
-    "process": [],
+    "process": [
+      "Differential Suppression",
+      "Discrimination",
+      "Stimulus Generalization",
+      "Conditioned Suppression",
+      "Generalization Gradient",
+      "Peak Shift",
+      "Auditory Stimulus",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -40943,10 +42091,26 @@
     "abstract": "In a modified conditioned suppression procedure, clicks at one frequency (danger signal) preceded shocks, while no shocks followed clicks at a different frequency (safe signal). During generalization tests, the maximal response rate was frequently shifted from the safe signal in the direction away from the danger signal, and the minimal response rate was frequently shifted in the opposite direction, away from the safe signal. There was considerable variability in the results from one animal to another. The generalization tests also suggested different generalization functions according to whether the danger signal was a lower or a higher frequency than the safe signal. The results also showed the development of systematic differences in response rate during and after the safe and danger signals, notably a relatively high rate at the beginning of the safe signal and after the danger signal.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Differential Suppression"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Generalization"
+    ],
+    "topics": [
+      "Conditioned Suppression",
+      "Generalization Gradient",
+      "Peak Shift",
+      "Auditory Stimulus",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "cc8434cf-976b-487e-8810-55c794d8364b",
@@ -40961,7 +42125,13 @@
       "Olsen, R."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338684/",
-    "process": [],
+    "process": [
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Conditioned Suppression",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -40969,10 +42139,22 @@
     "abstract": "The key pecking of pigeons maintained on a variable-interval schedule of food reinforcement was suppressed during occasional presentations of a warning stimulus paired with electric shock. On alternate sessions, a co-actor pigeon was visible in an adjoining chamber where it emitted the same food-reinforced key peck during the warning stimulus that signalled shock for the subject. With no shock and at low shock intensities, where the subject's responding was not suppressed or suppressed only slightly, the co-actor had little effect. At the higher shock intensities, where the subject's responding was reduced by at least 40%, the response rate during the warning stimulus was consistently higher when the co-actor was present. One explanation of these results assumes a special relationship between social stimuli and aversive stimuli in which the presence of another animal reduces emotional reactions and thereby allows operant responses to increase. This was not the case here because the mere presence of the co-actor did not maintain social facilitation. Rather, the present results, taken in conjunction with previous findings, suggest that changes in social and non-social variables which affect the rate of food-reinforced responding may produce proportionately larger changes in responding when that responding is suppressed by aversive stimulation than when it is not.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Conditioned Suppression",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "91b3049d-e8da-4a27-9d20-ce9bd7a2916a",
@@ -40988,7 +42170,10 @@
       "Schneiderman, N."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338685/",
-    "process": [],
+    "process": [
+      "Aggression",
+      "Aversive Stimuli: Electric Shock"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -40998,8 +42183,15 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Aggression",
+      "Aversive Stimuli: Electric Shock"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "c8cd4e8f-db90-44df-a542-e54464071533",
@@ -41012,7 +42204,13 @@
       "Flory, R."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338686/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Time",
+      "Schedule: Differential Reinforcement of Other Behavior",
+      "Aggression",
+      "Adjunctive Behavior",
+      "Reinforcer Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -41020,10 +42218,21 @@
     "abstract": "Pigeons were exposed to a procedure in which food was presented after a fixed period of time had elapsed, provided no attack against a nearby stuffed pigeon had occurred during the last 15 sec of the period. As the minimum inter-food interval was increased logarithmically through seven values from 15 sec to 960 sec, attack increased to a maximum and then decreased. For both pigeons, attack predominantly occurred after, rather than shortly before, food deliveries.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Schedule: Fixed Time",
+      "Schedule: Differential Reinforcement of Other Behavior"
+    ],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Aggression",
+      "Adjunctive Behavior",
+      "Reinforcer Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "aec3ecf7-bd66-49d5-8186-30e5b487e668",
@@ -41137,7 +42346,12 @@
       "Newby, V."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338695/",
-    "process": [],
+    "process": [
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Imprinting",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -41146,9 +42360,19 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Positive Reinforcement",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Imprinting",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "a2bf9920-eb40-423d-919d-c2eed2d3b145",
@@ -41162,7 +42386,16 @@
       "Rachlin, H."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338696/",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Variable-Interval",
+      "Reinforcement",
+      "Choice",
+      "Matching Law",
+      "Bias",
+      "Response Allocation",
+      "Reinforcer Rate",
+      "Measurement: Duration"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -41170,10 +42403,25 @@
     "abstract": "When pigeons' standing on one or the other side of a chamber was reinforced on two concurrent variable-interval schedules, the ratio of time spent on the left to time spent on the right was directly proportional to the ratio of reinforcements produced by standing on the left to reinforcements produced by standing on the right. The constant of proportionality was less than unity for all pigeons, indicating a bias toward the right side of the chamber. The biased matching relation obtained here is comparable to the matching relation obtained with concurrent reinforcement of key pecks. The present results, together with related research, suggest that the ratio of time spent in two activities equals the ratio of the \u201cvalues\u201d of the activities. The value of an activity is the product of several parameters, such as rate and amount of reinforcement, contingent on that activity.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Variable-Interval"
+    ],
+    "principles": [
+      "Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Matching Law",
+      "Bias",
+      "Response Allocation",
+      "Reinforcer Rate",
+      "Measurement: Duration"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "c7913ac6-1a7a-487a-b15d-6fc771071348",
@@ -41186,7 +42434,15 @@
       "Nevin, J."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338697/",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Schedule: Concurrent Variable-Interval",
+      "Reinforcement",
+      "Choice",
+      "Matching Law",
+      "Reinforcer Rate",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -41194,10 +42450,24 @@
     "abstract": "Pigeons were trained to peck at red or green keys presented simultaneously in discrete trials. In one experiment, reinforcements were arranged by concurrent variable-interval schedules. The proportion of responses to green approximately matched the proportion of reinforcements produced by pecking green. Detailed analysis of responding revealed a systematic decrease in the probability of switching from green to red within sequences of trials after reinforcement. This trend corresponded to sequential changes in the relative frequency of reinforcement, and not to sequential changes in probability of reinforcement. In a second experiment, reinforcements were scheduled probabilistically every seventh trial. Even though there were no contingencies on pecking during the first six post-reinforcement trials, choices of green on the first response after reinforcement matched the proportion of reinforcements for pecking green. These results extend the generality of overall matching under concurrent reinforcement.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials",
+      "Schedule: Concurrent Variable-Interval"
+    ],
+    "principles": [
+      "Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Matching Law",
+      "Reinforcer Rate",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "da7128c9-9f42-41c1-a607-64b58296b4a1",
@@ -41211,7 +42481,18 @@
       "Pliskoff, S."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338698/",
-    "process": [],
+    "process": [
+      "Changeover",
+      "Schedule: Concurrent",
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Changeover Delay",
+      "Matching Law",
+      "Response Allocation",
+      "Response Rate",
+      "Reinforcer Rate",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -41219,10 +42500,27 @@
     "abstract": "Responding by pigeons on one key of a two-key chamber alternated the color of the second key, on which responding produced food according to a variable-interval schedule of reinforcement. From time to time, reinforcement would be available for a response, but in the presence of a particular stimulus, either red or green light on the key. Red or green was chosen irregularly from reinforcement to reinforcement, so that a proportion of the total number of reinforcements could be specified for each color. Experimental manipulations involved variations of (1) the proportions for each color, (2) changeover delay, or, alternatively, (3) a fixed-ratio changeover requirement. The main findings were: (1) relative overall rates of responding and relative times in the presence of a key color approximated the proportions of reinforcements obtained in the presence of that color, while relative local rates of responding changed little; (2) changeover rate decreased as the proportions diverged from 0.50; (3) relative overall rate of responding and relative time remained constant as the changeover delay was increased from 2 to 32 sec, with reinforcement proportions for red and green of 0.75 and 0.25, but they increased above 0.90 when a fixed-ratio changeover of 20 responses replaced the changeover delay; (4) changeover rate decreased as the delay or fixed-ratio was increased.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Changeover",
+      "Schedule: Concurrent",
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Changeover Delay",
+      "Matching Law",
+      "Response Allocation",
+      "Response Rate",
+      "Reinforcer Rate",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "529e2537-1707-47df-959a-b1b433ce7b0d",
@@ -41236,7 +42534,16 @@
       "Holland, J."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338699/",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Variable-Interval",
+      "Reinforcement",
+      "Stimulus Control",
+      "Changeover Delay",
+      "Matching Law",
+      "Spatial Stimulus",
+      "Visual Stimulus",
+      "Response Topography"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -41244,10 +42551,25 @@
     "abstract": "Human macrosaccadic eye movements to two areas of a four-dial display were conditioned by concurrent variable-interval schedules of signals. Reinforcers (signals) were delivered to the two right-hand dials on one schedule and to the two left-hand dials on another, independent schedule. The use of a changeover delay between crossover eye movements and reinforcement had the effect of changing the pattern of scanning from fixating four dials in succession or in a Z-shaped pattern to scanning vertically the dials on either side with fewer crossovers. In the presence of a changeover delay, subjects matched relative eye-movement rates and relative reinforcement rates on each schedule. Rate of crossover eye movements, with a changeover delay in effect, was also inversely related to the difference in reinforcements arranged by the concurrent schedules. The results suggest that for stimuli whose critical components are arranged spatially, conditioned eye movements play an important part in selective stimulus control.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Variable-Interval"
+    ],
+    "principles": [
+      "Reinforcement",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Changeover Delay",
+      "Matching Law",
+      "Spatial Stimulus",
+      "Visual Stimulus",
+      "Response Topography"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "6d7b593f-cbba-4731-aa5f-36482dc1e680",
@@ -41261,7 +42583,14 @@
       "Gay, R."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338700/",
-    "process": [],
+    "process": [
+      "Schedule: Chain",
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Interval",
+      "Positive Reinforcement",
+      "Behavioral Contrast",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -41269,10 +42598,23 @@
     "abstract": "In each of two experiments, the rate of key pecking maintained by a variable-interval food reinforcement schedule was measured, first when that schedule was studied in isolation, and then when it was correlated with the second component of a two-component chained schedule. In the first experiment, the first component of the chained schedule was correlated with a fixed-interval schedule; in the second experiment it was correlated with a variable-interval schedule. In both experiments, behavioral contrast was demonstrated in the second component of the chained schedule. Compared to the rate of responding on the food-reinforcement schedule when it had operated in isolation, the rate of responding on the food-reinforcement schedule when it was correlated with the second component was higher, while the rate on the schedule of the first component was lower. The results are discussed with reference to the determinants of contrast.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Chain",
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Behavioral Contrast",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "dea22dac-a71e-43b6-8982-90ca78fb3426",
@@ -41872,7 +43214,18 @@
       "Hegge, F."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333652/",
-    "process": [],
+    "process": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Successive Discrimination",
+      "Discrimination",
+      "Stimulus Control",
+      "Reinforcement",
+      "Auditory Stimulus",
+      "Stimulus Discriminability",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -41880,10 +43233,27 @@
     "abstract": "The acquisition of auditory intensity discriminations in rats trained on multiple variable-interval extinction schedules was studied as a function of some of the variables that contribute to the speed of development of differential responding and the final level attained. The effects of three variables were isolated and studied in detail: (1) the decibel difference between the discriminative stimuli (intensity difference); (2) the intensity relationship between the stimuli (relative intensity); and (3) the position of the stimuli on the intensity continuum (absolute intensity). Each of the three variables generated orderly relationships and interacted with one another to produce complex effects upon differential responding.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Successive Discrimination"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Control",
+      "Reinforcement"
+    ],
+    "topics": [
+      "Auditory Stimulus",
+      "Stimulus Discriminability",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "99870339-ccd0-472f-b63e-6f6dcd67a483",
@@ -41920,7 +43290,16 @@
       "Cohen, P."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333654/",
-    "process": [],
+    "process": [
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Schedule: Continuous",
+      "Negative Reinforcement",
+      "Escape",
+      "Aversive Stimuli: Electric Shock",
+      "Interresponse Time",
+      "Reaction Time",
+      "Measurement: Duration"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -41928,10 +43307,25 @@
     "abstract": "Three dogs were exposed to a DRL-escape procedure that required them to endure a minimum duration of electric shock without responding in order for a response to terminate that shock. When this minimum duration increased from 0 to either 2.25 or 7.00 sec, response latencies increased proportionately. With the minimum duration held constant at 2.25 sec, a gradual increase in shock intensity to 5.0 ma had no systematic effect upon latencies. Even under the highest shock intensity, 5.0 ma, latency and interresponse-time distributions were unimodal with very few latencies and interresponse times less than the minimum duration. Three additional dogs were exposed to an escape procedure in which every response was immediately reinforced. For these subjects, the same increase in shock intensity to 5.0 ma was accompanied by a decrease in latencies. The precise temporal spacing of responses obtained with the DRL-escape procedure may in part be due to the fact that every response latency and interresponse time that did not meet the minimum duration was not only extinguished but was also punished.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Schedule: Continuous"
+    ],
+    "principles": [
+      "Negative Reinforcement",
+      "Escape"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Interresponse Time",
+      "Reaction Time",
+      "Measurement: Duration"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "e98fa01c-7cb7-4f60-8756-6afc8f24dc2e",
@@ -41944,7 +43338,13 @@
       "Forgione, A."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333655/",
-    "process": [],
+    "process": [
+      "Discriminated Avoidance",
+      "Avoidance",
+      "Negative Reinforcement",
+      "Aversive Stimuli: Electric Shock",
+      "Response Topography"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -41952,10 +43352,22 @@
     "abstract": "Lever holding into shock and short-latency responses to shock onset are two response patterns that interfere with avoidance acquisition in free-operant and discriminated avoidance situations. In an attempt to eliminate these patterns, an additional timer disabled the lever for a period slightly longer than shock duration. A free-operant avoidance schedule with a warning stimulus, but without the additional timer, constituted the control condition. The lever-disabling timer was turned on by different events in two experimental conditions: (a) release of the lever at the onset of shock, (b) shock onset. Interfering responses diminished most rapidly, and efficient avoidance behavior appeared earliest, when the lever-disabling timer was turned on by shock onset.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discriminated Avoidance"
+    ],
+    "principles": [
+      "Avoidance",
+      "Negative Reinforcement"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Response Topography"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "fc0fc925-9c92-454d-a64f-815b173ed0fb",
@@ -41968,7 +43380,17 @@
       "Davison, M."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333656/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Ratio",
+      "Schedule: Concurrent",
+      "Positive Reinforcement",
+      "Positive Punishment",
+      "Deprivation",
+      "Aversive Stimuli: Electric Shock",
+      "Choice",
+      "Response Allocation",
+      "Interresponse Time"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -41976,10 +43398,26 @@
     "abstract": "The emission of a fixed number of responses by rats was followed by food reinforcement. This fixed number could be accumulated in any way from two continuously available but mutually incompatible response classes, bar pressing, and not bar pressing for a fixed time period. A preference for one response class was arranged by specifying different maximum reinforcement rates for the two classes. Under selective punishment conditions, the preferred response occasionally led to both food and electric shock, while the non-preferred response led only to food. Selective punishment effects were measured through changes in the preference to the two responses in the sequence. The actions of shock intensity, deprivation, the specification of the non-preferred response, and three drugs were investigated. The results were broadly similar to the work reported by Dardano and Sauerbrunn (1964), who found localized increases in interresponse times before punished responses in fixed-ratio schedules. Performance under this procedure was found to be stable and sensitive to each of the experimental variables examined.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Ratio",
+      "Schedule: Concurrent"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Positive Punishment",
+      "Deprivation"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Choice",
+      "Response Allocation",
+      "Interresponse Time"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "5a22b3fa-12af-4e94-953d-0d3394d83149",
@@ -42017,7 +43455,15 @@
       "Brahlek, J."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333658/",
-    "process": [],
+    "process": [
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Conditioned Suppression",
+      "Unconditioned Stimulus",
+      "Visual Stimulus",
+      "Measurement: Duration",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -42025,10 +43471,24 @@
     "abstract": "Previous experiments have shown that positively reinforced operant responding is suppressed during a conditioned stimulus terminated with an electric shock (conditioned suppression). In the present experiment, the conditioned stimulus was terminated with a positive unconditioned stimulus, and it was found that the duration of the conditioned stimulus was a key factor in determining whether response suppression or response enhancement was observed during the stimulus. The lever-pressing responses of rats were maintained by a variable-interval schedule of food reinforcement. While the rats were pressing the lever, a light was occasionally turned on, its offset coincident with a brief period of access to a sucrose solution. In consecutive blocks of sessions, the light duration was 40 sec, 12 sec, or 120 sec. Results showed that the rate of lever pressing was substantially suppressed during the 12-sec stimulus, slightly suppressed during the 40-sec stimulus, and enhanced during the 120-sec stimulus.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Conditioned Suppression",
+      "Unconditioned Stimulus",
+      "Visual Stimulus",
+      "Measurement: Duration",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "a2a2f4b0-9ba6-464f-a631-26ebc7635040",
@@ -42043,7 +43503,14 @@
       "Weiss, S."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333659/",
-    "process": [],
+    "process": [
+      "Extinction",
+      "Conditioned Excitation",
+      "Stimulus Control",
+      "Conditioned Suppression",
+      "Compound Stimuli",
+      "Aversive Stimuli: Electric Shock"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -42051,10 +43518,23 @@
     "abstract": "Four rats were trained to suppress responses in the presence of two separately presented stimuli that signalled shock in a conditioned-suppression paradigm. The two stimuli that signalled shock were then presented simultaneously to evaluate the effect of stimulus compounding on conditioned suppression. Two rats were tested by presenting the compound conditioned stimulus while conditioned suppression was being maintained to the individual conditioned stimuli. The other two rats were tested by giving them random presentations of the compound conditioned stimulus and the single conditioned stimuli during extinction of conditioned suppression. All four rats showed greater suppression to the compound stimulus than to either stimulus presented alone.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Extinction"
+    ],
+    "principles": [
+      "Conditioned Excitation",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Conditioned Suppression",
+      "Compound Stimuli",
+      "Aversive Stimuli: Electric Shock"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "cb7d2411-9de3-46a4-91b6-d96f1d304b9f",
@@ -42092,7 +43572,13 @@
       "Herrnstein, R."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333753/",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Avoidance",
+      "Negative Reinforcement",
+      "Aversive Stimuli: Electric Shock",
+      "Temporal Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -42100,10 +43586,22 @@
     "abstract": "A procedure (\u201cdiscrete-trial\u201d avoidance) was devised to differentiate between the two main theories of responding in Sidman's \u201cfree-operant\u201d avoidance procedure. One theory, a version of two-factor theory, holds that responding is reinforced by the removal of a conditioned aversive stimulus. The conditioned aversive stimulus is held to be temporal, which accounts for the spaced responding, or timing, that Sidman's procedure produces. The other theory holds that the reinforcement for both responding and timing is shock-frequency reduction. The new procedure eliminated this reinforcement for timing, but retained the conditions for the formation of conditioned aversive temporal stimuli. According to one theory, the new procedure should have sustained timing as well as Sidman's, while according to the other, it should have sustained no timing. The results confirmed neither theory. Timing was found with both procedures, but unequally in degree and kind. Large variations in the precision of timing did not appear to be correlated with successful avoidance for either procedure.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Avoidance",
+      "Negative Reinforcement"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Temporal Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "72a0b2db-6b55-44ca-8427-376c6ec45e84",
@@ -42116,7 +43614,11 @@
       "Neuringer, A."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333754/",
-    "process": [],
+    "process": [
+      "Noncontingent Reinforcement",
+      "Schedule: Continuous",
+      "Positive Reinforcement"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -42124,10 +43626,19 @@
     "abstract": "The first three pecks on a response key by experimentally naive pigeons produced grain reinforcements. Thereafter, for approximately 50 experimental sessions and under a variety of schedule conditions, grain was presented independently of the subjects' behaviors. The pigeons continued to peck the response key \u201csuperstitiously\u201d throughout the 50 sessions. The results suggest that superstitions are commonplace\u2014not relatively infrequent or abnormal events\u2014in the behavior of pigeons.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
+    "processes": [
+      "Noncontingent Reinforcement",
+      "Schedule: Continuous"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "dd667480-6e83-4971-be6e-2460bb244bdd",
@@ -42141,7 +43652,15 @@
       "Terman, M."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333755/",
-    "process": [],
+    "process": [
+      "Signal Detection",
+      "Discrimination",
+      "Reinforcement",
+      "Auditory Stimulus",
+      "Stimulus Discriminability",
+      "Measurement: Duration",
+      "Response Bias"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -42149,10 +43668,24 @@
     "abstract": "Two rats were trained to detect brief 8000-Hz tones centered in a one-third octave band of noise. The procedure was analogous to the yes-no method of human psychophysics in that one response was defined as correct and reinforced if the tone were present in the noise, and another response was correct and reinforced if the tone were absent. The percentage of correct responses was determined principally by the energy in the tone for the range of durations studied (75 to 600 msec): if the tone's duration were halved, for example, its power had to be doubled to keep the percentage of correct responses about the same. The ratio of the energy in the tone to the power per cycle of the noise needed to maintain 75% correct responses was about 36 db for one animal and 41 db for the other. Although the two responses were similar, and their consequences equal, biases in responding were sometimes observed.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Signal Detection"
+    ],
+    "principles": [
+      "Discrimination",
+      "Reinforcement"
+    ],
+    "topics": [
+      "Auditory Stimulus",
+      "Stimulus Discriminability",
+      "Measurement: Duration",
+      "Response Bias"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "b0ffc3b1-c2f1-4074-ae8b-b56b961d42c2",
@@ -42165,7 +43698,19 @@
       "Terman, M."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333756/",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Signal Detection",
+      "Time-Out",
+      "Discrete Trials",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Auditory Stimulus",
+      "Stimulus Discriminability",
+      "Response Bias",
+      "Reaction Time",
+      "Observing Response"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -42173,10 +43718,28 @@
     "abstract": "Rats were trained to press one of two keys when a standard intensity value of a 4.0-kHz sine tone (70 or 100 db re 2 \u00d7 10\u22124 microbar) was presented from a centrally located loudspeaker. Pressing the other key was reinforced when comparison intensity values (as much as 30 db less than the standard value) were presented. The animals initiated tone presentations by breaking a light beam at the rear of the chamber. Correct choices produced brain-stimulation reinforcement, and errors produced a timeout. A procedure designed by Jenkins was used to partial out choice data under potential control of sequential cues in the stimulus series. When the standard-comparison intensity difference was varied, the rats showed similar psychometric functions despite wide differences in response bias (relative position preference). A signal detection analysis showed that response biases for individual animals remained fairly consistent during psychophysical testing. The trend of decreasing choice accuracy at small intensity differences was described by the cumulative normal probability function. The similarity of psychometric functions obtained with 70- and 100-db standards supported Weber's law. There was some evidence that response latencies were controlled by intensity differences even when choice behavior was undifferentiated.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning",
+      "Signal Detection",
+      "Time-Out",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Auditory Stimulus",
+      "Stimulus Discriminability",
+      "Response Bias",
+      "Reaction Time",
+      "Observing Response"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "a5ec73e1-47ca-4a18-99b3-1fcb95dcf9df",
@@ -42214,7 +43777,12 @@
       "Tracy, W."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333758/",
-    "process": [],
+    "process": [
+      "Stimulus Generalization",
+      "Stimulus Control",
+      "Generalization Gradient",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -42223,9 +43791,19 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Stimulus Generalization",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Generalization Gradient",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "1bf9e174-f3f0-4232-9062-2f5f0d4cbdb8",
@@ -42239,7 +43817,20 @@
       "Miles, C."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333759/",
-    "process": [],
+    "process": [
+      "Stimulus Fading",
+      "Successive Discrimination",
+      "Errorless Learning",
+      "Stimulus Control",
+      "Discrimination",
+      "Reinforcement",
+      "Overshadowing",
+      "Compound Stimuli",
+      "Auditory Stimulus",
+      "Visual Stimulus",
+      "Generalization Gradient",
+      "Peak Shift"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -42247,10 +43838,29 @@
     "abstract": "Pigeons' key-pecking responses were reinforced in the presence of a compound stimulus that consisted of an auditory feature (a tone) and a visual feature (a light) and non-reinforced in the presence of a compound stimulus that was either a noise and a dark key, or noise and a light. In the condition where reinforcement trials differed from non-reinforcement trials on the basis of both auditory and visual features, the tone exerted very little control over responding on test. In the condition where reinforcement differed from non-reinforcement trials solely on the basis of the auditory features, an abrupt and a gradual introduction of the visual feature of the negative stimulus, a light, were compared for their effect upon control in the compounds. The tone acquired strong control in both cases. Evidence indicated that the tone had acquired control in the gradual condition without the occurrence of responses to the negative stimulus. An incidental finding was that when the negative stimulus consisted of a noise and a light, which was introduced abruptly, responding over the light dimension with tone, on test, was peaked at a point other than that light value used as positive and negative during training.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Stimulus Fading",
+      "Successive Discrimination",
+      "Errorless Learning"
+    ],
+    "principles": [
+      "Stimulus Control",
+      "Discrimination",
+      "Reinforcement"
+    ],
+    "topics": [
+      "Overshadowing",
+      "Compound Stimuli",
+      "Auditory Stimulus",
+      "Visual Stimulus",
+      "Generalization Gradient",
+      "Peak Shift"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "3f874af8-0406-46be-a6af-4be2333379d1",
@@ -42264,7 +43874,19 @@
       "Fantino, E."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333760/",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Variable-Interval",
+      "Schedule: Concurrent",
+      "Changeover",
+      "Reinforcement",
+      "Matching Law",
+      "Changeover Delay",
+      "Choice",
+      "Response Allocation",
+      "Reinforcer Rate",
+      "Response Bout",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -42272,10 +43894,28 @@
     "abstract": "Pigeons distribute their responses on concurrently available variable-interval schedules in the same proportion as reinforcements are distributed on the two schedules only when a changeover delay is used. The present study shows that this equality between proportions of responses and proportions of reinforcements (\u201cmatching\u201d) is obtained when the value of the changeover delay is varied. When responses are partitioned into the set of rapid response bursts occurring during the delay interval and the set of responses occurring subsequently, the proportion of neither set of responses matches the proportion of reinforcements. Instead, each set deviates from matching but in opposite directions. Matching on the gross level results from the interaction of two patterns evident in the local response rates: (I) the lengthening of the changeover delay response burst is accompanied by a commensurate decrease in the number of changeovers; (2) the changeover delay response burst is longer than the scheduled delay duration. When delay responses are eliminated by introducing a blackout during the delay interval, response matching is eliminated; the pigeon, however, continues to match the proportion of time spent responding on a key to the proportion of reinforcements obtained on that key.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Variable-Interval",
+      "Schedule: Concurrent",
+      "Changeover"
+    ],
+    "principles": [
+      "Reinforcement"
+    ],
+    "topics": [
+      "Matching Law",
+      "Changeover Delay",
+      "Choice",
+      "Response Allocation",
+      "Reinforcer Rate",
+      "Response Bout",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "417fd963-0ac4-4065-bcf6-d6b0b8ac5e3c",
@@ -42289,7 +43929,16 @@
       "Ackley, R."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333761/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Interval",
+      "Stimulus Control",
+      "Reinforcement",
+      "Compound Stimuli",
+      "Auditory Stimulus",
+      "Visual Stimulus",
+      "Response Rate",
+      "Additivity Theory"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -42297,10 +43946,25 @@
     "abstract": "A light and tone were separately correlated with responding maintained by fixed-interval schedules, in which the level of responding varied continuously throughout the duration of the interval. Responding during the presence of the single stimuli and their compound was compared during the successive segments of the interval. The following results were obtained: (1) more responses were emitted during compounding than were emitted during either stimulus alone in all segments of the interval; (2) increases in the number of responses across the interval during compounding paralleled increases during single-stimulus presentations. The sum of the responses emitted during the single stimuli was similar to the number of responses emitted during compounding, suggesting that the response tendencies correlated with the single stimuli combined in a summative or additive fashion.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Stimulus Control",
+      "Reinforcement"
+    ],
+    "topics": [
+      "Compound Stimuli",
+      "Auditory Stimulus",
+      "Visual Stimulus",
+      "Response Rate",
+      "Additivity Theory"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "c02267df-ae72-45bb-bb3c-23d2b0b85b2e",
@@ -42314,7 +43978,15 @@
       "Brady, J."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333762/",
-    "process": [],
+    "process": [
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Noncontingent Reinforcement",
+      "Positive Reinforcement",
+      "Interresponse Time",
+      "Measurement: Duration",
+      "Response Rate",
+      "Unconditioned Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -42322,10 +43994,24 @@
     "abstract": "Stimuli of 20, 40, and 80 sec duration terminated with five non-response-contingent food pellets were superimposed upon lever pressing reinforced with single pellets on a DRL 30-sec schedule. Two rhesus monkeys served as subjects. No change in response frequency was observed during the 20- and 40-sec stimuli. During the 80-sec pre-food stimulus, overall response frequency increased to approximately 150% and 220% of pre-stimulus levels, and the temporal distributions of interresponse times shifted toward the shorter intervals. When the 80-sec stimulus was no longer terminated with food, the response frequency decreased and the temporal distributions of interresponse times gradually approached pre-stimulus levels. An increased frequency of short interresponse times and an increase in response rate was again observed when the pellet termination procedure was reinstituted with the 80-sec stimulus. No change in response frequency or interresponse times was observed in the absence of the conditioning stimulus, and performance efficiency, as reflected in the ratio of responses to reinforcements during non-stimulus periods, remained stable throughout the experiment.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Noncontingent Reinforcement"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Interresponse Time",
+      "Measurement: Duration",
+      "Response Rate",
+      "Unconditioned Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "f257f48d-f7f1-4cb7-92d1-17874ed2c11c",
@@ -42339,7 +44025,13 @@
       "Keller, F."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333764/",
-    "process": [],
+    "process": [
+      "Avoidance",
+      "Negative Reinforcement",
+      "Aversive Stimuli: Electric Shock",
+      "Interresponse Time",
+      "Response Topography"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -42348,9 +44040,20 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Avoidance",
+      "Negative Reinforcement"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Interresponse Time",
+      "Response Topography"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "dde450cf-93d7-4bcd-bfce-b23e478da434",
@@ -43098,7 +44801,12 @@
       "Shull, R."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333699/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Interval",
+      "Positive Reinforcement",
+      "Post-Reinforcement Pause",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43106,10 +44814,21 @@
     "abstract": "Pigeons were exposed to four different schedules of food reinforcement that arranged a fixed minimum time interval between reinforcements (60 sec or 300 sec). The first was a standard fixed-interval schedule. The second was a schedule in which food was presented automatically at the end of the fixed time interval as long as a response had occurred earlier. The third and fourth schedules were identical to the first two except that the first response after reinforcement changed the color on the key. When the schedule required a peck after the interval elapsed, the response pattern consisted of a pause after reinforcement followed by responding at a high rate until reinforcement. When a response was not required after the termination of the interval, the pattern consisted of a pause after reinforcement, followed by responses and then by a subsequent pause until reinforcement. Having the first response after reinforcement change the color on the key had little effect on performance. Post-reinforcement pause duration varied with the minimum interreinforcement interval but was unaffected by whether or not a response was required after the interval elapsed.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Post-Reinforcement Pause",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "88dc3458-4e8e-49ce-992d-57167a13660f",
@@ -43122,7 +44841,15 @@
       "Herbert, E."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333700/",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent",
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Choice",
+      "Matching Law",
+      "Delay of Reinforcement",
+      "Response Allocation"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43130,10 +44857,24 @@
     "abstract": "Two-key concurrent responding was maintained for three pigeons by a single variable-interval 1-minute schedule of reinforcement in conjunction with a random number generator that assigned feeder operations between keys with equal probability. The duration of blackouts was varied between keys when each response initiated a blackout, and grain arranged by the variable-interval schedule was automatically presented after a blackout (Exp. I). In Exp. II every key peck, except for those that produced grain, initiated a blackout, and grain was dependent upon a response following a blackout. For each pigeon in Exp. I and for one pigeon in Exp. II, the relative frequency of responding on a key approximated, i.e., matched, the relative reciprocal of the duration of the blackout interval on that key. In a third experiment, blackouts scheduled on a variable-interval were of equal duration on the two keys. For one key, grain automatically followed each blackout; for the other key, grain was dependent upon a response and never followed a blackout. The relative frequency of responding on the former key, i.e., the delay key, better approximated the negative exponential function obtained by Chung (1965) than the matching function predicted by Chung and Herrnstein (1967).",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent",
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Matching Law",
+      "Delay of Reinforcement",
+      "Response Allocation"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "c68dadc4-10d2-4ede-a925-2acee682c2b6",
@@ -43171,7 +44912,17 @@
       "Fantino, E."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333702/",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Ratio",
+      "Schedule: Fixed Interval",
+      "Positive Reinforcement",
+      "Choice",
+      "Matching Law",
+      "Reinforcer Rate",
+      "Response Allocation"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43179,10 +44930,26 @@
     "abstract": "Pigeons' responses in the presence of two concurrently available (initial-link) stimuli produced one of two different (terminal-link) stimuli according to identical but independent variable-interval schedules. Responding in the mutually exclusive terminal links was reinforced with food according to fixed-ratio schedules for six pigeons and according to fixed-interval schedules for two pigeons. None of the pigeons matched the proportion of (choice) responses in the initial links to the proportion of the rates of reinforcement obtained during the terminal links. Instead, as the values of each of the terminal-link schedules were increased by a constant amount, the choice proportions for the stimulus associated with the smaller of the two values increased, even though the relative rates of reinforcement during the terminal links decreased. These results are incompatible with those from previous studies with aperiodic (variable-interval or variable-ratio) schedules. The present results do suggest, however, that in transforming aperiodic schedules into their periodic equivalents, it may be necessary to consider the size of the smallest interreinforcement interval comprising the terminal-link schedules.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Ratio",
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Matching Law",
+      "Reinforcer Rate",
+      "Response Allocation"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "78552159-dd7a-4ee8-a14d-59d815313457",
@@ -43195,7 +44962,19 @@
       "Weisman, R."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333703/",
-    "process": [],
+    "process": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Schedule: Differential Reinforcement of Other Behavior",
+      "Discrimination Learning",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control",
+      "Conditioned Inhibition",
+      "Behavioral Contrast",
+      "Reinforcer Rate",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43203,10 +44982,28 @@
     "abstract": "Pigeons were trained to respond on a multiple variable-interval 1-min variable-interval 1-min schedule, then switched to a multiple variable-interval 1-min differential-reinforcement-of-other-behavior discrimination training. The rate of reinforcement was held constant during the shift from non-differential reinforcement to discrimination training. Behavioral contrast and post-discrimination inhibitory stimulus control followed the observation of a reduction in the rate of responding to the stimulus correlated with reinforcement for the non-occurrence of pecking.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Schedule: Differential Reinforcement of Other Behavior",
+      "Discrimination Learning"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control",
+      "Conditioned Inhibition"
+    ],
+    "topics": [
+      "Behavioral Contrast",
+      "Reinforcer Rate",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "a30e49da-4e61-4460-9e3c-5ef49dd5ee6b",
@@ -43219,7 +45016,13 @@
       "Siegel, R."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333704/",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Discrimination",
+      "Stimulus Generalization",
+      "Generalization Gradient",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43227,10 +45030,22 @@
     "abstract": "Pigeons were trained to discriminate between the presence and absence of apparent movement in visual displays. Generalization gradients obtained on the dimension of speed indicated a broad range of movement detection. Extremely accurate discrimination performance on displays varying in direction of movement suggested formation of a \u201cmovement concept\u201d.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Generalization"
+    ],
+    "topics": [
+      "Generalization Gradient",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "49274ca5-989b-455c-bbac-e2fe53d29eb0",
@@ -43244,7 +45059,10 @@
       "Baer, D."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333705/",
-    "process": [],
+    "process": [
+      "Differential Reinforcement",
+      "Positive Reinforcement"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43252,10 +45070,18 @@
     "abstract": "Subjects who were told they were \u201cexperimenters\u201d attempted to reinforce fluent speech in a supposed subject with whom they spoke via intercom. The supposed subject was to say nouns, one at a time, on request by the \u201cexperimenter\u201d, who reinforced fluent pronunciation with points. Actually, the \u201cexperimenter\u201d was talking to a multi-track tape recording, one track of which contained fluently spoken nouns, the other track containing disfluently spoken nouns. If the \u201cexperimenter's\u201d request for the next noun was in a specified form a word from the fluent track was played to him as reinforcement; requests in any other form produced the word from the disfluent track. Repeated conditioning of specific forms of requests was accomplished with two subject-\u201cexperimenters,\u201d who were unable to describe changes in their own behavior, or the contingencies applied. This technique improved upon an earlier method that had yielded similar results, but was less thoroughly controlled against possible human bias.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
+    "processes": [
+      "Differential Reinforcement"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "3dddbba4-d46a-47e8-84ad-722e47b71e4c",
@@ -43292,7 +45118,14 @@
       "Killeen, P."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333711/",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Fixed Interval",
+      "Positive Reinforcement",
+      "Choice",
+      "Matching Law",
+      "Response Allocation"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43300,10 +45133,23 @@
     "abstract": "Pigeons were trained on a two-link concurrent chain schedule in which responding on either of two keys in the initial link occasionally produced a terminal link, signaled by a change in the color of that key and a darkening of the other. Further responding on the lighted key was reinforced with food according to a fixed-interval schedule. For one of the keys, this fixed interval was always 20 sec, while for the other it was held at values of 5, 14, 30, or 60 sec for several weeks. In the initial link, all pigeons responded relatively more often on the key with the shorter fixed interval than was predicted by the matching hypothesis. Responding in the initial link showed a large negative recency effect: pigeons responded less frequently on the key that provided their last reinforcement than predicted from the overall response rates.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Matching Law",
+      "Response Allocation"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "51ee3892-0c0e-4a5e-a0ea-fc161629e4de",
@@ -43317,7 +45163,18 @@
       "Winton, A."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333712/",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent",
+      "Schedule: Variable Interval",
+      "Discrimination Learning",
+      "Changeover",
+      "Discrimination",
+      "Stimulus Control",
+      "Conditioned Inhibition",
+      "Stimulus Generalization",
+      "Generalization Gradient",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43325,10 +45182,27 @@
     "abstract": "Six pigeons were exposed to two keys, a main key and a changeover key. Pecking the main key was reinforced on a variable-interval 5-min schedule when the key was blue and never reinforced when the key displayed a vertical line on a blue background. Each peck on the changeover key changed the stimulus displayed on the main key. Each subject was given two generalization tests, consisting of presentations on the main key of six orientations of the line on the blue background, with no reinforcements being given. In one test changeover-key pecks changed the stimulus; in the other test the changeover key was covered and the experimenter controlled stimulus changes. Both responses to the six stimuli and time spent in the presence of the stimuli gave U-shaped gradients when the changeover key was operative. With most subjects, absolute rates of responding to each stimulus produced unsystematic gradients, whether or not the changeover key was operative.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent",
+      "Schedule: Variable Interval",
+      "Discrimination Learning",
+      "Changeover"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Control",
+      "Conditioned Inhibition",
+      "Stimulus Generalization"
+    ],
+    "topics": [
+      "Generalization Gradient",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "d9b35781-57be-4652-9a3e-71351a76ad21",
@@ -43341,7 +45215,14 @@
       "Rosenblith, J."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333713/",
-    "process": [],
+    "process": [
+      "Schedule: Second-Order",
+      "Schedule: Fixed Interval",
+      "Positive Reinforcement",
+      "Adjunctive Behavior",
+      "Reinforcer Magnitude",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43349,10 +45230,23 @@
     "abstract": "Drinking was studied in rats pressing a bar on a second-order schedule in which every third completion of a 1-min fixed interval was followed by food presentation. A brief flash of light signaled the completion of each fixed-interval component. The rats drank not only after the food presentations but also after presentations of the light flash alone. A high rate of steady drinking followed intervals terminated by a food presentation. Drinking that followed intervals terminated by a light flash alone was of comparable rate, but characteristically interrupted by bar pressing. When 250-mg food pellets were used instead of 45-mg pellets, both drinking and bar-pressing rates increased substantially.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Second-Order",
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Adjunctive Behavior",
+      "Reinforcer Magnitude",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "20a73361-d2a7-4ff0-bc10-21955fdc411e",
@@ -43365,7 +45259,13 @@
       "Angle, H."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333714/",
-    "process": [],
+    "process": [
+      "Schedule: Mixed",
+      "Schedule: Tandem",
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Reinforcement",
+      "Interresponse Time"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43373,10 +45273,22 @@
     "abstract": "Sequential dependencies were investigated with two rats in a mixed and in a tandem differential-reinforcement-of-low-rate-responding schedule. In each schedule, 5-sec and 15-sec components were presented in fixed alternation. In the mixed schedule, a 5-sec interresponse time followed a 15-sec interresponse time and a 15-sec interresponse time followed a 5-sec interresponse time in predictable sequence. The correlation between prior and subsequent interresponse times, however, existed only when the prior interresponse time resulted in reinforcement. In the tandem schedule, an interresponse time greater than 5 sec in the differential-reinforcement-of-low-rate 5-sec component was not associated directly with reinforcement. One subject demonstrated sequential response patterns similar to those noted in the mixed schedule, even though the prior 5-sec interresponse time was not reinforced in the tandem schedule. The results indicate that the prior interresponse time length alone is not sufficient to influence the subsequent interresponse time length. Implications are, however, that a temporal response pattern arises when an interresponse interacts with schedule contingencies to control the interreinforcement interval.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Mixed",
+      "Schedule: Tandem",
+      "Schedule: Differential Reinforcement of Low Rates"
+    ],
+    "principles": [
+      "Reinforcement"
+    ],
+    "topics": [
+      "Interresponse Time"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "ddf7b2ad-4d0c-45d9-b6e7-26f81f523daa",
@@ -43390,7 +45302,19 @@
       "Hake, D."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333715/",
-    "process": [],
+    "process": [
+      "Extinction",
+      "Schedule: Concurrent",
+      "Positive Reinforcement",
+      "Negative Reinforcement",
+      "Escape",
+      "Avoidance",
+      "Aggression",
+      "Response Effort",
+      "Response Topography",
+      "Aversive Stimuli",
+      "Auditory Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43398,10 +45322,28 @@
     "abstract": "Nine subjects, 14 to 18 yr old, pulled a knob on a schedule of monetary reinforcement. Concurrently, they escaped or avoided periodic presentations of a tone by pressing a button that required 1.5 lb (6.67 N) of force or by punching a padded cushion that required 20 lb (88.96 N) of force. The punching response was designated as an aggressive response because the force of this response together with its topography was comparable to responses of humans that deface objects and produce escape or counter aggression from other humans. It was found that button pressing was the preferred concurrent avoidance response and there were few punches. However, when the monetary reinforcer was discontinued (extinction) punching increased for seven of the nine subjects, but there was no consistent change in the rate of button pressing. When the punching response was replaced by another non-preferred but non-aggressive response, neither this response nor button pressing increased during extinction. Hence, the increase in punching during extinction cannot be attributed solely to the fact that it was a concurrent response or a non-preferred response.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Extinction",
+      "Schedule: Concurrent"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Negative Reinforcement",
+      "Escape",
+      "Avoidance"
+    ],
+    "topics": [
+      "Aggression",
+      "Response Effort",
+      "Response Topography",
+      "Aversive Stimuli",
+      "Auditory Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "71d35927-ff74-4794-95f0-495ca2cc88b5",
@@ -43439,7 +45381,15 @@
       "McKearney, J."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333717/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Interval",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Response Rate",
+      "Discriminative Stimulus",
+      "Visual Stimulus",
+      "Response Produced Stimuli"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43447,10 +45397,24 @@
     "abstract": "Food-deprived pigeons responded under a 10-min fixed-interval schedule of food presentation. During even-numbered minutes of the schedule, the discriminative stimuli were the same as those present when food was delivered. During odd-numbered minutes there was either a change in keylight color or a change in overhead illumination, either for the entire duration of the odd-numbered minutes, or for 3-sec after each response. Responding during even-numbered minutes showed the usual pattern of positive acceleration; responding during odd-numbered minutes was similarly graded, but rates were much lower. The response-rate-increasing effects of amobarbital were inversely related to control rates of responding for both even- and odd-numbered minutes. However, when the stimulus change during odd-numbered minutes was either keylight color or a change from a darkened to a brightly illuminated chamber, increases in responding were considerably less than predicted on the basis of the effects on responding during even-numbered minutes. When the stimulus change was from a darkened to a dimly illuminated chamber, control rates of responding changed little, but increases in responding during odd-numbered minutes after amobarbital were considerably greater, and of the approximate order expected on the basis of control rate.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Response Rate",
+      "Discriminative Stimulus",
+      "Visual Stimulus",
+      "Response Produced Stimuli"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "ac6960c9-0467-4571-b1c2-fa4c8010b232",
@@ -43464,7 +45428,13 @@
       "Campbell, R."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333718/",
-    "process": [],
+    "process": [
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Positive Reinforcement",
+      "Interresponse Time",
+      "Response Rate",
+      "Observing Response"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43472,10 +45442,22 @@
     "abstract": "The effects of d-amphetamine and chlordiazepoxide were studied in pigeons on performance (1) under a schedule that reinforced responses on a key (food key) if they were more than 20 sec apart, (2) under the same schedule when responses also were required on a collateral key during the interresponse time on the food key, and (3) under the same schedule when responses were required on a collateral key during the interresponse time on the food key and collateral-key responses could produce a stimulus correlated with the availability of food. Under all three spaced-responding schedules, d-amphetamine and chlordiazepoxide at low dose levels slightly increased the frequency of short interresponse times on the food key for about half the birds, and either did not affect the interresponse time patterns of the other birds, or lengthened the durations slightly. At higher dose levels, d-amphetamine and chlordiazepoxide increased the frequency of long interresponse times or abolished responding in all birds. Changes in the pattern of interresponse times on the food key did not seem to depend on changes in the rate or pattern of collateral-key responses.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Differential Reinforcement of Low Rates"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Interresponse Time",
+      "Response Rate",
+      "Observing Response"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "88817786-c032-4e16-8372-6c02dd80bbb6",
@@ -43488,7 +45470,14 @@
       "Dardano, J."
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333719/",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Ratio",
+      "Positive Reinforcement",
+      "Positive Punishment",
+      "Aversive Stimuli: Electric Shock",
+      "Post-Reinforcement Pause",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -43496,10 +45485,23 @@
     "abstract": "Key-peck responses of pigeons under a fixed-rate 60 (Exp. I) or fixed-ratio 99 (Exp. II) schedule of positive reinforcement were punished by response-dependent electric shock during a segment of the ratio. The punishing stimulus was scheduled in one of three locations: the first third of the ratio, the middle third, or the final third. At high shock levels, the different loci of punishment differentially affected the typical fixed-ratio performance pattern. Post-reinforcement pauses were lengthened by all punishment conditions but to a greater degree when the responses in initial third of the ratio were punished. Disruption of responses before the punished segment of the ratio was a conspicuous feature of the performances when the middle or final third of the ratio was punished. Two of the punishment conditions produced similar effects on both fixed-ratio baselines but punishing the final third of the ratio suppressed the punished responses of the ratio only with the fixed-ratio 99 schedule. General effects of all punishment conditions included consistent intra-session recoveries of partially suppressed performances, the rapid recovery of the FR performances after the punishment dependency was removed after complete suppression, and the facilitation of overall and/or local response rates of most subjects by low-intensity shock.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Ratio"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Positive Punishment"
+    ],
+    "topics": [
+      "Aversive Stimuli: Electric Shock",
+      "Post-Reinforcement Pause",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "4a8a338d-7ade-4e78-b047-ae97e959d5c5",
@@ -91081,6 +93083,7 @@
       "Errorless Learning",
       "Stimulus Fading",
       "Discrete Trials",
+      "Error Correction",
       "Stimulus Control",
       "Conditioned Reinforcement",
       "Positive Reinforcement",
@@ -91104,7 +93107,8 @@
       "Matching to Sample",
       "Errorless Learning",
       "Stimulus Fading",
-      "Discrete Trials"
+      "Discrete Trials",
+      "Error Correction"
     ],
     "principles": [
       "Stimulus Control",
@@ -93480,6 +95484,8 @@
       "Schedule: Multiple",
       "Schedule: Fixed Ratio",
       "Autoshaping",
+      "Discrete Trials",
+      "Error Correction",
       "Discrimination",
       "Stimulus Generalization",
       "Stimulus Classes",
@@ -93502,7 +95508,9 @@
       "Discrimination Learning",
       "Schedule: Multiple",
       "Schedule: Fixed Ratio",
-      "Autoshaping"
+      "Autoshaping",
+      "Discrete Trials",
+      "Error Correction"
     ],
     "principles": [
       "Discrimination",
@@ -93548,7 +95556,9 @@
       "Visual Stimulus",
       "Intertrial Interval",
       "Response Bias",
-      "Stimulus Discriminability"
+      "Stimulus Discriminability",
+      "Compound Stimuli",
+      "Observing Response"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -93574,7 +95584,9 @@
       "Visual Stimulus",
       "Intertrial Interval",
       "Response Bias",
-      "Stimulus Discriminability"
+      "Stimulus Discriminability",
+      "Compound Stimuli",
+      "Observing Response"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -97443,6 +99455,7 @@
       "Schedule: Fixed Ratio",
       "Time-Out",
       "Shaping",
+      "Magazine Training",
       "Positive Reinforcement",
       "Conditioned Reinforcement",
       "Reinforcer Magnitude",
@@ -97462,7 +99475,8 @@
       "Schedule: Fixed Interval",
       "Schedule: Fixed Ratio",
       "Time-Out",
-      "Shaping"
+      "Shaping",
+      "Magazine Training"
     ],
     "principles": [
       "Positive Reinforcement",
@@ -97985,19 +99999,18 @@
     "process": [
       "Discrete Trials",
       "Schedule: Concurrent",
-      "Differential Reinforcement",
       "Schedule: Fixed Ratio",
+      "Differential Reinforcement",
       "Positive Reinforcement",
       "Discrimination",
       "Stimulus Control",
-      "Intertrial Interval",
       "Choice",
+      "Intertrial Interval",
       "Response Allocation",
       "Undermatching",
-      "Response Bias",
-      "Spatial Stimulus",
       "Matching Law",
-      "Momentary Maximizing"
+      "Momentary Maximizing",
+      "Reinforcer Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -98009,8 +100022,8 @@
     "processes": [
       "Discrete Trials",
       "Schedule: Concurrent",
-      "Differential Reinforcement",
-      "Schedule: Fixed Ratio"
+      "Schedule: Fixed Ratio",
+      "Differential Reinforcement"
     ],
     "principles": [
       "Positive Reinforcement",
@@ -98018,14 +100031,13 @@
       "Stimulus Control"
     ],
     "topics": [
-      "Intertrial Interval",
       "Choice",
+      "Intertrial Interval",
       "Response Allocation",
       "Undermatching",
-      "Response Bias",
-      "Spatial Stimulus",
       "Matching Law",
-      "Momentary Maximizing"
+      "Momentary Maximizing",
+      "Reinforcer Rate"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -99971,7 +101983,6 @@
       "Conditioned Excitation",
       "Stimulus Control",
       "Discrimination",
-      "Deprivation",
       "Anticipatory Contrast",
       "Behavioral Contrast",
       "Response Rate",
@@ -99996,8 +102007,7 @@
       "Positive Reinforcement",
       "Conditioned Excitation",
       "Stimulus Control",
-      "Discrimination",
-      "Deprivation"
+      "Discrimination"
     ],
     "topics": [
       "Anticipatory Contrast",
@@ -100238,7 +102248,6 @@
       "Schedule: Fixed Time",
       "Noncontingent Reinforcement",
       "Deprivation",
-      "Motivating Operations",
       "Adjunctive Behavior",
       "Reinforcer Rate"
     ],
@@ -100254,8 +102263,7 @@
       "Noncontingent Reinforcement"
     ],
     "principles": [
-      "Deprivation",
-      "Motivating Operations"
+      "Deprivation"
     ],
     "topics": [
       "Adjunctive Behavior",
@@ -102479,7 +104487,6 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1322184/",
     "process": [
-      "Schedule: Concurrent",
       "Schedule: Concurrent Variable-Interval",
       "Changeover",
       "Positive Reinforcement",
@@ -102488,10 +104495,10 @@
       "Matching Law",
       "Momentary Maximizing",
       "Melioration",
+      "Optimization",
       "Undermatching",
       "Response Allocation",
       "Reinforcer Rate",
-      "Changeover Delay",
       "Visual Stimulus",
       "Response Rate"
     ],
@@ -102503,7 +104510,6 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [
-      "Schedule: Concurrent",
       "Schedule: Concurrent Variable-Interval",
       "Changeover"
     ],
@@ -102516,10 +104522,10 @@
       "Matching Law",
       "Momentary Maximizing",
       "Melioration",
+      "Optimization",
       "Undermatching",
       "Response Allocation",
       "Reinforcer Rate",
-      "Changeover Delay",
       "Visual Stimulus",
       "Response Rate"
     ],
@@ -105268,7 +107274,6 @@
       "Discrete Trials",
       "Conditioned Reinforcement",
       "Positive Reinforcement",
-      "Deprivation",
       "Choice",
       "Delay of Reinforcement",
       "Delay",
@@ -105276,7 +107281,8 @@
       "Response Rate",
       "Delay-Reduction Hypothesis",
       "Response Bias",
-      "Measurement: Duration"
+      "Measurement: Duration",
+      "Discriminative Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -105293,8 +107299,7 @@
     ],
     "principles": [
       "Conditioned Reinforcement",
-      "Positive Reinforcement",
-      "Deprivation"
+      "Positive Reinforcement"
     ],
     "topics": [
       "Choice",
@@ -105304,7 +107309,8 @@
       "Response Rate",
       "Delay-Reduction Hypothesis",
       "Response Bias",
-      "Measurement: Duration"
+      "Measurement: Duration",
+      "Discriminative Stimulus"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -106258,10 +108264,8 @@
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1349836/",
     "process": [
       "Schedule: Fixed Time",
-      "Punishment",
       "Negative Punishment",
       "Deprivation",
-      "Motivating Operations",
       "Adjunctive Behavior",
       "Delay of Reinforcement",
       "Visual Stimulus",
@@ -106278,10 +108282,8 @@
       "Schedule: Fixed Time"
     ],
     "principles": [
-      "Punishment",
       "Negative Punishment",
-      "Deprivation",
-      "Motivating Operations"
+      "Deprivation"
     ],
     "topics": [
       "Adjunctive Behavior",
@@ -106463,14 +108465,10 @@
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1350107/",
     "process": [
       "Schedule: Concurrent Variable-Interval",
-      "Schedule: Concurrent",
       "Changeover",
       "Extinction",
-      "Autoshaping",
-      "Magazine Training",
       "Positive Reinforcement",
       "Discrimination",
-      "Deprivation",
       "Choice",
       "Matching Law",
       "Response Allocation",
@@ -106479,7 +108477,8 @@
       "Changeover Delay",
       "Visual Stimulus",
       "Stimulus Discriminability",
-      "Response Rate"
+      "Response Rate",
+      "Discriminative Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -106490,16 +108489,12 @@
     "signoffs": [],
     "processes": [
       "Schedule: Concurrent Variable-Interval",
-      "Schedule: Concurrent",
       "Changeover",
-      "Extinction",
-      "Autoshaping",
-      "Magazine Training"
+      "Extinction"
     ],
     "principles": [
       "Positive Reinforcement",
-      "Discrimination",
-      "Deprivation"
+      "Discrimination"
     ],
     "topics": [
       "Choice",
@@ -106510,7 +108505,8 @@
       "Changeover Delay",
       "Visual Stimulus",
       "Stimulus Discriminability",
-      "Response Rate"
+      "Response Rate",
+      "Discriminative Stimulus"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -112535,6 +114531,7 @@
       "Error Correction",
       "Time-Out",
       "Extinction",
+      "Discrete Trials",
       "Positive Reinforcement",
       "Discrimination",
       "Stimulus Control",
@@ -112542,7 +114539,8 @@
       "Visual Stimulus",
       "Discriminative Stimulus",
       "Intertrial Interval",
-      "Reaction Time"
+      "Reaction Time",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -112563,7 +114561,8 @@
       "Shaping",
       "Error Correction",
       "Time-Out",
-      "Extinction"
+      "Extinction",
+      "Discrete Trials"
     ],
     "principles": [
       "Positive Reinforcement",
@@ -112575,7 +114574,8 @@
       "Visual Stimulus",
       "Discriminative Stimulus",
       "Intertrial Interval",
-      "Reaction Time"
+      "Reaction Time",
+      "Response Rate"
     ],
     "unmapped": [],
     "ai-reviewed": true,
