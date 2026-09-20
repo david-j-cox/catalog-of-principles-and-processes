@@ -1,5 +1,6 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
 f1	813	The structure of equivalence classes	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	814	Controlling relations in conditional discrimination and matc	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	837	Stimulus class membership established via stimulus-reinforce	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	848	Effects of delayed conditioned reinforcement in chain schedu	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	882	On the falsifiability of matching theory.	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

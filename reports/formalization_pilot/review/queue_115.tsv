@@ -1,7 +1,7 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	203	SOME ELECTRONIC CONTROL UNITS FOR OPERANT BEHAVIORSTUDIES: I	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	205	A CONTINUOUS STENCIL DUPLICATOR'	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	214	A SIMPLE INTER VAL-PROGRAMMING CIRCUIT'	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	211	Discrimination of Changes in Heart Rate: Two Unsuccessful At	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	224	AVOIDANCE RESPONDING AS A FUNCTION OF SIMULTANEOUSAND EQUAL 	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	254	A DEVICE FOR MEASURING AND PROGRAMMINGTHE SPEED OF EXECUTION	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	256	Diagramming Schedules of Reinforcement	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	257	DIAGRAMMING SCHEDULES OF REINFORCEMENT	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

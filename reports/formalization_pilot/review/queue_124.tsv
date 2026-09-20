@@ -1,9 +1,7 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
 f1	709	Training and testing for a transformation of fear and avoida	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	721	Promiscuity and sex ratio in the terrestrial isopod Armadill	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	747	Short-term REM deprivation does not affect acquisition or re	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	754	William Timberlake’s legacy of innovation	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	767	Mass drives mating success in Armadillidium vulgare (Crustac	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	774	Temporal variation in foraging activity and grouping pattern	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	779	Are there different vigilance strategies between types of so	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	789	Signalling interactions during ontogeny are a cause of socia	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	798	Causes of variability in male vibratory signals and the role	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

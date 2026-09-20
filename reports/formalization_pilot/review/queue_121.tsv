@@ -1,9 +1,7 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
 f1	406	Applied behavioral economics and public health policies: His	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	408	Inter-annual fluctuations of sociability in the common shrew	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	413	Modeling resurgence with an evolutionary theory of behavior 	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	417	Female preference for song frequency in the cicada Mogannia 	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	432	At-risk drinking, operant demand, and cross-commodity discou	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	436	Stranger danger: A meta-analysis of the dear enemy hypothesi	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	450	Effort-motivated behavior resolves paradoxes in appetitive c	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	456	Effects of pre-exposure and post-exposure of the context in 	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	498	Optimal number of baseline sessions before changing phases w	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

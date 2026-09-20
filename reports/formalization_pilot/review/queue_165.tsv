@@ -1,6 +1,6 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
-f1	604	Retrospective Revaluation as Simple Associative Learning.	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	614	Temporal Learning in Random Control Procedures.	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	621	Local Proactive Interference in Delayed Matching to Sample: 	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	624	Relations Between Pavlovian-Instrumental Transfer and Reinfo	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	646	Instrumental and Pavlovian incentive processes have dissocia	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	673	Standard delay eyeblink classical conditioning is independen	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

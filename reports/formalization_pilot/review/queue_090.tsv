@@ -1,4 +1,5 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	305	Equivalence relations in individuals with language limitatio	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	332	The formation of linked perceptual classes.	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	338	Contextual control of stimulus generalization and stimulus e	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	362	The choose-short effect and trace models of timing.	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

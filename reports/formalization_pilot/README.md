@@ -2849,3 +2849,34 @@ records (JEAB 388; BP 27, 439, 442, 450, 485, 550, 551, 553, 569, 585);
 renamed `_v1.4.jsonl`; `record_lib_v1_4.py` replaces the v1.3 library;
 `absrec.py` writes v1.4. See schema_v1_4.md. Every batch still passes
 validate.py.
+
+# Accuracy check of the scripted abstract records (2026-09-20)
+
+Method: 100 abstract records drawn at random (seed 20260920) were
+hand-labeled for article kind, species, subject count, and claim type;
+the script was tuned against them and then scored on a fresh 50-record
+holdout (seed 777). Hand labels are the extractor's own reading of the
+abstract, not an independent reviewer's. `absrec.py` was rerun over all
+abstract batches after tuning (title-only batches unchanged).
+
+| Field | Tuning sample (after fixes) | Holdout (50) |
+|---|---|---|
+| Article kind | 96/100 | 46/50 (92%) |
+| Species (all named species, no extras) | 72/90 | 39/48 (81%) |
+| Subject count (correct or correctly absent) | 82/90 | 46/48 (96%) |
+| Claim type | 79/89 | ~45/48 (94%) |
+
+Residual error sources: species named only by an English common name
+outside the script's list (gazelle, harvestman, capybara); extra
+species from comparison sentences ("with pigeons ... we tested
+starlings"); "humans" mentioned in a non-human study; commentaries
+and methods notes without a marker word in the title; `absence` claims
+whose null phrasing sits in a sentence the statement heuristic skips.
+
+Data-quality finding: JEAB entry "A Force-Transducing Manipulandum for
+use with Dogs" (1965, id 6d4a1b7b) has a stored abstract that belongs
+to a different article (pigeon observing responses). The scripted
+record inherits the wrong abstract. A scan for title/abstract
+mismatches has not been run.
+
+After tuning: 7,955 abstract records; kinds empirical 7,351, empirical+model 155, review 143, theoretical 182, commentary 40, methods 76, tutorial 8; 7,506 studies, 2,008 with a subject count, 670 with no species and a review flag.

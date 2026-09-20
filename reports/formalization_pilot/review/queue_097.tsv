@@ -1,4 +1,5 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	1002	Fast acquisition of cooperation and trust: A two-stage view 	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	1009	Local rates of responding and reinforcement during concurren	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	1017	Effects of criterion-level probing on demonstrating newly ac	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	1041	Sensitivity to reinforcement in concurrent arithmetic and ex	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

@@ -1,4 +1,5 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	1208	Visual Attention in Retarded Adults: Combining Stimuli Which	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	1212	Operant and nonoperant vocal responding in the mynah: Comple	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	1213	Defining behavioral contrast for multiple schedules	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	1217	Choice for signaled over unsignaled shock as a function of s	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

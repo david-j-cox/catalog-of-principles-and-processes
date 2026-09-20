@@ -1,4 +1,5 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	3705	Aggressive behaviour, sexual strategies and their relation t	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	3709	The effect of tied rank numbers on the linearity of dominanc	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	3755	Mise en evidence de l'existence de sensilles chemorecepteurs	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	3758	Long-term retention of a poorly learned saccharin aversion :	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

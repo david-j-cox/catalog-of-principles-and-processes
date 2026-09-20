@@ -1,8 +1,6 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
 f1	2715	Colony behavior of Atta sexdens rubropilosa (Hymenoptera: Fo	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2720	Effects of post-treatment retention interval and context on 	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	2741	Stimulus representation in SOP: I	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	2743	Variability of vibratory signals and mate choice selectivity	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2744	Behavioural responses of farm mink towards familiar and nove	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2761	Play and the evolution of fairness: a game theory model	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2763	Matching unrelated stimuli with same discriminative function	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
