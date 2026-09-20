@@ -1568,7 +1568,7 @@ and title-only entries (JEAB 491, BP 669, JEP:ALC 555).
 # Batch 046 (Behavioural Processes full text 1-20, 2023-2026)
 
 First batch of the BP full-text tier (618 articles, 1976-2026, most
-2010-2019). Files are `batch_0NN_bp_v1.3.jsonl`; records carry a
+2010-2019). Files are `batch_0NN_bp_v1.4.jsonl`; records carry a
 `journal` field ("BP"), and `n` restarts at 1 as the BP recency index.
 `mkbatch.py` takes `JOURNAL=BP` (default JEAB). The corpus totals loop
 now globs `batch_0*_v1.3.jsonl`.
@@ -2839,3 +2839,13 @@ texts), 7,955 abstract-only records and 1,715 title-only records
 9,925 claims, 12,030 evidence items, 2,418 open review flags (13 from
 JEAB full texts, 690 species flags on abstracts, 1,715 kind flags on
 titles). Review queues: review/queue_001.tsv through queue_188.tsv.
+
+# Schema v1.4 migration (2026-09-20)
+
+Decisions: (1a) reviews with a new experiment stay `empirical`; (1b)
+`n_unit` gains `other` with a required `n_unit_label`, applied to 11
+records (JEAB 388; BP 27, 439, 442, 450, 485, 550, 551, 553, 569, 585);
+(1c) `species` is now a list. All 188 batch files were migrated and
+renamed `_v1.4.jsonl`; `record_lib_v1_4.py` replaces the v1.3 library;
+`absrec.py` writes v1.4. See schema_v1_4.md. Every batch still passes
+validate.py.
