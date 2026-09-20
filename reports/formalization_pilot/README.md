@@ -2880,3 +2880,59 @@ record inherits the wrong abstract. A scan for title/abstract
 mismatches has not been run.
 
 After tuning: 7,955 abstract records; kinds empirical 7,351, empirical+model 155, review 143, theoretical 182, commentary 40, methods 76, tutorial 8; 7,506 studies, 2,008 with a subject count, 670 with no species and a review flag.
+
+# JEP:ALC full-text tier redone with one study per experiment (2026-09-20)
+
+Decision: David asked for one study record per experiment ("redo to one
+experiment per entry"). The 182 JEP:ALC full-text records (batches
+077-085) had been written with one study per paper; multi-experiment
+papers are the norm in this journal, so most of those records collapsed
+several experiments into one study with pooled counts.
+
+Method: a scratch splitter located "Experiment N" headings in each full
+text and printed the subjects sentence and the statistic sentences for
+each segment; where a heading was missed (in-text mentions, unusual
+formatting such as "F 1,11 =" or the ⫽ glyph for "="), a positional scan
+of the whole text was used. Single-experiment papers, reviews,
+commentaries, and one methods paper kept their existing record. The
+rewritten records replace the old ones in place (same ids); the review
+queues for 077-085 were regenerated.
+
+| Batch | Studies before | Studies after | Evidence before | Evidence after | Studies with a subject count |
+|---|---|---|---|---|---|
+| 077 | 17 | 46 | 56 | 120 | 10 -> 43 |
+| 078 | 19 | 46 | 58 | 150 | 15 -> 44 |
+| 079 | 18 | 44 | 48 | 136 | 15 -> 43 |
+| 080 | 18 | 53 | 50 | 157 | 16 -> 53 |
+| 081 | 20 | 46 | 53 | 154 | 15 -> 42 |
+| 082 | 19 | 48 | 49 | 160 | 15 -> 47 |
+| 083 | 20 | 47 | 49 | 141 | 15 -> 45 |
+| 084 | 20 | 50 | 48 | 138 | 7 -> 48 |
+| 085 | 21 | 53 | 51 | 139 | 15 -> 52 |
+| Total | 172 | 433 | 462 | 1,295 | 123 -> 417 |
+
+Conventions used in the rewrite:
+
+- Study label starts with the experiment label ("Experiment 2a: ...").
+  Experiments that share a design and were analysed together, or whose
+  segment the splitter did not find, are combined in one study with a
+  combined label ("Experiments 3-4: ...") and a `gaps` entry naming the
+  missing statistics.
+- Subject counts come from the experiment's own Methods sentence; where
+  only degrees of freedom were available the count is df-derived and
+  labelled as such in the study label or a gap.
+- F values whose decimal part was split off by sentence boundaries are
+  entered with the integer part and `note: "value truncated"`.
+- Claims stay at one per study (the record library's one-claim
+  convention for this tier); evidence items carry the experiment's
+  main tests.
+
+Corrections found while rereading: batch 084 record 141 (vibratory
+sources, octavolateralis systems) had the species as goldfish; the
+subjects are mottled sculpin (Cottus bairdi). Fixed in the new record
+with a note.
+
+Not done: the abstract-tier and title-tier records are still one study
+per entry, because abstracts rarely separate experiments; JEAB and BP
+full-text records (batches 001-076, 086) were written one study per
+paper as well and have not been split.
