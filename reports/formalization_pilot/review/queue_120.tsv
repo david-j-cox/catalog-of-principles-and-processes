@@ -1,0 +1,3 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	320	Not just for males: Flehmen as a tool for detection of repro	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	345	Aroma-dillo or Area-dillo? An examination of armadillos’ sen	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

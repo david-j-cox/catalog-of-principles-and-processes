@@ -1,0 +1,3 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	21	Determinants of cue interactions	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	32	Effect of clozapine on interval timing and working memory fo	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

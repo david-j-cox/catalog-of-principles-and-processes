@@ -1,0 +1,101 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	401	Signtracking and goaltracking in fixed-time (FT) and variabl	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	402	Imitation in the pigeon: A replication	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	403	Neurobehavioral effects of lead in low level exposure studie	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	404	Sexual behaviour and sexual orientation in the female rat af	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	405	Spatial memory performance in rats: Influences of age and ch	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	406	Effects of age and chronic dietary choline enrichment on mem	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	407	Respiration in the drinking rat	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	408	Relationship between sleep behaviour and light intensity in 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	409	Communication and expression in hoofed mammals	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	410	Neuroethology and behavioral physiology	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	411	A primer of psychobiology. Brain and behavior	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	tutorial		
+f1	412	The behaviour and ecology of the African buffalo	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	413	Vertebrate circadian systems. Structure and physiology	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	414	Practical guide to computer applications in neurosciences	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	415	Biology and learning: A review of “biological factors in lea	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	416	Matter and consciousness: A contemporary introduction to the	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	417	Current ornithology	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	418	Primate behaviour and social ecology	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	419	The explanation of organic diversity. The comparative method	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	420	Physiology and behaviour of the pigeon	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	421	Insect neurohormones	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	422	Nonverbal behavior and social psychology	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	423	Environmental adaptation and evolution—A theoretical and emp	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	424	The development of food preferences	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	425	Studies in adaptation. The behavior of higher Crustacea	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	426	Gazelles and their relatives. A study in territorial behavio	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	427	“Biological periodicities”. Patterns of progress	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	428	Red deer, behavior and ecology of two sexes	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	429	Elements of ethology	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	430	Social insects, vol. III	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	431	Primate communication	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	432	Ecology and ethology of fishes. Proceedings of the 2nd Bienn	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	433	The ascendancy of genes and the experiential modulations of 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	434	Effects of paradoxical sleep deprivation on visual evoked po	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	435	The behavior and natural history of the Caribbean reef squid	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	436	Induction of shock-selfadministration by benzodiazepines	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	437	Chemoreception in fishes	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	438	Social insects, volume 2	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	439	REM sleep in the rat: Characteristics and deprivation techni	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	440	A territorial antelope: The Uganda waterbuck	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	441	Rearing conditions and sexual behaviour in the rat	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	442	Rearing conditions and approach/withdrawal conflict in rats,	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	443	Time allocation and responding in interdependent schedules: 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	444	Lick-related field-potentials and multi-unit activity in the	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	445	Selected abstracts of papers presented at the meeting of the	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	446	Reversal of lateralization after commissurotomy in the pigeo	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	447	Time allocation and responding in concurrent VI-VI-schedules	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	448	Binocularly controlled behaviour in the pigeon	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	449	Rearing conditions and approach/withdrawal conflict in rats,	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	450	Mental zooming in pigeons	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	451	The development of the oblique effect in line orientation di	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	452	Measuring timing accuracy on DRL schedules	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	453	Sex differences in nosing response under uncontrollable, con	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	454	Temporal generalization gradients on a modified fixed-interv	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	455	The behaviour of beef suckler cattle (Bos Taurus)	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	456	The personal computer: Application of emerging technology an	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	457	On the schedule-induction of drinking	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	458	An examination of conditioned tolerance to self-adminitered 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	459	Modulation by dopaminergic neurons of neurobiological system	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	460	Forebrain serotonin depletion prevents behavioral depression	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	461	Verhaltensforschung	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	462	Molecular behavioural analyses of interval schedule performa	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	463	Submissiveness in mice: A laboratory model to study biologic	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	464	The role of predictive accuracy in serial autoshaping with p	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	465	The temporal regulation of behaviour: A comparative approach	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	466	Perspectives in ethology, Vol. 5 Ontogeny	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	467	Conversation analysis and the empirical study of verbal beha	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	468	Strain differences in learning ability in	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	469	Stress-induced breakdown of an appetitive discrimination (a 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	470	Effects of signalled timeout on fixed-ratio behavior	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	471	Theory and practice of observing behaviour	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	472	Effects of partus experience on parturition behaviour in cyn	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	473	Resistance to a decreasing fr-schedule of reinforcement: Dif	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	474	Amphetamine isomers, beta-phenylethylamine and conditioned p	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	475	Lateralization of visually guided behaviour in the pigeon (C	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	476	Gonadal mediation of aggressive and sexual behavior in male 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	477	Guide for authors	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	478	The meaning of things. Domestic symbols and the self	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	479	Fixed interval performance in newly hatched quails (): A com	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	480	Note on inter-individual differences in fixed interval perfo	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	481	Philopatry, inbreeding, and the evolution of sex	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	482	The crisis of “crisis”?: On operant grooming in the albino r	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	483	Differential reinforcement of perching duration in turtle do	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	484	Temporal regulation of behaviour in a fresh water turtle, (W	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	485	Effects of additional cues on Sidman avoidance in goldfish	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	486	DRL performance in balb/C mice: A comparison with wood mice 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	487	Lordosis and mounting behavior in the female rat	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	488	Schedule-induced drinking in rats during oestrous cycle	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	489	The strength of the orienting response during inhibitory con	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	490	Drug effects on a light/dark discrimination acquired in a “d	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	491	The ‘jumping-box’ : A new apparatus for measuring operant be	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	492	Temporal regulation of behaviour in an African fresh water c	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	493	Effect of pimozide on variable-interval performance: Failure	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	494	Effects of reinforcer probability and extinction signals on 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	495	Benzodiazepines and barbiturates in passive and active avoid	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	496	Discriminative stimulus properties of morphine in non-depend	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	497	Response to Heiner	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	498	Do blue jays hunting for cryptic prey forage optimally?	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	499	Choice and foraging: Tests of the delay-reduction hypothesis	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	500	Techniques and basic experiments for the study of brain and 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		

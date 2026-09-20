@@ -1,0 +1,101 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	301	Editorial	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	302	Aversive control by an electrostatic shock source: an unmodi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	303	On attending at the “having” of reviews	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	304	An inexpensive random-access projector for rapid presentatio	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	305	Operant conditioning in nondeprived adult and infant guinea 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	306	Farewell, My LOVELY!1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	307	Detection of water level in inverted bottles	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	308	The schemapiric view. Notes on S. S. Stevens' philosophy and	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	309	The compleat associationist: a review of N. J. Mackintosh's 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	310	Between organism and environment. A review of B. F. Skinner'	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	311	On the proper control of luminance cues in pigeon color-visi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	312	Book Reviews	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	313	Tables of Contents, Volumes 1-20	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	314	How to use the cumulative index	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	tutorial		
+f1	315	Editors, 1958-1973	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	316	Implications of the matching law for ratio responding	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	317	A shock-delivery system for newly hatched precocial birds	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	318	A digital sequential generator for implementing reinforcemen	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	319	Function, causation, evolution, and development of behavior:	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	320	Definition in behavioral science: a review of B. B. Wolman's	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	321	A modified shock-delivery system for quail	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	322	Are schedules of reinforcement necessary? A review of W. N. 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	323	Modifying the Gerbrands cumulative recorder to produce histo	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	324	On going back to nature: a review of Seligman and Hager's Bi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	325	Integrated circuit power supplies1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	326	Reminiscences of Pavlov.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	327	A technique for programming long interval schedules1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	328	An inexpensive food-peck recorder for pigeons1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	329	A bifunctional pulse former	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	330	Varied approaches to aversion. A review of Aversive Conditio	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	331	An inexpensive feeder for rapid delivery of monkey pellets	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	332	A note on Herrnstein's Equation1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	333	Piezoelectric pecking key1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	334	An inexpensive mechanism for programming multiple variable-i	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	335	A harness and electrode connector for rats.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	336	A device for analyzing drug-induced responses in freely movi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	337	Recording a pulse series on analog tape for fast input into 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	338	Three-relay alternator circuit1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	339	An inexpensive dual lead slip-ring for use with tail-shock e	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	340	Construct a monochromator from a single interference filter	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	341	Operant responding in the Bottlenose dolphin (Tursiops trunc	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	342	Were theories of learning necessary? A review of N. E. Mille	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	343	A chronically implanted liquid delivery system for restraine	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	344	A convenient and simple method of chronologically ordering j	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	345	A low-cost, high-capacity maintenance feeding device for pri	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	346	Strategy in studies of attention: a commentary on D. I. Most	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	347	Applications of matrix switching1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	348	A monkey-resistant lever switch for avoidance conditioning	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	349	A cumulative recorder for experiments on concurrent schedule	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	350	An improved method of housing pigeons1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	351	A device for measuring food-magazine behavior in the pigeon	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	352	A procedure for constant monitor of printout counter reset f	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	353	A feedometer for the pigeon.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	354	Aversive control: a review of B. A. Campbell and R. M. Churc	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	355	A simple method for measuring the general activity of rats i	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	356	A method of interfacing a small computer with psychological 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	357	Automatic magazine and bar-press training in the rat	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	358	A convenient method for physical storage of cumulative recor	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	359	Color mixing with Kodak Wratten filters	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	360	Skinner's theory of behavior. An examination of B. F. Skinne	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	361	An operant feeding device for sheep1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	362	A restraint system for chronic study of the baboon1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	363	An apparatus for delivery of electroconvulsive shock without	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	364	A chamber for the instrumental control of licking behavior i	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	365	An apparatus and procedure for the perceptual study of speec	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	366	A sensitive activity transducer.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	367	A simple mechanical uptake roller for cumulative recorder da	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	368	A cartridge for running long variable-interval tapes1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	369	A functional analysis of language.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	370	Modification of signal analyzer for evaluating latency histo	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	371	Automated data acquisition using an IBM key punch.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	372	An automated multiple choice test of short-term spatial memo	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	373	Drugs in psychology	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	374	Automatic monitoring of apomorphine-induced pecking in pigeo	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	375	Inexpensive pubis electrodes for delivering shock to pigeons	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	376	A shaping technique for producing rapid and reliable Sidman 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	377	A multifunction pulseforming circuit1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	378	A multipurpose switching device with independently timed N.O	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	379	An effective and economical sound-attenuation chamber.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	380	An analysis of the experimental analysis of behavior (TEAB)1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	381	Editorial: On the vocabulary and the grammar of behavior	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	382	A light-activated scheduling system for complex visual discr	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	383	A pole and leash handling system for primates1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	384	A closed system audio helmet for monkeys.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	385	B. F. Skinner's Verbal Behavior: a retrospective appreciatio	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	386	A rat lever with remotely variable inertia1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	387	An automated pneumatic shutter release for time-lapse photog	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	388	The Davis platform1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	389	A source of artifact in in-line readout projectors	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	390	“Avoidance” in behavior theory, 12	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	391	A pulse former triggered by current interruption1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	392	Signal detection theory and operant behavior	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	393	A body sling to keep dogs in the standing position.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	394	Inhibition and the operant	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	395	On certain similarities between the Philosophical investigat	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	396	A technique for recording electromyographic activity in free	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	397	Focus difference in cue fading: a new technique1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	398	Radical behaviorism in reconciliation with phenomenology.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	399	A system for the recording and analysis of interresponse-tim	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	400	"An alternative to the ""plug-board"" method of programming aut"	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		

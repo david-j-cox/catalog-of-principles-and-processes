@@ -1,0 +1,101 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	201	Behavioral pharmacology in the era of neuroscience.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	202	Problematic progress: A review of Laudan's Progress and Its 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	203	B. F. Skinner—the last few days	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	204	The experimental analysis of human behavior (Editorial)	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	205	Cognition and behavior analysis: a review of Rachlin's judgm	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	206	Burrhus Frederic Skinner (1904-1990) (a thank-you).	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	207	The K & S in Brazil	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	208	Academic roots: Columbia University, 1943–1951	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	209	Cognition and behavior analysis	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	210	Speaking of behavior	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	211	Reply to Hayes	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	212	Reply to Saunders and to Hayes	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	213	Review of Hull's Principles of Behavior1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	214	Mysteries of the organism: Clark L. Hull's Principles of Beh	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	215	Contemporary behaviorism versus the old behavioral straw man	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	216	Behavior analysis and biological factors	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	217	Behavior analysis: The third branch of Aristotle's physics	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	218	Inhibition: A cautionary tale	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	219	The Behavior of Organisms as work in progress	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	220	Preface to The Behavior of Organisms1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	221	The reflex reserve	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	222	In the beginning	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	223	The Behavior of Organisms: purposive behavior as a type of r	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	224	The language of action: A review of Schafer's A New Language	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	225	Criticism and response in the Skinner controversies	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	226	G. S. Reynolds (1936–1987)	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	227	Collecting the first dollars for JEAB	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	228	A visit to Bloomington: The first Conference on the Experime	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	229	Behavior in the beginning	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	230	Society for the Experimental Analysis of Behavior: The first	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	231	Editorial selection	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	232	“Money's the cheapest thing we've got”?	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	233	Faded images	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	234	How it was being second	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	235	Variation and progress	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	236	Memories of JEAB's mother	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	237	Two sides of behavior	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	238	Self-conscious behavior analysis	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	239	Counterpoint	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	240	Reminiscences, you say?	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	241	Double duty	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	242	Reminiscences already?	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	243	Uncertain days—	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	244	Antecedents	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	245	Columbia gems1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	246	A special tribute to Ralph Gerbrands	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	247	The Yerkes connection	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	248	Back to baseline	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	249	An outsider on the inside	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	250	Commentary prompted by Vaughan's Reply to Silberberg and Zir	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	251	The other psychology of animal learning: A review of Mackint	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	252	Some Darwinian lessons for behavior analysis: A review of Bo	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	253	Seeking the natural lines of fracture: A review of Thompson 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	254	Behavior analysis takes a field trip: A review of Krebs and 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	255	Biology as allegory: A review of Elliott Sober's The Nature 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	256	The relationships between subject and experimenter (Editoria	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	257	Bertrand Russell's Review of The Meaning of Meaning1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	258	Dis-believing cognitive psychology: A review of Stich's From	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	259	The kiss and the promise: A review of Hubert L. Dreyfus' Wha	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	260	`Tis the gift to be simple: A retrospective appreciation of 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	261	An inexpensive 10-digit printout counter	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	262	Present trends and directions for the future (Introduction t	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	263	Editorial: Conceivable book reviews	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	264	On the further maturing of behavior analysis: A review of Co	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	265	Editors, 1958–1983	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	266	Tables of Contents, Volumes 21–40	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	267	Quotations index	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	268	Editorial Comments	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	269	Further thoughts on behavior regulation	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	270	The examining magistrate for nature: A retrospective review 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	271	Teaching sign language to a chimpanzee: Some historical refe	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	272	Remembering Robert Berryman (1921-1982)	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	273	Depriving rats of food: A reappraisal of two techniques	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	274	Matching, statistics, and common sense	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	275	Digital filters in behavioral research	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	276	Don Hake, Behavior Analyst: A Memorial	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	277	On resisting extinction: A review of Jonathan Schell's The F	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	278	Editor's comment	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	279	Comment on Houston's arguments	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	280	Charles Bohris Ferster (1922-1981): An appreciation	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	281	Memorial Resolution by the Board of Directors of the Society	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	282	Wilkinson's method of estimating the parameters of Herrnstei	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	283	Charles B. Ferster—A personal memoir	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	284	Introduction	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	285	Comparative psychology returns: A review of Hulse, Fowler, a	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	286	A note on fitting Herrnstein's equation	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	287	Recording and storing data for yoked-control comparisons	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	288	The demise of behaviorism—exaggerated rumor?: A review of Ma	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	289	How to look at data: A review of John W. Tukey's Exploratory	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	290	A direct fluid delivery system for the pigeon1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	291	The ubiquity of the cumulative record: a quote from Skinner 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	292	Is problem-solving language? A review of Premack's Intellige	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	293	Distribution of response ratios in concurrent variable-inter	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	294	Is operant conditioning getting bored with behavior? A revie	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	295	An alternative target in the study of schedule-induced aggre	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	296	Pressurized air as a punisher1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	297	Ivanov-Smolensky and operant conditioning: an historical not	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	298	A procedure for autoshaping the pigeon's key peck to an audi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	299	Operant conditioning in the guinea pig1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	300	The application of the matching law to simple ratio schedule	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		

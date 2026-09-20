@@ -1,0 +1,101 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	101	Temporal encoding as a determinant of overshadowing.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	102	Transfer across delayed discriminations: II. Differences in 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	103	Modulation of the acquisition of the rabbit eyeblink conditi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	104	Searching for one or many targets: Effects of extended exper	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	105	The interaction of diet and stress in rats: High-energy food	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	106	Memory of auditory lists by rhesus monkeys (Macaca mulatta).	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	107	Tracking and averaging in variable environments: A transitio	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	108	Same–different texture discrimination in pigeons: Testing co	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	109	Failure of inhibition by B over C after A+, AB-, ABC+ traini	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	110	Modulation by the stimulus properties of excitation.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	111	Additivity of the effects of retention interval and context 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	112	Systematic nonlinearities in the memory representation of ti	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	113	An attentional model of dimensional contrast.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	114	The science of animal cognition: Past, present, and future.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	115	Rats use an ordinal timer in a daily time-place learning tas	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	116	Entropy detection by pigeons: Response to mixed visual displ	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	117	Further tests of response–outcome associations in differenti	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	118	The effect of interstimulus interval on the discrimination o	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	119	Temporal specificity in serial feature-positive discriminati	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	120	Training with controlled reinforcer density: Implications fo	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	121	Blocking in the spatial domain.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	122	Inhibition of fear-potentiated startle can be detected after	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	123	Control of choice by the spatial configuration of goals.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	124	Spatial encoding in domestic cats (Felis catus).	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	125	Backward sensory preconditioning.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	126	The temporal dynamics of a visual discrimination: The role o	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	127	Second-order excitation mediated by a backward conditioned i	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	128	Choice between fixed and variable delays to reinforcement in	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	129	Conditioned antisickness: Heat as an internal stimulus in co	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	130	Latent inhibition: A neural network approach.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	131	Effect of US signal value on blocking of a CS-US association	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	132	Speeding up an internal clock in humans?  Effects of click t	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	133	Visual search for natural grains in pigeons (Columba livia):	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	134	Associative processes in differential outcome discrimination	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	135	Search images: Selective attention to specific visual featur	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	136	Object representation in the bottlenose dolphin (Tursiops tr	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	137	Consequences of remembering: Independence of performance at 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	138	Perceptual differentiation during categorization learning by	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	139	Recognition of aspect-dependent three-dimensional objects by	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	140	Concurrent conditional discrimination tests of transitive in	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	141	Error factors in pigeon discrimination and delayed matching.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	142	Conditioned stimulus determinants of conditioned response fo	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	143	Impact of shock on pain reactivity: I. Whether hypo- or hype	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	144	Categorical scaling of stimulus duration by humans.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	145	Role of stimulus ambiguity in conditional learning.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	146	Serial position effects and duration of memory for nonspatia	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	147	Discrimination of relative numerosity and stimulus mixture b	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	148	Same^different texture discrimination and concept learning b	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	149	Pigeons show same-different conceptualization after training	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	150	A postsample cue to forget does initiate an active forgettin	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	151	Motivational control of heterogeneous instrumental chains.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	152	Investigation of the devaluation interpretation of anticipat	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	153	Exploring and developing a connectionist model of animal tim	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	154	Overshadowing in landmark learning: Touch-screen studies wit	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	155	Forms of inhibition in animal and human learning.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	156	Categorical scaling of time: Implications for clock-counter 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	157	Matching location and color of a compound stimulus: Comparis	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	158	Role of differential sample responding in the differential o	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	159	Human blink startle during aversive and nonaversive Pavlovia	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	160	Choice between fixed and variable delays with different rewa	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	161	A retrieval cue for extinction attenuates response recovery 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	162	Reduced generalization following preexposure: Latent inhibit	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	163	Pacemaker rate in the behavioral theory of timing.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	164	On the relationship between differential outcomes and differ	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	165	Discriminative inhibition is specific to the response-reinfo	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	166	Discriminated lateralized eyeblink conditioning in the rabbi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	167	Application of scalar timing theory to individual trials.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	168	Topography of sexually conditioned behavior in male Japanese	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	169	Transfer of value from S+ to S- in a simultaneous discrimina	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	170	Distinction between places and paths in rats' spatial repres	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	171	Scratch and match: Pigeons learn matching and oddity with gr	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	172	Selective breeding for negative contrast in consummatory beh	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	173	Molar function depends on molecular structure of behavior.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	174	Correction to Author Index for Volume 19.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	175	Quantitative two-process analysis of avoidance conditioning 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	176	Acquired equivalence between cues trained with a common ante	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	177	Enhancement of matching acquisition by differential comparis	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	178	Control of pigeons' spatial search by graphic landmarks in a	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	179	Real-time processing of serial stimuli in classical conditio	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	180	Local time horizons in Pavlovian learning.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	181	Single-incentive selective associations produced solely as a	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	182	Category discrimination of artificial polymorphous stimuli b	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	183	The influence of an irrelevant stimulus on two discriminatio	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	184	Reaction time drifts identify objects of attention in pigeon	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	185	Mechanisms responsible for reduced contextual conditioning w	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	186	Time and context effects on performance in a Pavlovian discr	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	187	Numerosity discrimination: Both time and number matter.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	188	Editorial.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	189	Behavioral and computational models of spatial attention.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	190	Analysis of single trials in pigeons' timing performance.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	191	Memory variance in the peak procedure of timing in pigeons.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	192	Sexual approach conditioning: Tests of unconditioned stimulu	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	193	Varieties of learning and memory in animals.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	194	Effects of discrimination training on responding during a co	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	195	Acquisition and transfer of visual texture discriminations b	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	196	Associative regulation of Pavlovian fear conditioning: Uncon	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	197	Doubts concerning primacy in rats' nonspatial recognition me	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	198	"A conventional conditioning analysis of ""transitive inferenc"	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	199	Detection of cryptic prey: Search image or search rate?	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	200	Pigeons' inferences are transitive and the outcome of elemen	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		

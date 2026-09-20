@@ -1,0 +1,70 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	601	Quantitative methods in the study of animal behavior	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	602	Quantitative ethology	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	603	Neural mechanisms of behaviour in the pigeon	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	604	The development of behavior. A synthesis of developmental an	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	605	Primates of South Asia	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	606	Publisher's note	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	607	Primate ecology — Studies of feeding and ranging behaviour i	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	608	Animal communication	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	609	Swifts in a tower	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	610	Hunger and time of day	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	611	The behavior of fish and other aquatic animals	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	612	Guide for authors	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	613	Contrasts in behavior	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	614	Sex and behavior: Status and prospects	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	615	History of behavior modification	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	616	Identified neurons and behaviour of arthropods	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	617	Behavior and pharmacology	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	618	Human behaviour and adaptation	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	619	Aggresion, dominance, and individual spacing	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	620	Evolution and lateralization of the brain	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	621	A natural history of owls	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	622	Methods of inference from animal to human behaviour	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	623	Animal behaviour in the laboratory	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	624	Akustische Ethogramme von Hühnern — Die Auswirkung unterschi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	625	The nature of human behaviour	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	626	Behavioural basis design. Book 2: Session summaries and pape	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	627	The dynamics of behaviour development. An epigenetic view	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	628	Principles of electrolocation and jamming avoidance in elect	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	629	Evolution of play behaviour	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	630	Food aversion learning	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	631	The giraffe. Its biology, behaviour, and ecology	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	632	New books	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	633	Die physiologische uhr. circadiane rhythmik und biochronomet	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	634	Biological determinants of sexual behaviour	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	635	Behavioural processes — The first three years	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	636	The psychology of learning and memory	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	637	Octopus. physiology and behaviour of an advanced invertebrat	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	638	Vergleichende untersuchung zur lautgebung einiger feliden (m	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	639	Grzimek's encyclopedia of ethology. (English edition)	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	640	Growing points in ethology	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	641	The genetics of behavior	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	642	The hen harrier (historical and ecological survey of this bi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	643	Roots of caring, sharing, and helping. The development of pr	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	644	The gerbil in behavioral investigations: Mechanisms of terri	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	645	Sociobiology and behaviour	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	646	Neuro-ethologie. Einführung in die neurophysiologischen Grun	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	647	The question of animal awareness. Evolutionary continuity of	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	648	Neural mechanisms of learning and memory	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	649	Guide for authors	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	650	Les livrées ou patrons de coloration chez les poissons Cichl	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	651	Mechanics of the mind	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	652	The use and abuse of biology. An anthropological critique of	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	653	Multivariate analysis in behavioral research	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	654	Processes of animal memory	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	655	Techniques and basic experiments for the study of brain and 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	656	New books	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	657	Animal behaviour, an evolutionary approach	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	658	Ethologisches wörterbuch—Ethological dictionary—Vocabulaire 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	659	The ethology of predation	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	660	Animal communication by pheromones	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	661	Simpler networks and behavior	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	662	Introduction to modern behaviorism	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	663	Biology of Behaviour — Biologie du Comportement	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	664	Behaviour and learning	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	665	New books	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	666	Design for diversity: Planning for natural man in the neo-te	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	667	Function and evolution in behaviour. Essays in honour of Pro	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	668	Behavioural processes	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	669	Guide for authors	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		

@@ -1,0 +1,101 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	401	Food searching strategies of rats: Variables affecting the r	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	402	Effect of signaling intertrial unconditioned stimuli in auto	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	403	Effects of switching rate and changeover requirement on perf	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	404	Characteristics of spatial memory in pigeons.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	405	A mode control model of counting and timing processes.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	406	Facilitation of instrumental behavior by a Pavlovian appetit	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	407	Sequential effects in pigeon delayed matching-to-sample perf	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	408	The delay-reduction hypothesis: Extension to three-alternati	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	409	Signaled tailshock is perceived as similar to a stronger uns	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	410	"""Surprisingness"" and short-term retention in pigeons."	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	411	Representation-mediated overshadowing and potentiation of co	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	412	Response preconditioning effects.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	413	Subjective shortening: A model of pigeons' memory for event 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	414	Effects of US duration on classical conditioning of the rabb	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	415	Emerging attributes in monkey short-term memory.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	416	"""Stimulus and response contingencies in the misbehavior of r"	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	417	Correction to Timberlake, Wahl, and King.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	418	How marsh tits find their hoards: The roles of site preferen	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	419	Activation and odor conditioning of suckling behavior in 3-d	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	420	Task specificity in nonspecific transfer and in extradimensi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	421	Serial discrimination reversal learning in the pigeon: Poten	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	422	Serial pattern learning: Teaching an alphabet to rats.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	423	Matching to compound samples by monkeys (Cebus apella): Shar	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	424	Abstraction of temporal attributes.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	425	Acquired equivalence and distinctiveness in matching to samp	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	426	Some consequences of associations between the excitor and th	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	427	Habituation to shock and learned persistence in preweanling,	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	428	Stimulus control of information processing in rat short-term	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	429	Effects of intertrial reinstatement of training stimuli on c	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	430	Simultaneous second-order conditioning produces S? learning 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	431	Key-light-specific associations and factors determining key 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	432	Testing models of delayed sequence discrimination in pigeons	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	433	Association between the elements of a bivalent compound stim	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	434	Effects of differential reinforcement expectancies on succes	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	435	Response rate and resistance to change in chained schedules.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	436	Isolation of an internal clock.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	437	A model of detection and decision processes during matching 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	438	Analysis of the superiority of discrete-trials over free-ope	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	439	Within-compound associations in serial compound conditioning	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	440	Intertrial interference in rat short-term memory.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	441	Measurement and modeling of behavior under fixed-interval sc	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	442	Deprivation stimulus intensity and incentive factors in the 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	443	Reasoning in the chimpanzee: II. Transitive inference.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	444	Contextual conditioning and the US preexposure effect in con	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	445	Effects of element arrangement on the processing of compound	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	446	Reasoning in the chimpanzee: I. Analogical reasoning.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	447	Control of complex, sequential operants by systematic visual	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	448	Identity: The basis for both matching and oddity learning in	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	449	Methamphetamine and time estimation.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	450	Evaluation of blocking and conditioned inhibition to a CS si	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	451	Representation and retention of two-event sequences in pigeo	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	452	Retroactive interference in pigeon short-term memory by a re	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	453	Simultaneous and successive associations in sensory precondi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	454	Distribution of trials and intertrial retention in delayed m	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	455	Second-order conditioning with and without unconditioned sti	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	456	Differential use of food and water cues in the formation of 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	457	Stimulus similarity and retroactive interference and facilit	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	458	CS-US interval as a determinant of the form of Pavlovian app	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	459	One-trial overshadowing: Evidence of distributive processing	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	460	Performance of pigeons in patterned sequences of rewarded an	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	461	Signaled shock-free periods and preference for signaled shoc	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	462	Control of instrumental behavior by deprivation stimuli.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	463	A hierarchical response-unit analysis of resistance to extin	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	464	Role of conditioned contextual stimuli in reinstatement of e	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	465	Overall matching versus momentary maximizing: Nevin (1969) r	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	466	Drug-preexposure effects in flavor-aversion learning: Associ	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	467	Retroactive stimulus interference with conditioned emotional	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	468	Effects of the number and form of stimuli on visual search i	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	469	Corrections to Pearce and Hall.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	470	Behavior during shock exposure as a determinant of subsequen	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	471	Acquisition of prerequisites to conservation by macaques.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	472	Reinforcer specificity in the enhancement of conditioning by	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	473	Effect of posttrial episodes on conditioning in compound con	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	474	Aspects of the reinforcer learned in second-order Pavlovian 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	475	Loss of associability by a compound stimulus comprising exci	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	476	Control of an internal clock.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	477	A quantitative analysis of the effects of amount of reinforc	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	478	Overshadowing the instrumental conditioning of a lever-press	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	479	An opponent-process theory of motivation: VI. Time and inten	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	480	Sensory preconditioning of flavors with a formalin-produced 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	481	An analysis of light-induced retroactive inhibition in pigeo	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	482	Escape performance following exposure to inescapable shock: 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	483	Analysis of second-order odor-aversion conditioning in neona	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	484	Within-compound flavor associations.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	485	Self-control and impulsiveness involving aversive events.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	486	Components of the flight response can reinforce bar-press av	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	487	Habituation of the forelimb-withdrawal response in neonatal 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	488	Reinforcement and the organization of behavior in golden ham	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	489	Variables affecting the overtraining extinction effect in di	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	490	Differential suppression by punishment of nonconsummatory li	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	491	Interaction of sample and comparison stimuli in delayed matc	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	492	Quantification of social behavior in pigtail monkeys.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	493	Facilitating effects of a safe platform on two-way avoidance	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	494	Transfer from Pavlovian appetitive to instrumental appetitiv	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	495	Discrimination and emission of different key-peck durations 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	496	Persistent approaches to a signal for food despite food omis	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	497	Retention over metamorphosis in the African claw-toed frog.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	498	Distress calling as a function of group size in newly hatche	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	499	Transituational immunization and therapy of learned helpless	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	500	Stimulus similarity as a determinant of Pavlovian conditioni	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		

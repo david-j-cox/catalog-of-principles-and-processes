@@ -1,0 +1,101 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	101	Group Choice: Competition, Travel, And The Ideal Free Distri	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	102	Run Length, Visit Duration, And Reinforcers Per Visit In Con	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	103	What Does A Pigeon See In A Picasso?	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	104	Tradeoffs In Choice Between Risk And Delay Depend On Monetar	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	105	Ellen P. Reese (1926-1997): Teacher, Mentor, And Respectful 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	106	Performance On Concurrent Variable-interval Extinction Sched	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	107	Contiguity And Conditioned Reinforcement In Probabilistic Ch	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	108	The Control Of Choice By Its Consequences.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	109	Response-independent Events In The Behavior Stream.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	110	Analyzing Derived Stimulus Relations Requires More Than The 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	111	Equivalence Relations.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	112	Editor's Introduction.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	113	Standard Principles, Nonstandard Data, And Unsolved Issues.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	114	Comparing Locomotion With Lever-press Travel In An Operant S	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	115	What's In A Name? Equivalence By Any Other Name Would Smell 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	116	An Archeology Of Meaning.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	117	Incongruous Stimulus Pairing And Conditional Discrimination 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	118	Toward A Theory Of Verbal Behavior.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	119	Nonstable Concurrent Choice In Pigeons.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	120	The Role Of Joint Control In The Development Of Naming.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	121	Matching-to-sample Performance In Rats: A Case Of Mistaken I	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	122	Varieties Of Contrast: A Review Of Incentive Relativity By C	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	123	Effects Of Histories Of Differential Reinforcement Of Respon	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	124	Using The Simultaneous Protocol To Study Equivalence Class F	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	125	Biological substrates of operant conditioning and the operan	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	126	The Role Of Motivation In The S-R Issue.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	127	R-S and S(-O)-R: alternative designs for neural networks.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	128	Beyond the moment: Complex behavior in temporally extended e	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	129	The Unit Of Selection: What Do Reinforcers Reinforce?	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	130	The Eternal Antithesis: A Commentary On Donahoe, Palmer, And	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	131	Some Thoughts On The S-R Issue And The Relation Between Beha	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	132	What Is Learned? Revisiting An Old Issue.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	133	Theory And Behavior Analysis: Commentary On Donahoe, Palmer,	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	134	Units Of Analysis And The Environmental Control Of Behavior.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	135	Some questions about unification of conditioning processes, 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	136	Melioration And Contiguity.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	137	We Also Need Complete Behavioral Models.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	138	I Agree.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	139	Assessment And Choice: An Operant Simulation Of Foraging In 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	140	Effects Of Response Type On Pigeons' Sensitivity To Variatio	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	141	Investigating Behavioral Dynamics With A Fixed-time Extincti	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	142	JEAB And JABA On The World Wide Web: A Report To Readers (Ed	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	143	Separating The Effects Of Trial-specific And Average Sample-	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	144	Stimulus Effects On Behavior Allocation In Three-alternative	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	145	Human Signal-detection Performance: Effects Of Signal Presen	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	146	Resistance To Change As A Function Of Stimulus-reinforcer An	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	147	Fred S. Keller: Rememberings.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	148	Differences In Delay, Not Ratios, Control Choice In Concurre	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	149	Goodbye Teacher, Good Old Friend.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	150	Within-session Changes In Responding During Concurrent Varia	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	151	Choice As A Function Of Reinforcement Ratios In Delayed Matc	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	152	Editor For Behavioral Pharmacology	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	153	Postscript to An Anthology of Reviews1	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	154	Preface	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	155	Naming stimulus equivalence, and conditioned hearing.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	156	Natural contingencies in the creation of naming as a higher 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	157	On the origins of misguided theories of naming and other sym	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	158	Naming is not (necessary for) stimulus equivalence.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	159	The evolution of naming—just so!	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	160	Naming as a facilitator of discrimination.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	161	Developing a theory of derived stimulus relations.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	162	Experimental analysis of naming behavior cannot explain nami	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	163	On naming and symbolic behavior: In the beginning was the Na	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	164	Equivalence relations, naming, and generalized symmetry	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	165	Can the naming hypothesis be falsified?	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	166	Learning names may help to make the right connections	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	167	Separate repertoires or naming?	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	168	Thought without naming	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	169	Naming and equivalence relations.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	170	Methodological issues in the study of naming	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	171	Listener behavior and ostensive learning	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	172	On the experimental analysis of naming and the formation of 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	173	The origins of naming: A critique of self-listening	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	174	Joint control and word-object bidirectionality	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	175	Naming, meaning, and verbal operants	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	176	Reflections on naming and other symbolic behavior	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	177	Names as constituents of sentences: An omission	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	178	Naming as a technical term: Sacrificing behavior analysis at	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	179	Achieving parity: The role of automatic reinforcement	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	180	The evidence for naming as a cause or facilitator of equival	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	181	Behavioral economics (Editorial)	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	182	Reading and writing about research methods in behavior analy	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	183	The experimental analysis of reasoning: A review of Gilovich	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	184	Tables of contents	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	185	Editors	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	186	Gallistel's The Organization of Learning: This is not creati	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	187	Social history and the behavioral repertoire	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	188	The LAD was a lady, or the mother of all language learning: 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	189	A festschrift in honor of Joseph V. Brady in his 70th year	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	190	Why environmentally based analyses are necessary in behavior	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	191	Macht's nicht? A commentary on Staddon's “The conventional w	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	192	Quickening the pace of our discussions (Editorial)	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	193	Commonsense and conventional wisdom	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	194	The unconventional wisdom of B. F. Skinner: The analysis-int	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	195	The science and art of training: A review of Pryor's Lads Be	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	196	Behavior analysis and social psychology: A review of Lana's 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	197	The dynamics of behavior (Editorial)	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	198	On being narrowly broad (Editorial)	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	199	The future of behavior analysis (Editorial)	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	200	Contingent reviews (Editorial)	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		

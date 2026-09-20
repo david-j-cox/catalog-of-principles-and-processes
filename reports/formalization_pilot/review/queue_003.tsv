@@ -1,0 +1,4 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f44-1	44	Ecological Momentary Assessment of Delay Discounting, Reward	study	domain	Field EMA study with real abstinence incentives: preparation 'field' added to vocabulary in this batch. Confirm the tag set?	field | translational-clinical	field		
+f49-1	49	Resurgence Following Higher or Lower Quality Alternative Rei	c1	claim_type	Exp 1 first-session difference significant, whole-P3 group effect null. One ordinal claim with a 'no' item (rule C2) or split by occasion?	one claim | split	one claim		
+f55-1	55	Translational evaluation of on/off alternative reinforcement	c2	claim_type	Authors describe an ordinal effect supported by effect sizes and visual analysis while the group tests are null; under rule C1 this is not 'absence' since the paper does not claim a null. Ordinal with mixed items?	ordinal/mixed | absence	ordinal/mixed		

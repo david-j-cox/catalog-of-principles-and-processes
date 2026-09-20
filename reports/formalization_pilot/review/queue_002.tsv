@@ -1,0 +1,2 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f33-2	33	Discriminative properties of reinforcers modulate resurgence	c4	claim_type	'Slightly higher with O2' contradicts the contextual account's prediction direction? Keep as ordinal with mixed support?	keep mixed | drop	keep mixed		

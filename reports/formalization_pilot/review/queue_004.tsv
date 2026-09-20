@@ -1,0 +1,2 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f75-1	75	Effects of repeated exposure to escalating versus constant p	c3	claim_type	Replication/reexposure effect filed as 'history'. The v1.2 definition covers order and prior sequence; does repeated exposure to the same sequence qualify?	history | dynamic	history		

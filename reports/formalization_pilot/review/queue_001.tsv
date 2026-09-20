@@ -1,0 +1,7 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1-2	1	Derived asymmetric and transitive relations using the go/no-	c3	quantifier	Authors state NAT is not necessary; tested domain is 3 adults with a confounded training change. Keep necessity claim?	keep | downgrade to existence | drop	keep		
+f2-1	2	Pigeons, portals, and Pacman: Insightful problem solving and	study	domain	"Is the tested domain ""pigeons"" or ""pigeons that passed training"" (3 of 8)?"	pigeons | survivors only	survivors only		
+f3-2	3	Divided control by past behavior, present stimuli, and futur	c3	claim_type	"Is the within-link shift of control a ""dynamic"" claim or an ordinal claim indexed by time?"	dynamic | ordinal	dynamic		
+f11-1	11	Behavioral history effects on the maintenance of schedule-in	c1	claim_type	Interaction whose strength falls with FI: ordinal, parametric, or two claims?	ordinal | parametric | split into two	ordinal		
+f16-1	16	Three contextual cues and their influence on naming in child	c3	claim_type	Partial ~ all cues: equivalence claim on 3 participants with no test. Keep?	keep | drop	keep		
+f17-2	17	Evaluating the combined effects of renewal and response-depe	c2	quantifier	Rat effect not replicated in humans. Restrict c2 domain to rats?	restrict | keep general	restrict		

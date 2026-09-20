@@ -1,0 +1,4 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	825	Classical conditioning in earthworms employing an odorous co	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	874	Is play a behavior system, and, if so, what kind?	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	886	Judgement bias testing in group-housed gestating sows	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

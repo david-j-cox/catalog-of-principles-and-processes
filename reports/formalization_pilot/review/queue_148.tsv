@@ -1,0 +1,5 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	3123	On systems of reference involved in spatial memory	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	3151	The development of analysis methods for speech recognition	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	3178	Responses of collared doves to playback of coos	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	3187	Influence of a conspecific image of own vs. different breed 	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

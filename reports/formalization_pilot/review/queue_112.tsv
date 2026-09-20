@@ -1,0 +1,4 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	2501	The alteration of behavior in a special classroom situation	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	2507	A SIMPLE NOISE SOURCE	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	2518	Some effects of temporal variables on conditioned suppressio	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

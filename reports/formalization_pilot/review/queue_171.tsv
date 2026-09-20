@@ -1,0 +1,101 @@
+flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f1	1	Experimental Manipulations of Delay Discounting & Related Pr	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	2	JEAB Special Issue on Behavioral Economics	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	3	IS THE MIND IN THE BRAIN? A REVIEW OF: OUT OF OUR HEADS: WHY	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	4	Quotation: Kahneman on Contingencies	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	5	Editorial: Lessons from JEAB to JEAB	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	6	Masaya Sato: Research and a life	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	7	Incoming Editor of JEAB	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	8	Requiem for My Lovely	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	9	Editorial: Choice Studies in Transition	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	10	Editorial: Translational Research in JEAB	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	11	NEW SUBSCRIPTION OPTIONS	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	12	CALL FOR NOMINATIONS: JEAB EDITOR	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	13	IN MEMORY: JOHN L. FALK	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	14	APA DIVISION 25 AWARDS	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	15	REMEMBERING PETER HARZEM: TEACHER-SCHOLAR EXTRAORDINAIRE	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	16	CONTENTS–SPRING 2009	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	17	E. B. Holt on Teleological Behaviorism	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	18	The First Victor G. Laties Award	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	19	J. Michael Harrison (1915–2007): A Research Career Well Live	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	20	The Second Victor G. Laties Award	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	21	Operant Conditioning in Popular Scientific Writing	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	22	50Th Anniversary Essays	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	23	Editorial: Half A Century	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	24	2007 Guest Reviewers and Action Editors	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	25	Robert Penn Warren and B. F. Skinner on Determinism and Beha	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	26	James A. Dinsmoor (1921–2005): Questions of Science and Life	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	27	A Sensitive, Reliable Inexpensive Touch Detector	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	28	Behavioral Pharmacology Society Annual Meeting	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	29	George Bernard Shaw on “Having” A Play	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	30	A Major Trio	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	31	Stasis and Change	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	32	On the Enduring Power of Levers	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	33	Eliot Shimoff 1943–2004	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	34	Generic Response Classes And Relational Frame Theory: Respon	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	35	Response To Commentators.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	36	Ships That Pass In The Night.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	37	The Accidental Behaviorist: A Review Of The New Behaviorism 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	38	The Old Behaviorism: A Response To Baum’s Review Of The New 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	39	Modern Molar Behaviorism And Theoretical Behaviorism: Religi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	40	The Interpretation Of Themes: Opening The Baum-Staddon Inkba	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	41	Responses To Staddon, Shimp, Malone, And Donahoe.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	42	Editor's Introduction To Special Article: Psychology In The 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	43	A still great voice: the golden sovereignty of Science and H	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	44	Editorial [Society For The Experimental Analysis Of Behavior	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	45	Rational Thought And Rational Behavior: A Review Of Bounded 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	46	You Can Lead An Ape To A Tool But...: A Review Of Povinelli’	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	47	Evolution, Behavior Principles, And Developmental Systems: A	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	48	Kathy Hill. [An Appreciation By Five Editors: Hineline, Fant	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	49	Psychological Essentialism: A Review Of E. Margolis And S. L	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	50	The Function, Mechanism, And Evolution Of Learning: A Review	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	51	From Patterns To Prosperity: A Review Of Rachlin’s The Scien	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	52	Pigeon Lab notable experience.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	53	Qualitatively different reinforcers in the Harvard Pigeon La	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	54	Foreword to Schedules of reinforcement. 1957.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	55	Philosophy of behaviorism.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	56	The matching law illustrates the influence of the Harvard Pi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	57	Memories of Memorial Hall.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	58	Schedules of reinforcement with Skinner. 1970.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	59	Our Harvard pigeon, rat, dog, and human lab.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	60	From programmed instruction to pigeons.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	61	A Tribute To The Harvard Pigeon Lab, 1948-1998.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	62	Guest Editorial: The Average Animal.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	63	Universal Plotkinism: A Review Of Henry Plotkin’s Darwin Mac	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	64	Review Of The War Between Mentalism and Behaviorism: On the 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	65	Operandum [Reprinted from JEAB, 1962, 5, 224].	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	66	Editorial.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	commentary		
+f1	67	After The Puzzle Boxes: Thorndike In The 20th Century.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	68	Within-session Analysis Of Visual Discrimination.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	69	Some Responses To The Stimulus “Pavlov.” (Reprinted)	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	70	A Review Of Geraldine Jonçich’s The Sane Positivist: A Biogr	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	71	Analyzing Thorndike’s Law Of Effect: The Question Of Stimulu	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	72	Thorndike’s Puzzle Boxes And The Origins Of The Experimental	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	73	Leaving Patches: Effects Of Economy, Deprivation, And Sessio	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	74	Edward L. Thorndike: The Selectionist Connectionist.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	75	Reward Density And Variable-interval Schedule Performance In	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	76	Thorndike’s Legacy: Learning, Selection, And The Law Of Effe	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	77	Pavlov And Skinner: Two Lives In Science (An Introduction To	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	78	The Transitivity Of Choices Between Different Response Requi	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	79	The Value Of Everyday Examples In The Teaching Of Learning: 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	80	The Effects Of Number Of Sample Stimuli And Number Of Choice	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	81	Establishing Functional Classes In A Chimpanzee (Pan troglod	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	82	The Man Who Listens To Behavior: Folk Wisdom And Behavior An	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	83	Pavlovian Contingencies And Resistance To Change In A Multip	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	84	Class-consistent Differential Reinforcement And Stimulus Cla	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	85	Pragmatism, Science, And Society: A Review Of Richard Rorty'	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	review		
+f1	86	The Effects Of Differing Response Types And Price Manipulati	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	87	Behavior Analysis And Signal-detection Theory.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
+f1	88	Reversed Effects In Closed And Open Economies.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	89	Time, Trace, Memory.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	90	Time without clocks.	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	91	A Century Of Effect: Legacies Of E. L. Thorndike's Animal In	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	92	Categorization Of Natural Movements By Pigeons: Visual Conce	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	93	Greatness And Misery In The Teaching Of The Psychology Of Le	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	94	Response Persistence Under Ratio And Interval Reinforcement 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	95	Effects Of Fixed-interval Schedule And Reinforcer Duration O	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	96	Stimulus Equivalence: Effects Of A Default-response Option O	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	97	Response Form, Force, And Number: Effects On Concurrent-sche	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	98	Effects Of Unsignaled Delay Of Reinforcement On Preference A	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	99	Effects Of Reward Distribution And Performance Feedback On C	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
+f1	100	Effects Of Varying Sample- And Choice-stimulus Disparity On 	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	empirical		
