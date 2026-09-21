@@ -3020,3 +3020,13 @@ rat study; it is a human study of 48 students). All 10 corrections
 carry an "audit 2026-09-21" note. Residual risk: split studies whose
 count was inferred by subtraction from a paper total (about 10, each
 noted) and combined-experiment studies.
+
+# Catalog deduplication and abstract fixes (2026-09-21)
+
+On David's instruction the 40 ingestion duplicates were marked
+`excluded: "duplicate"` in `data.json` (reprints kept), the six wrong
+abstracts were blanked, and the affected claim records were
+regenerated: 40 duplicate records removed, 33 tiers raised to
+`verified_abstract`, 6 records rewritten as title-only. Corpus is now
+11,319 records = 11,319 evidence index entries. Details in
+`abstract_mismatch_scan.md`.

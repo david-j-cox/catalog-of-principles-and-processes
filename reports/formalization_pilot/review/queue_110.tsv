@@ -1,7 +1,4 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
-f1	2312	Behavioral contrast during multiple avoidance schedules1	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	2322	Variables determining the effects of delay in reinforcement,	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	2336	Motivational aspects of escape from punishment1	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2339	Plotting and analyzing cumulative response curves in operant	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2355	Parameters affecting the acquisition of Sidman avoidance1	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2357	Brain-stimulation intensity, rate of self-stimulation, and r	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

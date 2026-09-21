@@ -6174,7 +6174,7 @@
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
-    "abstract": "\"Bijou and Orlando (1960) outlined an efficient method for establishing multiple-schedule performance in institutionalized developmentally retarded children. The study described a systematic shaping procedure\u2014using brief, simple instructions and edible re",
+    "abstract": "",
     "journal": "JEAB",
     "reviewed": false,
     "signoffs": [
@@ -6269,7 +6269,7 @@
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
-    "abstract": "\"Bijou and Orlando (1960) outlined an efficient method for establishing multiple-schedule performance in institutionalized developmentally retarded children. The study described a systematic shaping procedure\u2014using brief, simple instructions and edible re",
+    "abstract": "",
     "journal": "JEAB",
     "reviewed": false,
     "signoffs": [
@@ -6300,7 +6300,7 @@
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
-    "abstract": "\"Bijou and Orlando (1960) outlined an efficient method for establishing multiple-schedule performance in institutionalized developmentally retarded children. The study described a systematic shaping procedure\u2014using brief, simple instructions and edible re",
+    "abstract": "",
     "journal": "JEAB",
     "reviewed": false,
     "signoffs": [
@@ -19546,7 +19546,12 @@
     "url": "https://doi.org/10.1901%2Fjeab.1965.8-19",
     "process": [
       "Reinforcement Schedule: DRL",
-      "Varied Inter-Response Time"
+      "Varied Inter-Response Time",
+      "Schedule: Differential Reinforcement of Low Rates",
+      "Positive Reinforcement",
+      "Interresponse Time",
+      "Reinforcer Rate",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -19605,7 +19610,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "adc13fe2-f7a7-4b37-9109-f45e0a72ce2f",
@@ -19678,7 +19684,16 @@
     ],
     "url": "https://doi.org/10.1901%2Fjeab.1965.8-31",
     "process": [
-      "Positive Reinforcement"
+      "Positive Reinforcement",
+      "Schedule: Fixed Interval",
+      "Schedule: Fixed Ratio",
+      "Escape",
+      "Negative Reinforcement",
+      "Positive Punishment",
+      "Punishment",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate",
+      "Reinforcer Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -19749,7 +19764,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "d529c811-c80b-40ba-bccd-cab0a9ebdba6",
@@ -20007,7 +20023,9 @@
     "url": "https://doi.org/10.1901%2Fjeab.1965.8-55",
     "process": [
       "Positive Reinforcement",
-      "Aversive Control"
+      "Aversive Control",
+      "Aggression",
+      "Aversive Stimuli"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -20061,7 +20079,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "d4cb7f31-c8e4-4e14-be0c-6ce4b04392c8",
@@ -20344,7 +20363,11 @@
       "Reinforcement",
       "Schedule: Variable Interval",
       "Schedule: Differential Reinforcement of Low Rates",
-      "Positive Reinforcement"
+      "Positive Reinforcement",
+      "Schedule: Continuous",
+      "Schedule: Fixed Interval",
+      "Reinforcer Quality",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -20418,7 +20441,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "28e0117d-d523-4804-844c-f8a4c2866d49",
@@ -20439,7 +20463,13 @@
       "Reinforcement",
       "Extinction",
       "Classical Conditioning",
-      "Conditioned Suppression"
+      "Conditioned Suppression",
+      "Differential Suppression",
+      "Stimulus Control",
+      "Auditory Stimulus",
+      "Aversive Stimuli: Electric Shock",
+      "Generalization Gradient",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -20518,7 +20548,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "bbc1ab05-b0ee-49b4-97a9-4840036290d7",
@@ -20688,7 +20719,12 @@
       "Schedule: Differential Reinforcement of Low Rates",
       "Reinforcement",
       "Extinction",
-      "Interresponse Time"
+      "Interresponse Time",
+      "Behavioral Chaining",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Adjunctive Behavior",
+      "Response Produced Stimuli"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -20759,7 +20795,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "5a91d3db-2d95-4842-8ce5-1fbc28fd9ef0",
@@ -20776,7 +20813,12 @@
       "Schedules of Reinfrocememt: Continuous",
       "Schedule: Fixed Ratio",
       "Reinforcement",
-      "Schedules of Reinforcement:Variable Ratio"
+      "Schedules of Reinforcement:Variable Ratio",
+      "Escape",
+      "Negative Reinforcement",
+      "Aversive Stimuli: Electric Shock",
+      "Reaction Time",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -20841,7 +20883,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "4fb7f1bf-effc-4041-8279-33def6bac8c3",
@@ -20858,7 +20901,12 @@
       "Schedule: Fixed Ratio",
       "Reinforcement",
       "Discrimination Learning",
-      "Schedule: Alternating"
+      "Schedule: Alternating",
+      "Conditioned Reinforcement",
+      "Positive Reinforcement",
+      "Choice",
+      "Post-Reinforcement Pause",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -20923,7 +20971,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "84bb22de-2579-40fa-b77b-fae79e7d050b",
@@ -21096,7 +21145,11 @@
       "Schedule: Multiple",
       "Reinforcement",
       "Schedule: Variable Interval",
-      "Reversal Transfer"
+      "Reversal Transfer",
+      "Stimulus Control",
+      "Stimulus Generalization",
+      "Stimulus Discriminability",
+      "Visual Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -21164,7 +21217,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "5c2f58a9-e5de-4398-b86f-caa015bf37c6",
@@ -21180,7 +21234,10 @@
     "process": [
       "Discriminated Avoidance",
       "Punishment",
-      "Interresponse Time"
+      "Interresponse Time",
+      "Avoidance",
+      "Negative Reinforcement",
+      "Aversive Stimuli: Electric Shock"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -21243,7 +21300,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "5011f9ed-7fb6-4f09-b45e-b7ddb2156bb0",
@@ -21261,7 +21319,13 @@
       "Reinforcement",
       "Schedule: Fixed Ratio",
       "Schedule: Alternating",
-      "Secondary Reinforcement Pause"
+      "Secondary Reinforcement Pause",
+      "Behavioral Chaining",
+      "Schedule: Chain",
+      "Schedule: Mixed",
+      "Positive Reinforcement",
+      "Post-Reinforcement Pause",
+      "Temporal Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -21331,7 +21395,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "fa736660-f446-4876-b0b7-36b8d8e9d2cf",
@@ -21408,7 +21473,8 @@
       "Punishment:Positive",
       "Schedules of Reinforcement: Negative",
       "Classical Conditioning"
-    ]
+    ],
+    "excluded": "duplicate"
   },
   {
     "id": "e7c730a3-9477-4de6-8166-97d673c2002e",
@@ -21428,7 +21494,14 @@
       "Positive Reinforcement",
       "Aggression",
       "Aversive Stimuli: Electric Shock",
-      "Reinforcer Quality"
+      "Reinforcer Quality",
+      "Punishment:Positive",
+      "Schedule: Variable Interval",
+      "Reinforcement",
+      "Schedules of Reinforcement: Negative",
+      "Aversive Stimuli",
+      "Classical Conditioning",
+      "Motivating Operations"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -21685,7 +21758,10 @@
       "Schedule: Multiple",
       "Positive Punishment",
       "Stimulus Control",
-      "Aversive Stimulus Control"
+      "Aversive Stimulus Control",
+      "Conditioned Punishment",
+      "Discriminative Stimulus",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -21760,7 +21836,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "e7cf8068-d452-487c-81fc-37d31710d168",
@@ -21847,7 +21924,9 @@
       "Reinforcement Mangnitude",
       "Response Rate",
       "Schedule: Variable Interval",
-      "Extinction"
+      "Extinction",
+      "Reinforcer Magnitude",
+      "Resistance to Extinction"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -21918,7 +21997,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "d8dded26-6349-4a1d-8092-bf0d2086aadb",
@@ -21934,7 +22014,11 @@
     "process": [
       "Escape Avoidance Contingency",
       "Aversive Control",
-      "Positive Punishment"
+      "Positive Punishment",
+      "Avoidance",
+      "Escape",
+      "Negative Reinforcement",
+      "Aversive Stimuli"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -21992,7 +22076,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "3c5f06d6-10e5-4898-8862-c6c086bde52c",
@@ -22010,7 +22095,16 @@
       "Schedule: Variable Interval",
       "Reinforcement",
       "Multiple Schedule of Reinforcement",
-      "Positive Punishment"
+      "Positive Punishment",
+      "Schedule: Limited Hold",
+      "Schedule: Multiple",
+      "Time-Out",
+      "Negative Reinforcement",
+      "Stimulus Control",
+      "Auditory Stimulus",
+      "Aversive Stimuli: Electric Shock",
+      "Observing Response",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -22084,7 +22178,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "13b3a2ed-0916-43da-aa23-c8d50764da05",
@@ -22105,7 +22200,7 @@
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
-    "abstract": "Humans, monkeys, and rats were trained by a process of successive differentiations to press a bar for at least 1.00 sec but for no longer than 1.27 sec. Initially, animals were reinforced for all responses, then a minimum duration of response was gradually differentiated, below which no responses were reinforced. Finally, a maximum duration of response was differentiated above which no responses were reinforced. The duration of response in all three species approximated the minimum duration of response necessary for reinforcement. As the duration of response necessary for reinforcement increased, so did the mean duration of response in the three species. As the maximum allowable duration decreased, further compression of the mean occurred. The fact that the acquisition of the differentiation was approximately the same in all three species is a further indication of the control reinforcement exerts on operant responding.",
+    "abstract": "",
     "journal": "JEAB",
     "reviewed": false,
     "signoffs": [
@@ -22465,7 +22560,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "f8061219-6c1d-4346-b221-8f0f193b5570",
@@ -22482,7 +22578,10 @@
       "Schedule: Fixed Ratio",
       "Reinforcement",
       "Delay of Reinforcement",
-      "Operant Conditioning"
+      "Operant Conditioning",
+      "Behavioral Chaining",
+      "Positive Reinforcement",
+      "Reinforcer Magnitude"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -22547,7 +22646,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "79aa4f3f-6087-4991-82b3-a6ef5b75f9d8",
@@ -22566,7 +22666,9 @@
       "Reinforcement",
       "Operant Conditioning",
       "Schedule: Multiple",
-      "Extinction"
+      "Extinction",
+      "Positive Reinforcement",
+      "Interresponse Time"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -22631,7 +22733,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "bf843700-7dc6-4056-8dc7-f0577383cc06",
@@ -22711,7 +22814,13 @@
       "Reinforcement",
       "Extinction",
       "Operant Conditioning",
-      "Stimulus Preference"
+      "Stimulus Preference",
+      "Discrimination Learning",
+      "Discrimination",
+      "Stimulus Control",
+      "Stimulus Generalization",
+      "Spatial Stimulus",
+      "Visual Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -22781,7 +22890,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "42103af8-9e70-4a54-ac1d-9b71209310c4",
@@ -22805,7 +22915,8 @@
       "Aversive Stimuli: Electric Shock",
       "Response Rate",
       "Reinforcer Rate",
-      "Discriminative Stimulus"
+      "Discriminative Stimulus",
+      "Discriminated Avoidance"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -22883,7 +22994,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "e7866b85-b388-40fa-995d-234cb8c5e165",
@@ -22902,7 +23014,12 @@
       "Conditoned Punishment",
       "Stimulus-Shock Pairing",
       "Conditioned Suppression",
-      "Operant Conditioning"
+      "Operant Conditioning",
+      "Schedule: Variable Interval",
+      "Conditioned Punishment",
+      "Positive Reinforcement",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -22971,7 +23088,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "36f86b44-271d-4996-a9d8-3adbeccbe70d",
@@ -23046,7 +23164,12 @@
     "process": [
       "Preference Behavior",
       "Operant Conditioning",
-      "Stimulus Control"
+      "Stimulus Control",
+      "Schedule: Continuous",
+      "Deprivation",
+      "Positive Reinforcement",
+      "Choice",
+      "Gustatory Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -23109,7 +23232,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "4f9e4505-0308-46d3-bf4c-7286fe9410a9",
@@ -23216,7 +23340,7 @@
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
-    "abstract": "In Exp I, three pigeons were trained on an observing response procedure where observingresponses produced a stimulus correlated either with Fl or with FR. Stimulus duration was30 sec. During FR, the subjects completed the ratio before the stimulus terminated. DuringFI, the subjects usually observed the stimulus only once. Observing responses occurredimmediately after food reinforcement. In Exp II, stimulus duration was shortened to 5 secand the FR for food was increased. The results were similar to those of Exp 1. During mostFIs and FRs, only one observing response occurred. The results of both experiments couldbe interpreted in a response competition framework. Immediately after food reinforcement,observing behavior is strong. When behavior on the food key begins it competes withfurther observing behavior.",
+    "abstract": "",
     "journal": "JEAB",
     "reviewed": false,
     "signoffs": [
@@ -23281,7 +23405,9 @@
       "Reinforcement",
       "Schedule: Fixed Ratio",
       "Interresponse Time",
-      "Between-Reinforcement-Pause"
+      "Between-Reinforcement-Pause",
+      "Positive Reinforcement",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -23347,7 +23473,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "88abf926-8d3e-4c51-88ab-d6472beed5b9",
@@ -23397,7 +23524,12 @@
       "Schedule: Continuous",
       "Reinforcement",
       "Operant Conditioning",
-      "Aversive Control"
+      "Aversive Control",
+      "Escape",
+      "Negative Reinforcement",
+      "Aversive Stimuli",
+      "Reaction Time",
+      "Visual Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -23464,7 +23596,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "c53e436f-fe6f-46e9-a79a-a8fce35295fa",
@@ -23514,7 +23647,9 @@
       "Schedule: Fixed Ratio",
       "Reinforcement",
       "Rate-Decreasing Effects",
-      "Behavior Pharmacology"
+      "Behavior Pharmacology",
+      "Positive Reinforcement",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -23573,7 +23708,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "ef7c0792-0db8-4326-b054-653165a25e46",
@@ -23650,7 +23786,13 @@
       "Schedule: Variable Ratio",
       "Reinforcement",
       "Stimulus Control",
-      "Nondiscriminated Avoidance Schedule"
+      "Nondiscriminated Avoidance Schedule",
+      "Discriminated Avoidance",
+      "Schedule: Concurrent",
+      "Time-Out",
+      "Avoidance",
+      "Negative Reinforcement",
+      "Temporal Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -23720,7 +23862,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "e10d21f9-2bf5-49c6-b1e3-a7a2b454277d",
@@ -23798,7 +23941,13 @@
     "url": "https://doi.org/10.1901%2Fjeab.1965.8-341",
     "process": [
       "Operant Contditioning",
-      "Operant Reinforcing Strength"
+      "Operant Reinforcing Strength",
+      "Behavioral Chaining",
+      "Positive Reinforcement",
+      "Aggression",
+      "Reinforcer Quality",
+      "Response Rate",
+      "Visual Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -23860,7 +24009,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "07604c8a-cee9-4af6-a4fc-073667bb96dc",
@@ -23913,7 +24063,8 @@
       "Schedule: Variable Interval",
       "Reinforcement",
       "Schedule: Variable Ratio",
-      "Interresponse Time"
+      "Interresponse Time",
+      "Positive Reinforcement"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -23976,7 +24127,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "9dbbcf84-bd42-470c-99fa-4dda7346da9b",
@@ -24060,7 +24212,12 @@
       "Operant Reinforcement Principles",
       "Token Economy",
       "Delay of Reinforcement",
-      "Premack Principle"
+      "Premack Principle",
+      "Differential Reinforcement",
+      "Token Economy: Token Reinforcement",
+      "Conditioned Reinforcement",
+      "Positive Reinforcement",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -24126,7 +24283,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "20f973c5-bb21-425e-9970-036d0093a02c",
@@ -24143,7 +24301,13 @@
       "Discrimination Learning",
       "Differential Reinforcement",
       "Precision of Performance",
-      "Supplementary Reinforcement"
+      "Supplementary Reinforcement",
+      "Response Cost",
+      "Discrimination",
+      "Negative Punishment",
+      "Positive Reinforcement",
+      "Auditory Stimulus",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -24211,7 +24375,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "fb19c45f-9170-4e10-b2ef-e60f08c1df5a",
@@ -24229,7 +24394,11 @@
       "Schedule: Continuous",
       "Reinforcement",
       "Operant Conditioning",
-      "Classical Conditioning"
+      "Classical Conditioning",
+      "Positive Punishment",
+      "Positive Reinforcement",
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -24293,7 +24462,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "a7f9c551-d6ee-4a2d-852d-be604cc4e401",
@@ -24373,7 +24543,12 @@
     "process": [
       "Classical Conditioning",
       "Elicited Aggression",
-      "Extinction"
+      "Extinction",
+      "Conditioned Excitation",
+      "Aggression",
+      "Stimulus Substitution",
+      "Unconditioned Stimulus",
+      "Visual Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -24434,7 +24609,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "5f4c5af3-2b2d-48f0-ad8c-9f94abc322ea",
@@ -24453,7 +24629,12 @@
       "Operant Conditioning",
       "Visceral Stimulation",
       "Schedule: Fixed Ratio",
-      "Reinforcement"
+      "Reinforcement",
+      "Discrimination Learning",
+      "Reversal Learning",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Interoceptive Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -24522,7 +24703,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "5fad8447-eefb-4435-9893-d6922d77974b",
@@ -24962,7 +25144,11 @@
       "Delay of Reinforcement",
       "Operant Conditioning",
       "Schedules of Reinfrocment: Variable Interval",
-      "Exponential Function"
+      "Exponential Function",
+      "Schedule: Concurrent",
+      "Positive Reinforcement",
+      "Choice",
+      "Response Allocation"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -25024,7 +25210,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "0952dc34-8b6a-4417-81d6-bcba12b644ed",
@@ -27726,7 +27913,7 @@
     "year": 1966,
     "volume": 9,
     "issue": 4,
-    "pages": "305-473",
+    "pages": "469-473",
     "authors": [
       "D'Amato, M.R., Fazzaro, James"
     ],
@@ -27735,7 +27922,12 @@
       "Compound Stimuli",
       "Explicit Cueing",
       "Discrimination Learning",
-      "Attending"
+      "Attending",
+      "Discrimination",
+      "Stimulus Control",
+      "Choice",
+      "Observing Response",
+      "Visual Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -28802,7 +28994,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "e47892d8-55b8-4580-9cae-6f85b2580692",
@@ -29189,7 +29382,8 @@
       "Positive Punishment",
       "Positive Reinforcement",
       "Operant Conditioning",
-      "Aversive Stimuli: Electric Shock"
+      "Aversive Stimuli: Electric Shock",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -29257,7 +29451,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "5915f640-03d0-4128-94c5-4bfee686a0cd",
@@ -30446,7 +30641,8 @@
     "unmapped": [],
     "ai-reviewed": true,
     "ai-signoffs": 1,
-    "needs-human": false
+    "needs-human": false,
+    "excluded": "duplicate"
   },
   {
     "id": "73fd5a60-57f8-4e4e-919e-e042de0133a8",
@@ -226351,7 +226547,8 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "excluded": "duplicate"
   },
   {
     "id": "8bf5f95b-67c3-42dc-bfd2-1b403357e263",
@@ -226514,7 +226711,8 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "excluded": "duplicate"
   },
   {
     "id": "06cbc378-d2c6-4e44-a658-781424c80407",
@@ -232460,7 +232658,7 @@
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
-    "abstract": "We present a synopsis about the commentaries to the target article \u201cIntegrating cooperative breeding into theoretical concepts of cooperation\u201d, in which we attempted to integrate general mechanisms to explain cooperative behaviour among unrelated individuals with classic concepts to explain helping behaviour in cooperative breeders that do not invoke kin-based benefits. Here we (1) summarize the positions of the commentators concerning the main issues we raised in the target article and discuss important criticisms and extensions. (2) We relate our target article to some recent reviews on the evolution of cooperation and, (3) clarify how we use terminology with regard to cooperation and cooperative behaviour. (4) We discuss several aspects that were raised with respect to cooperative interactions including by-product mutualism, generalised reciprocity and multi-level selection and, (5) examine the alternatives to our classification scheme as proposed by some commentaries. (6) Finally, we highlight several aspects that might hinder the application of game theoretical mechanisms of cooperation in cooperatively breeding systems. Although there is broad agreement that cooperative breeding theory should be integrated within the more general concepts of cooperation, there is some debate about how this may be achieved. We conclude that the contributions in this special issue provide a fruitful first step and ample suggestions for future directions with regard to a more unified framework of cooperation in cooperative breeders.",
+    "abstract": "",
     "signoffs": [],
     "processes": [],
     "principles": [],

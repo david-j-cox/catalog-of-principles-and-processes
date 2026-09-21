@@ -86,3 +86,26 @@ Action taken: each duplicate's claim record got a note naming its partner. No re
 **Species mismatch scan.** Nine title/abstract species disagreements were flagged; eight are legitimate (a chimpanzee paper whose abstract discusses pigeon simulations, quail papers whose abstracts say 'chicks', an ant paper whose abstract opens with general decision theory, and so on). The only real mismatch is the manipulandum entry already listed.
 
 Not checked: entries without an abstract (title-only tier, 1,715) and abstracts that are wrong but unique in the catalog (the scan can only catch an abstract that also appears under its true owner or that names a different species).
+
+## Actions taken on the catalog (2026-09-21, on David's instruction)
+
+- 40 duplicate entries marked `"excluded": "duplicate"` in `data.json`
+  (the three BP reprint pairs were left as distinct entries, since a
+  reprint is a separate publication). For each pair the kept entry is
+  the title-case one (or the one with full text); the dropped entry's
+  process tags were merged into it, and where the dropped entry carried
+  the verified abstract the kept entry's evidence tier was raised to
+  `verified_abstract` (33 entries). One kept entry's page range was
+  corrected (Attention and cue-producing behavior in the monkey,
+  305-473 -> 469-473). Nothing was deleted; ids persist.
+- The six wrong abstracts were blanked in `data.json`. The correct
+  abstracts are not in the catalog (the catalog held the other
+  article's abstract, not these articles' own), so these six entries
+  are now title-only. Their evidence index entries and text files were
+  changed to the title-only tier.
+- Claim records: the 40 duplicates' records were removed (11,359 ->
+  11,319 records, matching the evidence index), 33 kept records had
+  their tier raised, and the six wrong-abstract records were rewritten
+  as title-only records with the standard article-kind flag.
+- `node tools/release/validate-data.mjs` reports the catalog valid;
+  `npm run test:integrity` passes (10/10).

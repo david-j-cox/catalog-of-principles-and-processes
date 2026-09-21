@@ -1,5 +1,4 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
 f1	2417	Effects of position and flock size on vigilance and foraging	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2454	The sampling distribution of k	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	2483	Timing, memory for intervals, and memory for untimed stimuli	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2492	Stimulus-dependent processing of temporal order	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

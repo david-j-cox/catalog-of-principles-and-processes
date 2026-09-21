@@ -10,8 +10,8 @@ scientific accuracy or a substitute for reading the source.
 
 ## Current Status
 
-The source contains **11,920 records**, of which **11,360 are included in the
-public catalog** and 560 are retained as excluded records. The map, table,
+The source contains **11,920 records**, of which **11,089 are included in the
+public catalog** and 831 are retained as excluded records (40 of them ingestion duplicates marked on 2026-09-21). The map, table,
 search, and statistics use the same included set. Every record has a persistent
 UUID. Missing abstracts and uncertain classifications remain visible as such.
 
