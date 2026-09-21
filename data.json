@@ -7702,7 +7702,6 @@
     "url": "https://doi.org/10.1901/jeab.1962.5-41",
     "process": [
       "Schedule: Variable Interval",
-      "Time-Out",
       "Negative Reinforcement",
       "Escape",
       "Discrimination",
@@ -7722,8 +7721,7 @@
       "class-review (unattributed)"
     ],
     "processes": [
-      "Schedule: Variable Interval",
-      "Time-Out"
+      "Schedule: Variable Interval"
     ],
     "principles": [
       "Negative Reinforcement",
@@ -19756,16 +19754,14 @@
     ],
     "url": "https://doi.org/10.1901%2Fjeab.1965.8-31",
     "process": [
-      "Positive Reinforcement",
       "Schedule: Fixed Interval",
       "Schedule: Fixed Ratio",
+      "Positive Reinforcement",
+      "Positive Punishment",
       "Escape",
       "Negative Reinforcement",
-      "Positive Punishment",
-      "Punishment",
-      "Aversive Stimuli: Electric Shock",
-      "Response Rate",
-      "Reinforcer Rate"
+      "Aversive Stimuli",
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -19777,12 +19773,23 @@
     "signoffs": [],
     "ai-signoffs": 1,
     "ai-reviewed": true,
-    "processes": [],
-    "principles": [
-      "Positive Reinforcement"
+    "processes": [
+      "Schedule: Fixed Interval",
+      "Schedule: Fixed Ratio"
     ],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Positive Reinforcement",
+      "Positive Punishment",
+      "Escape",
+      "Negative Reinforcement"
+    ],
+    "topics": [
+      "Aversive Stimuli",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "4679e1a9-ac02-4174-825f-bc46b841c24e",
@@ -20207,11 +20214,13 @@
     "signoffs": [],
     "ai-signoffs": 1,
     "ai-reviewed": true,
-    "needs-human": true,
+    "needs-human": false,
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "excluded": "other",
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "51fa67f9-6c8f-4cff-96ee-9f037499c0b8",
@@ -25731,13 +25740,13 @@
     "url": "https://doi.org/10.1901/jeab.1966.9-29",
     "process": [
       "Schedule: Variable Interval",
+      "Fear Conditioning",
       "Positive Reinforcement",
       "Conditioned Excitation",
       "Deprivation",
       "Conditioned Suppression",
       "Aversive Stimuli: Electric Shock",
-      "Unconditioned Stimulus",
-      "Interoceptive Stimulus"
+      "Unconditioned Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -25750,7 +25759,8 @@
       "class-review (unattributed)"
     ],
     "processes": [
-      "Schedule: Variable Interval"
+      "Schedule: Variable Interval",
+      "Fear Conditioning"
     ],
     "principles": [
       "Positive Reinforcement",
@@ -25760,8 +25770,7 @@
     "topics": [
       "Conditioned Suppression",
       "Aversive Stimuli: Electric Shock",
-      "Unconditioned Stimulus",
-      "Interoceptive Stimulus"
+      "Unconditioned Stimulus"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -28928,7 +28937,7 @@
     ],
     "url": "https://doi.org/10.1901/jeab.1966.9-443",
     "process": [
-      "Schedule: Concurrent Variable-Interval",
+      "Schedule: Concurrent",
       "Successive Discrimination",
       "Discrete Trials",
       "Reinforcement",
@@ -28947,7 +28956,7 @@
       "class-review (unattributed)"
     ],
     "processes": [
-      "Schedule: Concurrent Variable-Interval",
+      "Schedule: Concurrent",
       "Successive Discrimination",
       "Discrete Trials"
     ],
@@ -29837,11 +29846,14 @@
     ],
     "url": "https://doi.org/10.1901/jeab.1966.9-557",
     "process": [
+      "Free-Operant Avoidance",
       "Time-Out",
+      "Instructional Control",
       "Avoidance",
       "Negative Reinforcement",
       "Escape",
-      "Response Rate"
+      "Response Rate",
+      "Aversive Stimuli"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -29854,7 +29866,9 @@
       "class-review (unattributed)"
     ],
     "processes": [
-      "Time-Out"
+      "Free-Operant Avoidance",
+      "Time-Out",
+      "Instructional Control"
     ],
     "principles": [
       "Avoidance",
@@ -29862,7 +29876,8 @@
       "Escape"
     ],
     "topics": [
-      "Response Rate"
+      "Response Rate",
+      "Aversive Stimuli"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -30035,9 +30050,11 @@
     ],
     "url": "https://doi.org/10.1901/jeab.1966.9-581",
     "process": [
+      "Differential Reinforcement",
+      "Reinforcement",
       "Interresponse Time",
-      "Exponential Distribution of Interresponse Times",
-      "Inter-response Time Contingency"
+      "Response Rate",
+      "Behavioral Variability"
     ],
     "static-equation": "f(t) = \\lambda e^{-\\lambda t}",
     "static-equation-definitions": "Exponential probability density function for interresponse times (IRTs); \\lambda = rate parameter of the exponential distribution (the constant instantaneous response rate of an ideal constant-probability/Poisson generator), with mean IRT = 1/\\lambda; t = interresponse time (time between successive responses)",
@@ -30049,15 +30066,20 @@
     "signoffs": [],
     "ai-signoffs": 1,
     "ai-reviewed": true,
-    "processes": [],
-    "principles": [],
-    "topics": [
-      "Interresponse Time"
+    "processes": [
+      "Differential Reinforcement"
     ],
-    "unmapped": [
-      "Exponential Distribution of Interresponse Times",
-      "Inter-response Time Contingency"
-    ]
+    "principles": [
+      "Reinforcement"
+    ],
+    "topics": [
+      "Interresponse Time",
+      "Response Rate",
+      "Behavioral Variability"
+    ],
+    "unmapped": [],
+    "needs-human": false,
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "c771677b-846c-4677-a805-d603c41b0ad0",
@@ -33764,7 +33786,6 @@
       "Time-Out",
       "Positive Punishment",
       "Negative Punishment",
-      "Punishment",
       "Aversive Stimuli: Electric Shock",
       "Response Rate"
     ],
@@ -33780,8 +33801,7 @@
     ],
     "principles": [
       "Positive Punishment",
-      "Negative Punishment",
-      "Punishment"
+      "Negative Punishment"
     ],
     "topics": [
       "Aversive Stimuli: Electric Shock",
@@ -37690,6 +37710,7 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338529/",
     "process": [
+      "Cooperative Contingency",
       "Reinforcement",
       "Stimulus Control",
       "Discriminative Stimulus",
@@ -37702,7 +37723,9 @@
     "abstract": "The cooperative responses of pairs of human subjects were reinforced under several stimulus conditions in two settings designed to require a \u201csocial\u201d response, i.e., where at least one of the two persons is responding to the behavior of the other. The first task, designed by Lindsley and Cohen, required individual responses within 0.5 sec of one another for reinforcement. The second (modified) task required a delay of 3 sec between individual responses. To determine dependence of cooperation on social stimuli, rates of cooperative behavior on these tasks were compared in the presence and absence of a stimulus indicating to each subject the other's response and a stimulus which indicated the duration of the timeout after reinforcement. The results indicated that only in the modified task was a high rate of cooperation always contingent upon the presence of the social stimuli.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Cooperative Contingency"
+    ],
     "principles": [
       "Reinforcement",
       "Stimulus Control"
@@ -46559,9 +46582,10 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333694/",
     "process": [
+      "Free-Operant Avoidance",
+      "Fear Conditioning",
       "Avoidance",
       "Negative Reinforcement",
-      "Conditioned Excitation",
       "Conditioned Suppression",
       "Aversive Stimuli: Electric Shock",
       "Measurement: Duration",
@@ -46575,11 +46599,13 @@
     "abstract": "Four rhesus monkeys were trained on a non-discriminated shock-avoidance schedule (baseline). Stimuli followed by response-independent shock were then presented with the avoidance baseline no longer in effect. The main portion of the experiment consisted of superimposing (independently of responding) the stimuli followed by response-independent shock on the avoidance baseline. Different temporal values of stimulus duration and delay of shock (produced by an avoidance response) were presented successively, using each subject as his own control. When the stimulus duration was short or the delay of shock was long, so that avoidance rate during the stimulus could assume any value without resulting in baseline (avoidable) shocks during the stimulus, a lowered or \u201csuppressed\u201d rate of responding developed during the stimulus. When the stimulus duration was long or the delay of shock was brief, so that avoidable shocks resulted from a response decrement during the stimulus, high or \u201cfacilitated\u201d rates of responding developed for a large proportion of the time that the stimulus was present.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Free-Operant Avoidance",
+      "Fear Conditioning"
+    ],
     "principles": [
       "Avoidance",
-      "Negative Reinforcement",
-      "Conditioned Excitation"
+      "Negative Reinforcement"
     ],
     "topics": [
       "Conditioned Suppression",
@@ -46590,8 +46616,8 @@
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -47605,6 +47631,7 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333723/",
     "process": [
+      "Free-Operant Avoidance",
       "Avoidance",
       "Negative Reinforcement",
       "Aversive Stimuli: Electric Shock",
@@ -47618,7 +47645,9 @@
     "abstract": "Goldfish were trained to swim back and forth in a shuttle tank to avoid unsignalled shocks. The response-shock interval and the shock-shock interval were always of equal duration; both were either 15, 30, 45, or 60 sec. Response rates varied inversely with response-shock\u2013shock-shock interval duration, as has been found with rats. Percentage of shocks avoided was somewhat lower at the 15 sec response-shock\u2013shock-shock interval, but otherwise did not vary systematically with changes in the interval. As the response-shock\u2013shock-shock interval increased, the fish made increasingly more responses than necessary to avoid all shocks. Interresponse-time distributions showed that response probability rose to a maximum at about 15 to 25 sec after a response, regardless of the response-shock\u2013shock-shock interval. Thus, at the longer intervals the fish were responding too early in the response-shock\u2013shock-shock interval to minimize response rates.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Free-Operant Avoidance"
+    ],
     "principles": [
       "Avoidance",
       "Negative Reinforcement"
@@ -47630,8 +47659,8 @@
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -47805,6 +47834,7 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333732/",
     "process": [
+      "Free-Operant Avoidance",
       "Negative Reinforcement",
       "Avoidance",
       "Aversive Stimuli: Electric Shock",
@@ -47817,7 +47847,9 @@
     "abstract": "Stable lever-press responding in rats was reliably produced and maintained by a procedure in which responses could delay shocks without affecting overall shock frequency. Responding was not maintained when the delay-of-shock involved an increase in overall shock frequency.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Free-Operant Avoidance"
+    ],
     "principles": [
       "Negative Reinforcement",
       "Avoidance"
@@ -47828,8 +47860,8 @@
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -48135,6 +48167,7 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333743/",
     "process": [
+      "Free-Operant Avoidance",
       "Schedule: Multiple",
       "Extinction",
       "Avoidance",
@@ -48150,6 +48183,7 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [
+      "Free-Operant Avoidance",
       "Schedule: Multiple",
       "Extinction"
     ],
@@ -48163,8 +48197,8 @@
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -48180,9 +48214,12 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333744/",
     "process": [
+      "Free-Operant Avoidance",
+      "Fear Conditioning",
       "Extinction",
       "Avoidance",
       "Negative Reinforcement",
+      "Stimulus Control",
       "Conditioned Suppression",
       "Aversive Stimuli: Electric Shock",
       "Response Rate"
@@ -48195,11 +48232,14 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [
+      "Free-Operant Avoidance",
+      "Fear Conditioning",
       "Extinction"
     ],
     "principles": [
       "Avoidance",
-      "Negative Reinforcement"
+      "Negative Reinforcement",
+      "Stimulus Control"
     ],
     "topics": [
       "Conditioned Suppression",
@@ -48208,8 +48248,8 @@
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -53813,6 +53853,7 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333901/",
     "process": [
+      "Free-Operant Avoidance",
       "Avoidance",
       "Negative Reinforcement",
       "Positive Punishment",
@@ -53826,7 +53867,9 @@
     "abstract": "Hungry rats were allowed to lick an 8% sucrose solution and then one of four lick-shock contingency conditions was superimposed on the licking baseline. These conditions were: free-operant avoidance, free shock, punishment, and no shock. From highest to lowest response rates, the groups fell in the order\u2014avoidance, no shock, free shock, and punishment. Lick rates adjusted rapidly to introduction and removal of the contingencies. Post-shock responding was lowest in the punishment condition and highest in the free shock condition. No method was found simultaneously to equate shock frequency and separate response rates for the three shock contingency conditions. Only small, or no, reductions in shock rate occurred over sessions under the free-operant avoidance schedule when the shock-shock interval was 10 sec but large reductions occurred when the shock-shock interval was reduced to either 1 or 2 sec.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Free-Operant Avoidance"
+    ],
     "principles": [
       "Avoidance",
       "Negative Reinforcement",
@@ -53838,8 +53881,8 @@
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -54495,6 +54538,7 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333966/",
     "process": [
+      "Free-Operant Avoidance",
       "Schedule: Multiple",
       "Extinction",
       "Avoidance",
@@ -54504,9 +54548,9 @@
       "Compound Stimuli",
       "Auditory Stimulus",
       "Visual Stimulus",
+      "Discriminative Stimulus",
       "Aversive Stimuli: Electric Shock",
       "Response Rate",
-      "Discriminative Stimulus",
       "Additivity Theory"
     ],
     "static-equation": "",
@@ -54517,6 +54561,7 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [
+      "Free-Operant Avoidance",
       "Schedule: Multiple",
       "Extinction"
     ],
@@ -54530,15 +54575,15 @@
       "Compound Stimuli",
       "Auditory Stimulus",
       "Visual Stimulus",
+      "Discriminative Stimulus",
       "Aversive Stimuli: Electric Shock",
       "Response Rate",
-      "Discriminative Stimulus",
       "Additivity Theory"
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -54553,12 +54598,13 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333967/",
     "process": [
+      "Free-Operant Avoidance",
+      "Fear Conditioning",
       "Avoidance",
       "Negative Reinforcement",
       "Conditioned Suppression",
       "Aversive Stimuli: Electric Shock",
       "Visual Stimulus",
-      "Unconditioned Stimulus",
       "Measurement: Duration"
     ],
     "static-equation": "",
@@ -54568,7 +54614,10 @@
     "abstract": "The responses of white rats were maintained on an unsignalled free-operant avoidance schedule. Superimposed on the avoidance schedule was a blinking white light followed immediately by response-independent electric shock. Duration of the light stimulus was either 1 or 3 min. Avoidable shock was 1.5 mA; response-independent shock was 7.5 mA. Suppression of responding during the light stimulus (both durations) developed over sessions. Responding immediately following the response-independent light-shock sequence was neither suppressed nor accelerated. The similarity is noted between the present result and findings of \u201cpositive conditioned suppression\u201d.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Free-Operant Avoidance",
+      "Fear Conditioning"
+    ],
     "principles": [
       "Avoidance",
       "Negative Reinforcement"
@@ -54577,13 +54626,12 @@
       "Conditioned Suppression",
       "Aversive Stimuli: Electric Shock",
       "Visual Stimulus",
-      "Unconditioned Stimulus",
       "Measurement: Duration"
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -54644,7 +54692,7 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333969/",
     "process": [
-      "Noncontingent Reinforcement",
+      "Free-Operant Avoidance",
       "Avoidance",
       "Negative Reinforcement",
       "Aversive Stimuli: Electric Shock",
@@ -54659,7 +54707,7 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [
-      "Noncontingent Reinforcement"
+      "Free-Operant Avoidance"
     ],
     "principles": [
       "Avoidance",
@@ -54672,8 +54720,8 @@
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -54689,13 +54737,14 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333970/",
     "process": [
+      "Free-Operant Avoidance",
       "Extinction",
       "Avoidance",
       "Negative Reinforcement",
       "Conditioned Suppression",
       "Aversive Stimuli: Electric Shock",
       "Unconditioned Stimulus",
-      "Response Rate"
+      "Response Bout"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -54705,6 +54754,7 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [
+      "Free-Operant Avoidance",
       "Extinction"
     ],
     "principles": [
@@ -54715,12 +54765,12 @@
       "Conditioned Suppression",
       "Aversive Stimuli: Electric Shock",
       "Unconditioned Stimulus",
-      "Response Rate"
+      "Response Bout"
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -55534,12 +55584,17 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333922/",
     "process": [
+      "Free-Operant Avoidance",
+      "Fear Conditioning",
+      "Trace Conditioning",
       "Avoidance",
-      "Aversive Stimuli: Electric Shock",
+      "Negative Reinforcement",
       "Auditory Stimulus",
+      "Aversive Stimuli: Electric Shock",
+      "Measurement: Duration",
       "Interstimulus Interval",
-      "Conditioned Suppression",
-      "Response Rate"
+      "Response Rate",
+      "Conditioned Suppression"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -55548,21 +55603,27 @@
     "abstract": "Response-independent pairings of a tone and a brief shock were superimposed on uncued avoidance responding in four groups of rhesus monkeys. For one group, tone presentations were immediately followed by an unavoidable electric shock; for the remaining groups, gaps of 5, 20, and 80 sec intervened between tone termination and shock delivery. These temporal values subsume paradigms usually treated as discrete procedures; the conditioned emotional response procedure (0-sec gap between tone and shock), trace procedure (5-sec gap) and safety-signal training (80-sec gap). Within each group, tone durations of 10, 20, 40, and 80 sec were examined. A response pattern marked by maximum response rate in the initial 5 sec of the tone followed by deceleration before shock was observed when shock immediately followed the tone, but not when gaps were interposed between the tone and shock. Response rates in the first 5 sec of the tone were a function of both tone duration and duration of the gap. When the gap was 0 to 5 sec, initial response rates were highest in longer duration tones; this relationship between tone duration and initial tone response rate was not observed for longer gaps.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Free-Operant Avoidance",
+      "Fear Conditioning",
+      "Trace Conditioning"
+    ],
     "principles": [
-      "Avoidance"
+      "Avoidance",
+      "Negative Reinforcement"
     ],
     "topics": [
-      "Aversive Stimuli: Electric Shock",
       "Auditory Stimulus",
+      "Aversive Stimuli: Electric Shock",
+      "Measurement: Duration",
       "Interstimulus Interval",
-      "Conditioned Suppression",
-      "Response Rate"
+      "Response Rate",
+      "Conditioned Suppression"
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -56522,11 +56583,12 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1333996/",
     "process": [
+      "Free-Operant Avoidance",
       "Avoidance",
       "Negative Reinforcement",
       "Aversive Stimuli: Electric Shock",
-      "Interresponse Time",
-      "Response Rate"
+      "Response Rate",
+      "Interresponse Time"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -56535,20 +56597,22 @@
     "abstract": "Detailed descriptive data are provided on the free-operant avoidance behavior of rats in a shuttlebox during both acquisition and terminal performance. Initially, eighteen 21-min acquisition sessions were given. Each hurdle-cross postponed the next shock 20 sec (response-shock interval) and shocks were scheduled every 5 sec (shock-shock interval) in the absence of a response. All eight subjects avoided over 70% of the shocks due (12/min) in Session 1. Maximum response rates were reached by the third session and declined slowly while shock rates continued to drop slowly through Session 15. Three subjects were run an additional five months with a response-shock interval of 20 sec and their terminal response rates were all under five responses per minute and shock rates were 0.07 per minute. Interresponse time distributions for terminal performance showed that over 95% of all responding by all three subjects occurred in the last half of the response-shock interval.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Free-Operant Avoidance"
+    ],
     "principles": [
       "Avoidance",
       "Negative Reinforcement"
     ],
     "topics": [
       "Aversive Stimuli: Electric Shock",
-      "Interresponse Time",
-      "Response Rate"
+      "Response Rate",
+      "Interresponse Time"
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -57190,6 +57254,7 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1334015/",
     "process": [
+      "Free-Operant Avoidance",
       "Avoidance",
       "Negative Reinforcement",
       "Aversive Stimuli: Electric Shock",
@@ -57202,7 +57267,9 @@
     "abstract": "Two experiments investigated free-operant avoidance responding with pigeons using a treadle-pressing response. In Experiment I, pigeons were initially trained on a free-operant avoidance schedule with a response-shock interval of 32 sec and a shock-shock interval of 10 sec, and were subsequently exposed to 10 values of the response-shock parameter ranging from 2.5 to 150 sec. The functions relating response rate to response-shock interval were similar to the ones reported by Sidman in his 1953 studies employing rats, and were independent of the order of presentation of the response-shock values. Shock rates decreased as response-shock duration increased. In Experiment II, a free-operant avoidance schedule with a response-shock interval of 20 sec and a shock-shock interval of 5 sec was used, and shock intensities were varied over five values ranging from 2 to 32 mA. Response rates increased markedly as shock intensity increased from 2 to 8 mA, but rates changed little with further increases in shock intensity. Shock rates decreased as intensity increased from 2 to 8 mA, and showed little change as intensity increased from 8 to 32 mA.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Free-Operant Avoidance"
+    ],
     "principles": [
       "Avoidance",
       "Negative Reinforcement"
@@ -57213,8 +57280,8 @@
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -57280,9 +57347,12 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1334017/",
     "process": [
+      "Free-Operant Avoidance",
       "Avoidance",
+      "Negative Reinforcement",
       "Aggression",
-      "Aversive Stimuli: Electric Shock"
+      "Aversive Stimuli: Electric Shock",
+      "Dominance"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -57291,18 +57361,22 @@
     "abstract": "Rats were trained in shock-induced aggression, free operant avoidance, or were presented with unavoidable shocks. Fighting in response to shock was subsequently measured by intermatching individual animals that had received the three training procedures. The fighting probabilities of animals with histories of avoidance and dominant animals with histories of fighting were higher than the fighting probabilities of non-dominant fighting rats or rats with a history of unavoidable shocks. Animals with higher fighting probabilities disrupted avoidance baselines more than animals with lower fighting probabilities. Control experiments suggested that fighting decrements produced by administration of prior grid-shock were due to the acquisition of behaviors incompatible with aggression.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Free-Operant Avoidance"
+    ],
     "principles": [
-      "Avoidance"
+      "Avoidance",
+      "Negative Reinforcement"
     ],
     "topics": [
       "Aggression",
-      "Aversive Stimuli: Electric Shock"
+      "Aversive Stimuli: Electric Shock",
+      "Dominance"
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -58082,16 +58156,16 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1334039/",
     "process": [
-      "Discriminated Avoidance",
+      "Free-Operant Avoidance",
       "Avoidance",
       "Negative Reinforcement",
       "Stimulus Control",
       "Discrimination",
-      "Temporal Stimulus",
       "Visual Stimulus",
+      "Temporal Stimulus",
+      "Aversive Stimuli: Electric Shock",
       "Interresponse Time",
-      "Response Rate",
-      "Aversive Stimuli: Electric Shock"
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -58101,7 +58175,7 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [
-      "Discriminated Avoidance"
+      "Free-Operant Avoidance"
     ],
     "principles": [
       "Avoidance",
@@ -58110,11 +58184,11 @@
       "Discrimination"
     ],
     "topics": [
-      "Temporal Stimulus",
       "Visual Stimulus",
+      "Temporal Stimulus",
+      "Aversive Stimuli: Electric Shock",
       "Interresponse Time",
-      "Response Rate",
-      "Aversive Stimuli: Electric Shock"
+      "Response Rate"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -58278,10 +58352,10 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1334047/",
     "process": [
+      "Free-Operant Avoidance",
       "Avoidance",
       "Negative Reinforcement",
       "Deprivation",
-      "Motivating Operations",
       "Aversive Stimuli: Electric Shock",
       "Response Rate"
     ],
@@ -58292,12 +58366,13 @@
     "abstract": "Lever pressing was maintained by Sidman's shock-postponement procedure and Herrnstein and Hineline's shock-frequency-reduction procedure with rats. Food deprivation to 80% and 70% of the animals' body weights on free feeding resulted in decreased response rates in both avoidance paradigms tested. Reinstatement of free-feeding conditions increased body weights and response rates and decreased shock rates. The effects of food deprivation were not dependent upon any particular avoidance parameters, or types, intensities, or durations of electric shock. These results mean that weight control is essential in long-term studies of avoidance behavior, and in studies of the effects on avoidance behavior of physiological interventions, such as hypothalamic lesions, that themselves may produce weight changes.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Free-Operant Avoidance"
+    ],
     "principles": [
       "Avoidance",
       "Negative Reinforcement",
-      "Deprivation",
-      "Motivating Operations"
+      "Deprivation"
     ],
     "topics": [
       "Aversive Stimuli: Electric Shock",
@@ -58305,8 +58380,8 @@
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -59223,6 +59298,7 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1334072/",
     "process": [
+      "Free-Operant Avoidance",
       "Avoidance",
       "Negative Reinforcement",
       "Aversive Stimuli: Electric Shock",
@@ -59235,7 +59311,9 @@
     "abstract": "Four pigeons were trained to avoid shock by pecking a key on a free-operant avoidance schedule in which no exteroceptive stimulus signalled impending shock. Response rate was an inverse function of response-shock interval when shock-shock interval was held constant at 2 sec and response-shock intervals varied from 5 to 40 sec. Amphetamine increased response rates in two subjects and reserpine markedly reduced responding in one.",
     "journal": "JEAB",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Free-Operant Avoidance"
+    ],
     "principles": [
       "Avoidance",
       "Negative Reinforcement"
@@ -59246,8 +59324,8 @@
     ],
     "unmapped": [],
     "ai-reviewed": true,
-    "ai-signoffs": 0,
-    "needs-human": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
     "evidence-tier": "verified_abstract"
   },
   {
@@ -230979,17 +231057,47 @@
     ],
     "doi": "10.1016/j.beproc.2006.10.012",
     "url": "https://doi.org/10.1016/j.beproc.2006.10.012",
-    "process": [],
+    "process": [
+      "Peak Procedure",
+      "Schedule: Fixed Interval",
+      "Autoshaping",
+      "Discrimination",
+      "Stimulus Generalization",
+      "Positive Reinforcement",
+      "Temporal Stimulus",
+      "Generalization Gradient",
+      "Response Rate",
+      "Post-Reinforcement Pause",
+      "Intertrial Interval"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The peak interval (PI) procedure is commonly used to evaluate animals' ability to produce timed intervals. It consists of presenting fixed interval (FI) schedules in which some of the trials are replaced by extended non-reinforced trials. Responding will often resume (resurge) at the end of the non-reinforced trials unless precautions are taken to prevent it. Response resurgence was replicated in rats and pigeons. Variation of the durations of the FI and the non-reinforced probe trials showed it to be dependent on the time when reinforcement is expected. Timing of both the normal time to reinforcement, and the subsequent time to reinforcement during the probe trials followed Weber's law. A quantitative model of resurgence is described, suggesting how animals respond to the signaling properties of reinforcement omission. Model results were simulated using a stochastic binary counter.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Peak Procedure",
+      "Schedule: Fixed Interval",
+      "Autoshaping"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Generalization",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Temporal Stimulus",
+      "Generalization Gradient",
+      "Response Rate",
+      "Post-Reinforcement Pause",
+      "Intertrial Interval"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "3e15f6c7-d18a-4041-80b4-1f474f06c91b",
@@ -232102,7 +232210,11 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "ea7e4b24-b86f-43ad-b882-f88f79f6cfda",
@@ -246306,7 +246418,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "a3d2be49-9f68-490c-bde5-9eb02f6b05b7",
@@ -246375,7 +246492,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "3c950069-a2a7-49b6-8bca-6221432f0c64",
@@ -247428,17 +247550,47 @@
     ],
     "doi": "10.1016/j.beproc.2009.12.016",
     "url": "https://doi.org/10.1016/j.beproc.2009.12.016",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Discrimination Learning",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Blocking",
+      "Spontaneous Recovery",
+      "Overshadowing",
+      "Compound Stimuli",
+      "Visual Stimulus",
+      "Delay",
+      "Remembering"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "In the present study, we examined the differential effect on backward blocking (BB) and on interference between cues (IbC) of including a delay right before the test phase vs. between training phases 1 and 2 in humans. While models of IbC predict a spontaneous recovery (SR) of responding if the delay is placed immediately before the test instead of between phases 1 and 2, BB models predict that no difference should be observed due to the position of the delay. In our experiment, we obtained the SR from IbC but not from BB. These results suggest that backward blocking and interference between cues are likely to be the result of different processes.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials",
+      "Discrimination Learning"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination"
+    ],
+    "topics": [
+      "Blocking",
+      "Spontaneous Recovery",
+      "Overshadowing",
+      "Compound Stimuli",
+      "Visual Stimulus",
+      "Delay",
+      "Remembering"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "1152d515-1957-4d5b-a1a4-552a99f40f13",
@@ -247508,17 +247660,39 @@
     ],
     "doi": "10.1016/j.beproc.2010.02.007",
     "url": "https://doi.org/10.1016/j.beproc.2010.02.007",
-    "process": [],
+    "process": [
+      "Restricted Feeding Schedule",
+      "Schedule: Fixed Time",
+      "Schedule: Variable Time",
+      "Deprivation",
+      "Motivating Operations",
+      "Food Anticipatory Activity",
+      "Temporal Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Activity-based anorexia occurs when food availability is restricted to 1h of the day and a wheel is freely available to the rest of the time. Under such conditions rats run excessively and stop eating even during periods in which food is available. A defining characteristic of the excessive activity is that there is a peak of running in the anticipation of food availability. The present study was designed to test whether the occurrence of the food period at different times of the light phase of the light-dark cycle (from 08:00 to 20:00h) could impede or postpone the normal development of activity anorexia. We compared the effect of presenting the food at a fixed time of the light period with presenting it on a variable schedule. Far from impeding or postponing the development of activity-based anorexia, presenting food at irregular times resulted in a pronounced body-weight loss, a low food intake and an increase in locomotor activity. Animals ran excessively, with a peak at the start of the dark period, and again when lights were turned on in the experimental room (running in the anticipation of food). Both fixed and variable schedules of food availability resulted in the development of activity-based anorexia in rats.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Restricted Feeding Schedule",
+      "Schedule: Fixed Time",
+      "Schedule: Variable Time"
+    ],
+    "principles": [
+      "Deprivation",
+      "Motivating Operations"
+    ],
+    "topics": [
+      "Food Anticipatory Activity",
+      "Temporal Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "72b88f33-6ccf-48e2-8354-b1f13511c77a",
@@ -250464,17 +250638,45 @@
     ],
     "doi": "10.1016/j.beproc.2010.10.002",
     "url": "https://doi.org/10.1016/j.beproc.2010.10.002",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Differential Reinforcement",
+      "Discrimination",
+      "Stimulus Control",
+      "Stimulus Generalization",
+      "Positive Reinforcement",
+      "Categorization",
+      "Visual Stimulus",
+      "Compound Stimuli"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "We trained jungle crows to discriminate among photographs of human face according to their sex in a simultaneous two-alternative task to study their categorical learning ability. Once the crows reached a discrimination criterion (greater than or equal to 80% correct choices in two consecutive sessions; binomial probability test, p<.05), they next received generalization and transfer tests (i.e., greyscale, contour, and 'full' occlusion) in Experiment 1 followed by a 'partial' occlusion test in Experiment 2 and random stimuli pair test in Experiment 3. Jungle crows learned the discrimination task in a few trials and successfully generalized to novel stimuli sets. However, all crows failed the greyscale test and half of them the contour test. Neither occlusion of internal features of the face, nor randomly pairing of exemplars affected discrimination performance of most, if not all crows. We suggest that jungle crows categorize human face photographs based on perceptual similarities as other non-human animals do, and colour appears to be the most salient feature controlling discriminative behaviour. However, the variability in the use of facial contours among individuals suggests an exploitation of multiple features and individual differences in visual information processing among jungle crows.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Differential Reinforcement"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Control",
+      "Stimulus Generalization",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Categorization",
+      "Visual Stimulus",
+      "Compound Stimuli"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "bd859b4f-02a4-4a80-a3fe-2a2db4f2ab41",
@@ -250876,17 +251078,53 @@
     ],
     "doi": "10.1016/j.beproc.2010.11.007",
     "url": "https://doi.org/10.1016/j.beproc.2010.11.007",
-    "process": [],
+    "process": [
+      "Conditional Discrimination",
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Error Correction",
+      "Shaping",
+      "Stimulus Control",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Generalization",
+      "Stimulus Classes",
+      "Auditory Stimulus",
+      "Categorization",
+      "Remembering",
+      "Derived Relational Responding"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Four experiments investigated the ability of a border collie (Chaser) to acquire receptive language skills. Experiment 1 demonstrated that Chaser learned and retained, over a 3-year period of intensive training, the proper-noun names of 1022 objects. Experiment 2 presented random pair-wise combinations of three commands and three names, and demonstrated that she understood the separate meanings of proper-noun names and commands. Chaser understood that names refer to objects, independent of the behavior directed toward those objects. Experiment 3 demonstrated Chaser's ability to learn three common nouns--words that represent categories. Chaser demonstrated one-to-many (common noun) and many-to-one (multiple-name) name-object mappings. Experiment 4 demonstrated Chaser's ability to learn words by inferential reasoning by exclusion--inferring the name of an object based on its novelty among familiar objects that already had names. Together, these studies indicate that Chaser acquired referential understanding of nouns, an ability normally attributed to children, which included: (a) awareness that words may refer to objects, (b) awareness of verbal cues that map words upon the object referent, and (c) awareness that names may refer to unique objects or categories of objects, independent of the behaviors directed toward those objects.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Conditional Discrimination",
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Error Correction",
+      "Shaping"
+    ],
+    "principles": [
+      "Stimulus Control",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Generalization",
+      "Stimulus Classes"
+    ],
+    "topics": [
+      "Auditory Stimulus",
+      "Categorization",
+      "Remembering",
+      "Derived Relational Responding"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "f42d3782-345a-4430-ad30-a1423405380e",
@@ -253109,17 +253347,45 @@
     ],
     "doi": "10.1016/j.beproc.2011.06.001",
     "url": "https://doi.org/10.1016/j.beproc.2011.06.001",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Conditional Discrimination",
+      "Discrete Trials",
+      "Reversal Learning",
+      "Stimulus Control",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Compound Stimuli",
+      "Visual Stimulus",
+      "Discriminative Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Effects of prior discrimination training on stimulus control by color and shape dimensions of compound stimuli were studied with college students. In Phase 1, single-stimulus discrimination training was conducted for two values of color and shape. Phase 2 discrimination training employed two 2-dimensional compound stimuli composed of the color and shape stimuli trained in Phase 1. For conflict-compound stimuli, the stimulus-response-consequence contingency was altered between phases for one stimulus dimension (target dimension), but not for the other, non-target, dimension. Level of congruence (100%, 25%, and 0%) of the contingency for the target dimension between phases was manipulated across groups. When each stimulus value was tested in Phase 3, level of Phase-2-consistent responding to the target dimension varied with level of Phase-1-to-Phase-2 congruence. In Experiment 2, training history for the non-target dimension was altered across three conditions: (a) Correlated with reinforcement, as in Experiment 1, (b) No-Training, or (c) Not-Correlated. Phase-2-consistent responding to the target cue in Phase 3 was lower under the latter conditions than under the Correlated condition, indicating that the non-target dimension modulated control by the target dimension, consistent with stimulus competition. The data suggest elemental, rather than configural processing of the compound stimuli during Phase 2.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning",
+      "Conditional Discrimination",
+      "Discrete Trials",
+      "Reversal Learning"
+    ],
+    "principles": [
+      "Stimulus Control",
+      "Discrimination",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Compound Stimuli",
+      "Visual Stimulus",
+      "Discriminative Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "9f59569d-7738-458a-aaba-1ce74cbbcd94",
@@ -254910,7 +255176,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "c3e2c93b-d5d3-4e55-a20c-ebb022c1ce7f",
@@ -255776,17 +256047,47 @@
     ],
     "doi": "10.1016/j.beproc.2012.03.010",
     "url": "https://doi.org/10.1016/j.beproc.2012.03.010",
-    "process": [],
+    "process": [
+      "Delay Conditioning",
+      "Extinction",
+      "Magazine Training",
+      "Conditioned Excitation",
+      "Spontaneous Recovery",
+      "Goal-Tracking",
+      "Resistance to Extinction",
+      "Visual Stimulus",
+      "Auditory Stimulus",
+      "Intertrial Interval",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Four conditioned approach experiments with rats assessed for effects of number of acquisition trials on extinction of conditioned responding, when number of acquisition sessions and total acquisition time were held constant. In Experiment 1, 32 trials per acquisition session led to more extinction responding than did 1 or 2 trials per session but less than did 4 trials per session. In Experiment 2, 2 trials per acquisition session led to more spontaneous recovery than did 32 trials per session. These latter findings are reminiscent of the overtraining extinction effect (OEE). Experiment 3 attempted to reduce the OEE with a preconditioning phase of partial reinforcement. Experiment 4 attempted to reduce the beneficial within-subject effects of increasing the number of acquisition trials on extinction observed by Gottlieb and Rescorla (2010) by extinguishing stimuli in different sessions. Overall, results suggest a procedural asymmetry: between-subject, increasing the number of trials between any pair of trials does not lead to greater persistence of responding during extinction; within-subject, it does. Results are discussed from an associative perspective, with a focus on explanations involving either frustration or comparator mechanisms, and from an information processing perspective, with a focus on Rate Estimation Theory.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Delay Conditioning",
+      "Extinction",
+      "Magazine Training"
+    ],
+    "principles": [
+      "Conditioned Excitation"
+    ],
+    "topics": [
+      "Spontaneous Recovery",
+      "Goal-Tracking",
+      "Resistance to Extinction",
+      "Visual Stimulus",
+      "Auditory Stimulus",
+      "Intertrial Interval",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "f371095e-5c71-4b64-a82d-0abec4b40e74",
@@ -255914,7 +256215,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "other",
+    "evidence-tier": "full_text"
   },
   {
     "id": "29131d28-b918-4d1d-9519-b031733ff041",
@@ -256019,7 +256325,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "other",
+    "evidence-tier": "full_text"
   },
   {
     "id": "791c4e2b-1436-4011-9681-d4d788d03868",
@@ -256059,17 +256370,47 @@
     ],
     "doi": "10.1016/j.beproc.2012.02.011",
     "url": "https://doi.org/10.1016/j.beproc.2012.02.011",
-    "process": [],
+    "process": [
+      "Schedule: Variable Interval",
+      "Schedule: Continuous",
+      "Extinction",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Resistance to Extinction",
+      "Reinforcer Rate",
+      "Reinforcer Magnitude",
+      "Response Rate",
+      "Behavioral Momentum",
+      "Response Strength"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The traditional molecular view of behavior explains extinction as the dissipation or inhibition of strength, formerly built up by contiguous reinforcement. In obstinate opposition to this explanation was the partial-reinforcement extinction effect: a partially reinforced response extinguishes more slowly than a continuously reinforced response. It suggests instead that extinction is discrimination. Four pigeons were exposed to daily sessions in which a variable period of food delivery, produced by pecking on a variable-interval schedule, was followed by extinction. The rate of food delivery was varied over a wide range across conditions. Varying the amount of food per delivery inversely with rate of delivery kept response rate from varying excessively. The results confirmed and extended the partial-reinforcement effect; persistence of pecking and time to extinction were inversely related to rate of obtaining food. The results support the molar view of extinction, not as loss of strength of a particular discrete response, but as a transition from one allocation of time among activities to another. Although molecular theories dismiss discrimination due to repeated training and extinction as an impurity or complication, repeated cycles of availability and privation are probably typical of the environment in which most vertebrate species evolved.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Interval",
+      "Schedule: Continuous",
+      "Extinction"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination"
+    ],
+    "topics": [
+      "Resistance to Extinction",
+      "Reinforcer Rate",
+      "Reinforcer Magnitude",
+      "Response Rate",
+      "Behavioral Momentum",
+      "Response Strength"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "4f139e3b-04a9-4a56-944c-c0b3b5957407",
@@ -256139,17 +256480,57 @@
     ],
     "doi": "10.1016/j.beproc.2012.02.007",
     "url": "https://doi.org/10.1016/j.beproc.2012.02.007",
-    "process": [],
+    "process": [
+      "Schedule: Chain",
+      "Reinforcer Devaluation",
+      "Extinction",
+      "Schedule: Continuous",
+      "Schedule: Variable Ratio",
+      "Schedule: Variable Interval",
+      "Restricted Feeding Schedule",
+      "Shaping",
+      "Conditioned Reinforcement",
+      "Positive Reinforcement",
+      "Deprivation",
+      "Discrimination",
+      "Reinforcer Rate",
+      "Discriminative Stimulus",
+      "Visual Stimulus",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "A common feature of reinforcer devaluation studies is that new learning induces the devaluation. The present study used extinction to induce new learning about the conditioned reinforcer in a heterogeneous chain schedule. Rats pressed a lever in a heterogeneous chain schedule to produce a conditioned reinforcer (light) associated with the opportunity to obtain an unconditioned reinforcer (food) by pulling a chain. The density of food reinforcement correlated with the conditioned reinforcer was varied in a comparison of continuous and variable-ratio reinforcement schedules of chain pulling; this had no noticeable effect on conditioned reinforcer devaluation produced by extinction of chain pulling. In contrast, how rats were deprived appeared to matter very much. Restricting meal duration to 1h daily produced more lever pressing during baseline training and a greater reductive effect of devaluation on lever pressing than restricting body weight to 80% of a control rat's weight, which eliminated the devaluation effect. Further analysis suggested that meal-duration restriction may have produced devaluation effects because it was more effective than weight restriction in reducing rats' body weights. Our results exposed an important limitation on the devaluation of conditioned reinforcers: slight differences in food restriction, using two commonly employed food-restriction procedures, can produce completely different interpretations of reinforcer devaluation while leaving reinforcer-based learning intact.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Chain",
+      "Reinforcer Devaluation",
+      "Extinction",
+      "Schedule: Continuous",
+      "Schedule: Variable Ratio",
+      "Schedule: Variable Interval",
+      "Restricted Feeding Schedule",
+      "Shaping"
+    ],
+    "principles": [
+      "Conditioned Reinforcement",
+      "Positive Reinforcement",
+      "Deprivation",
+      "Discrimination"
+    ],
+    "topics": [
+      "Reinforcer Rate",
+      "Discriminative Stimulus",
+      "Visual Stimulus",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "91c75c2d-b13e-4eb2-8e2b-4c24a3c324eb",
@@ -258517,17 +258898,47 @@
     ],
     "doi": "10.1016/j.beproc.2012.08.004",
     "url": "https://doi.org/10.1016/j.beproc.2012.08.004",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Concurrent Variable-Interval",
+      "Differential Reinforcement",
+      "Shaping",
+      "Schedule: Fixed Ratio",
+      "Positive Reinforcement",
+      "Behavioral Variability",
+      "Choice",
+      "Response Allocation",
+      "Reinforcer Rate",
+      "Response Effort"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The present study investigated whether choices between contingencies of variation are affected by the degree of variability required. For such, five pigeons were exposed to a concurrent chain schedule. In the initial links, responses in one key initiated the terminal link with the most stringent variation requirement while responses in the other key initiated the terminal link with the least stringent variation requirement. In both terminal links, four-responses sequences were reinforced according to a variation criterion, which favored less frequent and less recent sequences. The probability of reinforcement in the terminal link with the least stringent criterion was manipulated in order to generate similar percentage and rate of reinforcers in both terminal links. Choices for the terminal link with the least stringent criterion were more frequent than choices for the terminal link with the most stringent criterion. It is possible that situations that demand lower levels of behavior variability are chosen due to the lower response cost correlated to those situations.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent Chains",
+      "Schedule: Concurrent Variable-Interval",
+      "Differential Reinforcement",
+      "Shaping",
+      "Schedule: Fixed Ratio"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Behavioral Variability",
+      "Choice",
+      "Response Allocation",
+      "Reinforcer Rate",
+      "Response Effort"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "0ffc8d93-2c4f-4d24-90d2-d8d437f33c9c",
@@ -259614,7 +260025,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "biographical",
+    "evidence-tier": "full_text"
   },
   {
     "id": "8c9419ef-8980-4f70-8fdf-f0ba3a032f79",
@@ -260268,7 +260684,10 @@
     ],
     "doi": "10.1016/j.beproc.2013.02.005",
     "url": "https://doi.org/10.1016/j.beproc.2013.02.005",
-    "process": [],
+    "process": [
+      "Aggression",
+      "Dominance"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -260277,8 +260696,15 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Aggression",
+      "Dominance"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "b541ffaf-882a-40a4-820a-c3ab7fef2623",
@@ -260305,7 +260731,11 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "68774127-5d09-45ee-adaf-00f77585f691",
@@ -260366,7 +260796,10 @@
     ],
     "doi": "10.1016/j.beproc.2012.11.010",
     "url": "https://doi.org/10.1016/j.beproc.2012.11.010",
-    "process": [],
+    "process": [
+      "Remembering",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -260375,8 +260808,15 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Remembering",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "a7acb46e-a0d6-444a-89ef-4e5fba495ae7",
@@ -260488,17 +260928,33 @@
     ],
     "doi": "10.1016/j.beproc.2012.12.001",
     "url": "https://doi.org/10.1016/j.beproc.2012.12.001",
-    "process": [],
+    "process": [
+      "Patch Foraging",
+      "Avoidance",
+      "Risk-Sensitive Foraging",
+      "Olfactory Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Necrophobic behaviors, defined as the avoidance of dead or injured conspecifics, have been formally documented in insects and aquatic organisms. It is plausible that such avoidance has been selected for by the risks of predation and disease that are associated with the presence of cadavers, and that necrophobic behaviors may be present across a variety of taxa. We demonstrate the avoidance of a house mouse (Mus musculus) cadaver by small mammals visiting experimental food trays, and by male and female house mice in a Y-maze exploration paradigm. In addition, we present individual differences in the responses of house mice to a house mouse cadaver. Further, we propose potential applications for the study of necrophobic behavior in improving wildlife management practices and models in disease ecology.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Patch Foraging"
+    ],
+    "principles": [
+      "Avoidance"
+    ],
+    "topics": [
+      "Risk-Sensitive Foraging",
+      "Olfactory Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "f023b049-c0a6-4173-9919-fd3ab3976ccd",
@@ -260692,7 +261148,12 @@
     ],
     "doi": "10.1016/j.beproc.2012.12.008",
     "url": "https://doi.org/10.1016/j.beproc.2012.12.008",
-    "process": [],
+    "process": [
+      "Discrimination",
+      "Imitation",
+      "Auditory Stimulus",
+      "Courtship"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -260700,9 +261161,19 @@
     "abstract": "In many animal species, social signals can affect the reproductive physiology and behaviour of conspecifics. In a few species that exhibit vocal learning, exposure to conspecific and sometimes heterospecific sounds can also influence their vocal development. Here we show that heterospecific exposure can affect the development of secondary sexual traits of male zebra finches (Taeniopygia guttata). In a first experiment, we trained young males with a passive playback of domesticated canary (Serinus canaria) song. Song playback enhanced the sexual development of the birds: they started to sing during the presentation of a video clip of a female earlier during development and exhibited secondary sexual plumage ornaments faster than males of the control group kept in silence. Two out of five birds exhibited clear evidence of imitation of canary song. In a second experiment, we raised young male finches with young male canaries in pairs until adulthood. Again, the live contact with a heterospecific companion affected the development of plumage ornaments in finches. We also observed some evidences of vocal convergence, both for calls and song. Moreover, young males of both species could recognize the call of their heterospecific companion when adults. These results suggest that heterospecific exposure can affect both the sexual and the vocal development of the zebra finch and can have long lasting effects. This article is part of a Special Issue entitled: insert SI title.",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Discrimination"
+    ],
+    "topics": [
+      "Imitation",
+      "Auditory Stimulus",
+      "Courtship"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "d9899a90-84da-40b1-a954-0bd0c44b4191",
@@ -260750,7 +261221,10 @@
     ],
     "doi": "10.1016/j.beproc.2012.12.006",
     "url": "https://doi.org/10.1016/j.beproc.2012.12.006",
-    "process": [],
+    "process": [
+      "Aversive Stimuli",
+      "Aggression"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -260759,8 +261233,15 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Aversive Stimuli",
+      "Aggression"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "afc0d1a3-a88f-4558-bba3-fdf509574c8e",
@@ -260777,17 +261258,33 @@
     ],
     "doi": "10.1016/j.beproc.2012.12.005",
     "url": "https://doi.org/10.1016/j.beproc.2012.12.005",
-    "process": [],
+    "process": [
+      "Open Field Test",
+      "Avoidance",
+      "Aversive Stimuli",
+      "Spatial Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Animals display protective patterns of behaviour. Adoption of such protective patterns requires the assessment of risks posed by the environment and subsequent avoidance of high-risk locations. We hypothesized that adverse experiences lead to formation of a context-specific memory, thus changing the pattern of exploratory behaviours in response to specific cues associated with this experience. Here we examined exploratory movement patterns and compared approach/avoidance behaviours in rats following a stressful experience in the same versus a different environment. Using an open table exploration task, we compared exploratory movements in rats that were either stressed by restraint in a different environment or stressed in the test environment. The following day rats were allowed to explore the open table environment. Different test situations were provided in which rats were given access to a refuge or a large visual object as placed in the vicinity to the open table. The results indicate that stressed rats avoid the specific location associated with a stressful experience. However, when provided with a refuge in this location the salience of the stressful memory is reduced and the refuge will become a preferred location. Exploratory patterns and avoidance behaviours were correlated with corticosterone levels. Behavioural changes were not related to dendritic morphology in the medial prefrontal cortex (layer III). The results provide insights into risk avoidance strategies in rats and suggest that environmental intervention can reverse stress-related changes in behaviour.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Open Field Test"
+    ],
+    "principles": [
+      "Avoidance"
+    ],
+    "topics": [
+      "Aversive Stimuli",
+      "Spatial Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "f4b5257f-780a-4197-a92d-10183f32e3cd",
@@ -260804,7 +261301,9 @@
     ],
     "doi": "10.1016/j.beproc.2013.01.001",
     "url": "https://doi.org/10.1016/j.beproc.2013.01.001",
-    "process": [],
+    "process": [
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -260813,8 +261312,14 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "d9ed6a4f-dd89-4d6d-ac32-acd04c844e20",
@@ -260830,7 +261335,11 @@
     ],
     "doi": "10.1016/j.beproc.2013.01.002",
     "url": "https://doi.org/10.1016/j.beproc.2013.01.002",
-    "process": [],
+    "process": [
+      "Discrimination",
+      "Olfactory Stimulus",
+      "Choice"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -260838,9 +261347,18 @@
     "abstract": "Scent-marked substrates may inform conspecifics on the characteristics of territorial males. Scent-marks of male Carpetan rock lizards (Iberolacerta cyreni) affect space use of females, which by selecting an area may increase the probability of mating with the male that has scent-marked that area. However, males do not hold exclusive territories, and scent-marks of different individual males are often together. This may provide complex information from multiple sources on the social structure. Here, we examined female preference in response to scent marks of various males and combinations in a laboratory experiment. Females preferred areas scent-marked by territorial old males against those scent-marked by young satellite-sneaker males. This reflected the known preference of females for mating with old males. In a second experiment, females preferred areas scent-marked by two males to areas of similar size marked by a single male. This may increase the probability of obtaining multiple copulations with different males, which may favour sperm competition and cryptic female choice, or may be a way to avoid infertile males. Finally, when we experimentally over-marked the scent-marks of an old male with scent-marks of a young male, females did not avoid, nor prefer, the over-marked area, suggesting that the quality of the old male may override the presence of a satellite male. We suggest that, irrespective of the causes underlying why a female selects a scent-marked area, this strategy may affect her reproductive success, which may have the same evolutionary consequences that \"direct\" mate choice decisions of other animals.",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Discrimination"
+    ],
+    "topics": [
+      "Olfactory Stimulus",
+      "Choice"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "b63ac42d-b208-4c02-9943-299cd8844812",
@@ -260948,7 +261466,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "other",
+    "evidence-tier": "full_text"
   },
   {
     "id": "cc879ed4-54e1-41ce-b834-16956802ffd3",
@@ -260965,17 +261488,49 @@
     ],
     "doi": "10.1016/j.beproc.2013.01.007",
     "url": "https://doi.org/10.1016/j.beproc.2013.01.007",
-    "process": [],
+    "process": [
+      "Temporal Bisection",
+      "Conditional Discrimination",
+      "Extinction",
+      "Autoshaping",
+      "Discrimination",
+      "Stimulus Generalization",
+      "Positive Reinforcement",
+      "Temporal Stimulus",
+      "Generalization Gradient",
+      "Choice",
+      "Visual Stimulus",
+      "Intertrial Interval"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "To test the Learning-to-Time model, six pigeons learned two temporal bisection tasks. In one task they learned to choose a Red key over a Green key following 2-s samples and the Green key over the Red key following 6-s samples; in another task, they learned to choose a Blue key over a Yellow key following 6-s samples and the Yellow key over the Blue key following 18-s samples. After each task was learned, temporal generalization gradients were obtained with samples ranging from 0.7s to 51.4s. Finally, preference for Green over Blue - the keys associated with the common 6-s duration, was determined as a function of sample duration. Two issues were examined, whether the preference for Green over Blue increased with sample duration, a transposition-like effect reported before, and whether the preference for Green over Blue could be predicted from the generalization gradients for Green and Blue previously obtained. Results showed that preference for Green over Blue increased with sample duration and that the general shape of the function could be predicted from the generalization gradients. The Learning-to-Time model accounted well for the major trends in the data.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Temporal Bisection",
+      "Conditional Discrimination",
+      "Extinction",
+      "Autoshaping"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Generalization",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Temporal Stimulus",
+      "Generalization Gradient",
+      "Choice",
+      "Visual Stimulus",
+      "Intertrial Interval"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "e0e10ad0-6606-405b-b296-37d094b0cc1b",
@@ -261113,17 +261668,49 @@
     ],
     "doi": "10.1016/j.beproc.2013.02.004",
     "url": "https://doi.org/10.1016/j.beproc.2013.02.004",
-    "process": [],
+    "process": [
+      "Schedule: Variable Interval",
+      "Magazine Training",
+      "Schedule: Continuous",
+      "Discrete Trials",
+      "Extinction",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Temporal Stimulus",
+      "Response Rate",
+      "Intertrial Interval",
+      "Response Allocation"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "In the free-operant psychophysical procedure (FOPP), reinforcement is provided intermittently for responding on lever A in the first half and lever B in the second half of a trial. Temporal differentiation is measured from the psychometric function (percent responding on B, %B, versus time from trial onset, t), the index of timing being T50, the value of t at %B=50. T50 is reduced by acute treatment with 5-hydroxytryptamine (5-HT1A, 5-HT2A) and dopamine (D1-like, D2-like) receptor agonists. The effects of the agonists can be reversed by the respective antagonists of these receptors. Evidence is reviewed suggesting that the effect of endogenous 5-HT is mediated by 5-HT2A receptors and the effect of endogenous dopamine by D1-like receptors. Data are presented on the effects of lesions of the prefrontal cortex and corpus striatum on the sensitivity of performance on the FOPP to D1-like and D2-like receptor agonists. Lesions of the nucleus accumbens, but not the dorsal striatum or prefrontal cortex, attenuated the effects of a D1-like receptor agonist, 6-chloro-2,3,4,5-tetrahydro-1-phenyl-1H-3-benzazepine [SKF-81297], but not a D2-like receptor agonist, quinpirole, on T50. The results indicate that a population of D1-like receptors in the ventral striatum may contribute to the control of timing performance on the FOPP.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Interval",
+      "Magazine Training",
+      "Schedule: Continuous",
+      "Discrete Trials",
+      "Extinction"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Temporal Stimulus",
+      "Response Rate",
+      "Intertrial Interval",
+      "Response Allocation"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "160c94c1-2a12-4d9e-be79-249b90665506",
@@ -263450,7 +264037,11 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "6b761ca2-0994-465b-b506-28864e462707",
@@ -263466,17 +264057,33 @@
     ],
     "doi": "10.1016/j.beproc.2013.07.020",
     "url": "https://doi.org/10.1016/j.beproc.2013.07.020",
-    "process": [],
+    "process": [
+      "Delay Conditioning",
+      "Conditioned Excitation",
+      "Visual Stimulus",
+      "Unconditioned Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Zebrafish is an ideal vertebrate model for neuroscience studies focusing on learning and memory. Although genetic manipulation of zebrafish is available, behavioral protocols are often lacking. In this study we tested whether physical activity can facilitate zebrafish's learning process in an associative conditioning task. Learning was inferred by the approach of the feeding area just after the conditioned stimulus (light). Unexercised zebrafish showed conditioning response from the 5th testing day while fish previously submitted to swim against the water current showed learning by the 3rd day of testing. It seems that physical activity may accelerate associative learning response in zebrafish, indicating the benefits of exercise for cognitive processes. We suggest that this preliminary work could be useful for high throughput screening.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Delay Conditioning"
+    ],
+    "principles": [
+      "Conditioned Excitation"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Unconditioned Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "f7a69c64-9f38-420c-8553-fedfc120acf4",
@@ -265231,7 +265838,9 @@
     ],
     "doi": "10.1016/j.beproc.2013.12.003",
     "url": "https://doi.org/10.1016/j.beproc.2013.12.003",
-    "process": [],
+    "process": [
+      "Play"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -265240,8 +265849,14 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Play"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "3798f273-95d8-49e2-910a-d7d1e40fd786",
@@ -265542,17 +266157,47 @@
     ],
     "doi": "10.1016/j.beproc.2013.11.010",
     "url": "https://doi.org/10.1016/j.beproc.2013.11.010",
-    "process": [],
+    "process": [
+      "Schedule: Multiple",
+      "Schedule: Variable Ratio",
+      "Schedule: Fixed Ratio",
+      "Extinction",
+      "Positive Reinforcement",
+      "Motivating Operations",
+      "Satiation",
+      "Behavioral Contrast",
+      "Post-Reinforcement Pause",
+      "Response Rate",
+      "Discriminative Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The current study investigated the effect of motivational manipulations on operant wheel running for sucrose reinforcement and on wheel running as a behavioral consequence for lever pressing, within the same experimental context. Specifically, rats responded on a two-component multiple schedule of reinforcement in which lever pressing produced the opportunity to run in a wheel in one component of the schedule (reinforcer component) and wheel running produced the opportunity to consume sucrose solution in the other component (operant component). Motivational manipulations involved removal of sucrose contingent on wheel running and providing 1h of pre-session wheel running. Results showed that, in opposition to a response strengthening view, sucrose did not maintain operant wheel running. The motivational operations of withdrawing sucrose or providing pre-session wheel running, however, resulted in different wheel-running rates in the operant and reinforcer components of the multiple schedule; this rate discrepancy revealed the extrinsic reinforcing effects of sucrose on operant wheel running, but also indicated the intrinsic reinforcement value of wheel running across components. Differences in wheel-running rates between components were discussed in terms of arousal, undermining of intrinsic motivation, and behavioral contrast.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Multiple",
+      "Schedule: Variable Ratio",
+      "Schedule: Fixed Ratio",
+      "Extinction"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Motivating Operations",
+      "Satiation"
+    ],
+    "topics": [
+      "Behavioral Contrast",
+      "Post-Reinforcement Pause",
+      "Response Rate",
+      "Discriminative Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "51404a07-2076-4473-a5c7-d2277541d6aa",
@@ -265570,7 +266215,11 @@
     ],
     "doi": "10.1016/j.beproc.2013.11.008",
     "url": "https://doi.org/10.1016/j.beproc.2013.11.008",
-    "process": [],
+    "process": [
+      "Renewal",
+      "Spontaneous Recovery",
+      "Remembering"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -265579,8 +266228,16 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Renewal",
+      "Spontaneous Recovery",
+      "Remembering"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "b1789b15-7139-46b7-98ff-a9abf63f42dd",
@@ -265650,7 +266307,11 @@
     ],
     "doi": "10.1016/j.beproc.2013.11.003",
     "url": "https://doi.org/10.1016/j.beproc.2013.11.003",
-    "process": [],
+    "process": [
+      "Aggression",
+      "Dominance",
+      "Response Effort"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -265659,8 +266320,16 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Aggression",
+      "Dominance",
+      "Response Effort"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "e21438cd-1fa8-48a3-b4f9-16dbc7020269",
@@ -265704,7 +266373,10 @@
     ],
     "doi": "10.1016/j.beproc.2013.11.011",
     "url": "https://doi.org/10.1016/j.beproc.2013.11.011",
-    "process": [],
+    "process": [
+      "Auditory Stimulus",
+      "Temporal Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -265713,8 +266385,15 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Auditory Stimulus",
+      "Temporal Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "c6afa251-0894-4080-b241-6ecfdc7a6df4",
@@ -265812,17 +266491,41 @@
     ],
     "doi": "10.1016/j.beproc.2013.11.005",
     "url": "https://doi.org/10.1016/j.beproc.2013.11.005",
-    "process": [],
+    "process": [
+      "Schedule: Fixed Ratio",
+      "Schedule: Tandem",
+      "Differential Reinforcement",
+      "Positive Reinforcement",
+      "Response Effort",
+      "Response Topography",
+      "Interresponse Time",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Fixed-ratio schedules are widely used in behavioral research. Although fixed-ratio schedules often conjure up relationships to work and effort, little is known about effort-related measures in these schedules. Early research had shown that force and effort of operant behavior vary systematically during the execution of ratio schedules, and the goal of the present study was to revisit early research on force dynamics in fixed-ratio schedules. Four rats earned sucrose by pressing an isometric force transducer. Presses produced sucrose after ten or twenty responses. In general, the force of responses increased then decreased systematically across the ratio. The possibility that decreases in force during ratio execution was due to a trade-off with the differential reinforcement of short inter-response times (IRT) was investigated in an additional condition where sucrose was made available according to a tandem fixed-ratio 19 inter-response (IRT)> t schedule. The tandem IRT requirement did not eliminate decreasing trends in force across the ratio; unexpectedly, the tandem requirement did eliminate increases in force early in the ratio, which may reflect sequence-level organization operating in the control of force dynamics.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Fixed Ratio",
+      "Schedule: Tandem",
+      "Differential Reinforcement"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Response Effort",
+      "Response Topography",
+      "Interresponse Time",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "b5a872e9-aa7e-462a-83af-afbb5d3e3782",
