@@ -3004,3 +3004,19 @@ scan could not isolate.
 review flags (6 high-severity abstract mismatches, the rest species and
 article-kind flags on abstract- and title-tier records). Full-text
 tiers: 1,689 records, 2,276 studies (JEAB 1,253, BP 590, JEP:ALC 433).
+
+# Audit of the JEAB/BP per-experiment split (2026-09-21)
+
+A random sample of 12 studies from the 189 split records (seed
+20260921) was checked against the experiment's own Subjects sentence
+and results: 10 of 12 subject counts were right, 2 were wrong (both
+cases where the count had been carried over from the paper total
+instead of read from the experiment's Methods); claim assignment was
+right in 12 of 12. A segment-aware cross-check of all 277 split studies
+whose experiment segment contains a Subjects sentence then found 7 more
+wrong counts and one mis-split record (JEAB 666, whose "Experiment 1"
+had been taken from an introductory description of another author's
+rat study; it is a human study of 48 students). All 10 corrections
+carry an "audit 2026-09-21" note. Residual risk: split studies whose
+count was inferred by subtraction from a paper total (about 10, each
+noted) and combined-experiment studies.
