@@ -5,5 +5,486 @@
    "reports/ai_first_pass_audit/audit_017_w03.jsonl"
   ],
   "at": "2026-09-19T02:06:18+00:00"
+ },
+ "30": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_013_w01.jsonl",
+   "reports/ai_first_pass_audit/audit_012_w02.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "157": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_013_w02.jsonl",
+   "reports/ai_first_pass_audit/audit_012_w03.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "259": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_002_indices_218_286.jsonl",
+   "reports/ai_first_pass_audit/audit_001_002.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "264": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_002_indices_218_286.jsonl",
+   "reports/ai_first_pass_audit/audit_001_002.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "349": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_004_indices_328_368.jsonl",
+   "reports/ai_first_pass_audit/audit_003_004.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "387": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_005_indices_369_408.jsonl",
+   "reports/ai_first_pass_audit/audit_005_006.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "434": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_006_indices_409_448.jsonl",
+   "reports/ai_first_pass_audit/audit_005_006.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "526": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_020_w01.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "613": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_021_w01.jsonl",
+   "reports/ai_first_pass_audit/audit_018_w01.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "753": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_020_w02.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "891": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_020_w03.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "900": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w01.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "901": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w01.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "935": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_020_w04.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "970": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_020_w05.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1011": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w01.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1014": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w01.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1030": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w01.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1091": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w02.jsonl",
+   "reports/ai_first_pass/batch_027_w01.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1108": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w03.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1137": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w03.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1138": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w03.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1139": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w03.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1149": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w04.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1155": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w04.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1165": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w04.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1172": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w04.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1191": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w04.jsonl",
+   "reports/ai_first_pass/batch_027_w02.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1216": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w05.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1221": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w05.jsonl",
+   "reports/ai_first_pass/batch_027_w02.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1229": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w05.jsonl",
+   "reports/ai_first_pass/batch_027_w02.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1230": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_026_w05.jsonl",
+   "reports/ai_first_pass/batch_027_w02.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1357": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_029_w02.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1373": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_029_w02.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1374": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_029_w02.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1376": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_029_w02.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1377": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_029_w02.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1397": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_029_w03.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1419": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_029_w03.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1421": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_021_w03.jsonl",
+   "reports/ai_first_pass_audit/audit_018_w03.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1434": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_029_w03.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1436": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_029_w03.jsonl",
+   "reports/ai_first_pass/batch_030_w01.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1454": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_029_w04.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1458": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_029_w04.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1478": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_029_w04.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1503": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_029_w05.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1547": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_030_w01.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1571": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_030_w01.jsonl",
+   "reports/ai_first_pass/batch_031_w01.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1646": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_030_w03.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1647": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_030_w03.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1661": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_030_w03.jsonl",
+   "reports/ai_first_pass/batch_031_w01.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1678": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_030_w04.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1701": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_030_w04.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1714": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_021_w05.jsonl",
+   "reports/ai_first_pass_audit/audit_018_w05.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1778": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_030_w05.jsonl",
+   "reports/ai_first_pass/batch_031_w02.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1897": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_031_w04.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "1946": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_031_w05.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "2046": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_021_w08.jsonl",
+   "reports/ai_first_pass_audit/audit_018_w08.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "2073": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_033_w04.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "2511": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_022_w01.jsonl",
+   "reports/ai_first_pass_audit/audit_019_w02.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "2630": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_022_w04.jsonl",
+   "reports/ai_first_pass_audit/audit_020_w03.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "3056": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_014_w05.jsonl",
+   "reports/ai_first_pass_audit/audit_013_w05.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "3509": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_014_w10.jsonl",
+   "reports/ai_first_pass_audit/audit_014_w05.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "3517": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_014_w10.jsonl",
+   "reports/ai_first_pass_audit/audit_015_w01.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
+ },
+ "4264": {
+  "reason": "vocabulary v2: Free-Operant Avoidance added; re-code",
+  "files": [
+   "reports/ai_first_pass/batch_016_w04.jsonl",
+   "reports/ai_first_pass_audit/audit_017_w07.jsonl"
+  ],
+  "at": "2026-09-21T21:49:19+00:00"
  }
 }

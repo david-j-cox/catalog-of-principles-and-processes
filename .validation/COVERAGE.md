@@ -37,7 +37,9 @@ session at any point, so the ledger, not a counter, is the state.
 
 ## Order of work
 Full text first (library, PMC author manuscripts, repository OA), then OCR, verified
-abstracts, stored abstracts, title-only. `evidence/library-wanted.tsv` lists online-only
+abstracts, stored abstracts, title-only. Vocabulary v2 (2026-09-21, 72 labels added for
+BP/JEP:ALC procedures and Free-Operant Avoidance) unblocks BP and JEP:ALC; rows coded
+under v1 are noted by date in `.validation/run-freeze.json`. `evidence/library-wanted.tsv` lists online-only
 Dropbox files whose names match records; making `~/Dropbox/Articles` available offline
 and rerunning `evidence.py local` promotes them to full text.
 
