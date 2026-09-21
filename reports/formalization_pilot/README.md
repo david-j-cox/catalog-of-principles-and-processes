@@ -2974,3 +2974,14 @@ Scratch tools (session scratchpad, not in the repo): `jscan.py`
 (per-experiment subjects and results sentences), `oldclaims.py` (old
 record summary), `v12/esplit.py` (clone-and-split helper), `mergeall.py`
 (replace records by id across batch files and validate).
+
+# Catalog abstract mismatch and duplicate scan (2026-09-21)
+
+Ran the scan the accuracy check had left open. Results and actions are
+in `abstract_mismatch_scan.md`: 6 entries whose stored abstract belongs
+to another article (their scripted studies were removed and a
+high-severity `extraction` flag added in batches 113, 114, 140), 44
+duplicate catalog entries (88 records; each got a note naming its
+partner, nothing deleted), and 8 mistyped JEAB DOIs. The catalog
+(`data.json`) was not edited; deduplication and abstract replacement
+are catalog decisions.
