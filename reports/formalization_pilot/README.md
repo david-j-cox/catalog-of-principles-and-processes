@@ -2985,3 +2985,14 @@ duplicate catalog entries (88 records; each got a note naming its
 partner, nothing deleted), and 8 mistyped JEAB DOIs. The catalog
 (`data.json`) was not edited; deduplication and abstract replacement
 are catalog decisions.
+
+# Null subject counts in full-text records (2026-09-21)
+
+After the per-experiment split, 128 full-text studies (empirical,
+empirical+model, methods) had no subject count. A sentence scan of each
+paper's Methods filled 32 of them from explicit counts (each record
+carries a "Count filled 2026-09-21" note quoting the source sentence).
+Of the 96 still null, 24 are simulations or model runs (no subjects)
+and 72 are organism studies where the count is in a table, a
+reanalysed dataset, a field observation, or an experiment segment the
+scan could not isolate.
