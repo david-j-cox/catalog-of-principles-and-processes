@@ -2936,3 +2936,41 @@ Not done: the abstract-tier and title-tier records are still one study
 per entry, because abstracts rarely separate experiments; JEAB and BP
 full-text records (batches 001-076, 086) were written one study per
 paper as well and have not been split.
+
+# JEAB and BP full-text tiers: multi-experiment papers split per experiment (2026-09-21)
+
+Decision: David chose option (b): split only the multi-experiment
+papers in the JEAB (001-045, 086) and BP (046-076) full-text tiers,
+leaving single-experiment papers unchanged.
+
+Selection: a heading scan (`Experiment N` / `Study N` / roman numerals
+followed by a capitalized word) over each record's full text found
+multi-experiment papers whose record had fewer studies than leaf
+experiment labels. 189 records qualified (117 JEAB, 72 BP); a further
+few dozen early JEAB records already had one study per experiment and
+were left alone.
+
+Method: unlike the JEP:ALC rewrite, these records were not rewritten
+from scratch. Each new study is a copy of the old study (domain,
+design, theta) with the experiment's own label, subject count, and
+where the text gave it, sex/strain and attrition; the old record's
+claims were distributed to the experiments they came from (most old
+records already carried one claim per experiment), and a new claim was
+written only where an experiment had none. Counts come from each
+experiment's Subjects/Participants sentence; where the paper gives only
+a total, the per-experiment count is left null with a `gaps` entry, or
+inferred by subtraction with a `notes` entry saying so.
+
+| Tier | Records split | Studies before | Studies after | Studies with a subject count |
+|---|---|---|---|---|
+| JEAB (001-045, 086) | 117 | 1,052 | 1,253 | 873 -> 1,062 |
+| BP (046-076) | 72 | 486 | 590 | 415 -> 517 |
+
+After this pass a re-scan finds no full-text record with two or more
+leaf experiment headings and a single study. All 78 touched batch
+files validate. Review queues are unchanged (no flags were added).
+
+Scratch tools (session scratchpad, not in the repo): `jscan.py`
+(per-experiment subjects and results sentences), `oldclaims.py` (old
+record summary), `v12/esplit.py` (clone-and-split helper), `mergeall.py`
+(replace records by id across batch files and validate).
