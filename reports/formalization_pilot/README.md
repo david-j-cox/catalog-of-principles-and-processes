@@ -2996,3 +2996,11 @@ Of the 96 still null, 24 are simulations or model runs (no subjects)
 and 72 are organism studies where the count is in a table, a
 reanalysed dataset, a field observation, or an experiment segment the
 scan could not isolate.
+
+# Running totals (after 2026-09-21)
+
+11,359 records (every catalog entry); 9,515 studies; 10,332 claims;
+13,287 evidence items; 3,924 studies with a subject count; 2,404 open
+review flags (6 high-severity abstract mismatches, the rest species and
+article-kind flags on abstract- and title-tier records). Full-text
+tiers: 1,689 records, 2,276 studies (JEAB 1,253, BP 590, JEP:ALC 433).
