@@ -83,7 +83,12 @@ class Ledger:
         return t
 
     def has_first(self, i):
-        return i in self.first or bool(self.data[i].get('ai-reviewed'))
+        if i in self.first:
+            return True
+        # a retracted record's legacy flag in data.json came from the voided rows
+        if str(i) in jload(RETRACTED, {}):
+            return False
+        return bool(self.data[i].get('ai-reviewed'))
 
     def has_audit(self, i):
         return i in self.audit
@@ -305,6 +310,9 @@ def cmd_batch(a):
         todo = [i for i in todo if L.tier(i) == a.tier]
     if a.journal:
         todo = [i for i in todo if L.data[i]['journal'] in a.journal.split(',')]
+    if a.idx:
+        want = {int(x) for x in a.idx.split(',')}
+        todo = [i for i in todo if i in want]
     todo.sort(key=lambda i: (TIERS.index(L.tier(i)), i))
     todo = todo[:a.size]
     if not todo:
@@ -421,6 +429,7 @@ if __name__ == '__main__':
     b.add_argument('--per-worker', type=int, default=0)
     b.add_argument('--tier', choices=TIERS)
     b.add_argument('--journal', help='comma-separated journal codes, e.g. JEAB')
+    b.add_argument('--idx', help='comma-separated record indices to restrict the batch to')
     sub.add_parser('import')
     a = ap.parse_args()
     globals()['cmd_' + a.cmd](a)
