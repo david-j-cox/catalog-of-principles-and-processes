@@ -306,6 +306,19 @@ def cmd_batch(a):
         # non-empirical: that decision removes it from the catalog and needs a second look
         todo = sorted(set(i for i in inc if L.has_first(i)) | set(L.first)) 
         todo = [i for i in todo if not L.has_audit(i)]
+    # never re-assign a record already handed to a packet, even if its line has not landed
+    # yet; a retraction dated after the packet reopens it, and --idx overrides explicitly
+    if not a.idx:
+        retracted = jload(RETRACTED, {})
+        assigned = set()
+        for man in glob.glob(os.path.join(PACKETS, ('fp' if a.stage == 'first' else 'au') + '_*', 'manifest.json')):
+            m = jload(man, {})
+            for g in m.get('workers', {}).values():
+                for i in g:
+                    r = retracted.get(str(i))
+                    if not r or r['at'] < m.get('created', ''):
+                        assigned.add(i)
+        todo = [i for i in todo if i not in assigned]
     if a.tier:
         todo = [i for i in todo if L.tier(i) == a.tier]
     if a.journal:
