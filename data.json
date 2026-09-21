@@ -231086,14 +231086,14 @@
       "Peak Procedure",
       "Schedule: Fixed Interval",
       "Autoshaping",
+      "Positive Reinforcement",
       "Discrimination",
       "Stimulus Generalization",
-      "Positive Reinforcement",
       "Temporal Stimulus",
       "Generalization Gradient",
       "Response Rate",
-      "Post-Reinforcement Pause",
-      "Intertrial Interval"
+      "Auditory Stimulus",
+      "Visual Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -231107,16 +231107,16 @@
       "Autoshaping"
     ],
     "principles": [
+      "Positive Reinforcement",
       "Discrimination",
-      "Stimulus Generalization",
-      "Positive Reinforcement"
+      "Stimulus Generalization"
     ],
     "topics": [
       "Temporal Stimulus",
       "Generalization Gradient",
       "Response Rate",
-      "Post-Reinforcement Pause",
-      "Intertrial Interval"
+      "Auditory Stimulus",
+      "Visual Stimulus"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -267688,7 +267688,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "ba4f8e30-3445-450e-bc49-af443a77b95d",
@@ -267714,7 +267719,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "333950df-9660-402f-baa9-211050fdaebe",
@@ -268140,17 +268150,30 @@
     ],
     "doi": "10.1016/j.beproc.2014.02.007",
     "url": "https://doi.org/10.1016/j.beproc.2014.02.007",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Reinforcer Magnitude",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The present study examined the neurological correlates of slot machine gambling by pathological and nonpathological gamblers while undergoing an fMRI scanning procedure. Twenty-two total participants were exposed to a series of losses, small wins, and large wins on a computerized simulated slot machine. Results indicate that the two types of gamblers responded differently to the various game options, and that an apparent \"dose effect\" exists when small and big wins are compared for pathological gamblers. Specifically more neural activation occurred in the dopaminergic pathway under conditions of large wins. These data suggest that a non-drug substance such as gambling may mimic typical drug-dose effects shown in previous literature. Implications for the treatment of pathological gamblers are discussed.",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Discrete Trials"
+    ],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Reinforcer Magnitude",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "5cf17dc3-586c-4600-b284-07656b8bd036",
@@ -268166,17 +268189,45 @@
     ],
     "doi": "10.1016/j.beproc.2014.02.010",
     "url": "https://doi.org/10.1016/j.beproc.2014.02.010",
-    "process": [],
+    "process": [
+      "Schedule: Mixed",
+      "Schedule: Fixed Interval",
+      "Extinction",
+      "Schedule: Concurrent",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Escape",
+      "Temporal Stimulus",
+      "Choice",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Persistence in a losing course of action due to prior investments of time, known as the sunk time effect, has seldom been studied in nonhuman animals. On every trial in the present study, pigeons were required to choose between two response keys. Responses on one key produced food after a short fixed interval (FI) of time on some trials, or on other trials, no food (Extinction) after a longer time. FI and Extinction trials were not differently signaled, were equiprobable, and alternated randomly. Responses on a second Escape key allowed the pigeon to terminate the current trial and start a new one. The optimal behavior was for pigeons to peck the escape key once the duration equivalent to the short FI had elapsed without reward. Durations of the short FI and the longer Extinction schedules were varied over conditions. In some conditions, the pigeons suboptimally responded through the Extinction interval, thus committing the sunk time effect. The absolute duration of the short FI had no effect on the choice between persisting and escaping. Instead, the ratio of FI and Extinction durations determined the likelihood of persistence during extinction.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Mixed",
+      "Schedule: Fixed Interval",
+      "Extinction",
+      "Schedule: Concurrent"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination",
+      "Escape"
+    ],
+    "topics": [
+      "Temporal Stimulus",
+      "Choice",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "2637a1b0-3ec7-4885-88f9-e40c60e78409",
@@ -270391,17 +270442,36 @@
     ],
     "doi": "10.1016/j.beproc.2014.09.008",
     "url": "https://doi.org/10.1016/j.beproc.2014.09.008",
-    "process": [],
+    "process": [
+      "Adjusting-Amount Procedure",
+      "Delay Discounting",
+      "Probability Discounting",
+      "Choice",
+      "Delay",
+      "Reinforcer Quality"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "There is a strong relationship between drug use and the tendency to discount the value of outcomes as a function of their delay and probability. Most discounting researchers use hypothetical monetary outcomes to establish discounting patterns among human subjects, who tend to discount the value of hypothetical money and real money similarily. However, no research to date has examined whether hypothetical non-monetary outcomes are discounted similarly to real non-monetary outcomes. In this study, smokers were assigned randomly to complete delay and probability discounting tasks for money and cigarettes that were either potentially real (n=33) or hypothetical (n=31). Consistent with previous research, smokers discounted the value of hypothetical and potentially real money similarly. However, smokers evidenced steeper rates of discounting for potentially real cigarettes in both delay and probability discounting. These findings suggest domain-specific discounting patterns in which potentially real and hypothetical outcomes may be synonymous in the context of monetary outcomes, but not in the context of non-monetary outcomes.",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Adjusting-Amount Procedure"
+    ],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Delay Discounting",
+      "Probability Discounting",
+      "Choice",
+      "Delay",
+      "Reinforcer Quality"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "4730911a-2978-46ab-af2a-126d40835eab",
@@ -270521,17 +270591,51 @@
     ],
     "doi": "10.1016/j.beproc.2014.09.009",
     "url": "https://doi.org/10.1016/j.beproc.2014.09.009",
-    "process": [],
+    "process": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Discrimination",
+      "Renewal",
+      "Behavioral Momentum",
+      "Resistance to Extinction",
+      "Reinforcer Rate",
+      "Response Rate",
+      "Visual Stimulus",
+      "Discriminative Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Renewal is a relapse phenomenon that occurs when the contextual stimuli present during extinction change, and consequently, an extinguished response increases in rate. Two experiments assessed extinction and renewal of key-pecking in pigeons in a two-component multiple schedule wherein baseline reinforcer rates were delivered at relatively rich or lean rates. In Experiment 1, an ABA design was used in which baseline stimuli were steady key lights (Context A). Food was then removed during extinction, and simultaneously, the context was changed by flashing the key lights (Context B). Following extinction, steady key lights were reintroduced, but food remained unavailable. Key-pecking was more resistant to extinction and recovered to a greater degree in the rich relative to the lean component. In Experiment 2, we introduced novel stimuli following extinction (ABC renewal) rather than reintroducing baseline stimuli. Similar to Experiment 1, in Experiment 2 resistance to change and renewal remained greater in the component associated with higher reinforcer rates during baseline. These findings provide additional support for the context-specificity of operant extinction, and support the prediction of behavioral momentum theory that stimuli associated with higher rates of reinforcement engender greater persistence and relapse than those associated with lower rates of reinforcement.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Extinction"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Discrimination"
+    ],
+    "topics": [
+      "Renewal",
+      "Behavioral Momentum",
+      "Resistance to Extinction",
+      "Reinforcer Rate",
+      "Response Rate",
+      "Visual Stimulus",
+      "Discriminative Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "642a4740-0e82-4e7e-9022-5c2872348064",
@@ -272479,17 +272583,33 @@
     ],
     "doi": "10.1016/j.beproc.2014.11.015",
     "url": "https://doi.org/10.1016/j.beproc.2014.11.015",
-    "process": [],
+    "process": [
+      "Water Maze",
+      "Discrimination",
+      "Spatial Stimulus",
+      "Spatial Memory"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Males typically outperform females on spatial tasks, beginning early in life and continuing into adulthood. This study aimed to characterize age and sex differences in human spatial ability using a virtual Water Maze Task (vWMT), which is based on the classic Morris water maze spatial navigation task used in rodents. Performance on the vWMT and on a task assessing visuospatial perception, Mental Rotations Test (MRT), was examined in 33 adolescents and 39 emerging adults. For the vWMT, significant effects of age and sex were observed for path length in the target region (narrower spatial sampling), and heading error, with emerging adults performing better than adolescents, and an overall male advantage. For the MRT, males scored higher than females, but only in emerging adulthood. Overall, sex differences in visuospatial perception (MRT) emerge differently from those observed on a classic navigation task, with age and sex-specific superior vWMT performance likely related to the use of more efficient strategies. Importantly, these results extend the developmental timeline of spatial ability characterization to include adolescent males and females performing a virtual version of the classic vWMT.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Water Maze"
+    ],
+    "principles": [
+      "Discrimination"
+    ],
+    "topics": [
+      "Spatial Stimulus",
+      "Spatial Memory"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "0931e44e-c7d2-4587-9f18-ab052a750226",
@@ -272534,17 +272654,34 @@
     ],
     "doi": "10.1016/j.beproc.2014.11.008",
     "url": "https://doi.org/10.1016/j.beproc.2014.11.008",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Delay Discounting",
+      "Choice",
+      "Delay",
+      "Reinforcer Magnitude"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Delay discounting (DD), a decline in subjective value of a reward with increasing temporal delay in receipt of that reward, is an established behavioral indicator of impulsivity. Preference for smaller-immediate over larger-delayed rewards has been implicated in the basic neurobehavioral mechanisms of risk for addictive disorders and related externalizing psychopathology. Establishing long-term stability of DD in adolescence is a necessary step towards its validation as an intermediate phenotype, or marker of risk, in neurobiological and genetic studies. Previous studies have demonstrated moderate to high test-retest reliability of DD, however, these studies utilized adult samples and examined relatively short retest intervals. Due to continuing development of brain and behavior, stability of temporal discounting behavior in adolescence may differ from that in adulthood. Here, two cohorts of adolescents aged 16 (n=126) and 18 (n=111) were administered a computerized test of DD and re-tested two years later. DD rate showed a modest but significant decrease with age, suggesting a reduction in overall impulsivity from middle to late adolescence. Significant test-retest correlations were observed in both cohorts (.67 and .76, respectively, p<.001) indicating longitudinal stability of individual differences in decision-making behavior during middle and late adolescence. This article is part of a Special Issue entitled: insert SI title.",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Discrete Trials"
+    ],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Delay Discounting",
+      "Choice",
+      "Delay",
+      "Reinforcer Magnitude"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "9b6bf679-7a6e-4147-a396-5951a8e1c61b",
@@ -274678,17 +274815,37 @@
     ],
     "doi": "10.1016/j.beproc.2015.03.005",
     "url": "https://doi.org/10.1016/j.beproc.2015.03.005",
-    "process": [],
+    "process": [
+      "Adjusting-Amount Procedure",
+      "Reinforcement",
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Quality"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Research has begun to examine how individuals discount delayed sex. However, these tasks have not evaluated the dimension of sexual behavior associated with promiscuity (i.e., choices between partners). The current study assessed choices between hypothetical sexual partners within a delay discounting paradigm. Participants first completed a preference assessment featuring pictures of hypothetical sexual partners. These rankings were then used to present hypothetical choices between immediate sex with a less preferred partner or sex with the most-preferred partner after a series of delays. These choices titrated through the partner rankings from the preference assessment. Data were well fit by the hyperboloid model of discounting. Area under the curve (AUC) measures were calculated for all participants' discounting of sex. AUC was higher for those with more sexual partners and was correlated with measures of sexual risk behavior.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Adjusting-Amount Procedure"
+    ],
+    "principles": [
+      "Reinforcement"
+    ],
+    "topics": [
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Quality"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "63a1ff43-4127-4cbe-adb3-8f53cfbc935b",
@@ -274756,17 +274913,51 @@
     ],
     "doi": "10.1016/j.beproc.2015.03.015",
     "url": "https://doi.org/10.1016/j.beproc.2015.03.015",
-    "process": [],
+    "process": [
+      "Schedule: Variable Ratio",
+      "Schedule: Concurrent",
+      "Extinction",
+      "Deprivation",
+      "Motivating Operations",
+      "Conditioned Reinforcement",
+      "Positive Reinforcement",
+      "Choice",
+      "Response Allocation",
+      "Auditory Stimulus",
+      "Response Rate",
+      "Delay of Reinforcement",
+      "Response Bias"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "A number of recent studies have demonstrated that organisms prefer stimuli correlated with food under high deprivation conditions over stimuli correlated with food under low deprivation conditions. The purpose of the present study was to extend the literature on this phenomenon by testing for preference under extinction conditions, testing for preference at baseline, employing a free operant preference test, and using mice as subjects. Our results appear to support the existing literature in that most subjects preferred a stimulus correlated with food under high deprivation conditions in the post-training preference test. We provide an analysis of this phenomenon based on the concept of the motivating operation (MO) and discuss how this analysis suggests a number of avenues for further research on this topic.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Ratio",
+      "Schedule: Concurrent",
+      "Extinction"
+    ],
+    "principles": [
+      "Deprivation",
+      "Motivating Operations",
+      "Conditioned Reinforcement",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Response Allocation",
+      "Auditory Stimulus",
+      "Response Rate",
+      "Delay of Reinforcement",
+      "Response Bias"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "0d25866b-a5f8-4e2b-8056-52ef6984a3de",
@@ -274945,17 +275136,49 @@
     ],
     "doi": "10.1016/j.beproc.2015.04.011",
     "url": "https://doi.org/10.1016/j.beproc.2015.04.011",
-    "process": [],
+    "process": [
+      "Schedule: Multiple",
+      "Schedule: Fixed Ratio",
+      "Schedule: Variable Ratio",
+      "Extinction",
+      "Positive Reinforcement",
+      "Reinforcement",
+      "Stimulus Control",
+      "Response Rate",
+      "Post-Reinforcement Pause",
+      "Behavioral Contrast",
+      "Reinforcer Rate",
+      "Measurement: Duration"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "As a follow up to Belke and Pierce's (2014) study, we assessed the effects of repeated presentation and removal of sucrose solution on the behavior of rats responding on a two-component multiple schedule. Rats completed 15 wheel turns (FR 15) for either 15% or 0% sucrose solution in the manipulated component and lever pressed 10 times on average (VR 10) for an opportunity to complete 15 wheel turns (FR 15) in the other component. In contrast to our earlier study, the components advanced based on time (every 8min) rather than completed responses. Results showed that in the manipulated component wheel-running rates were higher and the latency to initiate running longer when sucrose was present (15%) compared to absent (0% or water); the number of obtained outcomes (sucrose/water), however, did not differ with the presentation and withdrawal of sucrose. For the wheel-running as reinforcement component, rates of wheel turns, overall lever-pressing rates, and obtained wheel-running reinforcements were higher, and postreinforcement pauses shorter, when sucrose was present (15%) than absent (0%) in manipulated component. Overall, our findings suggest that wheel-running rate regardless of its function (operant or reinforcement) is maintained by automatically generated consequences (automatic reinforcement) and is increased as an operant by adding experimentally arranged sucrose reinforcement (extrinsic reinforcement). This additive effect on operant wheel-running generalizes through induction or arousal to the wheel-running as reinforcement component, increasing the rate of responding for opportunities to run and the rate of wheel-running per opportunity.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Multiple",
+      "Schedule: Fixed Ratio",
+      "Schedule: Variable Ratio",
+      "Extinction"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Reinforcement",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Response Rate",
+      "Post-Reinforcement Pause",
+      "Behavioral Contrast",
+      "Reinforcer Rate",
+      "Measurement: Duration"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "63f374d0-1b4e-4eb8-9513-08219393841b",
@@ -276636,17 +276859,39 @@
     ],
     "doi": "10.1016/j.beproc.2015.06.014",
     "url": "https://doi.org/10.1016/j.beproc.2015.06.014",
-    "process": [],
+    "process": [
+      "Water Maze",
+      "Escape",
+      "Stimulus Control",
+      "Spatial Memory",
+      "Spatial Stimulus",
+      "Visual Stimulus",
+      "Intertrial Interval"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Previous studies have been shown that exercise can improve short-term spatial learning, memory and synaptic plasticity impairments in sleep deprived female rats. The aim of the present study was to investigate the effects of treadmill exercise on sleep deprivation (SD) induced impairment in hippocampal dependent long-term memory in female rats. Intact and ovariectomized female rats were used in the current study. Exercise protocol was 4 weeks treadmill running. Twenty four hour SD was induced by using multiple platform apparatus after learning phase. Spatial learning and long-term memory was examined by using the Morris Water Maze (MWM) test. Our results indicated that sleep deprivation impaired long term memory in the intact and ovariectomized female rats, regardless of reproductive status (p<0.05) and treadmill exercise compensated this impairment (p<0.05). In conclusion the results of the current study confirmed the negative effect of SD on cognitive functions and regular exercise seems to protect rats from these factors, however more investigations need to be done.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Water Maze"
+    ],
+    "principles": [
+      "Escape",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Spatial Memory",
+      "Spatial Stimulus",
+      "Visual Stimulus",
+      "Intertrial Interval"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "dbb6f53c-836f-4a0e-9e6e-5ee9f222951a",
@@ -276771,17 +277016,51 @@
     ],
     "doi": "10.1016/j.beproc.2015.07.015",
     "url": "https://doi.org/10.1016/j.beproc.2015.07.015",
-    "process": [],
+    "process": [
+      "Extinction",
+      "Successive Discrimination",
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Stimulus Generalization",
+      "Stimulus Control",
+      "Discrimination",
+      "Renewal",
+      "Generalization Gradient",
+      "Peak Shift",
+      "Visual Stimulus",
+      "Temporal Stimulus",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Context renewal is the relapse of an extinguished response due to changing the stimulus context following extinction. Reinforcing operant responding in Context A and extinguishing in Context B results in relapse when either returning to Context A (ABA renewal) or introducing a novel Context C (ABC renewal). ABA renewal typically is greater than ABC renewal. The present study assessed whether renewal might be conceptualized through excitatory and inhibitory generalization gradients inferred from studies of stimulus generalization. We arranged one keylight-color alternation frequency for pigeons to signal reinforcement in Phase 1 and a different alternation frequency to signal extinction in Phase 2. During a subsequent test in extinction, we presented a range of keylight-alternation frequencies and found renewal to be a function of keylight-alternation frequency. Specifically, Phase-3 responding increased as keylight-alternation frequency differed from that arranged during extinction in Phase 2. Moreover, we observed a shift in the function beyond the originally reinforced keylight-alternation frequency arranged in training (i.e., peak shift). We discuss the relevance of these findings for conceptualizing stimulus-control processes governing generalization gradients for understanding the processes underlying context renewal.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Extinction",
+      "Successive Discrimination",
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Stimulus Generalization",
+      "Stimulus Control",
+      "Discrimination"
+    ],
+    "topics": [
+      "Renewal",
+      "Generalization Gradient",
+      "Peak Shift",
+      "Visual Stimulus",
+      "Temporal Stimulus",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "84673b1d-082f-42c2-8674-235b9f35cfaa",
@@ -277016,17 +277295,49 @@
     ],
     "doi": "10.1016/j.beproc.2015.08.007",
     "url": "https://doi.org/10.1016/j.beproc.2015.08.007",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent",
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Changeover",
+      "Positive Reinforcement",
+      "Matching Law",
+      "Changeover Delay",
+      "Choice",
+      "Response Allocation",
+      "Reinforcer Rate",
+      "Visual Stimulus",
+      "Auditory Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "An alternative to the generalized matching equation for understanding concurrent performances is the stay/switch model. For the stay/switch model, the important events are the contingencies and behaviors at each alternative. The current experiment compares the descriptions by two stay/switch equations, the original, empirically derived stay/switch equation and a more theoretically derived equation based on ratios of stay to switch responses matching ratios of stay to switch reinforcers. The present experiment compared descriptions by the original stay/switch equation when using and not using a changeover delay. It also compared descriptions by the more theoretical equation with and without a changeover delay. Finally, it compared descriptions of the concurrent performances by these two equations. Rats were trained in 15 conditions on identical concurrent random-interval schedules in each component of a multiple schedule. A COD operated in only one component. There were no consistent differences in the variance accounted for by each equation of concurrent performances whether or not a COD was used. The simpler equation found greater sensitivity to stay than to switch reinforcers. It also found a COD eliminated the influence of switch reinforcers. Because estimates of parameters were more meaningful when using the more theoretical stay/switch equation it is preferred.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent",
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Changeover"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Matching Law",
+      "Changeover Delay",
+      "Choice",
+      "Response Allocation",
+      "Reinforcer Rate",
+      "Visual Stimulus",
+      "Auditory Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "b3e3948e-b162-481a-adea-54c9fa7697a7",
@@ -278008,7 +278319,13 @@
     ],
     "doi": "10.1016/j.beproc.2015.11.006",
     "url": "https://doi.org/10.1016/j.beproc.2015.11.006",
-    "process": [],
+    "process": [
+      "Delay Discounting",
+      "Choice",
+      "Delay",
+      "Reinforcer Magnitude",
+      "Reinforcer Quality"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -278017,8 +278334,18 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Delay Discounting",
+      "Choice",
+      "Delay",
+      "Reinforcer Magnitude",
+      "Reinforcer Quality"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "68d399b5-33d3-47ae-9562-af6e381bcad7",
@@ -278090,17 +278417,45 @@
     ],
     "doi": "10.1016/j.beproc.2015.11.007",
     "url": "https://doi.org/10.1016/j.beproc.2015.11.007",
-    "process": [],
+    "process": [
+      "Delay Conditioning",
+      "Extinction",
+      "Discrete Trials",
+      "Conditioned Excitation",
+      "Blocking",
+      "Goal-Tracking",
+      "Compound Stimuli",
+      "Visual Stimulus",
+      "Auditory Stimulus",
+      "Unconditioned Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Conditioning of a target cue is blocked when it occurs in compound with another cue (blocking cue) that has already received conditioning. Although blocking of appetitive conditioning is commonly used in rodents as a test of selective learning, it has been demonstrated rarely in mice. In order to investigate the conditions that result in blocking in mice two studies tested the effect of the extent of prior blocking cue training on blocking of appetitive conditioning. Mice received either 80 or 200 trials of blocking cue training prior to compound conditioning. A control group received only compound training. Experiment 1 assessed the ability of a visual cue to block conditioning to an auditory target cue. Exposure to the context and the unconditioned stimulus, sucrose pellets, was equated across groups. Blocking was evident in mice that received 200, but not 80 training trials with the visual blocking cue. Responding to the blocking cue was similar across groups. Experiment 2 assessed the ability of an auditory cue to block conditioning to a visual target cue. Blocking was evident in mice trained with 80 and 200 auditory blocking cue trials. The results demonstrate that the strength of blocking in mice is dependent on the modality and experience of the blocking cue. Furthermore, prolonged training of the blocking cue after asymptotic levels of conditioned responding have been reached is necessary for blocking to occur under certain conditions suggesting that the strength of conditioned responding is a limited measure of learning.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Delay Conditioning",
+      "Extinction",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Conditioned Excitation"
+    ],
+    "topics": [
+      "Blocking",
+      "Goal-Tracking",
+      "Compound Stimuli",
+      "Visual Stimulus",
+      "Auditory Stimulus",
+      "Unconditioned Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "924a58c2-a4b4-483a-8636-51c222ca0572",
@@ -278677,17 +279032,51 @@
     ],
     "doi": "10.1016/j.beproc.2015.11.005",
     "url": "https://doi.org/10.1016/j.beproc.2015.11.005",
-    "process": [],
+    "process": [
+      "Conditional Discrimination",
+      "Discrimination Learning",
+      "Error Correction",
+      "Time-Out",
+      "Discrimination",
+      "Stimulus Generalization",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Visual Stimulus",
+      "Generalization Gradient",
+      "Categorization",
+      "Reaction Time",
+      "Intertrial Interval"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Different processes are assumed to underlie invariant object recognition across affine transformations, such as changes in size, and non-affine transformations, such as rotations in depth. From this perspective, promoting invariant object recognition across rotations in depth requires visual experience with the object from multiple viewpoints. One learning mechanism potentially contributing to invariant recognition is the error-driven learning of associations between relatively view-invariant visual properties and motor responses or object labels. This account uniquely predicts that experience with affine transformations of a single object view may also promote view-invariance, if view-invariant properties are also invariant across such affine transformations. We empirically confirmed this prediction in both people and pigeons, thereby suggesting that: (a) the hypothesized mechanism participates in view-invariance learning, (b) this mechanism is present across distantly-related vertebrates, and (c) the distinction between affine and non-affine transformations may not be fundamental for biological visual systems, as previously assumed.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Conditional Discrimination",
+      "Discrimination Learning",
+      "Error Correction",
+      "Time-Out"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Generalization",
+      "Positive Reinforcement",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Generalization Gradient",
+      "Categorization",
+      "Reaction Time",
+      "Intertrial Interval"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "d7d2cd7d-0bbb-4926-a4f6-4ecd78dd5fa2",
@@ -280045,7 +280434,9 @@
     ],
     "doi": "10.1016/j.beproc.2016.03.009",
     "url": "https://doi.org/10.1016/j.beproc.2016.03.009",
-    "process": [],
+    "process": [
+      "Spatial Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -280054,8 +280445,14 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Spatial Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "2889cc76-9d96-4307-9004-265de556a47d",
