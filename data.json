@@ -12822,6 +12822,7 @@
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1404289/",
     "process": [
       "Free-Operant Avoidance",
+      "Discriminated Avoidance",
       "Reversal Learning",
       "Avoidance",
       "Negative Reinforcement",
@@ -12837,6 +12838,7 @@
     "signoffs": [],
     "processes": [
       "Free-Operant Avoidance",
+      "Discriminated Avoidance",
       "Reversal Learning"
     ],
     "principles": [
@@ -26110,7 +26112,8 @@
       "Positive Reinforcement",
       "Negative Reinforcement",
       "Aversive Stimuli: Electric Shock",
-      "Reaction Time"
+      "Reaction Time",
+      "Discriminative Stimulus"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -26136,7 +26139,8 @@
     ],
     "topics": [
       "Aversive Stimuli: Electric Shock",
-      "Reaction Time"
+      "Reaction Time",
+      "Discriminative Stimulus"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -26304,7 +26308,6 @@
     ],
     "url": "https://doi.org/10.1901/jeab.1966.9-87",
     "process": [
-      "Schedule: Variable Interval",
       "Differential Reinforcement",
       "Reinforcement",
       "Interresponse Time",
@@ -26321,7 +26324,6 @@
       "class-review (unattributed)"
     ],
     "processes": [
-      "Schedule: Variable Interval",
       "Differential Reinforcement"
     ],
     "principles": [
@@ -26441,7 +26443,8 @@
       "Schedule: Variable Interval",
       "Positive Reinforcement",
       "Adjunctive Behavior",
-      "Gustatory Stimulus"
+      "Gustatory Stimulus",
+      "Response Bout"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -26461,7 +26464,8 @@
     ],
     "topics": [
       "Adjunctive Behavior",
-      "Gustatory Stimulus"
+      "Gustatory Stimulus",
+      "Response Bout"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -30438,12 +30442,9 @@
     ],
     "url": "https://doi.org/10.1901/jeab.1966.9-619",
     "process": [
-      "Interresponse Time",
       "Schedule: Differential Reinforcement of Low Rates",
       "Reinforcement",
-      "Serial Interactions",
-      "Operant Conditioning",
-      "Positive Reinforcement"
+      "Interresponse Time"
     ],
     "static-equation": "X_i = \\sum_{j=1}^{\\infty} \\alpha_j \\cos\\!\\left(\\omega_j t_i + \\phi_j\\right)",
     "static-equation-definitions": "X_i = value of the synthesized series X at sample index i (sampled at time t_i); t_i = time of the ith sample; \\alpha_j = amplitude of the jth harmonic component; \\omega_j = angular frequency of the jth harmonic component; \\phi_j = (randomly varying) phase of the jth harmonic component",
@@ -30453,23 +30454,20 @@
     "journal": "JEAB",
     "reviewed": false,
     "signoffs": [],
-    "ai-signoffs": 0,
+    "ai-signoffs": 1,
     "ai-reviewed": true,
-    "needs-human": true,
+    "needs-human": false,
     "processes": [
       "Schedule: Differential Reinforcement of Low Rates"
     ],
     "principles": [
-      "Reinforcement",
-      "Positive Reinforcement"
+      "Reinforcement"
     ],
     "topics": [
       "Interresponse Time"
     ],
-    "unmapped": [
-      "Serial Interactions",
-      "Operant Conditioning"
-    ]
+    "unmapped": [],
+    "evidence-tier": "verified_abstract"
   },
   {
     "id": "e7cc8b56-5bfa-4732-b2f4-4ecfca5a407a",
@@ -30603,11 +30601,11 @@
     ],
     "url": "https://doi.org/10.1901/jeab.1966.9-641",
     "process": [
+      "Free-Operant Avoidance",
       "Avoidance",
       "Negative Reinforcement",
       "Aversive Stimuli: Electric Shock",
-      "Response Rate",
-      "Temporal Stimulus"
+      "Response Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -30619,15 +30617,16 @@
     "signoffs": [
       "class-review (unattributed)"
     ],
-    "processes": [],
+    "processes": [
+      "Free-Operant Avoidance"
+    ],
     "principles": [
       "Avoidance",
       "Negative Reinforcement"
     ],
     "topics": [
       "Aversive Stimuli: Electric Shock",
-      "Response Rate",
-      "Temporal Stimulus"
+      "Response Rate"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -30759,8 +30758,7 @@
       "Delay of Reinforcement",
       "Aversive Stimuli",
       "Visual Stimulus",
-      "Reaction Time",
-      "Adjunctive Behavior"
+      "Reaction Time"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -30781,8 +30779,7 @@
       "Delay of Reinforcement",
       "Aversive Stimuli",
       "Visual Stimulus",
-      "Reaction Time",
-      "Adjunctive Behavior"
+      "Reaction Time"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -35466,8 +35463,7 @@
       "Stimulus Control",
       "Discrimination",
       "Positive Reinforcement",
-      "Post-Reinforcement Pause",
-      "Visual Stimulus"
+      "Post-Reinforcement Pause"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -35486,8 +35482,7 @@
       "Positive Reinforcement"
     ],
     "topics": [
-      "Post-Reinforcement Pause",
-      "Visual Stimulus"
+      "Post-Reinforcement Pause"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -35883,6 +35878,7 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338468/",
     "process": [
+      "Free-Operant Avoidance",
       "Response Cost",
       "Negative Reinforcement",
       "Avoidance",
@@ -35898,6 +35894,7 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [
+      "Free-Operant Avoidance",
       "Response Cost"
     ],
     "principles": [
@@ -35928,6 +35925,7 @@
     ],
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338469/",
     "process": [
+      "Free-Operant Avoidance",
       "Extinction",
       "Avoidance",
       "Negative Reinforcement",
@@ -35944,6 +35942,7 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [
+      "Free-Operant Avoidance",
       "Extinction"
     ],
     "principles": [
@@ -36079,7 +36078,7 @@
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338473/",
     "process": [
       "Reversal Learning",
-      "Successive Discrimination",
+      "Discrimination Learning",
       "Discrimination",
       "Conditioned Excitation"
     ],
@@ -36092,7 +36091,7 @@
     "signoffs": [],
     "processes": [
       "Reversal Learning",
-      "Successive Discrimination"
+      "Discrimination Learning"
     ],
     "principles": [
       "Discrimination",
@@ -102550,8 +102549,7 @@
       "Negative Reinforcement",
       "Avoidance",
       "Aggression",
-      "Aversive Stimuli",
-      "Reinforcer Magnitude"
+      "Aversive Stimuli"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -102572,8 +102570,7 @@
     ],
     "topics": [
       "Aggression",
-      "Aversive Stimuli",
-      "Reinforcer Magnitude"
+      "Aversive Stimuli"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -261759,17 +261756,51 @@
     ],
     "doi": "10.1016/j.beproc.2013.02.001",
     "url": "https://doi.org/10.1016/j.beproc.2013.02.001",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent",
+      "Schedule: Fixed Interval",
+      "Schedule: Variable Interval",
+      "Extinction",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control",
+      "Temporal Stimulus",
+      "Choice",
+      "Reinforcer Rate",
+      "Matching Law",
+      "Response Rate",
+      "Bias"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Five pigeons were trained in a procedure in which, with a specified probability, food was either available on a fixed-interval schedule on the left key, or on a variable-interval schedule on the right key. In Phase 1, we arranged, with a probability of 0.5, either a left-key fixed-interval schedule or a right-key variable-interval 30s, and varied the value of the fixed-interval schedule from 5s to 50s across 5 conditions. In Phase 2, we arranged either a left-key fixed-interval 20-s schedule or a right-key variable-interval 30-s schedule, and varied the probability of the fixed-interval schedule from 0.05 to 1.0 across 8 conditions. Phase 3 always arranged a fixed-interval schedule on the left key, and its value was varied over the same range as in Phase 1. In Phase 1, overall preference was generally toward the variable-interval schedule, preference following reinforcers was initially toward the variable-interval schedule, and maximum preference for the fixed-interval schedule generally occurred close to the arranged fixed-interval time, becoming relatively constant thereafter. In Phase 2, overall left-key preference followed the probability of the fixed-interval schedule, and maximum fixed-interval choice again occurred close to the fixed-interval time, except when the fixed-interval probability was 0.1 or less. The pattern of choice following reinforcers was similar to that in Phase 1, but the peak fixed-interval choice became more peaked with higher probabilities of the fixed interval. Phase 3 produced typical fixed-interval schedule responding. The results are discussed in terms of reinforcement effects, timing in the context of alternative reinforcers, and generalized matching. These results can be described by a quantitative model in which reinforcer rates obtained at times since the last reinforcer are distributed across time according to a Gaussian distribution with constant coefficient of variation before the fixed-interval schedule time, changing to extended choice controlled by extended reinforcer ratios beyond the fixed-interval time. The same model provides a good description of response rates on single fixed-interval schedules.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent",
+      "Schedule: Fixed Interval",
+      "Schedule: Variable Interval",
+      "Extinction"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Temporal Stimulus",
+      "Choice",
+      "Reinforcer Rate",
+      "Matching Law",
+      "Response Rate",
+      "Bias"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "ce8c9f1f-a049-424d-af36-4a76c3b93ce8",
@@ -264286,17 +264317,51 @@
     ],
     "doi": "10.1016/j.beproc.2013.07.027",
     "url": "https://doi.org/10.1016/j.beproc.2013.07.027",
-    "process": [],
+    "process": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Schedule: Differential Reinforcement of Other Behavior",
+      "Alternative Reinforcement",
+      "Extinction",
+      "Shaping",
+      "Schedule: Fixed Ratio",
+      "Positive Reinforcement",
+      "Resurgence",
+      "Reinforcer Rate",
+      "Response Rate",
+      "Changeover Delay",
+      "Response Topography"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The effects of reinforcement rate of alternative responding on resurgence were studied in six experiments with pigeons. In Experiment 1A, key pecking was maintained on a multiple variable-interval (VI) VI schedule in the Training phase. In the Response-Elimination phase, a variable differential-reinforcement-of-other-behavior (DRO) schedule was in effect in each component. Reinforcement rates were equal and then, higher in one (rich) component, and lower in the other (lean), than in the Training phase. More resurgence occurred in the lean component, but this could have resulted from response-rate differences between components in the Training-phase. Experiment 1B was a replication of Experiment 1A, but with experimentally-na\u00efve pigeons. Response-Elimination phase reinforcement rates were manipulated systematically in subsequent experiments: In Experiment 2, reinforcement rate was equal, in one component, and lower or higher in the other, than in the Training phase. In Experiment 3, reinforcers were discontinued before differential reinforcement rates were effected. In Experiment 4, reinforcement rates first were differential and, then, equal to those in the Training phase. In Experiments 5 and 6, differential reinforcement rates were arranged by using fixed-DROs and VIs for pecking a different key, respectively. Even though resurgence was not obtained with every pigeon, at least some small-magnitude resurgence occurred in each experiment and was not related systematically to reinforcement rates of alternative responding. Schedule differences, response topography, order of conditions and the length of each phase were not sufficient to account for these results.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Multiple",
+      "Schedule: Variable Interval",
+      "Schedule: Differential Reinforcement of Other Behavior",
+      "Alternative Reinforcement",
+      "Extinction",
+      "Shaping",
+      "Schedule: Fixed Ratio"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Resurgence",
+      "Reinforcer Rate",
+      "Response Rate",
+      "Changeover Delay",
+      "Response Topography"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "19746030-b66c-412b-8860-5fa97b60a207",
@@ -266597,17 +266662,33 @@
     ],
     "doi": "10.1016/j.beproc.2013.11.013",
     "url": "https://doi.org/10.1016/j.beproc.2013.11.013",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Positive Reinforcement",
+      "Reinforcer Quality",
+      "Discriminative Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "When humans and animals interact with one another over an extended time span they familiarise and may develop a relationship, which can exert an influence on both partners. For example, the behaviour of an animal in experiments may be affected by its relationship to the human experimenter. However, few studies have systematically examined the impact of human-animal relationships on experimental results. In the present study we investigated if familiarity with a human experimenter influences the performance of Common ravens (Corvus corax) and Carrion crows (Corvus corone corone) in interactive tasks. Birds were tested in two interactive cognitive tasks (exchange, object choice) by several experimenters representing different levels of familiarity (long and short-term). Our findings show that the birds participated more often in both tasks and were more successful in the exchange task when working with long-term experimenters than when working with short-term experimenters. Behavioural observations indicate that anxiety did not inhibit experimental performance but that the birds' motivation to work differed between the two kinds of experimenters, familiar and less familiar. We conclude that human-animal relationships (i.e. familiarity) may affect the experimental performance of corvids in interactive cognitive tasks.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Reinforcer Quality",
+      "Discriminative Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "66e0f6cd-a72e-48ce-b308-c9d4acd1ff5a",
@@ -266711,7 +266792,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "2bc135a0-0875-4899-b73f-9be806edd6d9",
@@ -266753,7 +266839,14 @@
     ],
     "doi": "10.1016/j.beproc.2013.12.010",
     "url": "https://doi.org/10.1016/j.beproc.2013.12.010",
-    "process": [],
+    "process": [
+      "Discrimination",
+      "Delay Discounting",
+      "Choice",
+      "Delay",
+      "Temporal Stimulus",
+      "Spatial Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -266761,9 +266854,21 @@
     "abstract": "Highlights \u2022 We ask whether scrub-jays prefer earlier cache-retrieval when caching.\u2022 Caching appears similar for trays that come back after 1 h, 25 h, and 49 h.\u2022 Caching appears similar for delays of 7 min and 26 h when no choice of trays is provided.\u2022 We find no evidence of a preference to cache in trays that are more accessible for recovery.",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Discrimination"
+    ],
+    "topics": [
+      "Delay Discounting",
+      "Choice",
+      "Delay",
+      "Temporal Stimulus",
+      "Spatial Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "78f99215-f5b1-46b6-961e-523464fa2a59",
@@ -266806,17 +266911,41 @@
     ],
     "doi": "10.1016/j.beproc.2013.12.011",
     "url": "https://doi.org/10.1016/j.beproc.2013.12.011",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Choice",
+      "Bias",
+      "Reinforcer Magnitude",
+      "Visual Stimulus",
+      "Stimulus Discriminability"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "The context in which food is presented can alter quantity judgments leading to sub-optimal choice behavior. Humans often over-estimate food quantity on the basis of how food is presented. Food appears larger if plated on smaller dishes than larger dishes and liquid volumes appear larger in taller cups than shorter cups. Moreover, smaller but fuller containers are preferred in comparison to larger, but less full containers with a truly larger quantity. Here, we assessed whether similar phenomena occur in chimpanzees. Four chimpanzees chose between two amounts of food presented in different sized containers, a large (2 oz.) and small (1 oz.) cup. When different quantities were presented in the same-sized cups or when the small cup contained the larger quantity, chimpanzees were highly accurate in choosing the larger food amount. However, when different-sized cups contained the same amount of food or the smaller cup contained the smaller amount of food (but looked relatively fuller), the chimpanzees often showed a bias to select the smaller but fuller cup. These findings contribute to our understanding of how quantity estimation and portion judgment is impacted by the surrounding context in which it is presented.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Bias",
+      "Reinforcer Magnitude",
+      "Visual Stimulus",
+      "Stimulus Discriminability"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "4c5406f9-1b67-41f1-98c9-bb944b562d8a",
@@ -267475,17 +267604,41 @@
     ],
     "doi": "10.1016/j.beproc.2014.01.007",
     "url": "https://doi.org/10.1016/j.beproc.2014.01.007",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Signal Detection",
+      "Discrimination",
+      "Stimulus Generalization",
+      "Peak Shift",
+      "Generalization Gradient",
+      "Response Bias",
+      "Auditory Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Learning to distinguish subtle differences in objects or events can impact how one generalizes. In some cases, training can cause novel events to appear more familiar or attractive than those actually experienced during training: the peak shift effect. This study examined whether individual differences in learning led to systematic patterns of generalization. Participants were trained to identify simulated birdsongs, and then tested on their ability to identify a target song presented among several similar songs that differed in pitch. Initial analysis showed that those attaining moderate proficiency at discriminating songs during training were more likely to shift than those performing poorly or proficiently. However, a neural network trained to output individuals' gradient dynamics using only performance during training as input found an additional set of training variables that predicted shift. Specifically, one subset of shifters had highly conservative response biases accompanied by very little change to perceptual sensitivity in training. These findings suggest that discrimination learning may only lead to generalization shifts in some individuals, and that all individuals who shift may not do so for the same reason.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning",
+      "Signal Detection"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Generalization"
+    ],
+    "topics": [
+      "Peak Shift",
+      "Generalization Gradient",
+      "Response Bias",
+      "Auditory Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "aebf96f1-38cb-4290-928c-7111db4c80f9",
@@ -267512,7 +267665,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "dd1a2ad8-295e-482e-a2e9-c5edcda77d96",
@@ -267847,7 +268005,10 @@
     ],
     "doi": "10.1016/j.beproc.2014.02.015",
     "url": "https://doi.org/10.1016/j.beproc.2014.02.015",
-    "process": [],
+    "process": [
+      "Auditory Stimulus",
+      "Response Topography"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -267856,8 +268017,15 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Auditory Stimulus",
+      "Response Topography"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "5c334f38-cfcf-4a1d-ac3f-95de715123ae",
@@ -270234,7 +270402,10 @@
     ],
     "doi": "10.1016/j.beproc.2014.10.006",
     "url": "https://doi.org/10.1016/j.beproc.2014.10.006",
-    "process": [],
+    "process": [
+      "Auditory Stimulus",
+      "Aversive Stimuli"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -270243,8 +270414,15 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Auditory Stimulus",
+      "Aversive Stimuli"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "12f12ec4-e73f-40c5-939d-4646e3f3d275",
