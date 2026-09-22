@@ -1,2 +1,5 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
 f1	532	First description of nest-decoration behaviour in a wild sub	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f_kind	554	A review of the behavioral effects of response force: Perspe	article_kind	article_kind	No study was extracted because the abstract reads as non-empirical. Is the kind right?	empirical | empirical+model | review | theoretical | commentary | methods | tutorial	review		
+f_kind	556	A review of cross-commodity delay discounting research with 	article_kind	article_kind	No study was extracted because the abstract reads as non-empirical. Is the kind right?	empirical | empirical+model | review | theoretical | commentary | methods | tutorial	review		
+f_kind	592	Accelerometer systems as tools for health and welfare assess	article_kind	article_kind	No study was extracted because the abstract reads as non-empirical. Is the kind right?	empirical | empirical+model | review | theoretical | commentary | methods | tutorial	review		

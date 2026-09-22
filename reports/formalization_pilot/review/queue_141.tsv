@@ -1,3 +1,6 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f_kind	2413	Simulation of habituation to simple and multiple stimuli	article_kind	article_kind	No study was extracted because the abstract reads as non-empirical. Is the kind right?	empirical | empirical+model | review | theoretical | commentary | methods | tutorial	theoretical		
 f1	2454	The sampling distribution of k	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f_kind	2478	Facultative virulence: A strategy to manipulate host behavio	article_kind	article_kind	No study was extracted because the abstract reads as non-empirical. Is the kind right?	empirical | empirical+model | review | theoretical | commentary | methods | tutorial	theoretical		
+f_kind	2484	Neural circuits underlying circadian behavior in Drosophila 	article_kind	article_kind	No study was extracted because the abstract reads as non-empirical. Is the kind right?	empirical | empirical+model | review | theoretical | commentary | methods | tutorial	review		
 f1	2492	Stimulus-dependent processing of temporal order	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

@@ -3085,3 +3085,52 @@ flag question now names the apparatus hint and offers the likely
 species, so a reviewer can answer without opening the paper. No species
 was inferred from apparatus wording, because that is a guess about the
 paper rather than something the abstract states.
+
+# Article kind on non-empirical abstract records (2026-09-22)
+
+`absrec.py` assigns `article_kind` from title and abstract wording. Overall
+agreement with a hand read is high (92% on a mixed sample), but the error is
+concentrated in the records the rules call non-empirical, which is also where a
+wrong kind is most costly: a non-empirical record gets no study extracted at
+all. A hand check of 18 such records scored 13 right (72%). The misses were
+apparatus papers pushed into `theoretical` by a too-narrow methods rule,
+commentaries and tributes with no "comment on" in the title, and a few genuine
+empirical reports whose abstracts read as discussion.
+
+Rule changes:
+
+- `METHODS_T` rewritten around equipment nouns (monochromator, electrode,
+  transducer, photocell, plethysmograph, relay, oscillator and so on) plus a
+  guarded adjective-and-noun pattern ("a simple/inexpensive/automatic ...
+  apparatus/device/circuit/chamber"). The title guard that suppresses it was
+  reduced to `effects of|as a function of|in response to`; the earlier guard
+  list also knocked out real apparatus papers.
+- New `TARGET` rule (the target article, the preceding paper, this brief
+  commentary, we comment on) and `TRIBUTE` rule (played a major role, in memory
+  of, his/her career), the latter fired either by a `Name: subtitle` title or by
+  an abstract whose first words are a person's name. `COMMENT` now also matches
+  "commentary on".
+- `EMPIRICAL` extended only with unambiguous markers: was/were
+  employed|conducted|administered, we ran|conducted|performed, the present
+  study, we compared, in vitro. A wider list tried first (sessions, trials, we
+  used, responses were) flipped theory papers such as a Rescorla-Wagner
+  analysis and a neural-network simulation into empirical, and was dropped.
+
+Applied in three rounds over the abstract and title tiers, skipping records
+whose text is blank or title-only and those already hand-corrected: 30 kinds
+re-derived (15, then 7, then 8). Records that became empirical were rebuilt
+through `m.build()` so they carry a study; each changed record notes the old and
+new kind. A 20-record sample drawn after round two scored 16 right; the four
+misses were three commentaries and one empirical report, and all four are what
+rounds two and three were written to catch, so that sample measures the rules
+before the last fix, not after it.
+
+Kind distribution on abstract-tier records after the changes: empirical 7329,
+theoretical 160, review 143, empirical+model 155, methods 70, commentary 50,
+tutorial 8.
+
+436 `article_kind` review flags were then added to the remaining non-empirical
+abstract records, asking whether the kind is right and offering the seven
+values. The rules cannot be pushed much further on abstract text alone; the
+residue needs a human read. Open flags across the corpus: 2,751 (article_kind
+2,150, domain 592, claim_type 7, quantifier 2).

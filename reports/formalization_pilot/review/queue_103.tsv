@@ -1,5 +1,7 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f_kind	1621	Contingency spaces and measures in classical and instrumenta	article_kind	article_kind	No study was extracted because the abstract reads as non-empirical. Is the kind right?	empirical | empirical+model | review | theoretical | commentary | methods | tutorial	theoretical		
 f1	1640	The role of elicited responding in behavioral contrast1	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	1641	The law of effect and avoidance: a quantitative relationship	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	1655	Formal properties of the matching law1	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f_kind	1666	An objective technique for recording shock-induced aggressio	article_kind	article_kind	No study was extracted because the abstract reads as non-empirical. Is the kind right?	empirical | empirical+model | review | theoretical | commentary | methods | tutorial	methods		
 f1	1697	The effect of overtraining on behavioral contrast and the pe	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

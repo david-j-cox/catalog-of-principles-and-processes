@@ -1,2 +1,3 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
+f_kind	2507	A SIMPLE NOISE SOURCE	article_kind	article_kind	No study was extracted because the abstract reads as non-empirical. Is the kind right?	empirical | empirical+model | review | theoretical | commentary | methods | tutorial	methods		
 f1	2518	Some effects of temporal variables on conditioned suppressio	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

@@ -1,4 +1,5 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
 f1	3950	Activite locomotrice de souris isolees, de deux lignees cons	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f_kind	3976	Response to and transport of brood by workers of Tapinoma er	article_kind	article_kind	No study was extracted because the abstract reads as non-empirical. Is the kind right?	empirical | empirical+model | review | theoretical | commentary | methods | tutorial	commentary		
 f1	3982	Adults' responses to infants varying in perceived cuteness	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	3985	Description of the behavior of praying mantis with particula	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

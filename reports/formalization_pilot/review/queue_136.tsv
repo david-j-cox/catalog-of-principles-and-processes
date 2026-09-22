@@ -1,6 +1,8 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
 f1	1922	Influence of the reinforcement magnitude on omission effects	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	1932	Temporal discounting and heart rate reactivity to stress	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f_kind	1949	Operant control of human eye movements	article_kind	article_kind	No study was extracted because the abstract reads as non-empirical. Is the kind right?	empirical | empirical+model | review | theoretical | commentary | methods | tutorial	review		
 f1	1955	Effects of context novelty vs. familiarity on latent inhibit	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f_kind	1963	Response to novel object in Wistar and wild-type (WWCPS) rat	article_kind	article_kind	No study was extracted because the abstract reads as non-empirical. Is the kind right?	empirical | empirical+model | review | theoretical | commentary | methods | tutorial	commentary		
 f1	1964	Negative anticipatory contrast: Does it involve anticipation	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	1999	Speeding up a master clock common to time, number and length	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
