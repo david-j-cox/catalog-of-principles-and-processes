@@ -3058,3 +3058,30 @@ Separately, 16 of 27 statistics recorded with "value truncated" (where
 a sentence split had cut the decimal part) were recovered from the
 source text by matching on degrees of freedom; 11 remain truncated
 because the source has several statistics with the same df.
+
+# Species flags on abstract records: matcher extension (2026-09-22)
+
+666 abstract-tier records carried a `domain` flag because the scripted
+pass found no species. `absrec.py` was extended: about 90 more common
+names (marsupials, mustelids, ungulates, reptiles, amphibians, fish,
+many invertebrate groups), a strict Latin-binomial matcher that works
+anywhere in title plus abstract (genus capitalised, species ending in a
+Latin suffix, with blacklists for English words such as "Alpine
+chamois" or "Inhibitory stimulus"), a plant-genus filter, and more
+human indicators (men, women, observers, preschoolers, adolescents,
+"mentally retarded", and so on).
+
+Result: species filled on 89 records (87 with one or two species; 2
+comparative papers keep the flag with the species list as the guess).
+A 15-record hand check found 14 right and 1 wrong (an obituary whose
+"species" was the person being remembered); that record and one other
+biographical piece were rewritten as commentary with no study.
+
+583 records still carry the flag. They are abstracts that genuinely do
+not name the subjects: 444 with no species wording at all, 95 that say
+only "subjects" or "participants", and 44 that describe an apparatus
+(key pecking, lever pressing, matching-to-sample). For 15 of those the
+flag question now names the apparatus hint and offers the likely
+species, so a reviewer can answer without opening the paper. No species
+was inferred from apparatus wording, because that is a guess about the
+paper rather than something the abstract states.
