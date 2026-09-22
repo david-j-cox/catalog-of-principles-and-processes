@@ -92,6 +92,18 @@
         "Optimal Foraging"
       ],
       "note": "rows coded before this point used v1 (hashes in sha256 above)"
+    },
+    {
+      "version": "v2.1",
+      "at": "2026-09-22T09:18:27+00:00",
+      "sha256": {
+        ".validation/taxonomy.json": "4ba4d8c13106342d8aae3aed634b13ee65d02fea3532d61b8ac4695e202dac4a",
+        ".validation/label_kinds.json": "246c04bfbcf9a5ada12b43e47f3b18b14eb82b51a75a14c4f7d055a7813ed3cd"
+      },
+      "added": [
+        "Simulation"
+      ],
+      "note": "Simulation-only studies are coded for the simulated procedure and tagged Simulation, per David J. Cox 2026-09-22"
     }
   ]
 }

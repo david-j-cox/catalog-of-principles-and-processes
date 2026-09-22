@@ -201,6 +201,13 @@ non_empirical to review / biographical / other, leave processes, principles and 
 EMPTY. Set non_empirical="no" for an empirical report and continue. An empirical paper
 with a long introduction is still empirical.
 
+SIMULATION STUDIES. A paper whose data come from simulated organisms, neural-network or
+robot models, or computational agents rather than live subjects is NOT non-empirical on
+that account. Set non_empirical="no", code the procedure the simulation arranged and the
+principle it instantiates exactly as for live subjects, and add "Simulation" to other_tags.
+A paper that only derives a model analytically, with no simulated or live behavior, is
+still non-empirical ("other").
+
 EQUATIONS (full_text / ocr_text only; otherwise "unknown"). equation_in_text is "present"
 when the article displays a set-off model equation mapping independent variables to
 behavior; name it briefly in equation_note. Inline statistics and fit diagnostics do not

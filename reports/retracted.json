@@ -486,5 +486,303 @@
    "reports/ai_first_pass_audit/audit_017_w07.jsonl"
   ],
   "at": "2026-09-21T21:49:19+00:00"
+ },
+ "2390": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_014_w01.jsonl",
+   "reports/ai_first_pass_audit/audit_014_w01.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "2786": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_014_w03.jsonl",
+   "reports/ai_first_pass_audit/audit_013_w03.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "2966": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_014_w04.jsonl",
+   "reports/ai_first_pass_audit/audit_014_w02.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "3075": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_014_w06.jsonl",
+   "reports/ai_first_pass_audit/audit_014_w03.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "3434": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_023_w08.jsonl",
+   "reports/ai_first_pass_audit/audit_021_w08.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "3528": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_015_w01.jsonl",
+   "reports/ai_first_pass_audit/audit_015_w02.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "3582": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_015_w06.jsonl",
+   "reports/ai_first_pass_audit/audit_015_w06.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "3712": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_025_w01.jsonl",
+   "reports/ai_first_pass_audit/audit_022_w03.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "3716": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_025_w01.jsonl",
+   "reports/ai_first_pass_audit/audit_022_w03.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "3766": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass_audit/audit_012_w06.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "3884": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_025_w03.jsonl",
+   "reports/ai_first_pass_audit/audit_023_w02.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "3960": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_025_w04.jsonl",
+   "reports/ai_first_pass_audit/audit_023_w03.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "4061": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_025_w06.jsonl",
+   "reports/ai_first_pass_audit/audit_023_w05.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "4157": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_025_w08.jsonl",
+   "reports/ai_first_pass_audit/audit_023_w07.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "4223": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass_audit/audit_016_w05.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "4228": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass_audit/audit_017_w04.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "4243": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_017_w04.jsonl",
+   "reports/ai_first_pass_audit/audit_017_w05.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "4262": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_017_w05.jsonl",
+   "reports/ai_first_pass_audit/audit_016_w09.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "4273": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_017_w05.jsonl",
+   "reports/ai_first_pass_audit/audit_017_w07.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "5274": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_035_w01.jsonl",
+   "reports/ai_first_pass_audit/audit_029_w02.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "6225": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_035_w02.jsonl",
+   "reports/ai_first_pass_audit/audit_029_w03.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "6606": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_035_w03.jsonl",
+   "reports/ai_first_pass_audit/audit_029_w04.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "6851": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_035_w03.jsonl",
+   "reports/ai_first_pass/batch_036_w01.jsonl",
+   "reports/ai_first_pass_audit/audit_029_w05.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "7028": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_035_w04.jsonl",
+   "reports/ai_first_pass_audit/audit_029_w06.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "7029": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_035_w05.jsonl",
+   "reports/ai_first_pass_audit/audit_029_w06.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "7323": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_018_w08.jsonl",
+   "reports/ai_first_pass_audit/audit_025_w06.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "7330": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_035_w06.jsonl",
+   "reports/ai_first_pass_audit/audit_029_w07.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "7495": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_035_w07.jsonl",
+   "reports/ai_first_pass_audit/audit_029_w07.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "7781": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_019_w08.jsonl",
+   "reports/ai_first_pass_audit/audit_027_w03.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "7905": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_019_w10.jsonl",
+   "reports/ai_first_pass_audit/audit_027_w05.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "7976": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_036_w06.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "8185": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_037_w01.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "8189": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_037_w01.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "8404": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_037_w05.jsonl",
+   "reports/ai_first_pass_audit/audit_031_w03.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "8405": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_037_w05.jsonl",
+   "reports/ai_first_pass_audit/audit_031_w03.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "8529": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_037_w09.jsonl",
+   "reports/ai_first_pass_audit/audit_031_w05.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "8540": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_037_w09.jsonl",
+   "reports/ai_first_pass_audit/audit_031_w05.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
+ },
+ "9459": {
+  "reason": "vocabulary v2.1: simulation studies are coded and tagged Simulation",
+  "files": [
+   "reports/ai_first_pass/batch_039_w04.jsonl"
+  ],
+  "at": "2026-09-22T09:18:27+00:00"
  }
 }

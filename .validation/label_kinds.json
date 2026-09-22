@@ -191,6 +191,7 @@
   "Short-Term Memory": "phenomenon",
   "Sign-Tracking": "phenomenon",
   "Signal Detection": "process",
+  "Simulation": "model",
   "Social Discounting": "phenomenon",
   "Social Transmission of Food Preference": "process",
   "Spatial Memory": "phenomenon",
@@ -226,7 +227,7 @@
   "Working Memory": "phenomenon"
  },
  "counts": {
-  "model": 9,
+  "model": 10,
   "phenomenon": 56,
   "process": 100,
   "measure": 36,
@@ -308,6 +309,7 @@
    "Vigilance",
    "Behavioral Economic Demand",
    "Optimal Foraging"
-  ]
+  ],
+  "v2.1": "2026-09-22: Simulation added (model kind); simulation studies are coded, not excluded"
  }
 }
