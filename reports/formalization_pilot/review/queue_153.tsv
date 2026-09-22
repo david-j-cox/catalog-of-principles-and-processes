@@ -1,6 +1,4 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
-f1	3601	Multiple exposures to adult males and reproductive activatio	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	3612	Effects of experience on agonistic behavior among American g	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	3614	Determination of the hunting strategy in the genus smithistr	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	3623	Suppression by reinforcement, a model for multiple-schedule 	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	3625	Preference for less segmented over more segmented reinforcem	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

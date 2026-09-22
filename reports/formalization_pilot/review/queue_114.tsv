@@ -1,5 +1,5 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
-f1	105	Escape Behavior Under Different Fixed Ratios and Shock Inten	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	105	Escape Behavior Under Different Fixed Ratios and Shock Inten	domain.species	domain	The abstract does not name a species. The apparatus wording suggests rat or other rodent (lever pressing). Which species were the subjects?	Columba livia | Homo sapiens | Rattus norvegicus | not empirical | other | other (state)	unknown		
 f1	116	Motivational Aspects of Escape from Punishment	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	126	Some effects of combined SDs1	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	157	BEHAVIORAL INTERACTION UNDER CONCURRENT SPACED-RESPONDING,VA	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

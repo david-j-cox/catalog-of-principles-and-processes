@@ -2,4 +2,3 @@ flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	
 f1	2201	Flying in the face of nature	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2218	Sexually dimorphic legs in a neotropical harvestman (Arachni	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2277	Behavioral contingency analysis	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	2287	Group size effect on vigilance: Evidence from Tibetan gazell	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

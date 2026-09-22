@@ -1,6 +1,5 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
 f1	2314	Understanding auditory distance estimation by humpback whale	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	2335	Group size effects on foraging and vigilance in migratory Ti	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2341	Constraints on evolutionary shifts in cooperative breeding	article_kind	article_kind	Title only: what kind of article is this?	empirical | review | theoretical | commentary | methods	theoretical		
 f1	2342	Integrating cooperative breeding into theoretical concepts o	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2374	The evolution of aggressive losers	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

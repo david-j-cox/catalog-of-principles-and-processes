@@ -1,7 +1,5 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
-f1	45	Behavior-Based Assessment of the Auditory Abilities of Brush	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	59	Rate, Probability and Matching: Comments on “The Identities 	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	62	Identities and Their Uses: Response to “Rate, Probability An	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	82	A PARADIGM FOR OPERANT CONDITIONING IN BLOW FLIES (PHORMIA T	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	84	THE DYNAMICS OF THE LAW OF EFFECT: A COMPARISON OF MODELS	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	94	The Effect of Changes in Criterion Value on Differential Rei	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

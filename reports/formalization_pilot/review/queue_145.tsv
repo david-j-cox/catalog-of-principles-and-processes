@@ -1,6 +1,5 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
 f1	2813	Behavioral pharmacology and timing	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	2836	The meaning of song repertoire size and song length to male 	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2839	Effects of interrupted social contact on the social behaviou	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2858	Graph use in psychology and other sciences	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2859	Evaluating data from behavioral analysis: visual inspection 	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

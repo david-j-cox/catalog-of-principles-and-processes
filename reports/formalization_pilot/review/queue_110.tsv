@@ -1,7 +1,7 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
 f1	2339	Plotting and analyzing cumulative response curves in operant	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2355	Parameters affecting the acquisition of Sidman avoidance1	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	2357	Brain-stimulation intensity, rate of self-stimulation, and r	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
+f1	2357	Brain-stimulation intensity, rate of self-stimulation, and r	domain.species	domain	The abstract does not name a species. The apparatus wording suggests rat or other rodent (lever pressing). Which species were the subjects?	Columba livia | Homo sapiens | Rattus norvegicus | not empirical | other | other (state)	unknown		
 f1	2369	Accurate and rapid reconditioning of spaced responding1	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2373	Operant extinction near zero1	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	2375	Shaping of three-man teams on a multiple DRL-DRH schedule us	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

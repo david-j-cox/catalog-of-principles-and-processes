@@ -1,6 +1,5 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
 f1	112	The Probability of Small Schedule Values and Preference for 	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	153	The Journal of The Experimental Analysis of Behavior at Fift	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	158	Aging and Intraindividual Variability in Performance: Analys	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	179	Relations among Functional Systems in Behavior Analysis	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	191	The Effects of Differential Training Procedures on Linked Pe	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		

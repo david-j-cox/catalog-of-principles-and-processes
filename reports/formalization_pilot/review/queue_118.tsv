@@ -1,5 +1,4 @@
 flag_id	record_n	title	target	category	question	options	extractor_guess	verdict	note
 f1	109	A standardised ethogram for the Psittaciformes	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
-f1	122	The importance of color and body size for reproductive decis	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	127	Individual variation in activity budgets of a stable populat	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
 f1	139	Bimodal distribution of inter-individual distance in free-ra	domain.species	domain	Abstract names no subjects; what species and kind?	Homo sapiens | Rattus norvegicus | Columba livia | other | not empirical	unknown		
