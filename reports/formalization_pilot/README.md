@@ -3030,3 +3030,31 @@ regenerated: 40 duplicate records removed, 33 tiers raised to
 `verified_abstract`, 6 records rewritten as title-only. Corpus is now
 11,319 records = 11,319 evidence index entries. Details in
 `abstract_mismatch_scan.md`.
+
+# Audit of the JEP:ALC per-experiment rewrite (2026-09-22)
+
+Same two-stage method as the JEAB/BP audit.
+
+Stage 1, hand check of 12 random studies (seed 20260922): subject
+counts right in 10 of 12 (one null that the paper does state, one
+enrolled/analyzed conflation); claims right in 12 of 12 against the
+paper's own results, with one claim omitting a stated exception (one
+chimpanzee beat chance in one phase). Evidence statistics matched the
+text in every case checked.
+
+Stage 2, systematic cross-check of all 166 split studies whose
+experiment segment contains a Subjects sentence: 7 wrong or incomplete
+counts, now fixed (an experiment given its sibling's count; three
+enrolled-vs-analyzed conflations; three nulls the papers do state).
+Each carries an "audit 2026-09-22" note. The 12 remaining flagged
+disagreements were checked by hand and are checker artifacts
+(combined-experiment studies, multi-species totals, prose matches).
+
+Measured error rate for this tier: 7 of 166 checkable counts (4%) were
+wrong before the audit; claim assignment held up in the 12-study
+sample.
+
+Separately, 16 of 27 statistics recorded with "value truncated" (where
+a sentence split had cut the decimal part) were recovered from the
+source text by matching on degrees of freedom; 11 remain truncated
+because the source has several statistics with the same df.
