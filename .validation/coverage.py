@@ -23,6 +23,7 @@ APPLIED = os.path.join(ROOT, 'reports/applied.json')
 RETRACTED = os.path.join(ROOT, 'reports/retracted.json')   # {idx: {reason, files}}: rows in those files are void
 TIERS = ['full_text', 'ocr_text', 'verified_abstract', 'stored_abstract', 'title_only']
 MAX_TEXT = 80000          # chars of evidence per record in a packet
+INFLIGHT_HOURS = 12       # packets older than this with no rows landed are treated as abandoned
 PER_WORKER = {'full_text': 10, 'ocr_text': 10, 'verified_abstract': 40, 'stored_abstract': 40, 'title_only': 60}
 
 
@@ -314,12 +315,17 @@ def cmd_batch(a):
         todo = sorted(set(i for i in inc if L.has_first(i)) | set(L.first)) 
         todo = [i for i in todo if not L.has_audit(i)]
     # never re-assign a record already handed to a packet, even if its line has not landed
-    # yet; a retraction dated after the packet reopens it, and --idx overrides explicitly
+    # yet; a retraction dated after the packet reopens it, and --idx overrides explicitly.
+    # Packets older than INFLIGHT_HOURS whose rows never landed were abandoned at a usage
+    # limit, so their records re-enter the queue.
     if not a.idx:
         retracted = jload(RETRACTED, {})
         assigned = set()
+        cutoff = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=INFLIGHT_HOURS)).isoformat(timespec='seconds')
         for man in glob.glob(os.path.join(PACKETS, ('fp' if a.stage == 'first' else 'au') + '_*', 'manifest.json')):
             m = jload(man, {})
+            if m.get('created', '') < cutoff:
+                continue
             for g in m.get('workers', {}).values():
                 for i in g:
                     r = retracted.get(str(i))
