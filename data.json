@@ -44187,6 +44187,7 @@
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1338711/",
     "process": [
       "Matching to Sample",
+      "Fear Conditioning",
       "Discrimination",
       "Conditioned Suppression",
       "Temporal Stimulus",
@@ -44203,7 +44204,8 @@
     "journal": "JEAB",
     "signoffs": [],
     "processes": [
-      "Matching to Sample"
+      "Matching to Sample",
+      "Fear Conditioning"
     ],
     "principles": [
       "Discrimination"
@@ -279405,6 +279407,7 @@
       "Schedule: Concurrent Variable-Interval",
       "Schedule: Concurrent",
       "Schedule: Fixed Interval",
+      "Schedule: Fixed Ratio",
       "Discrimination Learning",
       "Magazine Training",
       "Positive Reinforcement",
@@ -279428,6 +279431,7 @@
       "Schedule: Concurrent Variable-Interval",
       "Schedule: Concurrent",
       "Schedule: Fixed Interval",
+      "Schedule: Fixed Ratio",
       "Discrimination Learning",
       "Magazine Training"
     ],
@@ -280102,7 +280106,8 @@
       "Resistance to Extinction",
       "Reinforcer Rate",
       "Response Rate",
-      "Response Strength"
+      "Response Strength",
+      "Changeover Delay"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -280128,7 +280133,8 @@
       "Resistance to Extinction",
       "Reinforcer Rate",
       "Response Rate",
-      "Response Strength"
+      "Response Strength",
+      "Changeover Delay"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -281532,7 +281538,6 @@
       "Discrimination",
       "Numerical Stimulus",
       "Choice",
-      "Reinforcer Magnitude",
       "Local Enhancement"
     ],
     "static-equation": "",
@@ -281548,7 +281553,6 @@
     "topics": [
       "Numerical Stimulus",
       "Choice",
-      "Reinforcer Magnitude",
       "Local Enhancement"
     ],
     "unmapped": [],
@@ -284090,8 +284094,7 @@
       "Behavioral Contrast",
       "Post-Reinforcement Pause",
       "Response Rate",
-      "Reinforcer Rate",
-      "Reinforcer Quality"
+      "Reinforcer Rate"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -284112,8 +284115,7 @@
       "Behavioral Contrast",
       "Post-Reinforcement Pause",
       "Response Rate",
-      "Reinforcer Rate",
-      "Reinforcer Quality"
+      "Reinforcer Rate"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -285618,7 +285620,8 @@
       "Unconditioned Stimulus",
       "Reinforcer Quality",
       "Intertrial Interval",
-      "Response Rate"
+      "Response Rate",
+      "Compound Stimuli"
     ],
     "static-equation": "",
     "static-equation-definitions": "",
@@ -285641,7 +285644,8 @@
       "Unconditioned Stimulus",
       "Reinforcer Quality",
       "Intertrial Interval",
-      "Response Rate"
+      "Response Rate",
+      "Compound Stimuli"
     ],
     "unmapped": [],
     "ai-reviewed": true,
@@ -301042,7 +301046,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "21419658-1e36-48e2-b703-5bc8c6601291",
@@ -301069,7 +301078,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "35c874a1-3c81-486c-9321-34d44774d162",
@@ -301124,7 +301138,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "71a585a0-73fa-4cba-abfc-e63009d5afc3",
@@ -301225,17 +301244,41 @@
     ],
     "doi": "10.1016/j.beproc.2019.103912",
     "url": "https://doi.org/10.1016/j.beproc.2019.103912",
-    "process": [],
+    "process": [
+      "Observational Learning",
+      "Social Transmission of Food Preference",
+      "Discrimination",
+      "Stimulus Control",
+      "Choice",
+      "Visual Stimulus",
+      "Gustatory Stimulus",
+      "Stimulus Enhancement"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "A fruitful approach to investigate social learning in animals is based on paradigms involving the manipulation of artefacts. However, tool use and elaborate object manipulations are rare in natural conditions, suggesting that social learning evolved in other contexts where fitness consequences are higher, such as discriminating palatable from noxious foods, recognising predators or understanding social hierarchies. We focussed on one such context by investigating whether bonobos socially learned others' arbitrary food preferences through mere observation. To this end, we trained two demonstrators to prefer or avoid distinctly coloured food items, treated with either a sweet or bitter agent. Demonstrators then displayed their newly acquired preferences in front of na\u00efve subjects. In subsequent choice tests, subjects generally matched their choices to the demonstrators' preferred food colours, despite having already tasted the equally palatable colour alternative. Both age and exposure to demonstrator preference had a significant positive effect on the proportion of matched choices. Moreover, in a context where errors can be costly, social learning was instant insofar as six of seven subjects used socially learned information to influence their very first food choice. We discuss these findings in light of the current debate on the evolution of social learning in animals.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Observational Learning",
+      "Social Transmission of Food Preference"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Choice",
+      "Visual Stimulus",
+      "Gustatory Stimulus",
+      "Stimulus Enhancement"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "2ce0c15e-c064-4492-a525-265389c23fbc",
@@ -301447,17 +301490,43 @@
     ],
     "doi": "10.1016/j.beproc.2019.103920",
     "url": "https://doi.org/10.1016/j.beproc.2019.103920",
-    "process": [],
+    "process": [
+      "Response Differentiation",
+      "Differential Reinforcement",
+      "Schedule: Fixed Ratio",
+      "Extinction",
+      "Positive Reinforcement",
+      "Delay of Reinforcement",
+      "Measurement: Duration",
+      "Response Rate",
+      "Resurgence"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Three rats responded under schedules of delayed reinforcement in which sweetened condensed milk delivery depended upon lever-press durations exceeding or falling under a programmed value. For all rats, response durations increased compared to those emitted under a fixed-ratio 1\u2009schedule when unsignaled delayed reinforcers were programmed for lever-press durations exceeding 1\u2009s. For two of the rats, response durations also decreased when delayed reinforcer delivery was programmed for durations less than 1\u2009s. Extinction reduced response rate, but did not affect response duration. Data suggest that the rate decreasing effects of unsignaled delayed reinforcers may be separated from the effects those reinforcers have on a targeted continuous dimension.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Response Differentiation",
+      "Differential Reinforcement",
+      "Schedule: Fixed Ratio",
+      "Extinction"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Delay of Reinforcement",
+      "Measurement: Duration",
+      "Response Rate",
+      "Resurgence"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "c81a4cfa-2df6-4363-8c82-14f28e1e0772",
@@ -301620,7 +301689,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "4a6f67bf-5afd-43d4-951a-fba2263c124a",
@@ -301646,7 +301720,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "3979d8f1-0225-4b15-96d9-3ecdcd9ec540",
@@ -302060,7 +302139,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "35cc1d35-6e49-4147-8526-dc17e609352c",
@@ -302161,17 +302245,51 @@
     ],
     "doi": "10.1016/j.beproc.2019.103978",
     "url": "https://doi.org/10.1016/j.beproc.2019.103978",
-    "process": [],
+    "process": [
+      "Peak Procedure",
+      "Schedule: Multiple",
+      "Schedule: Fixed Interval",
+      "Schedule: Tandem",
+      "Schedule: Fixed Time",
+      "Stimulus Control",
+      "Discrimination",
+      "Stimulus Generalization",
+      "Positive Reinforcement",
+      "Temporal Stimulus",
+      "Delay of Reinforcement",
+      "Generalization Gradient",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Temporal control of behavior might be impaired by reinforcement devaluation and other motivational operations such as delaying reinforcement of the instrumental response. Here, we report an experiment that assessed the effect of delayed reinforcement on a timing peak procedure. Using a within-subject design with a multiple two-component schedule of reinforcement, we found evidence of flat temporal generalization gradients, along with degraded response-reinforcer contingency, lower response rates and changes in the responding patterns due to delayed reinforcement. This result is consistent with the Learning to Time (LeT) and some versions of Scalar Expectancy Theory (SET).",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Peak Procedure",
+      "Schedule: Multiple",
+      "Schedule: Fixed Interval",
+      "Schedule: Tandem",
+      "Schedule: Fixed Time"
+    ],
+    "principles": [
+      "Stimulus Control",
+      "Discrimination",
+      "Stimulus Generalization",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Temporal Stimulus",
+      "Delay of Reinforcement",
+      "Generalization Gradient",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "7dd9fd8e-5202-4279-97f3-eb5f50340546",
@@ -302276,17 +302394,35 @@
     ],
     "doi": "10.1016/j.beproc.2019.103984",
     "url": "https://doi.org/10.1016/j.beproc.2019.103984",
-    "process": [],
+    "process": [
+      "Extinction",
+      "Stimulus Control",
+      "Discrimination",
+      "Visual Stimulus",
+      "Reaction Time"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "One experiment evaluated the effect of extinction on the context dependence of non-extinguished information in a situation in which physical (images), rather than predominantly verbal, contexts were used in human predictive learning. Participants received training in which different foods (Cues) were associated with the presence or the absence of gastric illness (outcome) in customers of different restaurants (contexts). One cue was associated with the gastric illness while a different cue was either extinguished or not between groups. A change in the context at test led to a general decrease in both predictive judgments and the speed of responding to the non-extinguished cue. However, these decreases were greater when training was conducted during extinction of the different cue demonstrating the extinction makes acquisition context-specific (EMACS) effect. Results are contrasted with failures to find the effect in other reports and discussed in terms of extinction leading to an allocation of attentional resources to the context, facilitating the context dependence of information.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Extinction"
+    ],
+    "principles": [
+      "Stimulus Control",
+      "Discrimination"
+    ],
+    "topics": [
+      "Visual Stimulus",
+      "Reaction Time"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "15481cdd-0717-441d-b82a-eab6180f1bcd",
@@ -303034,7 +303170,9 @@
     ],
     "doi": "10.1016/j.beproc.2019.104022",
     "url": "https://doi.org/10.1016/j.beproc.2019.104022",
-    "process": [],
+    "process": [
+      "Choice"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -303043,8 +303181,14 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Choice"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "dbb9b265-7887-42d8-9715-8df5dbdac69b",
@@ -303944,7 +304088,10 @@
     ],
     "doi": "10.1016/j.beproc.2020.104102",
     "url": "https://doi.org/10.1016/j.beproc.2020.104102",
-    "process": [],
+    "process": [
+      "Choice",
+      "Aggression"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -303953,8 +304100,15 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Choice",
+      "Aggression"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "000740ed-5afd-41c2-b5fd-196c176c8c8e",
@@ -304026,17 +304180,45 @@
     ],
     "doi": "10.1016/j.beproc.2020.104105",
     "url": "https://doi.org/10.1016/j.beproc.2020.104105",
-    "process": [],
+    "process": [
+      "Alternative Reinforcement",
+      "Extinction",
+      "Schedule: Variable Ratio",
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Resurgence",
+      "Response Rate",
+      "Reinforcer Rate",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Resurgence is the reoccurrence of a target response when reinforcement for a more recently reinforced alternative response is eliminated or reduced. The present study arranged two successive three-phase procedures to assess whether resurgence decreases with repeated assessments. Moreover, we arranged a contextual change from the first to second assessment for some groups. Phase 1 reinforced a target response on a touchscreen computer with typically developing adults as participants according to either variable-ratio or variable-interval schedules of reinforcement. Phase 2 extinguished target responding and reinforced alternative responding. Phase 3 tested for resurgence by extinguishing alternative responding. Resurgence reliably occurred in all tests and decreased from the first to second exposure to the procedures but there were no effects of context change. Therefore, repeated exposures to resurgence tests reduced those effects but contextual changes had no effect.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Alternative Reinforcement",
+      "Extinction",
+      "Schedule: Variable Ratio",
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Resurgence",
+      "Response Rate",
+      "Reinforcer Rate",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "bffeee76-cffe-40f8-ac36-6d7fea46f95e",
@@ -304055,17 +304237,35 @@
     ],
     "doi": "10.1016/j.beproc.2020.104108",
     "url": "https://doi.org/10.1016/j.beproc.2020.104108",
-    "process": [],
+    "process": [
+      "Hypothetical Purchase Task",
+      "Positive Reinforcement",
+      "Demand Elasticity",
+      "Unit Price",
+      "Behavioral Economic Demand"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "OBJECTIVE\nThis study is aimed at comparing the relative reinforcing efficacy (RRE) of nicotine though CPT performance in function of alcohol and coffee consumption of treatment-seeking smokers.\n\n\nMATERIAL AND METHODS\nA total of 88 treatment-seeking smokers (60.2 % female) completed the CPT. A multivariate analysis of variance (MANOVA) was used to compare alcohol (consumers and abstainers of alcohol) and coffee intake (high coffee consumers and low coffee consumers) on CPT indices.\n\n\nRESULTS\nUnivariate effects of coffee\u2009\u00d7\u2009alcohol use interaction were significant for elasticity [F (1, 83)\u2009=\u20094.9435, p\u2009=\u2009.038, \u03b72\u2009=\u2009.051] and intensity [F (1, 83)\u2009=\u20096.972, p\u2009=\u2009.01, \u03b72\u2009=\u2009.077].\n\n\nCONCLUSIONS\nAlcohol and coffee use is associated with an elevated cigarette demand among treatment-seeking smokers. This finding suggests the need for specific interventions to reduce alcohol and coffee use in order to increase the effectiveness of treatments for smoking cessation.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Hypothetical Purchase Task"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Demand Elasticity",
+      "Unit Price",
+      "Behavioral Economic Demand"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "087b7870-6220-4f68-bc4a-238e15a1dd69",
@@ -304081,17 +304281,47 @@
     ],
     "doi": "10.1016/j.beproc.2020.104106",
     "url": "https://doi.org/10.1016/j.beproc.2020.104106",
-    "process": [],
+    "process": [
+      "Schedule: Variable Ratio",
+      "Schedule: Variable Interval",
+      "Response Cost",
+      "Schedule: Multiple",
+      "Positive Reinforcement",
+      "Negative Punishment",
+      "Response Bout",
+      "Interresponse Time",
+      "Response Rate",
+      "Reinforcer Magnitude",
+      "Reinforcer Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Two experiments examined factors controlling human free-operant performance in relation to predictions based on the nature of bout-initiation and within-bout responding. Overall, responding was higher for a random ratio (RR) than a random interval (RI) schedule, with equal rates of reinforcement. Bout-initiation rates were not different across the two schedules, but within-bout rates were higher on the RR schedule. Response cost reduced overall rates of responding, but tended to suppress bout-initiation responding more than within-bout responding (Experiments 1 & 2). In contrast, reinforcement magnitude increased all forms of responding (Experiment 2). One explanation consistent with these effects is that bout-initiation responses are controlled by overall rates of reinforcement through their impact on the context (i.e. are stimulus-driven), but that within-bout responses are controlled by response reinforcement (i.e. are goal-directed). These current findings are discussed in the light of these theoretical suggestions.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Variable Ratio",
+      "Schedule: Variable Interval",
+      "Response Cost",
+      "Schedule: Multiple"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Negative Punishment"
+    ],
+    "topics": [
+      "Response Bout",
+      "Interresponse Time",
+      "Response Rate",
+      "Reinforcer Magnitude",
+      "Reinforcer Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "57951d47-2095-46c7-bef9-2d3de9f54ce1",
@@ -304116,7 +304346,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "5c033635-69e1-4cf7-a430-5aa5689394cd",
@@ -304240,17 +304475,39 @@
     ],
     "doi": "10.1016/j.beproc.2020.104107",
     "url": "https://doi.org/10.1016/j.beproc.2020.104107",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Reversal Learning",
+      "Discrete Trials",
+      "Discrimination",
+      "Stimulus Control",
+      "Renewal",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "In one human predictive learning experiment, we demonstrated that an individual's propensity for response recovery following discrimination reversal learning is stable over time. Participants received four sessions of training with the first three sessions being separated by one week each, while the last session was conducted after a delay of four weeks. During each session, participants initially received discrimination training (E+, F-) in one context, followed by discrimination reversal training (E-, F+) in another context. Sessions each completed with a test, in which the stimuli were presented in the context of initial acquisition. Each test revealed response recovery according to the initially acquired stimulus-outcome contingencies. Furthermore, the strength of response recovery was correlated across sessions that were separated by one week (Sessions 1 and 2), and across sessions separated by four weeks (Sessions 3 and 4). Overall, intra-individual test behavior was stable in 87% of participants across two sessions, and in 79% of participants across four sessions. Our results indicate that inter-individual differences in response recovery are a reliable phenomenon, which is a finding that is not accounted by current theories of context-dependent learning.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning",
+      "Reversal Learning",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Discrimination",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Renewal",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "9f32b822-9d24-4e05-917f-3af965ee13bd",
@@ -304351,17 +304608,47 @@
     ],
     "doi": "10.1016/j.beproc.2020.104124",
     "url": "https://doi.org/10.1016/j.beproc.2020.104124",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Hypothetical Purchase Task",
+      "Stimulus Control",
+      "Positive Reinforcement",
+      "Choice",
+      "Bias",
+      "Visual Stimulus",
+      "Reaction Time",
+      "Reinforcer Magnitude",
+      "Demand Elasticity",
+      "Behavioral Economic Demand"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Drug-related cues have been extensively studied for their contributions to decision-making processes involving drug consumption. Less studied is how drug-related stimuli may impact decisions involving outcomes not directly related to substance use. Studies using concurrent choice tasks have demonstrated that cocaine and cannabis cues result in robust and selective biases for monetary reinforcers contiguous with those cues. The purpose of this study was to provide a conceptual replication of these findings with alcohol and cigarettes. Participants recruited using crowdsourcing completed a cued concurrent choice task involving presentation of two cues (one drug and one neutral) followed by concurrent monetary offers below each image. Alcohol (Experiment 1; N\u2009=\u2009103) and cigarette (Experiment 2; N\u2009=\u2009256) visual cues were evaluated. Participants with hazardous alcohol use and current cigarette use showed greater-than-indifference selection for the alcohol- (p\u2009=\u2009.004) and cigarette-cued (p\u2009=\u2009.02) monetary choices, respectively. Qualitative responses indicated that the most popular rationale for responding was \"image quality\" despite images having no explicit impact on the reinforcer received. Low alcohol use (p\u2009=\u2009.03) and non-cigarette using controls (p\u2009<\u2009.001) showed an avoidance bias with lower-than-indifference selection for drug-cued choices. These findings replicate and extend observations that spatially contiguous drug-related cues can bias decisions involving concurrently presented non-drug reinforcers.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials",
+      "Hypothetical Purchase Task"
+    ],
+    "principles": [
+      "Stimulus Control",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Bias",
+      "Visual Stimulus",
+      "Reaction Time",
+      "Reinforcer Magnitude",
+      "Demand Elasticity",
+      "Behavioral Economic Demand"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "54f7228d-ea89-4017-93a7-9be6c4000d35",
@@ -304380,17 +304667,41 @@
     ],
     "doi": "10.1016/j.beproc.2020.104125",
     "url": "https://doi.org/10.1016/j.beproc.2020.104125",
-    "process": [],
+    "process": [
+      "Schedule: Concurrent",
+      "Schedule: Progressive Interval",
+      "Schedule: Fixed Interval",
+      "Instructional Control",
+      "Discrete Trials",
+      "Positive Reinforcement",
+      "Choice",
+      "Delay of Reinforcement"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Delay of gratification (DofG) refers to the capacity to forego an immediate reward in order to receive a more desirable reward later. As a core executive function, it might be expected that DofG would follow the standard pattern of age-related decline observed in older adults for other executive tasks. However, there actually have been few studies of aging and DofG, and even these have shown mixed results, suggesting the need for further investigation and new approaches. The present study tested a novel reward-based decision-making paradigm enabling examination of age-related DofG effects in adult humans. Results showed that older adults earned fewer overall rewards than young adults, both before and after instruction regarding the optimal DofG strategy. Prior to instruction, learning this strategy was challenging for all participants, regardless of age. The finding of age-related impairments even after strategy instruction indicated that these impairments were not due to a failure to understand the task or follow the optimal strategy, but instead were related to self-reported difficulty in waiting for delayed rewards. These results suggest the presence of age-related changes in DofG capacity and highlight the advantages of this new experimental paradigm for use in future investigations, including both behavioral and neuroimaging studies.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Concurrent",
+      "Schedule: Progressive Interval",
+      "Schedule: Fixed Interval",
+      "Instructional Control",
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Delay of Reinforcement"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "f79b6e6c-8d2d-45aa-ab0a-20c44abf777e",
@@ -304407,17 +304718,39 @@
     ],
     "doi": "10.1016/j.beproc.2020.104135",
     "url": "https://doi.org/10.1016/j.beproc.2020.104135",
-    "process": [],
+    "process": [
+      "Reinforcer Devaluation",
+      "Restricted Feeding Schedule",
+      "Deprivation",
+      "Behavioral Contrast",
+      "Reinforcer Magnitude",
+      "Gustatory Stimulus",
+      "Choice"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Rats exposed to reward downshift (from 32% to 4% sucrose) increase 2% alcohol intake in a 2-h, free-choice preference test which also offered water. This effect was accompanied by augmented general activity in the elevated plus maze (Donaire et al., 2018, Behav Proc, 150, 59-65). In the present study we analyzed the effect of alcohol consumption induced by reward downshift on anxiety behaviors registered in the hole-board (HB) test. Sixteen food-deprived female Wistar rats received 32% sucrose for ten 5-min daily sessions and were then downshifted to 4% sucrose for two 5-min daily sessions (postshift). Sessions also involved testing animals in a 2-h, 2-bottle preference task with 2% alcohol vs. water (Group A), or water vs. water (Group W). On postshift sessions, animals were exposed to a 6-min HB test after the preference task. Reward devaluation significantly reduced sucrose intake in Groups A and W, and increased alcohol consumption in Group A, but had no effect on water consumption in Group W. Increased alcohol consumption was followed by higher head-dipping frequency in the HB test compared with Group W. The results are discussed in terms of the impact of reward loss on anxiety behaviors in the HB test and the anxiolytic effects of alcohol in situations involving negative affect.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Reinforcer Devaluation",
+      "Restricted Feeding Schedule"
+    ],
+    "principles": [
+      "Deprivation"
+    ],
+    "topics": [
+      "Behavioral Contrast",
+      "Reinforcer Magnitude",
+      "Gustatory Stimulus",
+      "Choice"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "c84d26c8-4a87-4da7-81ed-e8726d2afaed",
@@ -304462,17 +304795,41 @@
     ],
     "doi": "10.1016/j.beproc.2020.104137",
     "url": "https://doi.org/10.1016/j.beproc.2020.104137",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Choice",
+      "Risk-Sensitive Foraging",
+      "Reinforcer Quality",
+      "Visual Stimulus",
+      "Discriminative Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Humans have generally been considered risk averse for gains. Yet, growing evidence shows that risk preferences may change across reward currencies and depend on the type of tasks used to measure them. Here, we examined how context affects human risk preferences to shed light on the psychological mechanisms underlying human decision-making under risk. Participants were presented with a descriptive risky choice task involving repeated choices between real options and they were provided with trial-by-trial feedback. We manipulated the type of reward and, for the first time, the format of the choice stimuli. Options were either 2D computer-based images or concrete 3D objects, and participants received food or money as reward. First, we found that participants were more risk-seeking for food compared to money, suggesting that people treat money differently from consumable rewards. Second, we found that people were more risk-seeking when they made choices between concrete 3D objects than between 2D computer-based images. Our results strengthened the evidence that human choice patterns may change depending on the context and, for the first time, showed that the format of the choice stimuli does affect risk preferences, an important consideration for future research.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination"
+    ],
+    "topics": [
+      "Choice",
+      "Risk-Sensitive Foraging",
+      "Reinforcer Quality",
+      "Visual Stimulus",
+      "Discriminative Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "5cc42154-e924-4c04-b526-a703562203df",
@@ -304663,17 +305020,49 @@
     ],
     "doi": "10.1016/j.beproc.2020.104146",
     "url": "https://doi.org/10.1016/j.beproc.2020.104146",
-    "process": [],
+    "process": [
+      "Temporal Bisection",
+      "Discrete Trials",
+      "Differential Reinforcement",
+      "Schedule: Limited Hold",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Temporal Stimulus",
+      "Auditory Stimulus",
+      "Response Bias",
+      "Bias",
+      "Reinforcer Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "We investigated how differential payoffs affect the temporal discrimination of humans. In a temporal bisection task, participants learned to make one response after a short sample and another after a long sample. When presented with a range of intermediate samples, the proportion of responses fitted well a Gaussian-like distribution function characterized by a location (bias), a scale (sensitivity) parameter, and two asymptote (discrimination) parameters. In Experiment 1, when one response yielded more reinforcers than the other, parameters were unaltered, but overall responses increased for the response producing higher payoffs. In Experiment 2, we used a video game to track motion during the sample and participants learned to approach the \"short\" response location at sample onset and remain there before departing to the \"long\" location on long trials. Departure times were shorter when \"long\" choices produced higher payoffs than \"short\" and matched well the shifted psychometric functions. However, on some trials, subjects were biased for short, returning to the short side after having departed towards long. Evidence was found for effects of differential payoffs on response bias, but discrimination and sensitivity did not change consistently. These results favor a behavioral account of timing processes.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Temporal Bisection",
+      "Discrete Trials",
+      "Differential Reinforcement",
+      "Schedule: Limited Hold"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Temporal Stimulus",
+      "Auditory Stimulus",
+      "Response Bias",
+      "Bias",
+      "Reinforcer Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "7d36cb9b-d9cf-4868-ac3b-c600e765c0e7",
@@ -304999,7 +305388,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "aeb6721f-20e5-43cd-9df0-41adbe876eaf",
@@ -305977,17 +306371,65 @@
     ],
     "doi": "10.1016/j.beproc.2020.104219",
     "url": "https://doi.org/10.1016/j.beproc.2020.104219",
-    "process": [],
+    "process": [
+      "Alternative Reinforcement",
+      "Extinction",
+      "Schedule: Multiple",
+      "Schedule: Concurrent",
+      "Schedule: Variable Interval",
+      "Schedule: Tandem",
+      "Schedule: Chain",
+      "Schedule: Variable Time",
+      "Schedule: Fixed Interval",
+      "Schedule: Fixed Time",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control",
+      "Resurgence",
+      "Delay of Reinforcement",
+      "Reinforcer Rate",
+      "Changeover Delay",
+      "Response Rate",
+      "Discriminative Stimulus",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Three experiments were conducted with pigeons to assess discriminated periods of nonreinforcement as precipitators of resurgence. Each experiment occurred in three phases. In the Training phase, key-pecking was reinforced according to variable-interval schedules that alternated between two response keys (Experiment 1) or were concurrently available on two response keys (Experiments 2a & 2b). In the Alternative-Reinforcement phase, responding to one key was extinguished, while that to the other was reinforced according to tandem schedules. These then were replaced by chained schedules with the same programmed reinforcement rate in the Resurgence-Test phase. Resurgence occurred both when the signaled period of nonreinforcement was a darkened keylight in the terminal link of the chain schedule (Experiment 1) and a darkened keylight (Experiment 2a) or keylight color change (Experiment 2b) in the initial link of the chain schedule. Thus, signaled periods of extinction, without accompanying reductions in reinforcement rate, precipitated resurgence, suggesting that resurgence is not the result of worsening of overall reinforcement conditions, but also occurs when local conditions of reinforcement are worsened.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Alternative Reinforcement",
+      "Extinction",
+      "Schedule: Multiple",
+      "Schedule: Concurrent",
+      "Schedule: Variable Interval",
+      "Schedule: Tandem",
+      "Schedule: Chain",
+      "Schedule: Variable Time",
+      "Schedule: Fixed Interval",
+      "Schedule: Fixed Time"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Resurgence",
+      "Delay of Reinforcement",
+      "Reinforcer Rate",
+      "Changeover Delay",
+      "Response Rate",
+      "Discriminative Stimulus",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "14a3949c-4d7e-4368-8526-ba3cb37c2021",
@@ -306796,17 +307238,45 @@
     ],
     "doi": "10.1016/j.beproc.2020.104257",
     "url": "https://doi.org/10.1016/j.beproc.2020.104257",
-    "process": [],
+    "process": [
+      "Schedule: Differential Reinforcement of Other Behavior",
+      "Omission Training",
+      "Noncontingent Reinforcement",
+      "Schedule: Fixed Time",
+      "Schedule: Variable Time",
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Negative Punishment",
+      "Response Rate",
+      "Reinforcer Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Abstract Following lever-press training on variable-interval 30-s schedules, rats were exposed to three types of schedules designed to eliminate lever pressing. The first two were variations on what is called a differential-reinforcement-of-other-behavior (DRO, \u201czero rate\u201d, or [target response] omission schedule) schedule. Under both variations, reinforcers were scheduled to occur in different conditions after either fixed or variable inter-reinforcer intervals (IRIs). Under one variation each lever press reset the time interval (i.e., \u201cresetting DRO\u201d) and under the other a reinforcer delivery scheduled at the end of an IRI was cancelled by the first response during the IRI (i.e., \u201ccycle DRO\u201d). In another condition reinforcers were delivered independently of responding after fixed or variable time periods. Each of the DRO procedures reduced response rates quickly and to near zero across ten sessions. The time schedules also reduced responding, albeit at a slower rate. The results extend the analogy of omission training to freeoperant avoidance to shock-deletion avoidance schedules.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Differential Reinforcement of Other Behavior",
+      "Omission Training",
+      "Noncontingent Reinforcement",
+      "Schedule: Fixed Time",
+      "Schedule: Variable Time",
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Negative Punishment"
+    ],
+    "topics": [
+      "Response Rate",
+      "Reinforcer Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "ba609e7d-7146-4a3d-b81f-c2a22de3b4f8",
@@ -306852,17 +307322,43 @@
     ],
     "doi": "10.1016/j.beproc.2020.104259",
     "url": "https://doi.org/10.1016/j.beproc.2020.104259",
-    "process": [],
+    "process": [
+      "Conditioned Taste Aversion",
+      "Extinction",
+      "Conditioned Excitation",
+      "Stimulus Control",
+      "Gustatory Stimulus",
+      "Olfactory Stimulus",
+      "Compound Stimuli",
+      "Unconditioned Stimulus",
+      "Aversive Stimuli"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "It has been suggested that conditioned food aversion (CFA) could be a potential non-lethal intervention by which to deter attacks on livestock by large carnivores. CFA occurs when an animal associates the characteristics of a food with an illness, thus rejecting that food in subsequent encounters. CFA can be associated with an artificial odour during conditioning. Despite the debate surrounding the use of this intervention, more studies evaluating the effectiveness of CFA are necessary. We experimentally evaluated the potential of microgranulated levamisole\u2009+\u2009a vanilla odour cue to induce CFA in captive Iberian wolves (Canis lupus signatus). Four out of the five wolves treated showed an aversion to the meat for a minimum of one month after conditioning. The microgranulated presentation masked the flavour and smell of the levamisole but increased its volume, which may have facilitated its detection by the wolves. We also observed that the strength of the odour played an important role in the aversion extinction. The use of microgranulated levamisole\u2009+\u2009an odour cue has the potential to be used as an intervention by which to induce aversive conditioning in wolves in the wild, although rigorous field tests are required. We discuss the potential of CFA to deter attacks on livestock by large carnivores.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Conditioned Taste Aversion",
+      "Extinction"
+    ],
+    "principles": [
+      "Conditioned Excitation",
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Gustatory Stimulus",
+      "Olfactory Stimulus",
+      "Compound Stimuli",
+      "Unconditioned Stimulus",
+      "Aversive Stimuli"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "c821ad13-da98-4a27-b1f5-1b5c91a7bf4b",
@@ -307453,7 +307949,12 @@
     ],
     "doi": "10.1016/j.beproc.2020.104294",
     "url": "https://doi.org/10.1016/j.beproc.2020.104294",
-    "process": [],
+    "process": [
+      "Stimulus Control",
+      "Aggression",
+      "Dominance",
+      "Visual Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -307461,9 +307962,19 @@
     "abstract": "Neural and endocrine responses provide quantitative measures that can be used for discriminating behavioral output analyses. Experimental design differences often make it difficult to compare results with respect to the mechanisms producing behavioral actions. We hypothesize that comparisons of distinctive behavioral paradigms or modification of social signals can aid in teasing apart the subtle differences in animal responses to social stress. Eyespots are a unique sympathetically activated sign stimulus of the lizard Anolis carolinensis that influence aggression and social dominance. Eyespot formation along with measurements of central and plasma monoamines enable comparison of paired male aggressive interactions with those provoked by a mirror image. The results suggest that experiments employing artificial application of sign stimuli in dyadic interactions amplify behavioral, neural and endocrine responses, and foreshorten behavioral interactions compared to those that develop among pairs naturally. While the use of mirrors to induce aggressive behavior, produces simulated interactions that appear normal, some behavioral, neural and endocrine responses are amplified in these experiments as well. In contrast, mirror image interactions also limit the level of certain behavioral and neuroendocrine responses, as true social communication does not occur during interaction with mirror images, rank relationships can never be established. Multiple experimental approaches, such as combining naturalistic social interactions with virtual exchanges and/or manipulation of sign stimuli, can often provide added depth to understanding the motivation, context, and mechanisms that produces specific behaviors. The addition of endocrine and neural measurements helps identify the contributions of specific behavioral elements to the social processes proceeding.",
     "signoffs": [],
     "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "principles": [
+      "Stimulus Control"
+    ],
+    "topics": [
+      "Aggression",
+      "Dominance",
+      "Visual Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "db12ac85-d22d-43d7-b95e-5f3a93523959",
@@ -308264,7 +308775,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "1b4ce4f6-3771-4807-8c80-8fb2d5eca8ff",
@@ -308401,7 +308917,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "other",
+    "evidence-tier": "full_text"
   },
   {
     "id": "1a18ceda-cbdd-44d8-ba8f-d60465ab52c7",
@@ -309491,17 +310012,53 @@
     ],
     "doi": "10.1016/j.beproc.2021.104440",
     "url": "https://doi.org/10.1016/j.beproc.2021.104440",
-    "process": [],
+    "process": [
+      "Extinction",
+      "Schedule: Variable Interval",
+      "Schedule: Tandem",
+      "Schedule: Fixed Time",
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Deprivation",
+      "Renewal",
+      "Delay of Reinforcement",
+      "Response Rate",
+      "Reinforcer Rate",
+      "Olfactory Stimulus",
+      "Visual Stimulus",
+      "Tactile Stimulus"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "ABA renewal was assessed by decreasing response rates by means of extinction or a 12-s delay of reinforcement in one experiment with rats. In a first phase, rats were trained to lever press for water in Context A. Rats were exposed to a second phase in Context B, where lever-pressing decreased for all rats; for one group of rats, lever-pressing decreased by means of extinction, while lever-pressing decreased by means of a 12-s delay for the other group. During a third phase, both groups were once again exposed to Context A with no reinforcer deliveries for lever-pressing. Once rats were exposed to the latter phase, renewal was observed for both groups. Results suggest that delay of reinforcement can be used as an alternative procedure to help reduce behavior and mitigate relapse.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Extinction",
+      "Schedule: Variable Interval",
+      "Schedule: Tandem",
+      "Schedule: Fixed Time"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Stimulus Control",
+      "Deprivation"
+    ],
+    "topics": [
+      "Renewal",
+      "Delay of Reinforcement",
+      "Response Rate",
+      "Reinforcer Rate",
+      "Olfactory Stimulus",
+      "Visual Stimulus",
+      "Tactile Stimulus"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "793c7073-084a-4c22-ba44-869a4d6c84f4",
@@ -311156,7 +311713,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "other",
+    "evidence-tier": "full_text"
   },
   {
     "id": "f299fdbd-4a12-4142-8e2b-8dfcda15a6cd",
@@ -312110,17 +312672,39 @@
     ],
     "doi": "10.1016/j.beproc.2022.104586",
     "url": "https://doi.org/10.1016/j.beproc.2022.104586",
-    "process": [],
+    "process": [
+      "Alternative Reinforcement",
+      "Extinction",
+      "Schedule: Variable Interval",
+      "Positive Reinforcement",
+      "Resurgence",
+      "Reinforcer Magnitude",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Resurgence refers to an increase of a previously reinforced target behavior following the worsening of conditions for a more recently reinforced alternative behavior. There is evidence to suggest that alternative reinforcers of greater magnitude are more effective at reducing target responding but may also result in more resurgence when removed. Similar effects have been observed with high rates of alternative reinforcement. However, in clinical settings, reinforcement rate thinning is used to reduce the likelihood of resurgence associated with higher rates of alternative reinforcement. Given the clinical importance of alternative reinforcer magnitude, it is necessary to evaluate how reinforcer magnitude thinning may impact resurgence as well. Following Phase 1 in which target responding was reinforced, rats earned either large (six pellets), small (one pellet), or thinned (reduced from six pellets to one across sessions) magnitude reinforcement for alternative responding during target-response extinction in Phase 2. Then, alternative responding was placed on extinction for all groups in Phase 3. Target responding was comparably elevated at the end of Phase 2 for groups Small and Thin compared to group Large. In Phase 3, resurgence was evident only in group Large but target responding remained relatively elevated in groups Small and Thin. These results provide additional evidence of the important interplay between conditions of alternative reinforcement and the persistence and resurgence of target responding.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Alternative Reinforcement",
+      "Extinction",
+      "Schedule: Variable Interval"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Resurgence",
+      "Reinforcer Magnitude",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "b17bd1ea-18ed-4d1d-954e-e1fb2792ca9b",
@@ -312165,17 +312749,51 @@
     ],
     "doi": "10.1016/j.beproc.2022.104584",
     "url": "https://doi.org/10.1016/j.beproc.2022.104584",
-    "process": [],
+    "process": [
+      "Adjusting-Delay Procedure",
+      "Schedule: Fixed Interval",
+      "Peak Procedure",
+      "Discrete Trials",
+      "Magazine Training",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Temporal Stimulus",
+      "Intertrial Interval"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Interventions exposing rats to delayed-reward contingencies attenuate suboptimal impulsive choices, a preference for a smaller-sooner (SS) over a larger-later (LL) reward. Interventions may potentially improve delay-tolerance, timing of delays, and/or discrimination of reward magnitudes. Generalization from the intervention to impulsive choice under different procedures can provide insights into the processes that underlie the intervention effects. Experiment 1 tested intervention effects on systematic-delay (SYS) and adjusting-delay (ADJ) procedures, predicting that intervention effects would be more effective on the SYS procedure with predictable delays. The ADJ procedure did not benefit significantly from intervention, but the SYS procedure, unexpectedly, showed greater impulsive choices following intervention. Experiment 2 tested whether short (5s) SS intervention delays may have promoted greater impulsivity in the SYS impulsive choice procedure in Experiment 1. Short SS delays in choice and intervention procedures increased impulsive choices in comparison to longer (10s) delays. Incongruent SS delays in the intervention/choice procedures resulted in negative intervention effects. The results suggest that short SS delays are detrimental to self-control and that specific temporal information generalizes from the intervention to the SYS choice task, but not the ADJ choice task.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Adjusting-Delay Procedure",
+      "Schedule: Fixed Interval",
+      "Peak Procedure",
+      "Discrete Trials",
+      "Magazine Training"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination"
+    ],
+    "topics": [
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude",
+      "Temporal Stimulus",
+      "Intertrial Interval"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "2b51be6f-5cef-47e9-8430-6e33a67319ed",
@@ -312475,17 +313093,45 @@
     ],
     "doi": "10.1016/j.beproc.2022.104620",
     "url": "https://doi.org/10.1016/j.beproc.2022.104620",
-    "process": [],
+    "process": [
+      "Alternative Reinforcement",
+      "Extinction",
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Ratio",
+      "Shaping",
+      "Magazine Training",
+      "Positive Reinforcement",
+      "Resurgence",
+      "Response Rate",
+      "Changeover Delay"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Resurgence refers to a behavioral process in which a recent response is extinguished (or reinforcement conditions worsen) and a previously extinguished response recurs. In previous research, resurgence has been reliably produced when the resurgence procedure is repeated. Changes in the degree of increase of the resurging response across iterations of the procedure have been inconsistent, however, with some studies showing increases and some showing no changes or decreases in resurgence magnitude. The present study examined the nature of resurgence across repeated iterations of the conventional resurgence procedure by exposing four pigeons to the resurgence procedure six times in succession. In the first condition of the resurgence procedure, pecks on one key (e.g., the left) were reinforced under a variable-interval (VI) 30-s schedule. In the second condition pecks on that key were extinguished, and pecks on another key (e.g., the right) were reinforced under the same schedule. In the final condition there were no programmed consequences for either response. Resurgence was observed in 21 of 24 opportunities (87.5%). Iteration-over-iteration increases in resurgence were observed in 15 of 20 opportunities (75.0%), and this increase was found to be statistically significant. These findings demonstrate that, under certain conditions, resurgence generally increases in magnitude with repeated exposure to the procedures that generate it.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Alternative Reinforcement",
+      "Extinction",
+      "Schedule: Variable Interval",
+      "Schedule: Fixed Ratio",
+      "Shaping",
+      "Magazine Training"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Resurgence",
+      "Response Rate",
+      "Changeover Delay"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "2d19395a-0231-492a-b354-477239449b4a",
@@ -312530,17 +313176,41 @@
     ],
     "doi": "10.1016/j.beproc.2022.104622",
     "url": "https://doi.org/10.1016/j.beproc.2022.104622",
-    "process": [],
+    "process": [
+      "Discrete Trials",
+      "Autoshaping",
+      "Positive Reinforcement",
+      "Discrimination",
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Impulsive choice may play an important role in serious health-related decisions, like addiction tendencies. Thus, there is merit in exploring interventions that reduce impulsive choice. Delay-exposure training involves extended experience with delayed reinforcement. Following training, delay-exposed rats make fewer impulsive choices than control rats. The reducing effects of delay exposure training on impulsive choice have been replicated in male rats seven times. For the first time, this study evaluated the effects of delay exposure training in female rats. Thirty-six rats were randomly assigned to either delay-exposure or immediacy-exposure training. Then, rats underwent two impulsive choice assessments in which they chose between one immediate pellet or three delayed pellets. In the first assessment, delays increased within-sessions, across trial blocks from 0, 8, 16, to 32s. In the second assessment, delays to the larger reward increased between-sessions, from 8, 16, 32, to 4s. Unlike findings with male rats, delay-exposure training produced a reduction in impulsive choice only in the initial five sessions in female rats. Possible reasons for the lack of lasting effect in female rats are discussed and future research directions are identified.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrete Trials",
+      "Autoshaping"
+    ],
+    "principles": [
+      "Positive Reinforcement",
+      "Discrimination"
+    ],
+    "topics": [
+      "Delay Discounting",
+      "Choice",
+      "Delay of Reinforcement",
+      "Reinforcer Magnitude"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "1ba86292-ce71-48fd-8244-6324e16d301e",
@@ -312680,7 +313350,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "other",
+    "evidence-tier": "full_text"
   },
   {
     "id": "4f7ff126-297c-4790-a63e-ee59b5665cf1",
@@ -312728,7 +313403,10 @@
     ],
     "doi": "10.1016/j.beproc.2022.104630",
     "url": "https://doi.org/10.1016/j.beproc.2022.104630",
-    "process": [],
+    "process": [
+      "Courtship",
+      "Choice"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -312737,8 +313415,15 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Courtship",
+      "Choice"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "773eb267-f66a-456d-b91e-46098ab8d7f7",
@@ -312792,7 +313477,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "66409d6f-da6a-459d-bb4e-394862fa5161",
@@ -312922,17 +313612,47 @@
     ],
     "doi": "10.1016/j.beproc.2022.104644",
     "url": "https://doi.org/10.1016/j.beproc.2022.104644",
-    "process": [],
+    "process": [
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Error Correction",
+      "Discrimination",
+      "Positive Reinforcement",
+      "Choice",
+      "Visual Stimulus",
+      "Discriminative Stimulus",
+      "Reaction Time",
+      "Response Bias",
+      "Intertrial Interval"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "In many species, the allocation of exploration and exploitation responses to environmental stimuli is important for survival. In this exploratory study, we determined whether dogs (Canis familiaris) explored novel stimuli in a visual discrimination task using food reinforcers. Initially, the dogs were trained with two pairs of simultaneous visual discrimination tasks. Having achieved the learning criterion, the dogs were presented with a pair of stimuli including a novel stimulus and a previously reinforced stimulus in the probe trials (familiar stimulus). Dogs were reinforced by 50% for novel stimuli and 100% for familiar stimuli. The proportions of responses to novel and familiar stimuli in the probe trials were considered to reflect the propensity for exploration and exploitation, respectively. The five dogs tested selected the novel stimulus more frequently (in 22 of the 30 probe trials; binomial test, P = 0.016). Therefore, dogs prefer novel stimuli over familiar ones, suggesting that this species, which is less neophobic than wolves (Canis lupus), would likely allocate more responses to exploration. Comparisons among breeds or with wolves are warranted in future studies.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Discrimination Learning",
+      "Discrete Trials",
+      "Error Correction"
+    ],
+    "principles": [
+      "Discrimination",
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Choice",
+      "Visual Stimulus",
+      "Discriminative Stimulus",
+      "Reaction Time",
+      "Response Bias",
+      "Intertrial Interval"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "bc39a7f1-55ef-48c7-b7c2-9859f2b385aa",
@@ -312989,7 +313709,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "5cb561d1-21a8-4f4a-960a-4f74cd91270b",
@@ -313105,7 +313830,11 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "d1525ee1-1d5c-4729-b613-089ea4119566",
@@ -313131,7 +313860,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "9d4b87d6-9808-4044-a5eb-03a78af940fd",
@@ -313275,7 +314009,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "74824a7b-5853-4ccb-ad29-b874c08acda4",
@@ -313405,7 +314144,10 @@
     ],
     "doi": "10.1016/j.beproc.2022.104668",
     "url": "https://doi.org/10.1016/j.beproc.2022.104668",
-    "process": [],
+    "process": [
+      "Delay Discounting",
+      "Delay"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
@@ -313414,8 +314156,15 @@
     "signoffs": [],
     "processes": [],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Delay Discounting",
+      "Delay"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "914874b4-fe1b-42bf-9c80-7c13b901fb38",
@@ -313669,7 +314418,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "review",
+    "evidence-tier": "full_text"
   },
   {
     "id": "b0d48cfd-af1a-4a67-a191-65fdb4a58e4e",
@@ -314252,17 +315006,28 @@
     ],
     "doi": "10.1016/j.beproc.2022.104713",
     "url": "https://doi.org/10.1016/j.beproc.2022.104713",
-    "process": [],
+    "process": [
+      "Open Field Test",
+      "Response Topography"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Age-related changes in spatial and temporal processing have been documented across a range of species. Rodent studies typically investigate differences in performance between adult and senescent animals; however, progressive loss of neurons in the hippocampus and cortex has been observed to occur as early as after adolescence. Therefore, the current study evaluated the effects of age in three- and ten-month-old female rats on the organization of movement in open field and food protection behaviors, two tasks that have previously dissociated hippocampal and cortical pathology. Age-related differences were observed in general measures of locomotion, spatial orientation, and attentional processing. The results of the current study are consistent with age-related changes in motivation and the processing of spatial information that occur earlier in life than previously anticipated. These observations establish a foundation for future studies evaluating interventions that influence these age-related differences in performance.",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Open Field Test"
+    ],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Response Topography"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "aee9f354-8b52-4612-aa52-a29746138c96",
@@ -314976,7 +315741,12 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "excluded": "other",
+    "evidence-tier": "full_text"
   },
   {
     "id": "68d7cfd7-8b0f-4d07-892f-c915d80619b2",
@@ -315939,17 +316709,32 @@
     ],
     "doi": "10.1016/j.beproc.2022.104817",
     "url": "https://doi.org/10.1016/j.beproc.2022.104817",
-    "process": [],
+    "process": [
+      "Hypothetical Purchase Task",
+      "Behavioral Economic Demand",
+      "Demand Elasticity",
+      "Unit Price"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Behavioral economic demand models quantify the extent to which an organism defends its consumption of a commodity. Commodity purchase tasks permit humans a quick yet psychometrically sound approach to assessing commodity demand for various retail products. Operant behavioral economic literature suggests economy type (open vs closed) can significantly alter demand, yet this effect is largely undocumented in the commodity purchase task literature. In this study, we leveraged the market pressures for retail goods (hand lotion and sanitizer; paper towels and toilet paper; soda and water) resulting from SARS-CoV-2 into a natural experiment comparing within-subject demand across two time-points during the pandemic using a crowdsourced approach. Results suggest that hypothetical commodity purchase tasks are sensitive to extra-experimental market pressures (e.g., scarcity due to the closing of economies), adding additional confidence to the self-report nature of purchase task responding and providing further construct validity to these approaches.",
     "signoffs": [],
-    "processes": [],
+    "processes": [
+      "Hypothetical Purchase Task"
+    ],
     "principles": [],
-    "topics": [],
-    "unmapped": []
+    "topics": [
+      "Behavioral Economic Demand",
+      "Demand Elasticity",
+      "Unit Price"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 1,
+    "needs-human": false,
+    "evidence-tier": "full_text"
   },
   {
     "id": "514698f7-dbb0-4bfd-9298-704fcf44bb81",
@@ -316084,17 +316869,39 @@
     ],
     "doi": "10.1016/j.beproc.2023.104822",
     "url": "https://doi.org/10.1016/j.beproc.2023.104822",
-    "process": [],
+    "process": [
+      "Schedule: Progressive Ratio",
+      "Schedule: Fixed Ratio",
+      "Positive Reinforcement",
+      "Post-Reinforcement Pause",
+      "Response Effort",
+      "Measurement: Duration",
+      "Response Rate"
+    ],
     "static-equation": "",
     "static-equation-definitions": "",
     "recursive-equation": "",
     "recursive-equation-definitions": "",
     "abstract": "Progressive ratio (PR) schedules have been widely used to study motivation to work for a reinforcer. After a post-reinforcer pause, subjects engage in pressing a lever until a reinforcer is obtained. However, the discrete nature of lever presses allows alternative behaviors during inter-response time and has led to several behavioral explanations of pauses and work time. A progressive hold-down (PH) is incompatible with alternative responses and may allow a precise estimation of work time. Performance of rats trained in both PR and PH that received sucrose or intracranial self-stimulation (ICSS) as reinforcer were compared. We observed that rats mastered the PR and PH schedules. Post-reinforcer pauses (PSRP), work time and inter-reinforcer time increased as a function of the response or hold requirement. However, rats' performance suggested that the PH progression may be experienced by the rats as easier that the PR progression. Elimination of consummatory behavior with ICSS reduced post-reinforcer pause in accordance with predictions of explanatory models of fixed and variable schedules of reinforcement. In the case of PH performance, pauses showed little variation across intermediate requirements but increased rapidly on later requirements; since rats controlled their pause length and work time was close to the hold requirement, time allocation between PR and PH schedules diverged. Finally, the Mathematical Principles of Reinforcement model of Bradshaw and Killeen (Psychopharmacology 2012, 222: 549) rendered a good description of the performance in both PR and PH schedules.",
     "signoffs": [],
-    "processes": [],
-    "principles": [],
-    "topics": [],
-    "unmapped": []
+    "processes": [
+      "Schedule: Progressive Ratio",
+      "Schedule: Fixed Ratio"
+    ],
+    "principles": [
+      "Positive Reinforcement"
+    ],
+    "topics": [
+      "Post-Reinforcement Pause",
+      "Response Effort",
+      "Measurement: Duration",
+      "Response Rate"
+    ],
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "57ed7aaf-d1ff-4221-80ee-a0a87117e527",
@@ -316146,7 +316953,11 @@
     "processes": [],
     "principles": [],
     "topics": [],
-    "unmapped": []
+    "unmapped": [],
+    "ai-reviewed": true,
+    "ai-signoffs": 0,
+    "needs-human": true,
+    "evidence-tier": "full_text"
   },
   {
     "id": "cd8fc43b-e386-48f0-83fb-e36be4c86ef1",
