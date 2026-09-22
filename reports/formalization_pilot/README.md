@@ -3134,3 +3134,50 @@ abstract records, asking whether the kind is right and offering the seven
 values. The rules cannot be pushed much further on abstract text alone; the
 residue needs a human read. Open flags across the corpus: 2,751 (article_kind
 2,150, domain 592, claim_type 7, quantifier 2).
+
+# Claims on abstract-tier records: one claim per result sentence (2026-09-22)
+
+Until now every abstract-tier empirical record carried exactly one claim, built
+by joining the last two result sentences into a single statement (median 289
+characters, 71% of them more than one sentence). The consequences showed up in
+the profile: 93% of those claims had `dv` "see abstract", 92% were typed
+`existence`, and `supports` was `yes` unless the type was `absence`. A claim
+like that cannot be reviewed, counted or compared; it is a copy of the abstract
+with a type attached.
+
+`absrec.py` now splits the result portion of an abstract into one claim per
+sentence, up to four, and types each one on its own:
+
+- `pick_results` takes result-bearing sentences from the second half of the
+  abstract, drops method sentences (including ones behind a short leading
+  adverbial such as "Here, we used ..."), discussion boilerplate, and sentences
+  that report someone else's earlier finding, and falls back to the closing
+  sentences with an `extraction` flag when nothing is left.
+- `claim_type` reads the main clause, cutting a trailing concessive ("even
+  though rates of reinforcement did not change"), and assigns invariance,
+  absence, parametric, ordinal, dynamic or existence.
+- `claim_supports` gives `no` for absence, `marginal` for hedged findings,
+  `mixed` when a null result sits beside a positive one, `yes` otherwise.
+- `dv_of` maps the sentence onto a dependent-variable lexicon (response rate,
+  latency, accuracy, preference, discounting rate and so on) and falls back to
+  the title's dependent variable; `quant` picks up a stated quantifier such as
+  "four of five pigeons".
+
+Applied to 7,480 records in 84 batch files: 7,480 claims became 14,731 (2,803
+records with one claim, 2,545 with two, 1,690 with three, 442 with four). Types
+on those records: existence 11,540, ordinal 1,599, absence 664, parametric 530,
+dynamic 302, invariance 96. Supports: yes 13,580, no 664, mixed 376, marginal
+111. Two records had no usable result sentence and carry an extraction flag.
+
+Hand-scoring drove five rounds of fixes. A 10-record sample scored 23 of 27
+claims right; a 12-record sample after that scored 15 of 21, and the six misses
+were all of a kind: negations the rule did not know ("did not increase"), a
+methods sentence behind "Here, we used", and sentences the splitter ran
+together after an all-caps abbreviation ("during SQ. The third experiment").
+Each was fixed and the five records were re-checked individually; four now read
+correctly and one, a model-comparison claim ("not consistent with common error
+term models"), is still typed existence. Since the samples informed the rules,
+they measure the direction of the change, not a clean post-fix rate.
+
+Corpus totals after this pass: 11,319 records, 9,493 studies, 17,561 claims,
+20,516 evidence items, 2,753 open review flags.
