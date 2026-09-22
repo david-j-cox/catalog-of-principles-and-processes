@@ -3181,3 +3181,32 @@ they measure the direction of the change, not a clean post-fix rate.
 
 Corpus totals after this pass: 11,319 records, 9,493 studies, 17,561 claims,
 20,516 evidence items, 2,753 open review flags.
+
+# The supports convention on absence claims (2026-09-22)
+
+A sweep of all 17,561 claims for internal inconsistency turned up one real
+problem. `evidence.supports` says whether the item supports the claim as
+written, so an `absence` claim whose null the paper reports is `supports:
+yes`. The corpus held both readings: 250 full-text absence claims used `yes`
+and 142 used `no`. Of the `no` ones, 44 are one occasion inside a claim that
+also holds `yes` items, which is the intended per-occasion use; 51 had `no` as
+their only value, and in 50 of those the reported p is above the paper's alpha,
+which means the evidence confirms the absence. Those 50 were changed to `yes`.
+The remaining one (batch 051, record 110, "The CV is not constant: slopes
+exceed 1 in both species") has significant slopes and is better read as a
+parametric claim; it was left alone.
+
+The abstract-tier claim splitter had written `no` for every absence claim,
+which is the same slip; 664 claims were changed to `yes` and `claim_supports`
+in `absrec.py` now returns `yes` for absence. Supports across the corpus after
+the change: yes 18,840, no 786, mixed 698, marginal 192.
+
+The rest of the sweep was clean: no claim without evidence beyond one known
+case, three statements under 25 characters (figure fragments in early
+full-text records), two method sentences that reached a claim, and no
+duplicate claim ids. The 218 repeated statements are the same claim tested in
+several experiments of one paper, which is how per-experiment studies are
+meant to read.
+
+`schema_v1_4.md` now records both the supports convention and the per-sentence
+claim rule.

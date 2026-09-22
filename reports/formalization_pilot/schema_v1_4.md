@@ -41,3 +41,21 @@ Revised 2026-09-19 after batch 003. v1.2 plus:
   with a note (rule confirmed; no field change).
 - File names changed from `_v1.3.jsonl` to `_v1.4.jsonl`; all 11,359
   records were migrated in place. Library: `record_lib_v1_4.py`.
+
+## Clarifications (2026-09-22)
+
+- `evidence.supports` says whether that evidence item supports the claim as
+  written. For an `absence` claim, a null result at the paper's own alpha is
+  therefore `supports: yes`; `supports: no` on an absence claim means that
+  occasion found the effect the claim denies. The corpus mixed the two
+  readings: 50 full-text absence claims whose only item was `no` while the
+  reported p was above alpha, and 664 abstract-tier absence claims, were
+  changed to `yes`. Sixty-seven `no` items remain on absence claims, all of
+  them one occasion inside a claim that also holds `yes` items, plus one claim
+  (batch 051, record 110) whose statement asserts non-constancy with
+  significant slopes and should probably be typed `parametric`.
+- Abstract-tier claims are no longer one statement per record. `absrec.py`
+  splits the result sentences and writes one claim per sentence, up to four,
+  each with its own type, dv, quantifier and supports value. The v1.3 note
+  above, which says the claim statement is the abstract's concluding
+  sentences, describes the first pass and no longer holds.
