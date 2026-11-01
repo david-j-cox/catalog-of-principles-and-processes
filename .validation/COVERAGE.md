@@ -1,19 +1,23 @@
 # Full-coverage coding: session procedure
 
-Goal: every included record in `data.json` reaches a terminal state with its evidence
-tier recorded: AI-coded and audited, non-empirical, or needs_human with a reason.
+Goal: every canonical article in the growing `data.json` reaches a terminal state with
+its evidence tier recorded: AI-coded and audited, non-empirical, or needs_human with a
+reason. Weekly additions join the same queue. Ingestion duplicates and journal front
+matter are not articles and are the only records outside the denominator.
 Runs inside interactive Claude Code sessions on the subscription; usage limits end a
 session at any point, so the ledger, not a counter, is the state.
 
 ## Ledger
-- First pass done: a line for the idx in `reports/ai_first_pass/batch_*.jsonl`
+- First pass done: a line for the UUID in `reports/ai_first_pass/batch_*.jsonl`
   (or a legacy `ai-reviewed: true` in data.json).
-- Audit done: a line for the idx in `reports/ai_first_pass_audit/audit_*.jsonl`.
+- Audit done: a line for the UUID in `reports/ai_first_pass_audit/audit_*.jsonl`.
 - Workers append one JSON line per record as they finish it, so a partial worker file is
   normal after an interrupted session; `coverage.py state` lists them.
 - Evidence: `evidence/index.json` (tier, source, identity, hash per uuid), text under
   `evidence/text/` (not committed), receipts in `evidence/attempts.jsonl`.
-- Denominator and vocabulary hashes: `.validation/run-freeze.json`.
+- Historical denominator and vocabulary hashes: `.validation/run-freeze.json`. The
+  denominator is no longer frozen; UUIDs, rather than array positions, carry coverage
+  forward as the catalog grows.
 
 ## Each session
 1. `python3 .validation/coverage.py state`

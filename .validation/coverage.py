@@ -53,6 +53,27 @@ def rows(pattern):
     return out
 
 
+def rows_by_uuid(pattern):
+    """Return every non-retracted report row keyed by durable article identity."""
+    out = {}
+    retracted = jload(RETRACTED, {})
+    for path in sorted(glob.glob(pattern)):
+        rel = os.path.relpath(path, ROOT)
+        for line in open(path):
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if rel in retracted.get(str(r.get('idx')), {}).get('files', []):
+                continue
+            if r.get('uuid'):
+                r['_file'] = rel
+                out[r['uuid']] = r
+    return out
+
+
 class Ledger:
     def __init__(self):
         self.data = json.load(open(os.path.join(ROOT, 'data.json')))
@@ -60,10 +81,18 @@ class Ledger:
         self.index = jload(os.path.join(ROOT, 'evidence/index.json'), {})
         self.first = rows(os.path.join(FP_DIR, 'batch_*.jsonl'))
         self.audit = rows(os.path.join(AU_DIR, 'audit_*.jsonl'))
+        # idx is a location in today's data.json, not a durable article identity.  Weekly
+        # ingestion may append, remove, or reorder rows, so coverage is credited by UUID.
+        self.by_uuid = {r['id']: i for i, r in enumerate(self.data)}
+        self.first_by_uuid = rows_by_uuid(os.path.join(FP_DIR, 'batch_*.jsonl'))
+        self.audit_by_uuid = rows_by_uuid(os.path.join(AU_DIR, 'audit_*.jsonl'))
         self.kinds = json.load(open(os.path.join(ROOT, '.validation/label_kinds.json')))['kinds']
 
     def included(self):
-        return [i for i, r in enumerate(self.data) if not r.get('excluded')]
+        # Review article-kind exclusions as part of first-pass coverage.  Only ingestion
+        # duplicates and journal front matter are not articles in the rolling denominator.
+        return [i for i, r in enumerate(self.data)
+                if r.get('excluded') not in ('duplicate', 'front-matter')]
 
     def tier(self, i):
         r = self.data[i]
@@ -84,7 +113,8 @@ class Ledger:
         return t
 
     def has_first(self, i):
-        if i in self.first:
+        uuid = self.data[i]['id']
+        if uuid in self.first_by_uuid:
             return True
         # a retracted record's legacy flag in data.json came from the voided rows
         if str(i) in jload(RETRACTED, {}):
@@ -92,7 +122,7 @@ class Ledger:
         return bool(self.data[i].get('ai-reviewed'))
 
     def has_audit(self, i):
-        return i in self.audit
+        return self.data[i]['id'] in self.audit_by_uuid
 
     def stage_of(self, i):
         if self.has_audit(i):
@@ -108,7 +138,8 @@ def cmd_state(a):
     inc = L.included()
     c = Counter((L.data[i]['journal'], L.tier(i), L.stage_of(i)) for i in inc)
     stages = ['untouched', 'first_pass', 'audited']
-    print(f'included records: {len(inc)}   first-pass lines: {len(L.first)}   audit lines: {len(L.audit)}')
+    print(f'canonical articles: {len(inc)}   first-pass UUIDs: {len(L.first_by_uuid)}   '
+          f'audit UUIDs: {len(L.audit_by_uuid)}')
     print('journal    tier               ' + ''.join(s.rjust(12) for s in stages) + '   total')
     for j in sorted(set(L.data[i]['journal'] for i in inc)):
         for t in TIERS:
@@ -312,7 +343,8 @@ def cmd_batch(a):
     else:
         # every first pass gets audited, including ones that excluded the record as
         # non-empirical: that decision removes it from the catalog and needs a second look
-        todo = sorted(set(i for i in inc if L.has_first(i)) | set(L.first)) 
+        todo = sorted(set(i for i in inc if L.has_first(i)) |
+                      set(L.by_uuid[u] for u in L.first_by_uuid if u in L.by_uuid))
         todo = [i for i in todo if not L.has_audit(i)]
     # never re-assign a record already handed to a packet, even if its line has not landed
     # yet; a retraction dated after the packet reopens it, and --idx overrides explicitly.
@@ -326,8 +358,12 @@ def cmd_batch(a):
             m = jload(man, {})
             if m.get('created', '') < cutoff:
                 continue
-            for g in m.get('workers', {}).values():
-                for i in g:
+            worker_uuids = m.get('worker_uuids', {})
+            for worker, g in m.get('workers', {}).items():
+                identities = worker_uuids.get(worker)
+                current = ([L.by_uuid[u] for u in identities if u in L.by_uuid]
+                           if identities else g)
+                for i in current:
                     r = retracted.get(str(i))
                     if not r or r['at'] < m.get('created', ''):
                         assigned.add(i)
@@ -357,7 +393,8 @@ def cmd_batch(a):
         cur.append(i); cur_tier = t
     if cur:
         groups.append(cur)
-    manifest = {'batch': bid, 'stage': a.stage, 'created': now(), 'workers': {}}
+    manifest = {'batch': bid, 'stage': a.stage, 'created': now(),
+                'workers': {}, 'worker_uuids': {}}
     head = FRAME + '\n' + vocab(L.kinds) + '\n' + EVIDENCE_RULES + '\n' + (SCHEMA_FIRST if a.stage == 'first' else SCHEMA_AUDIT)
     for w, g in enumerate(groups, 1):
         out_file = os.path.join(FP_DIR if a.stage == 'first' else AU_DIR,
@@ -372,9 +409,10 @@ def cmd_batch(a):
             for i in g:
                 fr = None
                 if a.stage == 'audit':
-                    fr = L.first.get(i) or legacy_first_row(L, i)
+                    fr = L.first_by_uuid.get(L.data[i]['id']) or legacy_first_row(L, i)
                 f.write(record_block(L, i, fr))
         manifest['workers'][f'{w:02d}'] = g
+        manifest['worker_uuids'][f'{w:02d}'] = [L.data[i]['id'] for i in g]
     json.dump(manifest, open(os.path.join(out_dir, 'manifest.json'), 'w'), indent=1)
     sizes = [os.path.getsize(os.path.join(out_dir, f'worker_{w:02d}.md')) for w in range(1, len(groups) + 1)]
     print(json.dumps({'batch': bid, 'stage': a.stage, 'records': len(todo), 'workers': len(groups),
