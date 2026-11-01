@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>First-pass audit</title>
+  <style>
+    :root { color-scheme: light; --ink:#17211b; --muted:#66736b; --line:#d8ded9; --paper:#fbfcf9; --green:#276749; --amber:#a65f00; --red:#a33a32; }
+    * { box-sizing:border-box } body { margin:0; background:#eef1ec; color:var(--ink); font:15px/1.45 ui-sans-serif,system-ui,-apple-system,sans-serif }
+    header { position:sticky; top:0; z-index:3; display:flex; gap:18px; align-items:center; padding:12px 20px; background:#17211b; color:white }
+    header strong { font-size:17px } progress { width:min(300px,28vw); accent-color:#7bc69d } .spacer { flex:1 }
+    button { border:1px solid #aeb8b0; background:white; border-radius:7px; padding:8px 12px; cursor:pointer; font-weight:650 }
+    button:hover { filter:brightness(.97) } header button { border-color:#526158; background:#26342c; color:white }
+    main { display:grid; grid-template-columns:minmax(400px,45%) 1fr; height:calc(100vh - 57px) }
+    section { min-width:0; overflow:auto; padding:22px } .review { background:var(--paper); border-right:1px solid var(--line) }
+    h1 { margin:0 0 6px; font:700 23px/1.2 ui-serif,Georgia,serif } .meta,.hint { color:var(--muted) }
+    .badges { display:flex; flex-wrap:wrap; gap:6px; margin:13px 0 } .badge { background:#e7ece7; border-radius:999px; padding:3px 8px; font-size:12px }
+    .model { border:1px solid var(--line); background:white; border-radius:10px; padding:15px; margin:16px 0 }
+    .grid { display:grid; grid-template-columns:130px 1fr; gap:8px 12px } .grid b { color:#4c5b52 }
+    textarea,input,select { width:100%; padding:8px; border:1px solid #b9c3bb; border-radius:6px; background:white; font:inherit }
+    textarea { min-height:76px; resize:vertical } label { display:block; margin:12px 0 5px; font-weight:700 }
+    .verdicts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:18px 0 8px }
+    .verdicts button { padding:12px 6px } .verdicts .active { color:white; border-color:transparent }
+    [data-v=accept].active { background:var(--green) } [data-v=revise].active { background:var(--amber) } [data-v=unsure].active { background:var(--red) }
+    .nav { display:flex; gap:8px; margin-top:16px } .nav button:last-child { margin-left:auto }
+    .evidence { white-space:pre-wrap; font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; background:white }
+    .evidence h2 { position:sticky; top:-22px; margin:-22px -22px 16px; padding:16px 22px 10px; background:white; border-bottom:1px solid var(--line); font:700 16px ui-sans-serif,system-ui }
+    .empty { color:var(--muted); font-style:italic } kbd { border:1px solid #aeb8b0; border-bottom-width:2px; border-radius:4px; padding:1px 5px; background:white; color:#222 }
+    @media(max-width:850px){ main{display:block;height:auto}.review{border:0}.evidence{border-top:1px solid var(--line);min-height:60vh} header .hint{display:none} }
+  </style>
+</head>
+<body>
+<header><strong>First-pass audit</strong><progress id="progress" max="30"></progress><span id="count"></span><span class="spacer"></span><span class="hint"><kbd>A</kbd> accept · <kbd>R</kbd> revise · <kbd>U</kbd> unsure</span><button id="export">Export JSON</button></header>
+<main>
+  <section class="review">
+    <h1 id="title"></h1><div class="meta" id="meta"></div><div class="badges" id="badges"></div>
+    <div class="model"><div class="grid" id="model"></div><p id="notes"></p></div>
+    <div class="verdicts"><button data-v="accept">Accept</button><button data-v="revise">Revise</button><button data-v="unsure">Unsure</button></div>
+    <label for="nonemp">Correct article kind</label><select id="nonemp"><option value="no">Empirical</option><option value="review">Review</option><option value="biographical">Biographical</option><option value="other">Other non-empirical</option></select>
+    <label for="processes">Correct processes <span class="hint">(comma separated)</span></label><input id="processes">
+    <label for="principles">Correct principles <span class="hint">(comma separated)</span></label><input id="principles">
+    <label for="other">Correct phenomena / measures / models</label><input id="other">
+    <label for="comment">Reviewer comment</label><textarea id="comment" placeholder="What was right, wrong, or uncertain?"></textarea>
+    <div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+  </section>
+  <section class="evidence"><h2>Evidence supplied to the model</h2><div id="evidence"></div></section>
+</main>
+<script src="sample-data.js"></script>
+<script>
+const rows=window.AUDIT_SAMPLE||[], key='catalog-first-pass-audit-v1'; let i=0;
+let answers=JSON.parse(localStorage.getItem(key)||'{}');
+const $=id=>document.getElementById(id), join=a=>(a||[]).join(', '), split=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
+function current(){return rows[i]}
+function save(){if(!rows.length)return; const r=current(), old=answers[r.uuid]||{}; answers[r.uuid]={...old,uuid:r.uuid,idx:r.idx,title:r.title,verdict:old.verdict||'',corrected_non_empirical:$('nonemp').value,corrected_processes:split($('processes').value),corrected_principles:split($('principles').value),corrected_other_tags:split($('other').value),comment:$('comment').value,reviewed_at:new Date().toISOString()};localStorage.setItem(key,JSON.stringify(answers));updateProgress()}
+function updateProgress(){const done=rows.filter(r=>answers[r.uuid]?.verdict).length;$('progress').value=done;$('progress').max=rows.length;$('count').textContent=`${done}/${rows.length}`}
+function render(){const r=current(); if(!r){$('title').textContent='No sample data';return} const a=answers[r.uuid]||{};$('title').textContent=`${r.sample_index}. ${r.title}`;$('meta').textContent=`${(r.authors||[]).join('; ')} · ${r.year||'n.d.'} · ${r.journal||''}`;$('badges').innerHTML=[r.evidence_tier,r.non_empirical==='no'?'empirical':r.non_empirical,r.needs_human?'needs human':'model signoff',`confidence ${r.confidence}`].map(x=>`<span class="badge">${x}</span>`).join('');$('model').innerHTML=`<b>Article kind</b><span>${r.non_empirical}</span><b>Processes</b><span>${join(r.processes)||'—'}</span><b>Principles</b><span>${join(r.principles)||'—'}</span><b>Other tags</b><span>${join(r.other_tags)||'—'}</span><b>Proposals</b><span>${join(r.proposed_labels)||'—'}</span>`;$('notes').textContent=r.notes;$('nonemp').value=a.corrected_non_empirical??r.non_empirical;$('processes').value=join(a.corrected_processes??r.processes);$('principles').value=join(a.corrected_principles??r.principles);$('other').value=join(a.corrected_other_tags??r.other_tags);$('comment').value=a.comment||'';$('evidence').textContent=r.evidence||'No evidence text available.';document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===a.verdict));updateProgress();document.querySelector('.review').scrollTop=0;document.querySelector('.evidence').scrollTop=0}
+function verdict(v){answers[current().uuid]={...(answers[current().uuid]||{}),verdict:v};save();render()}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>verdict(b.dataset.v));['nonemp','processes','principles','other','comment'].forEach(id=>$(id).addEventListener('change',save));$('prev').onclick=()=>{save();i=Math.max(0,i-1);render()};$('next').onclick=()=>{save();i=Math.min(rows.length-1,i+1);render()};$('export').onclick=()=>{save();const payload={schema:'catalog-first-pass-audit-v1',exported_at:new Date().toISOString(),sample_size:rows.length,answers:rows.map(r=>answers[r.uuid]||{uuid:r.uuid,idx:r.idx,title:r.title,verdict:''})};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`first-pass-audit-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href)};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key.toLowerCase()==='a')verdict('accept');if(e.key.toLowerCase()==='r')verdict('revise');if(e.key.toLowerCase()==='u')verdict('unsure');if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});render();
+</script>
+</body></html>
