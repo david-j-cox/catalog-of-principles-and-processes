@@ -4,6 +4,7 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '../..');
 const output = path.join(root, 'tools/first-pass-audit/sample-data.js');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data.json'), 'utf8'));
+const labelKinds = JSON.parse(fs.readFileSync(path.join(root, '.validation/label_kinds.json'), 'utf8')).kinds;
 
 function readJsonl(file) {
   return fs.readFileSync(file, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
@@ -58,7 +59,14 @@ const sample = chosen.map((row, sampleIndex) => ({
   evidence: evidenceFor(row),
 }));
 
-fs.writeFileSync(output, `window.AUDIT_SAMPLE = ${JSON.stringify(sample)};\n`);
+const vocab = { processes: [], principles: [], other_tags: [] };
+for (const [label, kind] of Object.entries(labelKinds)) {
+  if (kind === 'process') vocab.processes.push(label);
+  else if (kind === 'principle') vocab.principles.push(label);
+  else vocab.other_tags.push(label);
+}
+for (const labels of Object.values(vocab)) labels.sort();
+fs.writeFileSync(output, `window.AUDIT_SAMPLE = ${JSON.stringify(sample)};\nwindow.AUDIT_VOCAB = ${JSON.stringify(vocab)};\n`);
 console.log(JSON.stringify({ output: path.relative(root, output), records: sample.length,
   full_text: sample.filter(r => r.evidence_tier === 'full_text').length,
   verified_abstract: sample.filter(r => r.evidence_tier === 'verified_abstract').length,
