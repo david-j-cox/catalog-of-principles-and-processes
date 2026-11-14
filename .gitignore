@@ -162,6 +162,7 @@ reports/corpus-review/
 # The validation pipeline is source, not scratch: the *.py rule above had left
 # apply_batch/gen_batch/preflight untracked and unrecoverable.
 !.validation/*.py
+!tools/dual-review/*.py
 
 # Validation run state and logs: the ledger is the JSONL under reports/, not these.
 .validation/.lock

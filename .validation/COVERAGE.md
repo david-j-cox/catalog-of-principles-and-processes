@@ -1,5 +1,12 @@
 # Full-coverage coding: session procedure
 
+**Execution retired November 14, 2026.** `coverage.py state` reports historical
+coverage only. The old prompt and 80,000-character source truncation require
+recoding; batch generation and automatic scientific import now stop explicitly.
+Use `tools/dual-review/` for independent A/B proposals. Existing reports and
+human contributions are preserved. An informed audit is not an independent B
+coding. The growing article database remains live.
+
 Goal: every canonical article in the growing `data.json` reaches a terminal state with
 its evidence tier recorded: AI-coded and audited, non-empirical, or needs_human with a
 reason. Weekly additions join the same queue. Ingestion duplicates and journal front

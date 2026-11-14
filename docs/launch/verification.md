@@ -694,3 +694,68 @@ validate a tiered pipeline: batched source-aware first-pass coverage, selective
 blind duplication/adjudication, and a stratified qualified-human gold standard.
 No public data, human contribution, database row, Git history, or deployment was
 changed by this continuation.
+
+## November 14, 2026 — independent coding and existing contributor portal
+
+Repo is still on `overnight-validation`. Historical first-pass coverage remains
+7,848 untouched among 11,514 canonical articles. The 1,487 distinct informed
+audits are not independent B ratings. Scientific QA of the last 400 records found
+old forced-tagging rules and 15 source-clipping cases. Originals are preserved;
+all 400 UUIDs now have method-recoding holds in the separate hold artifact.
+Parent confirmed the clipped abstract at idx530 and inspected the matching-
+relation abstract at idx2367. Read `../corpus-review/quality-audit-20261114.md`
+for the exact eight-record QA scope and its limits.
+
+New `tools/dual-review/` stages independent A/B assessments with UUID, citation,
+complete evidence, vocabulary, codebook and protocol binding. It does not change
+catalog visibility or publish labels. It records actual CLI event logs, preserves
+failed answers, checks immutable ingestion, and separates source-limited empty
+pairs from label reliability. Source/citation/method changes reopen coverage.
+Fresh ephemeral reviewer contexts receive only their own packet instructions;
+read-only sandboxing is not a prohibition on all filesystem reads.
+
+Live CLI initialization first failed at the workspace sandbox's app-server
+boundary; an explicitly authorized retry used the existing signed-in connection,
+with read-only reviewers and high effort. First live pilot was rejected for
+non-empirical records carrying affirmative labels. The output schema now prevents
+that combination. A second pilot exposed candidate/disposition inconsistency.
+No failed row may count or be silently patched into a valid scientific judgment;
+consult live state and receipts for later validated partial/retry progress.
+
+Source acquisition uses the existing identity-checking PubMed collector, with
+serial requests spaced at least one second, bounded batches and preserved raw
+receipts. First sandbox lookups failed network access. An authorized five-source
+retry upgraded three actual entries from stored to verified abstracts; parent
+confirmed exactly three semantic index changes. Failed/missing-source attempts
+remain retryable. A separate bounded 100-source continuation was launched; use
+its private receipts/lock for actual completion counts. No paid source access,
+new authentication, database row, human review or deployment changed.
+
+The existing online article correction form now has process/principle chips.
+Unknown legacy labels, no-op corrections, evidence notes, UUID/version binding,
+authentication and moderation are preserved. Browser regression initially used
+stale built assets, then found an Add-button hidden-input selector bug; both were
+resolved. The full browser regression passed after rebuilding, including desktop,
+mobile and mocked signed-in correction/review/moderation. Browser test command
+now rebuilds first. Hosted sign-in is still unverified; preview remains read-only.
+
+Checks: existing suite 278 tests,276passed,2optional network skips; new pipeline
+11 tests passed; new executor4 and acquisition8 tests passed. Engineering tests
+are not a scientific accuracy estimate. Operator/contact clarification remains
+pending, with no identity or privacy readiness flag changed.
+
+Later in this continuation: second pilot's original rows were validated separately,
+without repairing their judgments. Six A rows and five B rows qualify, yielding
+five current pairs (three identical label sets, two differing). These are five
+diagnostic pairs, not a corpus accuracy estimate. Rejected candidate/disposition
+rows remain untouched. The generator schema now prevents that inconsistent status;
+the runner preserves a validation report and stages valid original rows while
+holding rejected rows. All14pipeline tests and12executor/acquisition tests pass.
+
+The first100-source continuation finished:82additional upgrades, for85verified
+abstract upgrades across105actual externally permitted lookups. Five earlier
+sandbox-network failures remain separately recorded. A sustained source run of
+70bounded100-record batches and an independent coding run of600bounded20-record
+batches have actually been launched. Both stop on failures and preserve progress;
+neither constitutes completion. Inspect their real processes/locks/receipts before
+describing them as currently running after a restart.

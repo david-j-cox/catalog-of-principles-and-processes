@@ -153,6 +153,8 @@ async function run() {
         article.journal = 'Journal of the Experimental Analysis of Behavior';
         article.issue = '1-2';
         article.url = 'https://doi.org/10.1901/jeab.test';
+        article.processes = ['Legacy uncommon procedure'];
+        article.principles = ['Positive Reinforcement'];
         let signedIn = false;
         let moderator = false;
         let failOnce = true;
@@ -189,6 +191,14 @@ async function run() {
         await live.locator('#code-signin-form button').click();
         await live.waitForFunction(() => !!CatalogCommunity.user);
         await live.locator('.detail-edit-btn').click();
+        assert.equal(await live.getByRole('button', { name: 'Remove Legacy uncommon procedure', exact: true }).count(), 1,
+            'Existing labels outside the vocabulary remain editable chips');
+        await live.locator('#detail-process-search').fill('Shaping');
+        await live.locator('[data-label-picker="process"] .article-label-add').click();
+        assert.equal(await live.locator('#detail-process').inputValue(), 'Legacy uncommon procedure, Shaping');
+        await live.getByRole('button', { name: 'Remove Shaping', exact: true }).click();
+        assert.equal(await live.locator('#detail-process').inputValue(), 'Legacy uncommon procedure',
+            'Adding then removing a chip preserves unknown original labels and no-op submission');
         await live.locator('#detail-basis').selectOption('full_text');
         await live.locator('#detail-locator').fill('Methods, p. 2');
         await live.locator('#detail-rationale').fill('The source article supports this correction to the recorded title.');

@@ -336,6 +336,10 @@ def next_batch_number(prefix_dir, prefix):
 
 
 def cmd_batch(a):
+    raise SystemExit('Legacy packet execution retired 2026-11-14: prompts and full-text truncation '
+                     'require recoding. Use tools/dual-review for independent A/B coding; '
+                     'coverage.py state remains historical coverage only.')
+    # Historical generator retained for reproducing old packets, not new dispatch.
     L = Ledger()
     inc = L.included()
     if a.stage == 'first':
@@ -446,6 +450,8 @@ def unapplied():
 def cmd_import(a):
     """Stage new rows into reports/imports/, run the existing importers on the staged
     file, stamp evidence tiers, and record the idx as applied."""
+    raise SystemExit('Legacy automatic scientific import retired 2026-11-14. Preserve old '
+                     'reports; stage independent judgments with tools/dual-review instead.')
     fp, au = unapplied()
     if not fp and not au:
         print('nothing to import'); return

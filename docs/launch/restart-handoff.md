@@ -1,5 +1,50 @@
 # Restart Handoff
 
+## November 14, 2026 continuation — supersedes older execution instructions
+
+The database remains a growing corpus; do not freeze ingestion. The current user
+priority is complete AI coverage and independent duplicate coding before the
+student starts reviewing, with a meeting described as Wednesday. Use the existing
+online contribution system (`community.js`, `article-popup.js`), not a separate
+student site. User has requested high effort and parallel agents.
+
+Historical `coverage.py state` has 11,514 canonical articles and 7,848 untouched;
+2,896 distinct report UUIDs plus legacy flags account for its first-pass coverage.
+There are 1,487 distinct informed-audit UUIDs. These audits exposed pass A and
+cannot serve as independent B ratings. These figures are coverage, not accuracy.
+
+Scientific QA found old forced tagging instructions and silent 80,000-character
+truncation. All 400 batch-44/45 UUIDs have method-recoding holds; 15 sources were
+clipped. See `../corpus-review/quality-audit-20261114.md` and
+`reports/ai_first_pass/quality-holds-20261114.json`. Original reports and canonical
+data remain preserved. The old generator/import commands now stop explicitly.
+
+New continuation: `tools/dual-review/README.md`, `review.py state`, and
+`review.py compare`. Independent judgments are source/method-bound, immutable,
+and private under `evidence/dual-review/`. They do not auto-publish classifications
+or change visibility. `run.mjs` uses fresh Codex CLI contexts at high effort;
+bounded A/B workers share evidence but not answers. Full texts are not truncated.
+Read `executor.lock/owner.json` and actual process state before recovery; never
+delete a lock simply because the chat restarted. Failed attempts do not count.
+
+The existing preview still disables accounts/contributions. The user has NOT yet
+approved operator/retention policy choices or a live deployment. Asked what
+operator/contact means; explain these are public privacy-page responsibility and
+contact fields. The existing contact is already cox.david.j@gmail.com. Do not
+silently add an operator identity or turn on readiness flags.
+
+Verification: see newest entry in `verification.md`; refresh live dual-review
+counts rather than copying any pilot count from this handoff.
+
+Latest local checkpoint:6validA,5validB,5paired diagnostics. No estimate of corpus
+accuracy;3of5paired label sets match exactly.85primary abstract upgrades recovered
+from105externally permitted lookups; original sandbox network failures are separate.
+New live commands launched: `node tools/dual-review/run.mjs --batches 600 --size 20`
+and `node tools/dual-review/acquire.mjs --limit 100 --batches 70 --execute`.
+They preserve private receipts and stop on errors. Confirm actual execution after
+restart. Existing contributor chip UI passed browser regression after rebuilding.
+No source classification, hosted database, human review or deployment was changed.
+
 Updated September 13, 2026, after the source-link preview correction and the
 start of a frozen whole-corpus review run. Coverage below is not completion.
 Read this as a dated status record; verify current state and

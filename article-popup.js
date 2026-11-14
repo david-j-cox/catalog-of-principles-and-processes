@@ -1,5 +1,42 @@
 let articleOpenRequest = 0;
 
+function initializeArticleLabelPicker(container, id, vocabularyId) {
+    const stored = container.querySelector(`#detail-${id}`);
+    const picker = container.querySelector(`[data-label-picker="${id}"]`);
+    const input = picker.querySelector('.article-label-entry input');
+    const chips = picker.querySelector('.article-label-chips');
+    let values = [].concat(parseProcessInput(stored.value) || []).filter(Boolean);
+    const render = () => {
+        chips.replaceChildren();
+        for (const value of values) {
+            const button = document.createElement('button');
+            button.type = 'button'; button.className = 'article-label-chip';
+            button.textContent = `${value} ×`;
+            button.setAttribute('aria-label', `Remove ${value}`);
+            button.addEventListener('click', () => {
+                values = values.filter(label => label !== value);
+                stored.value = formatProcessForInput(values); render();
+            });
+            chips.append(button);
+        }
+    };
+    const add = () => {
+        const value = input.value.trim();
+        if (!value) return;
+        const options = [...document.getElementById(vocabularyId).options].map(option => option.value);
+        const canonical = options.find(option => option.toLowerCase() === value.toLowerCase()) || value;
+        if (!values.includes(canonical)) {
+            values.push(canonical); stored.value = formatProcessForInput(values); render();
+        }
+        input.value = ''; input.focus();
+    };
+    picker.querySelector('.article-label-add').addEventListener('click', add);
+    input.addEventListener('keydown', event => {
+        if (event.key === 'Enter') { event.preventDefault(); add(); }
+    });
+    render();
+}
+
 async function openArticleDetailModal(summary, mode) {
     const requestId = ++articleOpenRequest;
     const modal = document.getElementById('article-detail-modal');
@@ -16,6 +53,12 @@ async function openArticleDetailModal(summary, mode) {
     const status = REVIEW_MAP_STATUSES[getReviewMapStatus(article)];
     const sourceUrl = CatalogIntegrity.articleSourceUrl(article.url);
     const field = (label, id, value, attributes = '') => `<label>${label}<input id="detail-${id}" value="${escapeHtml(value ?? '')}" ${attributes}></label>`;
+    const labelPicker = (label, id, values, vocabularyId) => `<div class="article-label-picker" data-label-picker="${id}">
+        <label for="detail-${id}-search">${label}</label>
+        <input type="hidden" id="detail-${id}" value="${escapeHtml(formatProcessForInput(values))}">
+        <div class="article-label-chips" aria-label="Selected ${label.toLowerCase()}"></div>
+        <div class="article-label-entry"><input id="detail-${id}-search" list="${vocabularyId}" placeholder="Find or add a label"><button class="article-label-add" type="button">Add</button></div>
+    </div>`;
     detail.innerHTML = `
         <div class="review-map-detail-header"><div>
             <span class="review-map-detail-status" style="--status-color:${status.color}">${escapeHtml(status.label)}</span>
@@ -37,14 +80,15 @@ async function openArticleDetailModal(summary, mode) {
                 ${field('Volume', 'volume', article.volume, 'maxlength="100"')}
                 ${field('Issue', 'issue', article.issue, 'maxlength="100"')}
                 ${field('Pages', 'pages', article.pages)}
-                ${field('Processes', 'process', formatProcessForInput(getProcesses(article)), 'list="process-vocabulary"')}
-                ${field('Principles', 'principle', formatProcessForInput(getPrinciples(article)), 'list="principle-vocabulary"')}
+                ${labelPicker('Processes', 'process', getProcesses(article), 'process-vocabulary')}
+                ${labelPicker('Principles', 'principle', getPrinciples(article), 'principle-vocabulary')}
             </div>
             <label>Abstract or stored summary<textarea id="detail-abstract" rows="4">${escapeHtml(article.abstract || '')}</textarea></label>
             ${CatalogCommunity.evidenceFields('detail', article.url)}
             <div class="article-detail-form-actions"><button type="submit" class="submit-btn">Submit correction</button><button type="button" class="detail-cancel-edit-btn">Cancel</button></div>
         </form>
         <form id="article-detail-review-form" class="article-detail-edit-form" hidden>
+            <p>Check the labels against the source. To change individual labels, use “Suggest a correction”; your changes and evidence will be submitted for moderation.</p>
             <label>Review outcome<select id="review-outcome" required><option value="">Select an outcome</option><option value="agree">Supported by the full text</option><option value="disagree">Disagree with this classification</option><option value="insufficient">Insufficient evidence</option></select></label>
             ${CatalogCommunity.evidenceFields('review', article.url)}
             <div class="article-detail-form-actions"><button type="submit" class="submit-btn">Submit review</button><button type="button" class="detail-cancel-review-btn">Cancel</button></div>
@@ -72,6 +116,8 @@ async function openArticleDetailModal(summary, mode) {
         review.hidden = false; edit.hidden = true; review.querySelector('select').focus();
     });
     if (edit) {
+        initializeArticleLabelPicker(detail, 'process', 'process-vocabulary');
+        initializeArticleLabelPicker(detail, 'principle', 'principle-vocabulary');
         const baseline = readArticleDetailForm(article);
         detail.querySelector('.detail-cancel-edit-btn').onclick = () => { edit.hidden = true; };
         detail.querySelector('.detail-cancel-review-btn').onclick = () => { review.hidden = true; };
