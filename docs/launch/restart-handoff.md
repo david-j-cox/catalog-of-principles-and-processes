@@ -1,5 +1,14 @@
 # Restart Handoff
 
+## December10 — homepage AI ratings LIVE (deployed by David)
+
+Version `7d83c921-d998-412b-ae0a-883568465fb1`, snapshot
+`sha256-6fa6b599a8c3238f6c27f047a2399540ad7dd1f65ebe7c65d77c6919265c6b67`. Live JS/CSS
+hashes match dist. Live legend: No AI 3, AI review recorded 11,354, 1 agreement 3
+(student demo saves), 2/3+ 0 (total 11,360). 37 of the 40 visible articles outside
+the AI run still count as AI-reviewed via the older static ai-reviewed flag.
+Article details show AI A/B labels; no page errors.
+
 ## December10 — AI label summaries INSTALLED and uploaded (David approved)
 
 Rehearsal (migration + batch 1, rolled back; 1,500/1,500 rows matched catalog
