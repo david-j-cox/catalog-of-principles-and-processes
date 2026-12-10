@@ -1,5 +1,13 @@
 # Restart Handoff
 
+## December10 — tab deploy live; class-review label still needs a deploy
+
+Version 16fb58c5-3a45-4f35-b18b-460a0449c102 is live with the Validate Articles
+tab, but it was built before the class-review page/API changes (live script.js
+69,101 bytes vs local 69,295; /api/review-map?part=class rejected). Live legend
+already reads 1 agreement 654 and Human-coded entries 654 (counts come from the
+database). Redeploy needed for the "including 1 class review from 2025" label.
+
 ## December10 — last year's 651 class reviews counted (David approved)
 
 Migration 20261210130000_count_class_reviews (SHA256 dc819e6f...0f38b1) installed
