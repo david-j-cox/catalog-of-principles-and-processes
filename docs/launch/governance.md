@@ -1,8 +1,12 @@
 # Governance and Evidence Coding
 
-Status: draft policy for author approval and implementation review. Moderator
-appointments, public contact and appeal handling are author/business decisions;
-no individual is assigned by this document.
+David J. Cox is the operator and initial moderator by his explicit December4
+decision. Contributors may apply to moderate; David appoints or removes moderators.
+Applications grant no role, and appointed moderators cannot appoint others.
+Implementation remains subject to actual verified-account bootstrap and hosted
+acceptance; a name or email in this document does not grant account access.
+See `operator-decisions.md`. Other draft scientific governance and appeal
+procedures below remain subject to implementation review.
 
 A process label identifies actions or operations arranged or studied. A
 principle states a relation supported by evidence under specified conditions.

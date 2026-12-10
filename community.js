@@ -4,6 +4,8 @@ window.CatalogCommunity = (() => {
     const details = new Map();
     const requestIds = new Map();
     let searchIndex;
+    let codingOnly = false;
+    let validationOnly = false;
     const esc = value => escapeHtml(value);
     const safeURL = value => /^https?:\/\//i.test(value || '') ? value : '';
 
@@ -22,16 +24,20 @@ window.CatalogCommunity = (() => {
             if (!response.ok) {
                 const error = new Error(typeof value.error === 'string' ? value.error : value.error?.message || value.message || 'The request could not be completed.');
                 error.status = response.status;
+                if (typeof value.error?.code === 'string') error.code = value.error.code;
+                else if (typeof value.code === 'string') error.code = value.code;
                 throw error;
             }
             return value;
         } catch (error) {
-            if (error.name === 'AbortError') throw new Error('The request timed out. Check My contributions before retrying.');
+            if (error.name === 'AbortError') throw new Error(validationOnly ? 'The request timed out. Reload this article to check whether your review was saved before retrying.' : codingOnly ? 'The request timed out. Reload your assigned task to check saved assessments before retrying.' : 'The request timed out. Check My contributions before retrying.');
             throw error;
         } finally { clearTimeout(timer); }
     }
 
-    async function initialize() {
+    async function initialize(options = {}) {
+        codingOnly = options.codingOnly === true;
+        validationOnly = options.validationOnly === true;
         // Remove credentials from the retired GitHub-token workflow, without reading them.
         try { localStorage.removeItem('github_token'); localStorage.removeItem('github_username'); localStorage.removeItem('behavioralData'); } catch (_) { /* Storage may be disabled. */ }
         const archive = new URL(location.href).searchParams.get('snapshot') === '1';
@@ -41,7 +47,9 @@ window.CatalogCommunity = (() => {
             notice.hidden = false; notice.textContent = 'Archived snapshot. Live updates and contributions are disabled.';
         } else {
             const config = await request('/api/config');
-            if (!['live', 'readonly'].includes(config?.mode) || typeof config.authEnabled !== 'boolean' || typeof config.githubEnabled !== 'boolean' || (config.mode === 'readonly' && config.authEnabled)) {
+            if (!['live', 'readonly'].includes(config?.mode) || typeof config.authEnabled !== 'boolean' || typeof config.githubEnabled !== 'boolean' || (config.mode === 'readonly' && config.authEnabled)
+                || (Object.hasOwn(config, 'codingEnabled') && typeof config.codingEnabled !== 'boolean')
+                || (Object.hasOwn(config, 'validationEnabled') && typeof config.validationEnabled !== 'boolean')) {
                 throw new Error('The catalog service returned an invalid configuration.');
             }
             state.config = config;
@@ -113,6 +121,48 @@ window.CatalogCommunity = (() => {
         return receipt;
     }
 
+    async function codingRequest(path, options) {
+        if (!codingOnly || !state.user || state.config.codingEnabled !== true) throw new Error('Assigned coding is not enabled for this session.');
+        return request(`/api/coding/${path}`, options);
+    }
+
+    const codingBinding = task => ({ taskId: task.id, bindingKey: task.binding_key, articleVersion: task.article_version });
+    async function codingSave(phase, task, assessment) {
+        const payload = { ...codingBinding(task), assessment };
+        const key = JSON.stringify({ phase, ...payload });
+        if (!requestIds.has(key)) requestIds.set(key, crypto.randomUUID());
+        return codingRequest(phase, { method: 'POST', body: JSON.stringify({ ...payload, requestId: requestIds.get(key) }) });
+    }
+    const coding = {
+        tasks: cursor => codingRequest(`tasks?limit=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`),
+        task: id => codingRequest(`task?task_id=${encodeURIComponent(id)}`),
+        baseline: (task, assessment) => codingSave('baseline', task, assessment),
+        assisted: (task, assessment) => codingSave('assisted', task, assessment),
+        reveal: task => codingRequest('reveal', { method: 'POST', body: JSON.stringify(codingBinding(task)) })
+    };
+
+    async function validationRequest(path, options) {
+        if (!state.user || state.config.validationEnabled !== true) throw new Error('Article validation is not enabled for this session.');
+        return request(`/api/validation/${path}`, options);
+    }
+    const validation = {
+        next: () => validationRequest('next', { method: 'POST', body: '{}' }),
+        task: id => validationRequest(`task?task_id=${encodeURIComponent(id)}`),
+        stats: () => validationRequest('stats'),
+        decision(task, values, decision = 'save') {
+            const payload = { ...codingBinding(task), values, decision };
+            const key = JSON.stringify({ user: state.user?.id, validationDecision: payload });
+            if (!requestIds.has(key)) requestIds.set(key, crypto.randomUUID());
+            return validationRequest('decision', { method: 'POST', body: JSON.stringify({ ...payload, requestId: requestIds.get(key) }) });
+        },
+        save(task, basePass, assessment) {
+            const payload = { ...codingBinding(task), basePass, assessment };
+            const key = JSON.stringify({ user: state.user?.id, validation: payload });
+            if (!requestIds.has(key)) requestIds.set(key, crypto.randomUUID());
+            return validationRequest('assessment', { method: 'POST', body: JSON.stringify({ ...payload, requestId: requestIds.get(key) }) });
+        }
+    };
+
     function dialog(title, content) {
         document.getElementById('community-dialog')?.remove();
         const element = document.createElement('dialog');
@@ -136,11 +186,12 @@ window.CatalogCommunity = (() => {
             showErrorMessage('This deployment is read-only. Account access has not been configured.');
             return;
         }
-        const root = dialog('Sign in to contribute', `<form id="email-signin-form" class="community-form">
+        const root = dialog(codingOnly ? 'Sign in for assigned source review' : 'Create an account or sign in', `<p>Enter your email to receive a one-time code. New here? The same verified-email flow creates your account. No password is needed.</p><form id="email-signin-form" class="community-form">
             <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
             <button class="submit-btn" type="submit">Email a sign-in code</button></form>
             <form id="code-signin-form" class="community-form" hidden><label>Sign-in code<input name="token" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required></label><button class="submit-btn" type="submit">Sign in</button></form>
-            ${state.config.githubEnabled ? '<a class="auth-btn oauth-link" href="/api/auth/github">Continue with GitHub</a>' : ''}
+            ${state.config.githubEnabled && !codingOnly && !validationOnly ? '<a class="auth-btn oauth-link" href="/api/auth/github">Continue with GitHub</a>' : ''}
+            ${codingOnly ? '<p>Email-code sign-in keeps you in this source-first workspace.</p>' : ''}
             <p class="privacy-link"><a href="privacy.html" target="_blank" rel="noopener">Privacy and public contributions</a></p>`);
         let email;
         root.querySelector('#email-signin-form').addEventListener('submit', async event => {
@@ -164,6 +215,7 @@ window.CatalogCommunity = (() => {
                 await refreshSession();
                 if (!state.user) throw new Error('The sign-in could not be confirmed. Please try again.');
                 root.close();
+                if (!codingOnly && !state.user.displayName) showProfile();
                 showSuccessMessage('Signed in. Your contributions will be submitted for review.');
             } catch (error) { errorMessage(root, error); }
             finally { button.disabled = false; }
@@ -173,17 +225,19 @@ window.CatalogCommunity = (() => {
     function renderAccount() {
         const button = document.getElementById('account-button');
         if (!button) return;
-        button.textContent = state.user ? state.user.displayName || 'My account' : state.config.authEnabled ? 'Sign in' : 'Read-only release';
+        button.textContent = state.user ? state.user.displayName || 'My account' : state.config.authEnabled ? 'Create account / Sign in' : 'Read-only release';
         button.disabled = !state.config.authEnabled;
-        document.getElementById('activity-button').hidden = !state.user;
-        document.getElementById('moderation-button').hidden = state.user?.role !== 'moderator';
+        document.getElementById('activity-button').hidden = codingOnly || validationOnly || !state.user;
+        document.getElementById('moderation-button').hidden = codingOnly || validationOnly || !['moderator', 'admin'].includes(state.user?.role);
         document.getElementById('signout-button').hidden = !state.user;
+        const validationLink = document.getElementById('validation-mode-link');
+        if (validationLink) validationLink.hidden = codingOnly || validationOnly;
     }
 
     function bindAccount() {
         document.getElementById('account-button').addEventListener('click', () => state.user ? showProfile() : showAuth());
-        document.getElementById('activity-button').addEventListener('click', () => showActivity(false));
-        document.getElementById('moderation-button').addEventListener('click', () => showActivity(true));
+        document.getElementById('activity-button').addEventListener('click', () => { if (!codingOnly && !validationOnly) showActivity(false); });
+        document.getElementById('moderation-button').addEventListener('click', () => { if (!codingOnly && !validationOnly) showActivity(true); });
         document.getElementById('signout-button').addEventListener('click', async () => {
             try {
                 await request('/api/auth/logout', { method: 'POST', body: '{}' });
@@ -195,20 +249,101 @@ window.CatalogCommunity = (() => {
     }
 
     function showProfile() {
+        const userId = state.user?.id;
+        if (!userId) return;
         const root = dialog('My account', `<form class="community-form"><p>${esc(state.user.email)}</p>
-            <label>Display name<input name="displayName" value="${esc(state.user.displayName || '')}" minlength="2" maxlength="80" required></label>
+            <label>Display name · optional unless you want public credit<input name="displayName" value="${esc(state.user.displayName || '')}" minlength="2" maxlength="80" ${state.user.publicCredit ? 'required' : ''}></label>
             <label class="checkbox-label"><input name="publicCredit" type="checkbox" ${state.user.publicCredit ? 'checked' : ''}>Show my name on public contribution records</label>
-            <button class="submit-btn" type="submit">Save preferences</button></form>`);
+            <p>Your completed reviews stay credited to your account. Public attribution is optional; you can change this preference later.</p>
+            <button class="submit-btn" type="submit">Save preferences</button></form>
+            ${state.config.validationEnabled === true ? '<p class="account-validation-credit" role="status">Loading your review credit…</p><a href="?validate=1">Continue validating articles</a>' : ''}
+            <p><button type="button" id="moderator-account-action">${state.user.role === 'admin' ? 'Manage moderators' : 'Moderator application'}</button></p>`);
+        root.querySelector('#moderator-account-action').addEventListener('click', () => {
+            if (state.user?.id !== userId) return;
+            if (state.user.role === 'admin') showModeratorManagement(); else showModeratorApplication();
+        });
+        if (state.config.validationEnabled === true) validation.stats().then(stats => {
+            if (root.isConnected && state.user?.id === userId) root.querySelector('.account-validation-credit').textContent = `${Number(stats.completed) || 0} saved AI-assisted review contributions across ${Number(stats.articles) || 0} articles. Saved reviews are counted separately from approved catalog changes.`;
+        }).catch(() => { if (root.isConnected && state.user?.id === userId) root.querySelector('.account-validation-credit').textContent = 'Your review credit could not be loaded. Reload your account to try again.'; });
+        root.querySelector('[name="publicCredit"]').addEventListener('change', event => {
+            root.querySelector('[name="displayName"]').required = event.target.checked;
+        });
         root.querySelector('form').addEventListener('submit', async event => {
             event.preventDefault();
             const form = new FormData(event.target);
             const button = event.target.querySelector('button'); button.disabled = true;
             try {
+                if (state.user?.id !== userId) throw new Error('Your account changed. Reopen account preferences before saving.');
                 await request('/api/profile', { method: 'PATCH', body: JSON.stringify({ displayName: form.get('displayName').trim(), publicCredit: form.has('publicCredit') }) });
                 await refreshSession(); root.close(); showSuccessMessage('Account preferences saved.');
             } catch (error) { errorMessage(root, error); }
             finally { button.disabled = false; }
         });
+    }
+
+    async function showModeratorApplication() {
+        const userId = state.user?.id;
+        if (!userId) return;
+        const root = dialog('Apply to be a moderator', '<div class="moderator-content" aria-live="polite">Loading your application…</div>');
+        try {
+            const application = await request('/api/moderators/application');
+            if (!root.isConnected || state.user?.id !== userId) return;
+            const content = root.querySelector('.moderator-content');
+            if (application) {
+                content.innerHTML = `<p>Application status: <strong>${esc(application.status)}</strong></p><p>${esc(application.statement)}</p>
+                    ${application.decision_note ? `<p>Operator's response: ${esc(application.decision_note)}</p>` : ''}
+                    ${application.status === 'approved' ? `<p>Moderator access: ${application.active ? 'active' : 'removed'}</p>` : ''}
+                    <p>For reconsideration, contact <a href="mailto:cox.david.j@gmail.com">David J. Cox</a>.</p>`;
+                return;
+            }
+            if (state.user.role === 'moderator') { content.textContent = 'You already have moderator access.'; return; }
+            content.innerHTML = `<p>Moderators assess source evidence and proposed catalog changes. David J. Cox reviews applications and appoints moderators. Applying does not grant access.</p>
+                <form class="community-form" id="moderator-application-form"><label>Relevant experience and why you want to help<textarea name="statement" minlength="30" maxlength="3000" required rows="6"></textarea></label>
+                <p>Your application is private to you and the operator. Do not include sensitive personal information.</p><button class="submit-btn" type="submit">Submit application</button></form>`;
+            const requestId = crypto.randomUUID();
+            content.querySelector('form').addEventListener('submit', async event => {
+                event.preventDefault(); const button = event.target.querySelector('button'); button.disabled = true;
+                try {
+                    if (state.user?.id !== userId) throw new Error('Your account changed. Reopen your application.');
+                    await request('/api/moderators/application', { method: 'POST', body: JSON.stringify({ statement: new FormData(event.target).get('statement').trim(), requestId }) });
+                    if (state.user?.id === userId) { root.close(); showModeratorApplication(); }
+                } catch (error) { errorMessage(root, error); }
+                finally { button.disabled = false; }
+            });
+        } catch (error) { if (state.user?.id === userId) errorMessage(root, error); }
+    }
+
+    async function showModeratorManagement(after = null) {
+        const userId = state.user?.id;
+        if (!userId || state.user.role !== 'admin') return;
+        const root = dialog('Manage moderators', '<div class="moderator-content" aria-live="polite">Loading applications…</div>');
+        try {
+            const result = await request('/api/moderators/applications' + (after ? `?after=${encodeURIComponent(after)}` : ''));
+            if (!root.isConnected || state.user?.id !== userId || state.user.role !== 'admin') return;
+            const content = root.querySelector('.moderator-content');
+            content.innerHTML = `<p>Only you can appoint or remove moderators. Appointed moderators cannot appoint others or approve their own catalog contributions.</p>
+                ${result.applications.length ? result.applications.map(application => `<article class="proposal-item"><h3>${esc(application.display_name || 'Contributor')}</h3>
+                <p>${esc(application.statement)}</p><p>Status: ${esc(application.status)}${application.status === 'approved' ? application.active ? ' · active' : ' · access removed' : ''}</p>
+                ${application.decision_note ? `<p>Decision: ${esc(application.decision_note)}</p>` : ''}
+                ${application.status === 'pending' || application.active ? `<form class="community-form moderator-decision-form" data-id="${esc(application.id)}"><label>Reason<textarea name="note" minlength="10" maxlength="1000" required rows="3"></textarea></label>
+                ${application.status === 'pending' ? '<button type="submit" name="decision" value="approved">Appoint moderator</button><button type="submit" name="decision" value="declined">Decline application</button>' : '<button type="submit" name="decision" value="revoke">Remove moderator access</button>'}</form>` : ''}</article>`).join('') : '<p>No applications yet.</p>'}
+                ${result.next_cursor ? '<button type="button" id="more-moderator-applications">Next applications</button>' : ''}
+                ${after ? '<button type="button" id="first-moderator-applications">Back to first applications</button>' : ''}`;
+            content.querySelector('#more-moderator-applications')?.addEventListener('click', () => showModeratorManagement(result.next_cursor));
+            content.querySelector('#first-moderator-applications')?.addEventListener('click', () => showModeratorManagement());
+            content.querySelectorAll('.moderator-decision-form').forEach(form => form.addEventListener('submit', async event => {
+                event.preventDefault();
+                const decision = event.submitter?.value;
+                form.querySelectorAll('button').forEach(button => { button.disabled = true; });
+                try {
+                    if (state.user?.id !== userId || state.user.role !== 'admin') throw new Error('Your account changed. Reopen moderator management.');
+                    const body = { note: new FormData(form).get('note').trim(), ...(decision === 'revoke' ? {} : { decision }) };
+                    await request(`/api/moderators/applications/${encodeURIComponent(form.dataset.id)}/${decision === 'revoke' ? 'revoke' : 'decision'}`, { method: 'POST', body: JSON.stringify(body) });
+                    if (state.user?.id === userId) { root.close(); showModeratorManagement(after); }
+                } catch (error) { errorMessage(root, error); }
+                finally { form.querySelectorAll('button').forEach(button => { button.disabled = false; }); }
+            }));
+        } catch (error) { if (state.user?.id === userId) errorMessage(root, error); }
     }
 
     async function showActivity(moderation) {
@@ -265,11 +400,12 @@ window.CatalogCommunity = (() => {
         container.textContent = 'Loading contributor records...';
         try {
             const rows = state.config.mode === 'live' ? await request('/api/contributors') : [];
-            container.innerHTML = rows.length ? `<div class="table-container"><table class="leaderboard-table"><thead><tr><th>Contributor</th><th>Accepted corrections</th><th>Accepted reviews</th><th>Accepted submissions</th></tr></thead><tbody>${rows.map(row => `<tr><td>${esc(row.display_name)}</td><td>${Number(row.corrections) || 0}</td><td>${Number(row.reviews) || 0}</td><td>${Number(row.submissions) || 0}</td></tr>`).join('')}</tbody></table></div>` : '<p>No opted-in, accepted community contributions yet. Historical credit remains attached to the source records.</p>';
+            const hasValidation = rows.some(row => Object.hasOwn(row, 'validations'));
+            container.innerHTML = rows.length ? `${hasValidation ? '<p>AI-assisted review credit counts completed reviews. Approved catalog changes are listed separately.</p>' : ''}<div class="table-container"><table class="leaderboard-table"><thead><tr><th>Contributor</th><th>Accepted corrections</th><th>Accepted reviews</th><th>Accepted submissions</th>${hasValidation ? '<th>AI-assisted reviews</th>' : ''}</tr></thead><tbody>${rows.map(row => `<tr><td>${esc(row.display_name)}</td><td>${Number(row.corrections) || 0}</td><td>${Number(row.reviews) || 0}</td><td>${Number(row.submissions) || 0}</td>${hasValidation ? `<td>${Number(row.validations) || 0}</td>` : ''}</tr>`).join('')}</tbody></table></div>` : '<p>No opted-in community contribution credits yet. Historical credit remains attached to the source records.</p>';
         } catch (error) { container.textContent = error.message; }
     }
 
     return { get user() { return state.user; }, get config() { return state.config; }, initialize, refreshSession,
-        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, history, contributors,
+        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, history, contributors, coding, validation,
         clearCache() { details.clear(); searchIndex = undefined; } };
 })();

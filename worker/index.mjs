@@ -1,5 +1,7 @@
 import { createServerClient, parseCookieHeader, serializeCookieHeader } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
+import { handleCoding } from './coding.mjs';
+import { handleValidation } from './validation.mjs';
 
 const MAX_BODY_BYTES = 128 * 1024;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -14,7 +16,7 @@ const CSP = [
   "form-action 'self'", "script-src 'self' https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/",
   "script-src-attr 'none'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/ data:",
-  "img-src 'self' data: https:", "connect-src 'self'", "worker-src 'none'",
+  "img-src 'self' data: https:", "connect-src 'self'", "worker-src 'none'", "frame-src https:",
 ].join('; ');
 
 class HttpError extends Error {
@@ -53,6 +55,8 @@ export function validateConfiguration(env = {}, { rateLimiter } = {}) {
   const development = env.ENVIRONMENT === 'development';
   if (env.ENVIRONMENT && !['development', 'production'].includes(env.ENVIRONMENT)) configurationError();
   if (env.PRIVACY_READY !== undefined && !['true', 'false', ''].includes(env.PRIVACY_READY)) configurationError();
+  if (env.ENABLE_CODING !== undefined && !['true', 'false', true, false, ''].includes(env.ENABLE_CODING)) configurationError();
+  if (env.ENABLE_VALIDATION !== undefined && !['true', 'false', true, false, ''].includes(env.ENABLE_VALIDATION)) configurationError();
   if (env.ENABLE_GITHUB_AUTH !== undefined && !['true', 'false', true, false, ''].includes(env.ENABLE_GITHUB_AUTH)) {
     configurationError();
   }
@@ -380,7 +384,9 @@ export function createWorker(dependencies = {}) {
   async function handle(route, request, env, config, cookies, controller) {
     const { name, id } = route;
     const url = new URL(request.url);
-    if (name === 'config') return json({ mode: config.mode, authEnabled: config.authEnabled, githubEnabled: config.githubEnabled });
+    if (name === 'config') return json({ mode: config.mode, authEnabled: config.authEnabled, githubEnabled: config.githubEnabled,
+      ...(env.ENABLE_CODING === undefined ? {} : { codingEnabled: config.authEnabled && (env.ENABLE_CODING === 'true' || env.ENABLE_CODING === true) }),
+      ...(env.ENABLE_VALIDATION === undefined ? {} : { validationEnabled: config.authEnabled && (env.ENABLE_VALIDATION === 'true' || env.ENABLE_VALIDATION === true) }) });
     if (name === 'health') return json({ status: 'ok', mode: config.mode });
     if (config.mode === 'readonly') {
       if (name === 'logout' && config.origin) {
@@ -401,6 +407,12 @@ export function createWorker(dependencies = {}) {
     }
     const mutation = ['POST', 'PATCH', 'PUT', 'DELETE'].includes(request.method);
     if (mutation && request.headers.get('Origin') !== config.origin) fail(403, 'ORIGIN_MISMATCH', 'The request origin is not allowed.');
+    if (name.startsWith('coding_') || name.startsWith('validation_')) {
+      if (name.startsWith('coding_') && env.ENABLE_CODING !== 'true' && env.ENABLE_CODING !== true) fail(404, 'CODING_DISABLED', 'Article coding is unavailable.');
+      if (name.startsWith('validation_') && env.ENABLE_VALIDATION !== 'true' && env.ENABLE_VALIDATION !== true) fail(404, 'VALIDATION_DISABLED', 'Article validation is unavailable.');
+      if ((request.headers.has('Origin') && request.headers.get('Origin') !== config.origin)
+        || request.headers.get('Sec-Fetch-Site') === 'cross-site') fail(403, 'ORIGIN_MISMATCH', 'The request origin is not allowed.');
+    }
     if (['github', 'callback'].includes(name) && !config.githubEnabled) fail(404, 'AUTH_DISABLED', 'GitHub sign-in is disabled.');
     if (name === 'github') {
       const site = request.headers.get('Sec-Fetch-Site');
@@ -551,6 +563,14 @@ export function createWorker(dependencies = {}) {
     }
     const user = await identity();
     await rateLimit(config, 'user', user.id, controller);
+    if (name.startsWith('validation_')) {
+      const result = await handleValidation({ name, url, body, rpc, fail, uuid, string, fields });
+      return json(result.data, result.status);
+    }
+    if (name.startsWith('coding_')) {
+      const result = await handleCoding({ name, url, body, rpc, fail, uuid, string, fields });
+      return json(result.data, result.status);
+    }
     if (name === 'proposals' && request.method === 'GET') return json(await rpc('my_proposals'));
     if (name === 'proposals') return json(await rpc('submit_proposal', proposalInput(body)), 201);
     if (name === 'moderation' || name === 'decision') {
@@ -559,6 +579,26 @@ export function createWorker(dependencies = {}) {
       fields(body, ['decision', 'note']);
       if (!['accept', 'reject'].includes(body.decision)) fail(400, 'INVALID_INPUT', 'Choose accept or reject.');
       return json(await rpc('decide_proposal', { p_id: uuid(id), p_decision: body.decision, p_note: string(body.note, 4000, { empty: true }) }));
+    }
+    if (name === 'moderator_application') {
+      if (request.method === 'GET') return json(await rpc('my_moderator_application'));
+      fields(body, ['statement', 'requestId']);
+      const statement = string(body.statement, 3000);
+      if (statement.trim().length < 30) fail(400, 'INVALID_APPLICATION', 'Describe your relevant experience in at least 30 characters.');
+      return json(await rpc('apply_to_moderate', { p_statement: statement, p_request_id: uuid(body.requestId) }));
+    }
+    if (['moderator_applications', 'moderator_decision', 'moderator_revoke'].includes(name)) {
+      if (user.role !== 'admin') fail(403, 'FORBIDDEN', 'Only the operator can appoint or remove moderators.');
+      if (name === 'moderator_applications') {
+        const cursor = url.searchParams.get('after');
+        return json(await rpc('moderator_applications', { p_after_id: cursor ? uuid(cursor) : null }));
+      }
+      fields(body, name === 'moderator_decision' ? ['decision', 'note'] : ['note']);
+      const note = string(body.note, 1000);
+      if (note.trim().length < 10) fail(400, 'INVALID_DECISION', 'Explain the decision in at least 10 characters.');
+      if (name === 'moderator_revoke') return json(await rpc('revoke_catalog_moderator', { p_application_id: uuid(id), p_note: note }));
+      if (!['approved', 'declined'].includes(body.decision)) fail(400, 'INVALID_DECISION', 'Choose appoint or decline.');
+      return json(await rpc('decide_moderator_application', { p_application_id: uuid(id), p_decision: body.decision, p_note: note }));
     }
     if (name === 'profile') {
       fields(body, ['displayName', 'publicCredit']);
@@ -627,12 +667,22 @@ function matchRoute(path) {
     '/api/catalog': ['catalog', ['GET']], '/api/contributors': ['contributors', ['GET']], '/api/search': ['search', ['GET']],
     '/api/proposals': ['proposals', ['GET', 'POST']], '/api/moderation': ['moderation', ['GET']],
     '/api/profile': ['profile', ['PATCH']],
+    '/api/moderators/application': ['moderator_application', ['GET', 'POST']],
+    '/api/moderators/applications': ['moderator_applications', ['GET']],
+    '/api/coding/tasks': ['coding_tasks', ['GET']], '/api/coding/task': ['coding_task', ['GET']],
+    '/api/coding/baseline': ['coding_baseline', ['POST']], '/api/coding/reveal': ['coding_reveal', ['POST']],
+    '/api/coding/assisted': ['coding_assisted', ['POST']],
+    '/api/validation/next': ['validation_next', ['POST']], '/api/validation/task': ['validation_task', ['GET']],
+    '/api/validation/assessment': ['validation_assessment', ['POST']], '/api/validation/stats': ['validation_stats', ['GET']],
+    '/api/validation/decision': ['validation_decision', ['POST']],
   };
   if (Object.hasOwn(routes, path)) return { name: routes[path][0], methods: routes[path][1] };
   const article = /^\/api\/articles\/([^/]+)$/.exec(path);
   if (article) return { name: 'article', methods: ['GET'], id: article[1] };
   const decision = /^\/api\/proposals\/([^/]+)\/decision$/.exec(path);
   if (decision) return { name: 'decision', methods: ['POST'], id: decision[1] };
+  const moderatorAction = /^\/api\/moderators\/applications\/([^/]+)\/(decision|revoke)$/.exec(path);
+  if (moderatorAction) return { name: `moderator_${moderatorAction[2]}`, methods: ['POST'], id: moderatorAction[1] };
   return null;
 }
 

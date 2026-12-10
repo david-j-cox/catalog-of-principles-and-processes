@@ -1,0 +1,22 @@
+.local-workspace { max-width: 1000px; margin: 0 auto; padding: 24px; }
+.local-workspace label, .local-review-form label { display: grid; gap: 6px; margin: 12px 0; }
+.local-workspace input, .local-review-form input, .local-review-form select, .local-review-form textarea { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; background: #161b22; color: #e6edf3; border: 1px solid #46505e; border-radius: 6px; }
+.local-notice { padding: 12px; border: 1px solid #d29922; border-radius: 6px; color: #e3b341; }
+.local-article-button { display: block; width: 100%; text-align: left; padding: 14px; margin: 8px 0; color: #e6edf3; background: #161b22; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; font: inherit; }
+.local-article-button:hover { border-color: #58a6ff; }
+.local-source { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 48vh; overflow: auto; padding: 16px; border: 1px solid #46505e; border-radius: 6px; line-height: 1.65; }
+.local-source-provenance { overflow-wrap: anywhere; }
+.local-bindings { font-family: monospace; font-size: 11px; overflow-wrap: anywhere; }
+.local-ai-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.local-ai-column { border: 1px solid #46505e; padding: 14px; border-radius: 6px; overflow-wrap: anywhere; }
+.local-ai-column h4 { margin-top: 0; }
+.local-ai-label { border-top: 1px solid #30363d; padding: 10px 0; }
+.local-status-error { color: #ff9b96; }
+.local-draft-summary { padding: 12px; border: 1px solid #46505e; border-radius: 6px; }
+.local-review-form fieldset { border: 1px solid #46505e; border-radius: 6px; margin: 12px 0; }
+.local-review-form .article-label-entry { display: flex; gap: 8px; }
+.local-review-form .article-label-entry input { flex: 1; min-width: 0; }
+.local-review-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+.local-review-form .article-label-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) { .local-workspace { padding: 12px; } .local-ai-columns { grid-template-columns: 1fr; } }

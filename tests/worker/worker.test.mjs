@@ -97,6 +97,65 @@ function harness(options = {}) {
   return { worker, env, calls, configs, limits, fetch: req => worker.fetch(req, env) };
 }
 
+test('moderator applications preserve verified ownership and operator-only role management', async () => {
+  const statement = 'I have experience reading scientific sources and reviewing behavioral research.';
+  const applicant = harness();
+  assert.equal((await applicant.fetch(request('/api/moderators/application'))).status, 200);
+  assert.equal((await applicant.fetch(request('/api/moderators/application', { method: 'POST', body: { statement, requestId: REQUEST_ID } }))).status, 200);
+  assert.deepEqual(applicant.calls.find(call => call.name === 'apply_to_moderate').args, { p_statement: statement, p_request_id: REQUEST_ID });
+  assert.ok(!applicant.calls.find(call => call.name === 'apply_to_moderate').args.p_user_id);
+  await expectError(await applicant.fetch(request('/api/moderators/application', { method: 'POST', body: { statement, requestId: REQUEST_ID, role: 'admin' } })), 400);
+  await expectError(await applicant.fetch(request('/api/moderators/application', { method: 'POST', body: { statement: 'short', requestId: REQUEST_ID } })), 400);
+  for (const role of ['contributor', 'moderator']) {
+    const app = harness({ profile: { ...PROFILE, role } });
+    await expectError(await app.fetch(request('/api/moderators/applications')), 403, 'FORBIDDEN');
+    await expectError(await app.fetch(request(`/api/moderators/applications/${ID}/decision`, { method: 'POST', body: { decision: 'approved', note: 'Source-based experience checked.' } })), 403, 'FORBIDDEN');
+    await expectError(await app.fetch(request(`/api/moderators/applications/${ID}/revoke`, { method: 'POST', body: { note: 'Access removed after review.' } })), 403, 'FORBIDDEN');
+    assert.ok(!app.calls.some(call => ['moderator_applications', 'decide_moderator_application', 'revoke_catalog_moderator'].includes(call.name)));
+  }
+  const operator = harness({ profile: { ...PROFILE, role: 'admin' } });
+  assert.equal((await operator.fetch(request('/api/moderators/applications?after=' + ID))).status, 200);
+  assert.deepEqual(operator.calls.find(call => call.name === 'moderator_applications').args, { p_after_id: ID });
+  assert.equal((await operator.fetch(request(`/api/moderators/applications/${ID}/decision`, { method: 'POST', body: { decision: 'approved', note: 'Source-based experience checked.' } }))).status, 200);
+  assert.equal((await operator.fetch(request(`/api/moderators/applications/${ID}/revoke`, { method: 'POST', body: { note: 'Access removed after review.' } }))).status, 200);
+  await expectError(await operator.fetch(request(`/api/moderators/applications/${ID}/decision`, { method: 'POST', body: { decision: 'approved', note: 'Valid rationale.', userId: USER_ID } })), 400);
+  await expectError(await operator.fetch(request(`/api/moderators/applications/${ID}/decision`, { method: 'POST', body: { decision: 'approved', note: 'Valid rationale.' }, headers: { Origin: 'https://other.example' } })), 403, 'ORIGIN_MISMATCH');
+  await expectError(await harness({ user: null }).fetch(request('/api/moderators/application')), 401);
+  for (const path of ['/api/moderators/application', '/api/moderators/applications']) {
+    await expectError(await harness({ env: { READONLY_PREVIEW: 'true' } }).fetch(request(path)), 503, 'READ_ONLY');
+  }
+});
+
+test('validation remains separately gated and private routes use verified account RPCs', async () => {
+  for (const [env, status, code] of [
+    [{}, 404, 'VALIDATION_DISABLED'], [{ ENABLE_VALIDATION: 'false' }, 404, 'VALIDATION_DISABLED'],
+    [{ ENABLE_VALIDATION: 'true', PRIVACY_READY: 'false' }, 503, 'PRIVACY_NOT_READY'],
+    [{ ENABLE_VALIDATION: 'true', READONLY_PREVIEW: 'true' }, 503, 'READ_ONLY'],
+    [{ ENABLE_VALIDATION: 'yes' }, 503, 'CONFIGURATION_ERROR'],
+  ]) {
+    const app = harness({ env });
+    await expectError(await app.fetch(request('/api/validation/stats')), status, code);
+    await expectError(await app.fetch(request('/api/validation/decision', { method: 'POST', body: {} })), status, code);
+    assert.deepEqual(app.calls, []);
+  }
+  const totals = { completed: 2, confirmed: 1, changed: 1, insufficient: 0, articles: 2 };
+  const app = harness({ env: { ENABLE_VALIDATION: 'true' }, rpc: async name =>
+    name === 'validation_stats' ? { data: totals, error: null } : name === 'claim_validation_task' ? { data: null, error: null } : undefined });
+  assert.equal((await (await app.fetch(request('/api/config'))).json()).validationEnabled, true);
+  assert.deepEqual(await (await app.fetch(request('/api/validation/stats'))).json(), totals);
+  assert.deepEqual(await (await app.fetch(request('/api/validation/next', { method: 'POST', body: {} }))).json(), { task: null });
+  assert.equal(app.calls.filter(call => call.name === 'getUser').length, 2);
+  assert.ok(app.calls.filter(call => ['validation_stats', 'claim_validation_task'].includes(call.name)).every(call => call.kind === 'server'));
+  const before = app.calls.length;
+  await expectError(await app.fetch(request('/api/validation/next', { method: 'POST', body: {}, headers: { Origin: 'https://other.example' } })), 403, 'ORIGIN_MISMATCH');
+  await expectError(await app.fetch(request('/api/validation/task?task_id=' + ID, { headers: { 'Sec-Fetch-Site': 'cross-site' } })), 403, 'ORIGIN_MISMATCH');
+  await expectError(await app.fetch(request('/api/validation/decision', { method: 'POST', body: {}, headers: { Origin: 'https://other.example' } })), 403, 'ORIGIN_MISMATCH');
+  assert.equal(app.calls.length, before);
+  const missing = harness({ env: { ENABLE_VALIDATION: 'true' }, user: null });
+  await expectError(await missing.fetch(request('/api/validation/stats')), 401, 'UNAUTHENTICATED');
+  assert.equal(missing.calls.some(call => call.name === 'validation_stats'), false);
+});
+
 async function expectError(response, status, code) {
   assert.equal(response.status, status);
   assert.match(response.headers.get('Content-Type'), /application\/json/);

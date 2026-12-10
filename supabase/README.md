@@ -1,5 +1,21 @@
 # Catalog Database Contract
 
+December 4, 2026: the user approved hosted review-schema setup and a staging
+deployment while keeping public registration closed. Migration
+`20261204121946_add_review_workspaces.sql` is now applied to the existing catalog
+project after a rollback rehearsal and independent verification. The CLI generated
+its version; its stored hosted statement matches the local file hash. It combines
+the tested coding/validation candidates without importing reviews or releasing
+articles. All eight new tables are private/RLS-protected and the pool remains empty.
+See `hosted-migration-map.json` and `../evidence/hosted-setup-20261204.json`.
+
+The three older local filenames differ from the already-applied hosted versions.
+Their exact source hashes and hosted mapping were rechecked; do not run a blanket
+CLI push, repair their history or replay those schema files. The hosted corpus
+still has the original 11,920 version-1 articles /560 exclusions. The newer local
+catalog is different and requires explicit reconciliation before article imports;
+the schema setup did not change scientific content or versions.
+
 Apply `migrations/202609120001_catalog.sql` once as a trusted database owner in
 PostgreSQL 16+ or Supabase. It requires Supabase's `auth.users`, `auth.uid()`,
 `anon`, and `authenticated`, including `auth.users.is_anonymous`; the local tests

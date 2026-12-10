@@ -8,10 +8,14 @@
     "test:corpus": "node --test tools/corpus/*.test.mjs",
     "review:state": "python3 tools/dual-review/review.py state",
     "review:run": "node tools/dual-review/run.mjs",
+    "review:watch": "node tools/dual-review/watch.mjs",
     "review:compare": "python3 tools/dual-review/review.py compare",
     "review:sources": "node tools/dual-review/acquire.mjs",
     "test:integrity": "node --test tests/integrity.test.cjs",
     "test:browser": "npm run build && node tests/browser.cjs",
+    "test:coding:browser": "npm run build && node tests/coding-browser.cjs",
+    "test:validation:browser": "npm run build && node tests/validation-browser.cjs",
+    "test:coding:database": "bash tests/database/run-coding-local.sh",
     "validate": "node tools/release/validate-data.mjs",
     "build": "node tools/release/dev-build.mjs",
     "build:release": "node tools/release/build.mjs",
@@ -22,15 +26,20 @@
     "deploy": "node tools/release/deploy.mjs --execute"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12.0"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.116.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.63.0",
-    "fast-xml-parser": "5.11.1",
-    "wrangler": "4.151.3"
+    "@playwright/test": "1.65.1",
+    "fast-xml-parser": "5.12.1",
+    "wrangler": "4.162.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "undici": "7.30.2"
+    }
   }
 }

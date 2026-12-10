@@ -38,6 +38,8 @@ function initializeArticleLabelPicker(container, id, vocabularyId) {
 }
 
 async function openArticleDetailModal(summary, mode) {
+    if (window.CatalogLocalReview?.enabled) return window.CatalogLocalReview.open(summary);
+    if (window.CatalogCoding?.enabled) return window.CatalogCoding.open(summary);
     const requestId = ++articleOpenRequest;
     const modal = document.getElementById('article-detail-modal');
     const detail = document.getElementById('article-detail-content');
@@ -51,7 +53,7 @@ async function openArticleDetailModal(summary, mode) {
     if (requestId !== articleOpenRequest || modal.style.display !== 'block') return;
     const connected = isSignedIn();
     const status = REVIEW_MAP_STATUSES[getReviewMapStatus(article)];
-    const sourceUrl = CatalogIntegrity.articleSourceUrl(article.url);
+    const sourceUrl = CatalogIntegrity.articleLandingUrl(article);
     const field = (label, id, value, attributes = '') => `<label>${label}<input id="detail-${id}" value="${escapeHtml(value ?? '')}" ${attributes}></label>`;
     const labelPicker = (label, id, values, vocabularyId) => `<div class="article-label-picker" data-label-picker="${id}">
         <label for="detail-${id}-search">${label}</label>

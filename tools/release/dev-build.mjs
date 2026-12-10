@@ -2,7 +2,7 @@ import { lstat, mkdir, mkdtemp, realpath, rename, rm, rmdir, unlink, writeFile }
 import path from 'node:path';
 import { build, DEFAULT_MAX_ARTICLE_BYTES, DEFAULT_MAX_INDEX_BYTES, DEFAULT_MAX_SEARCH_BYTES } from './build.mjs';
 import { FRONTEND_FILES, ROOT, isMain, parseArgs, positiveInteger, readRegularFile, runCli, walkFiles } from './common.mjs';
-import { verifySnapshot } from './verify-snapshot.mjs';
+import { verifySnapshot, verifyPreviousDevelopmentSnapshot } from './verify-snapshot.mjs';
 
 async function exists(filename) {
   try { return await lstat(filename); }
@@ -10,7 +10,7 @@ async function exists(filename) {
 }
 
 async function removePrevious(directory, expectedSha256) {
-  await verifySnapshot({ directory, expectedSha256 });
+  await verifyPreviousDevelopmentSnapshot({ directory, expectedSha256 });
   // Delete only the verified files, then empty directories. Unexpected files survive.
   for (const name of await walkFiles(directory)) await unlink(path.join(directory, name));
   if (await exists(path.join(directory, 'articles'))) await rmdir(path.join(directory, 'articles'));
@@ -34,8 +34,12 @@ export async function devBuild({ root = ROOT, source, ...options } = {}) {
   let workspace;
   let previous;
   let previousDigest;
+  let previousProfile;
   try {
-    if (await exists(destination)) previousDigest = (await verifySnapshot({ directory: destination })).manifest_sha256;
+    if (await exists(destination)) {
+      const verified = await verifyPreviousDevelopmentSnapshot({ directory: destination });
+      previousDigest = verified.manifest_sha256; previousProfile = verified.previous_frontend_profile;
+    }
     workspace = await mkdtemp(path.join(projectRoot, '.catalog-dev-build-'));
     previous = path.join(workspace, 'previous');
     // Capture only approved assets; the immutable builder can then use its usual dist boundary.
@@ -43,7 +47,7 @@ export async function devBuild({ root = ROOT, source, ...options } = {}) {
     const candidate = await build({ ...options, root: workspace, source: sourcePath, out: path.join(workspace, 'dist') });
     await verifySnapshot({ directory: candidate.out, source: sourcePath, expectedSha256: candidate.manifest_sha256 });
     if (previousDigest) {
-      await verifySnapshot({ directory: destination, expectedSha256: previousDigest });
+      await verifyPreviousDevelopmentSnapshot({ directory: destination, expectedSha256: previousDigest });
       await rename(destination, previous);
     } else if (await exists(destination)) throw new Error('dist appeared during the build; it was preserved.');
     try {
@@ -57,7 +61,7 @@ export async function devBuild({ root = ROOT, source, ...options } = {}) {
       try { await removePrevious(previous, previousDigest); }
       catch { retainedPrevious = previous; }
     }
-    return { ...candidate, out: destination, replaced_previous: Boolean(previousDigest), ...(retainedPrevious ? { retained_previous: retainedPrevious } : {}) };
+    return { ...candidate, out: destination, replaced_previous: Boolean(previousDigest), ...(previousProfile ? { previous_frontend_profile: previousProfile } : {}), ...(retainedPrevious ? { retained_previous: retainedPrevious } : {}) };
   } catch (error) {
     if (previous && await exists(previous)) throw new Error(`${error.message} Previous dist retained at ${previous}.`);
     throw error;

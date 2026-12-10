@@ -10,6 +10,12 @@ async function run() {
     const indexBytes = await fs.readFile('dist/catalog-index.json');
     const index = JSON.parse(indexBytes);
     const source = JSON.parse(await fs.readFile('data.json', 'utf8'));
+    const manifest = JSON.parse(await fs.readFile('dist/manifest.json', 'utf8'));
+    const visibleIds = source.filter(article => !article.excluded).map(article => article.id).sort();
+    assert.equal(manifest.counts.source, source.length);
+    assert.equal(manifest.counts.published, visibleIds.length);
+    assert.equal(manifest.counts.excluded, source.length - visibleIds.length);
+    assert.deepEqual(index.map(article => article.id).sort(), visibleIds);
     const excluded = source.find(article => article.excluded);
     const output = path.resolve('test-results/hosted-preview');
     await fs.mkdir(output, { recursive: true });
@@ -22,12 +28,15 @@ async function run() {
     // Check the preview gate before probing any account or contribution routes.
     const config = await get('/api/config');
     assert.equal(config.status, 200);
-    assert.deepEqual(await config.json(), { mode: 'readonly', authEnabled: false, githubEnabled: false });
+    const configuration = await config.json();
+    assert.equal(configuration.mode, 'readonly'); assert.equal(configuration.authEnabled, false); assert.equal(configuration.githubEnabled, false);
+    assert.ok(Object.keys(configuration).every(key => ['mode', 'authEnabled', 'githubEnabled', 'codingEnabled', 'validationEnabled'].includes(key)));
+    for (const feature of ['codingEnabled', 'validationEnabled']) if (Object.hasOwn(configuration, feature)) assert.equal(configuration[feature], false);
     assert.deepEqual(await (await get('/api/session')).json(), { user: null });
     const servedIndex = await get('/catalog-index.json');
     assert.equal(servedIndex.status, 200);
     assert.deepEqual(Buffer.from(await servedIndex.arrayBuffer()), indexBytes);
-    assert.equal(index.length, 11360);
+    assert.equal(index.length, visibleIds.length);
     const articlePath = `/articles/${index[0].id}.json`;
     assert.deepEqual(Buffer.from(await (await get(articlePath)).arrayBuffer()), await fs.readFile('dist' + articlePath));
     for (const resource of [`/articles/${excluded.id}.json`, `/api/articles/${excluded.id}`, '/data.json', '/.dev.vars', '/wrangler.jsonc', '/docs/launch/restart-handoff.md', '/supabase/.temp/linked-project.json']) {
@@ -37,6 +46,7 @@ async function run() {
         ['/api/auth/email', 'POST'], ['/api/auth/verify', 'POST'], ['/api/auth/github', 'GET'],
         ['/api/auth/callback?code=preview-probe', 'GET'], ['/api/proposals', 'POST'], ['/api/profile', 'PATCH'],
         ['/api/moderation', 'GET'], [`/api/proposals/${index[0].id}/decision`, 'POST'],
+        ['/api/validation/next', 'POST'], ['/api/validation/assessment', 'POST'], ['/api/validation/stats', 'GET'],
     ]) {
         const response = await get(resource, { method, ...(method === 'GET' ? {} : {
             headers: { Origin: origin, 'Content-Type': 'application/json' }, body: '{}',
@@ -57,7 +67,7 @@ async function run() {
             const requests = [];
             page.on('request', request => requests.push(new URL(request.url()).pathname));
             await page.goto(origin, { waitUntil: 'domcontentloaded' });
-            await page.waitForFunction(() => typeof reviewMapState !== 'undefined' && reviewMapState.lastCells.length === 11360, null, { timeout: 45000 });
+            await page.waitForFunction(expected => typeof reviewMapState !== 'undefined' && reviewMapState.lastCells.length === expected, index.length, { timeout: 45000 });
             const expectedAI = index.filter(article => article['ai-reviewed'] === true || article['ai-signoffs'] > 0).length;
             const statusCounts = await page.evaluate(() => behavioralData.reduce((counts, article) => {
                 const status = getReviewMapStatus(article); counts[status] = (counts[status] || 0) + 1; return counts;
@@ -132,6 +142,13 @@ async function run() {
             await page.locator('#search-input').fill(index[0].title);
             await page.waitForFunction(title => currentFilteredData.some(row => row.title === title) && currentFilteredData.length < 20, index[0].title, { timeout: 45000 });
             assert.ok(requests.includes('/catalog-search.json'));
+            const priorRequests = requests.length;
+            await page.goto(origin + '/?validate=1', { waitUntil: 'domcontentloaded' });
+            await page.getByText('AI-assisted validation is not enabled on this deployment. This page is read-only.', { exact: true }).waitFor();
+            assert.equal(await page.locator('#account-button').isDisabled(), true);
+            assert.equal(await page.locator('#validation-form').count(), 0);
+            assert.equal(requests.slice(priorRequests).some(url => /^\/api\/(validation|coding|catalog|articles|search)|^\/(catalog-index|catalog-search|articles\/)/.test(url)), false);
+            await page.screenshot({ path: path.join(output, `validation-closed-${width}.png`), fullPage: true });
             await context.close();
         }
         assert.deepEqual(errors, []);

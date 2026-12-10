@@ -23,7 +23,13 @@ function checkReview(record) {
   check(typeof record['ai-reviewed'] === 'boolean' && typeof record['needs-human'] === 'boolean' && count(record['ai-signoffs']), 'Invalid review field types.');
 }
 
-export async function verifySnapshot({ directory = path.join(ROOT, 'dist'), expectedSha256, source } = {}) {
+const PREVIOUS_DEVELOPMENT_FRONTEND = Object.freeze([
+  'index.html', 'styles.css', 'script.js', 'catalog-integrity.js',
+  'community.js', 'math-config.js', 'privacy.html', 'article-popup.js',
+]);
+const PREVIOUS_CODING_FRONTEND = Object.freeze([...PREVIOUS_DEVELOPMENT_FRONTEND, 'coding-workspace.js']);
+
+async function verifyProfile({ directory = path.join(ROOT, 'dist'), expectedSha256, source } = {}, frontendFiles) {
   const actualFiles = await walkFiles(directory);
   const manifestBytes = await readRegularFile(path.join(directory, 'manifest.json'));
   const manifestHash = sha256(manifestBytes);
@@ -34,7 +40,8 @@ export async function verifySnapshot({ directory = path.join(ROOT, 'dist'), expe
   const listed = Object.keys(manifest.files);
   check(listed.every(allowedSnapshotFile), 'Manifest lists an unapproved file.');
   equal(actualFiles, [...listed, 'manifest.json'].sort(), 'Directory does not match the manifest inventory.');
-  for (const name of [...FRONTEND_FILES, 'catalog-index.json', 'catalog-search.json']) check(listed.includes(name), 'Missing required release file.');
+  equal(listed.filter(name => FRONTEND_FILES.includes(name)).sort(), [...frontendFiles].sort(), 'Snapshot frontend profile does not match required assets.');
+  for (const name of [...frontendFiles, 'catalog-index.json', 'catalog-search.json']) check(listed.includes(name), 'Missing required release file.');
   check(manifest.source?.format === 'legacy-array' && HASH.test(manifest.source.sha256) && count(manifest.source.bytes), 'Invalid source inventory.');
   const fileInventory = Object.fromEntries(Object.entries(manifest.files).sort(([a], [b]) => a.localeCompare(b, 'en')));
   equal(sha256(jsonBytes({ source_sha256: manifest.source.sha256, files: fileInventory })), manifest.content_sha256, 'Content digest mismatch.');
@@ -81,7 +88,7 @@ export async function verifySnapshot({ directory = path.join(ROOT, 'dist'), expe
   const searchBytes = manifest.files['catalog-search.json'].bytes;
   equal(manifest.index_bytes, indexBytes, 'Index byte count mismatch.');
   equal(manifest.search_bytes, searchBytes, 'Search byte count mismatch.');
-  equal(manifest.bytes, { index: indexBytes, search: searchBytes, articles: sum(listed.filter((name) => name.startsWith('articles/'))), frontend: sum(FRONTEND_FILES), total_without_manifest: sum(listed) }, 'Byte totals mismatch.');
+  equal(manifest.bytes, { index: indexBytes, search: searchBytes, articles: sum(listed.filter((name) => name.startsWith('articles/'))), frontend: sum(frontendFiles), total_without_manifest: sum(listed) }, 'Byte totals mismatch.');
   if (source) {
     const loaded = await loadData(source);
     check(loaded.validation.valid, 'Comparison source fails raw validation.');
@@ -96,6 +103,26 @@ export async function verifySnapshot({ directory = path.join(ROOT, 'dist'), expe
     }
   }
   return { verified: true, manifest_sha256: manifestHash, pinned_digest_checked: expectedSha256 !== undefined, source_checked: Boolean(source), snapshot_version: manifest.snapshot_version, counts, index_bytes: indexBytes, search_bytes: searchBytes };
+}
+
+// Publication/current-candidate verification has no legacy-profile switch.
+export function verifySnapshot(options) { return verifyProfile(options, FRONTEND_FILES); }
+
+// Only the reversible dev replacement path uses this explicit known previous
+// asset inventory. Every existing hash, article/provenance check, inventory,
+// byte count and trusted digest is still verified before replacement/cleanup.
+export async function verifyPreviousDevelopmentSnapshot(options = {}) {
+  const directory = options.directory || path.join(ROOT, 'dist');
+  // Reject symlink/nonregular roots and descendants before reading the profile.
+  await walkFiles(directory);
+  const manifest = parse(await readRegularFile(path.join(directory, 'manifest.json')));
+  const files = manifest.files && typeof manifest.files === 'object' && !Array.isArray(manifest.files) ? Object.keys(manifest.files) : [];
+  const frontend = files.filter(name => FRONTEND_FILES.includes(name)).sort();
+  const matches = profile => JSON.stringify(frontend) === JSON.stringify([...profile].sort());
+  const profile = matches(PREVIOUS_DEVELOPMENT_FRONTEND) ? PREVIOUS_DEVELOPMENT_FRONTEND
+    : matches(PREVIOUS_CODING_FRONTEND) ? PREVIOUS_CODING_FRONTEND : FRONTEND_FILES;
+  return { ...await verifyProfile(options, profile), previous_frontend_profile: profile === PREVIOUS_DEVELOPMENT_FRONTEND ? 'previous-eight'
+    : profile === PREVIOUS_CODING_FRONTEND ? 'previous-nine' : 'current' };
 }
 
 if (isMain(import.meta.url)) runCli(async () => {

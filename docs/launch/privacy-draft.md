@@ -2,13 +2,16 @@
 
 This draft describes the intended boundary for review before launch. Compare
 every statement with the final auth provider, Worker, DB projection and public
-`privacy.html`. It is not a claim that a legal review has occurred. The operator,
-retention schedule, applicable terms and removal procedure
-remain author/business decisions.
+`privacy.html`. It is not a claim that a legal review has occurred. The approved
+operator, moderation and retention decisions are recorded in
+`operator-decisions.md`; provider backup/log schedules and actual hosted removal
+acceptance still need verification. Applicable contribution terms and source
+redistribution grants remain separate from those decisions.
 
 The author selected `cox.david.j@gmail.com` as the public privacy/account contact.
-It is published in the local privacy notice. It is not an SMTP sender configuration,
-a new authentication account, or a moderator assignment.
+It is published in the local privacy notice. It is not an SMTP sender configuration
+or an Auth UUID. David subsequently named himself operator and initial moderator;
+actual role bootstrap still requires his independently verified Auth account.
 
 The release gate is `PRIVACY_READY=true`. Leave it unset or false until the
 actual operator, monitored privacy contact, retention schedule and account/data
@@ -39,6 +42,19 @@ be public beside the contribution workflow before submission.
 | Authentication UUIDs and moderation audit identities | Private; public review IDs and separate opted-in profile IDs do not expose auth UUIDs |
 | Legacy public signoff names and source provenance | Preserved as legacy material in static full records; never relabeled as authenticated review |
 | Full database backups | Restricted operational access; never GitHub or Zenodo release assets |
+| AI-assisted validation assessment, source-access notes and rationale | The contributing account and authorized operations; not public through the validation API |
+| Released A/B scientific proposals and permitted source text | Authenticated reviewers only for explicitly approved validation-pool items; native execution records remain private |
+| AI-assisted validation contribution counts | Personal totals in the account; separate public counts only with explicit public-credit opt-in |
+
+The validation workflow records contribution credit without approving catalog
+changes. Withdrawing an article from the review pool closes its source and AI
+content paths, including old task links; the contributor's own saved record and
+credit remain available. Opting out of public attribution removes the public
+listing while preserving personal credit. These implemented boundaries do not
+determine provider-log or backup retention. David approved indefinite scientific
+and minimal audit-record retention, removal of live account/profile/application
+details and public attribution on verified deletion requests, and separate review
+of exceptional personal-data removal requests. A private audit ID is pseudonymous.
 
 The final DB contract uses scoped review IDs in `signoffs` and separate profile
 `public_id` values for opted-in contributor listings. Authentication UUIDs must

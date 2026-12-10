@@ -1,5 +1,24 @@
 # Deployment Gate
 
+## December 4 staging release
+
+The user-approved separate staging environment is deployed and verified at
+https://catalog-of-behavioral-principles-and-processes-staging.behavioral-process-catalog.workers.dev
+Worker version `cd086870-b396-4626-b1e9-539aa8290ed5`. Production and the older
+preview were not redeployed. Staging uses READONLY_PREVIEW=true, PRIVACY_READY=false,
+disabled GitHub/coding/validation and no Supabase bindings. Hosted schema setup
+does not enable accounts or release the empty validation pool.
+
+The verified release command was
+`node tools/release/deploy.mjs --execute --env staging --allow-readonly`.
+`node tests/hosted-preview.cjs <exact staging origin>` passed desktop/mobile API
+and browser checks, including the closed validation page. Full observed evidence:
+`evidence/hosted-setup-20261204.json`; see `verification.md` for limits and inputs.
+The earlier pilot-origin/setup discussion below is historical and does not revoke
+this completed narrow authorization or authorize later public activation.
+
+## Release checks
+
 `tools/release/deploy.mjs` runs the offline `validateDeploymentConfig` check from
 `worker/preflight.mjs`. It defaults to checking only; it does not build or contact
 a provider unless explicitly invoked with `--execute`. The deployment wrapper

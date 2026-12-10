@@ -7,7 +7,7 @@ export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export const FRONTEND_FILES = Object.freeze([
   'index.html', 'styles.css', 'script.js', 'catalog-integrity.js',
-  'community.js', 'math-config.js', 'privacy.html', 'article-popup.js',
+  'community.js', 'math-config.js', 'privacy.html', 'article-popup.js', 'coding-workspace.js', 'validation-workspace.js',
 ]);
 export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 export const jsonBytes = (value) => Buffer.from(`${JSON.stringify(value)}\n`);

@@ -83,5 +83,27 @@
             return url.href;
         } catch (_) { return null; }
     }
-    return { EDITABLE_FIELDS, uniqueSignoffs, findArticle, makePatch, applyFormChanges, applyCorrection, addSignoff, csvCell, articleSourceUrl };
+    function articleLandingUrl(citation = {}, collectedSourceUrl = null) {
+        function readable(value) {
+            const safe = articleSourceUrl(value);
+            if (!safe) return null;
+            const url = new URL(safe);
+            if (url.hostname === 'eutils.ncbi.nlm.nih.gov') {
+                if (!/^\/entrez\/eutils\/(?:efetch|esummary)\.fcgi$/.test(url.pathname)
+                    || url.searchParams.getAll('db').length !== 1 || url.searchParams.getAll('id').length !== 1) return null;
+                const database = url.searchParams.get('db'), id = url.searchParams.get('id');
+                if (database === 'pubmed' && /^[1-9][0-9]*$/.test(id)) return `https://pubmed.ncbi.nlm.nih.gov/${id}/`;
+                if (database === 'pmc' && /^(?:PMC)?[1-9][0-9]*$/i.test(id)) return `https://pmc.ncbi.nlm.nih.gov/articles/PMC${id.replace(/^PMC/i, '')}/`;
+                return null; // Never guess one record from an API query or multi-ID response.
+            }
+            return safe;
+        }
+        const linked = readable(citation.url);
+        if (linked) return linked;
+        if (typeof citation.doi === 'string' && /^10\.\d{4,9}\/\S+$/i.test(citation.doi.trim())) {
+            return 'https://doi.org/' + citation.doi.trim().split('/').map(encodeURIComponent).join('/');
+        }
+        return readable(citation.doi) || readable(collectedSourceUrl);
+    }
+    return { EDITABLE_FIELDS, uniqueSignoffs, findArticle, makePatch, applyFormChanges, applyCorrection, addSignoff, csvCell, articleSourceUrl, articleLandingUrl };
 });

@@ -26,6 +26,27 @@
   ],
   "dev": { "ip": "127.0.0.1", "port": 8787, "local_protocol": "http" },
   "env": {
+    "staging": {
+      "name": "catalog-of-behavioral-principles-and-processes-staging",
+      "account_id": "7365f3badb59a6c9d247bae566824e0a",
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": {
+        "ENVIRONMENT": "production",
+        "APP_ORIGIN": "https://catalog-of-behavioral-principles-and-processes-staging.behavioral-process-catalog.workers.dev",
+        "READONLY_PREVIEW": "true",
+        "ENABLE_GITHUB_AUTH": "false",
+        "ENABLE_CODING": "false",
+        "ENABLE_VALIDATION": "false",
+        "PRIVACY_READY": "false"
+      },
+      "ratelimits": [],
+      "observability": {
+        "enabled": true,
+        "logs": { "enabled": true, "head_sampling_rate": 0.1 },
+        "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+      }
+    },
     "preview": {
       "name": "catalog-of-behavioral-principles-and-processes-preview",
       "account_id": "7365f3badb59a6c9d247bae566824e0a",

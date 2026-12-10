@@ -35,7 +35,13 @@ export function requestedIdentity(article) {
   let invalid = false;
   const add = (kind, value) => {
     if (value === undefined || value === null || value === '') return;
-    const normalized = normalizers[kind](value);
+    // Historical evidence/ids.json stores some PMIDs as JSON integers. A
+    // positive safe integer has one exact decimal representation; admit that
+    // representation without changing the original article/metadata or allowing
+    // floats, unsafe numbers, numeric PMCIDs, or arbitrary string coercion.
+    const input = kind === 'pmid' && typeof value === 'number'
+      && Number.isSafeInteger(value) && value > 0 ? String(value) : value;
+    const normalized = normalizers[kind](input);
     if (!normalized) invalid = true;
     else values[kind].push(normalized);
   };

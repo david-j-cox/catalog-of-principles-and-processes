@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { collectPubMedEvidence, collectEvidence } from './pubmed.mjs';
+import { collectPubMedEvidence, collectEvidence, requestedIdentity } from './pubmed.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const article = { title: 'Choice and responding', doi: '10.1234/choice' };
@@ -112,6 +112,43 @@ test('recognized DOI and PubMed URL leads and metadata identifiers are normalize
   }
 });
 
+test('positive safe-integer legacy PMIDs normalize exactly without mutating original values', async () => {
+  for (const input of [
+    { title: article.title, pmid: 12345, pmcid: 'PMC54321' },
+    { title: article.title, metadata: { pmid: 12345, pmcid: 'PMC54321' } },
+    { title: article.title, pmid: '12345', metadata: { pmid: 12345 } },
+  ]) {
+    const before = structuredClone(input), network = mock(response(recordXml()));
+    const identity = requestedIdentity(input);
+    assert.equal(identity.pmid, '12345'); assert.equal(identity.invalid_identifiers, false);
+    assert.equal(identity.conflicting_identifiers, false);
+    const result = await collectPubMedEvidence(input, network);
+    assert.equal(result.evidence_basis, 'verified_abstract'); assert.equal(network.calls.length, 1);
+    assert.equal(new URL(network.calls[0].url).searchParams.get('id'), '12345');
+    assert.deepEqual(input, before);
+  }
+});
+
+test('numeric PMID compatibility does not admit unsafe/invalid types or hide conflicts', async () => {
+  for (const fields of [
+    { pmid: 0 }, { pmid: -1 }, { pmid: 12345.5 }, { pmid: NaN }, { pmid: Infinity },
+    { pmid: Number.MAX_SAFE_INTEGER + 1 }, { pmid: 99999999999 }, { pmid: true },
+    { pmid: 12345n }, { pmid: new Number(12345) }, { pmid: { toString: () => '12345' } },
+    { pmid: '1.2345e4' }, { pmid: '012345' }, { pmcid: 54321 }, { doi: 12345 },
+  ]) {
+    const network = mock(), result = await collectPubMedEvidence({ ...article, ...fields }, network);
+    unavailable(result); assert.ok(result.gaps.includes('invalid_catalog_identifiers')); assert.equal(network.calls.length, 0);
+  }
+  for (const fields of [
+    { pmid: 12345, metadata: { pmid: '99999' } },
+    { pmid: '12345', metadata: { pmid: 99999 } },
+    { pmid: 12345, url: 'https://pubmed.ncbi.nlm.nih.gov/99999/' },
+  ]) {
+    const network = mock(), result = await collectPubMedEvidence({ title: article.title, ...fields }, network);
+    unavailable(result); assert.ok(result.gaps.includes('conflicting_catalog_identifiers')); assert.equal(network.calls.length, 0);
+  }
+});
+
 test('missing identity, title-only, PMCID-only, arbitrary URLs, and legacy maps never fetch', async () => {
   for (const input of [
     {}, { title: article.title }, { doi: article.doi }, { title: '---', pmid: '12345' },
@@ -132,7 +169,7 @@ test('missing identity, title-only, PMCID-only, arbitrary URLs, and legacy maps 
 
 test('invalid explicit identifiers fail closed even alongside a valid identifier', async () => {
   for (const fields of [
-    { pmid: 'PMC12345' }, { pmid: '0' }, { pmid: '12345,45678' }, { pmid: 12345 },
+    { pmid: 'PMC12345' }, { pmid: '0' }, { pmid: '12345,45678' },
     { pmid: '1 OR 2' }, { pmid: '99999999999' }, { doi: 'not-a-doi' },
     { doi: '10.1234/a" OR all[filter]' }, { pmcid: '54321' }, { pmcid: 'PMC0' },
     { pmcid: [] }, { metadata: { pmid: 'PMC12345' } },

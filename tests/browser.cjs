@@ -261,4 +261,7 @@ async function run() {
         await preview.close();
     }
 }
-run().catch(error => { console.error(error); process.exitCode = 1; });
+run().then(() => require('./coding-browser.cjs').runCodingBrowser())
+    .then(() => require('./validation-browser.cjs').runValidationBrowser())
+    .then(() => require('./moderator-browser.cjs').runModeratorBrowser())
+    .catch(error => { console.error(error); process.exitCode = 1; });

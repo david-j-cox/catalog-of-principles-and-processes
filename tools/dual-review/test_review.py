@@ -100,6 +100,58 @@ class ReviewTests(unittest.TestCase):
         summary = module.compare(self.review)
         self.assertEqual(summary['source_limited_pairs'], 1)
         self.assertEqual(summary['label_reliability']['n'], 0)
+        self.assertEqual(summary['source_limited_breakdown']['physical_limited_tier_pairs_n'], 1)
+        self.assertEqual(summary['readable_source_tier_label_reliability']['n'], 0)
+        self.assertEqual(summary['readable_source_tier_abstentions'], [])
+
+    def test_readable_tier_keeps_sufficiency_and_label_disagreements_visible(self):
+        for stage in ('A', 'B'):
+            info, packet = self.packet(stage)
+            row = self.row(packet, 'fresh-' + stage)
+            if stage == 'B':
+                row.update(disposition='insufficient_source', labels=[], gaps=['Synthetic coder abstention despite supplied body'],
+                           empty_reasons={'processes': 'Abstained', 'principles': 'Abstained', 'other_tags': 'Abstained'})
+            self.ingest(info, row)
+        summary = module.compare(self.review)
+        self.assertEqual(summary['source_limited_pairs'], 1)
+        self.assertEqual(summary['label_reliability']['n'], 0, 'historical outcome-conditioned denominator remains unchanged')
+        counts = summary['source_limited_breakdown']
+        self.assertEqual(counts['same_binding_pairs_n'], 1)
+        self.assertEqual(counts['physical_limited_tier_pairs_n'], 0)
+        self.assertEqual(counts['one_coder_insufficient_on_readable_tier_n'], 1)
+        self.assertEqual(counts['both_coders_insufficient_on_readable_tier_n'], 0)
+        self.assertEqual(counts['label_disagreements_on_insufficient_readable_tier_n'], 1)
+        metrics = summary['readable_source_tier_label_reliability']
+        self.assertEqual(metrics['n'], 1)
+        self.assertEqual(metrics['exact_set_agreement'], 0)
+        self.assertEqual(metrics['mean_jaccard_nonempty_union'], 0)
+        self.assertEqual(metrics['per_label']['Shaping']['A_positive'], 1)
+        self.assertEqual(metrics['per_label']['Shaping']['B_positive'], 0)
+        self.assertEqual(summary['readable_source_tier_disposition_agreement'], 0)
+        self.assertEqual(summary['readable_source_tier_article_kind_agreement'], 1)
+        abstention = summary['readable_source_tier_abstentions'][0]
+        self.assertEqual(abstention['uuid'], 'article-one')
+        self.assertEqual(abstention['A_labels'], ['Shaping'])
+        self.assertEqual(abstention['B_labels'], [])
+        self.assertEqual(abstention['B_disposition'], 'insufficient_source')
+
+    def test_readable_tier_joint_abstention_is_reported_separately_from_missing_text(self):
+        for stage in ('A', 'B'):
+            info, packet = self.packet(stage)
+            row = self.row(packet, 'fresh-' + stage)
+            row.update(disposition='insufficient_source', labels=[], gaps=['Synthetic joint abstention'],
+                       empty_reasons={'processes': 'Abstained', 'principles': 'Abstained', 'other_tags': 'Abstained'})
+            self.ingest(info, row)
+        summary = module.compare(self.review)
+        self.assertEqual(summary['label_reliability']['n'], 0)
+        self.assertEqual(summary['source_limited_breakdown']['physical_limited_tier_pairs_n'], 0)
+        self.assertEqual(summary['source_limited_breakdown']['both_coders_insufficient_on_readable_tier_n'], 1)
+        metrics = summary['readable_source_tier_label_reliability']
+        self.assertEqual(metrics['n'], 1)
+        self.assertEqual(metrics['both_empty'], 1)
+        self.assertEqual(metrics['exact_set_agreement'], 1)
+        self.assertIsNone(metrics['mean_jaccard_nonempty_union'])
+        self.assertEqual(len(summary['readable_source_tier_abstentions']), 1)
 
     def test_held_term_and_wrong_kind_rejected(self):
         _, packet = self.packet()
@@ -131,6 +183,60 @@ class ReviewTests(unittest.TestCase):
         packet_b = json.loads(pathlib.Path(resumed['B']['packet']).read_text())
         self.ingest(resumed['B'], self.row(packet_b, 'fresh-B'))
         self.assertEqual(self.review.next_pair(size=1, restrict_ids=['article-one']), {'A': None, 'B': None})
+
+    def test_next_pair_excludes_all_pending_or_running_pair_uuids(self):
+        first = self.review.next_pair(size=1, restrict_ids=['article-one'])
+        blocked = first['A']['uuids']
+        second = self.review.next_pair(size=2, exclude_ids=blocked)
+        self.assertEqual(second['A']['uuids'], ['article-two'])
+        self.assertEqual(second['B']['uuids'], ['article-two'])
+        self.assertEqual(self.review.next_pair(size=2, exclude_ids=['article-one', 'article-two']), {'A': None, 'B': None})
+
+    def test_next_pair_exclusion_does_not_redo_completed_member_of_partial_pair(self):
+        first, packet = self.packet('A', 'article-one')
+        self.ingest(first, self.row(packet))
+        pair = self.review.next_pair(size=2, exclude_ids=['article-two'])
+        self.assertIsNone(pair['A'])
+        self.assertEqual(pair['B']['uuids'], ['article-one'])
+
+    def test_retry_packet_is_fresh_same_pass_and_identical_sealed_evidence(self):
+        info, original = self.packet('A')
+        original_bytes = pathlib.Path(info['packet']).read_text()
+        retry = self.review.retry_packet(info['packet'])
+        fresh = json.loads(pathlib.Path(retry['packet']).read_text())
+        self.assertNotEqual(retry['assignment_id'], info['assignment_id'])
+        self.assertEqual(retry['retry_of'], info['assignment_id'])
+        self.assertEqual(retry['pass'], 'A')
+        self.assertEqual(fresh['records'], original['records'])
+        for field in ('protocol', 'codebook', 'vocabulary'):
+            self.assertEqual(fresh[field], original[field])
+        self.assertEqual(pathlib.Path(info['packet']).read_text(), original_bytes)
+        self.assertEqual(json.loads((pathlib.Path(retry['packet']).parent / 'packet-seal.json').read_text())['sha256'], module.digest(fresh))
+        with self.assertRaisesRegex(ValueError, 'retry a retry'):
+            self.review.retry_packet(retry['packet'])
+
+    def test_retry_packet_rejects_changed_source_completed_pass_and_modified_seal(self):
+        info, original = self.packet('A')
+        (self.root / 'evidence/text/one.txt').write_text('Changed source')
+        with self.assertRaisesRegex(ValueError, 'Stale retry packet'):
+            self.review.retry_packet(info['packet'])
+        (self.root / 'evidence/text/one.txt').write_text(original['records'][0]['evidence'])
+        self.ingest(info, self.row(original))
+        with self.assertRaisesRegex(ValueError, 'already has a validated'):
+            self.review.retry_packet(info['packet'])
+        original['records'][0]['evidence'] = 'Unsealed change'
+        pathlib.Path(info['packet']).write_text(json.dumps(original))
+        with self.assertRaisesRegex(ValueError, 'Packet seal'):
+            self.review.retry_packet(info['packet'])
+
+    def test_retry_packet_rejects_sealed_payloads_inconsistent_with_method_hashes(self):
+        for payload in ('protocol', 'codebook', 'vocabulary'):
+            info, original = self.packet('A')
+            original[payload] = 'Different method' if payload == 'protocol' else {'changed': True}
+            pathlib.Path(info['packet']).write_text(json.dumps(original))
+            (pathlib.Path(info['packet']).parent / 'packet-seal.json').write_text(json.dumps({'sha256': module.digest(original)}))
+            with self.assertRaisesRegex(ValueError, f'Stale retry {payload} payload'):
+                self.review.retry_packet(info['packet'])
 
     def test_kappa_jaccard_denominators_and_degenerate_labels(self):
         result = module.reliability([({'x'}, {'x'}), ({'x'}, set()), (set(), {'x'}), (set(), set())], ['x', 'unused'])

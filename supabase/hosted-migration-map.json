@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "project_ref": "xwnyfpzepbwqnghsjqwm",
+  "verified_date": "2026-12-04",
+  "policy": "Preserve the existing hosted versions. Do not replay or repair the three historic migrations merely because their local filenames differ.",
+  "migrations": [
+    {"local_file": "202609120001_catalog.sql", "hosted_version": "20260912223501", "sha256": "b3988f8490a0f80da5147fc8d8393074ad0a8c80b6713da4f089677fe4276de9"},
+    {"local_file": "20260912224802_restrict_rls_helper.sql", "hosted_version": "20260912225038", "sha256": "6ae3a438864b042d631af2c5883a7d422342151047c37a62ee05cb345968c47a"},
+    {"local_file": "20260913000421_set_based_catalog_index.sql", "hosted_version": "20260913000604", "sha256": "5144af8741f44993f06f6a0643b98cde6c671f0d1a2eb58313772486c46a00c4"},
+    {"local_file": "20261204121946_add_review_workspaces.sql", "hosted_version": "20261204121946", "sha256": "27fecfa046fed0b8b0b4c8984ea606a5f1edefd1111fb76759fe292ce0a0170f"},
+    {"local_file": "20261205010618_add_moderator_applications.sql", "hosted_version": "20261205010618", "sha256": "8d7b08a2c09c32f2ac693f378f472c9970d678f0269fdb97bb1eb3a3554701cd"},
+    {"local_file": "20261205183816_add_quick_validation_decisions.sql", "hosted_version": "20261205183816", "sha256": "1fec47c9d7e618d2d9108f1e1a72132f9d54c7b1fa3aaecda97282b42861ef9b"}
+  ]
+}

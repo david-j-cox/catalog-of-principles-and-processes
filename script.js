@@ -238,6 +238,18 @@ function initializeCommunityAuth() {
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', async function() {
+    if (new URL(location.href).searchParams.get('validate') === '1') {
+        if (window.CatalogValidation) await window.CatalogValidation.start();
+        else document.querySelector('.main-content').textContent = 'The article validation workspace could not be loaded. Reload to try again.';
+        return;
+    }
+    if (new URL(location.href).searchParams.get('coding') === '1') {
+        // Fail closed if the optional controller is unavailable: never load
+        // canonical classifications as a fallback in source-first coding mode.
+        if (window.CatalogCoding) await window.CatalogCoding.start();
+        else document.querySelector('.main-content').textContent = 'The assigned coding workspace could not be loaded. Reload to try again.';
+        return;
+    }
     try { await CatalogCommunity.initialize(); await loadData(); } catch (error) {
         const status = document.getElementById('catalog-load-status');
         status.hidden = false; status.textContent = error.message + ' Reload to try again.';
@@ -1140,6 +1152,7 @@ function showErrorMessage(message) {
 
 // Keyboard shortcuts
 document.addEventListener('keydown', function(e) {
+    if (new URL(location.href).searchParams.get('coding') === '1' || new URL(location.href).searchParams.get('validate') === '1') return;
     if (document.querySelector('dialog[open]')) return;
     // Ctrl/Cmd + K for search focus
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') {

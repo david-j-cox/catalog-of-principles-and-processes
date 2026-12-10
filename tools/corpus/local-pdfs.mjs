@@ -56,9 +56,13 @@ export function parsePdfMetadata(xml) {
     return { article_dois: [...articleDois], titles: [...titles] };
 }
 
-export async function readPdfMetadata(file) {
+export async function readPdfMetadata(file, { includeRaw = false } = {}) {
     const { stdout } = await execute('pdfinfo', ['-meta', file], { timeout: 30000, maxBuffer: 2 * 1024 * 1024, encoding: 'utf8' });
-    return { ...parsePdfMetadata(stdout), metadata_sha256: sha256(stdout) };
+    try { return { ...parsePdfMetadata(stdout), metadata_sha256: sha256(stdout), ...(includeRaw ? { raw_xml: stdout } : {}) }; }
+    catch (error) {
+        if (includeRaw) { error.raw_xml = stdout; error.metadata_sha256 = sha256(stdout); }
+        throw error;
+    }
 }
 
 export function filenameCitation(filename) {
