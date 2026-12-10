@@ -239,7 +239,7 @@ window.CatalogCommunity = (() => {
             showErrorMessage('This deployment is read-only. Account access has not been configured.');
             return;
         }
-        const google = state.config.googleEnabled === true && !codingOnly ? `<a class="submit-btn google-signin" href="/api/auth/google${validationOnly ? '?next=validate' : ''}">Continue with Google</a><p class="signin-divider">or use your email and a password</p>` : '';
+        const google = state.config.googleEnabled === true && !codingOnly ? `<a class="submit-btn google-signin" href="/api/auth/google${validationOnly || new URL(location.href).searchParams.get('validate') === '1' ? '?next=validate' : ''}">Continue with Google</a><p class="signin-divider">or use your email and a password</p>` : '';
         const root = dialog(codingOnly ? 'Sign in for assigned source review' : 'Create an account or sign in', `${google}<form id="password-signin-form" class="community-form">
             <label>Email<input type="email" name="email" autocomplete="username" required maxlength="254"></label>
             <label>Password<input type="password" name="password" autocomplete="current-password" required minlength="8" maxlength="72"></label>
@@ -310,6 +310,8 @@ window.CatalogCommunity = (() => {
         document.getElementById('signout-button').hidden = !state.user;
         const validationLink = document.getElementById('validation-mode-link');
         if (validationLink) validationLink.hidden = codingOnly || validationOnly;
+        const validateTab = document.querySelector('.nav-btn[data-view="validate"]');
+        if (validateTab) validateTab.hidden = codingOnly || validationOnly || state.config.validationEnabled !== true;
     }
 
     function bindAccount() {

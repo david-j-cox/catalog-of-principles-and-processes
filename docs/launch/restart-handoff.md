@@ -1,5 +1,16 @@
 # Restart Handoff
 
+## December10 — Validate Articles is now a main-page tab (built; needs deploy)
+
+David: validation should not load a separate page. "Validate Articles" is a tab
+after Contributors (hidden when validation is disabled). The header "Validate
+articles" button and ?validate=1 links open the tab in place; the URL tracks the
+tab. The workspace starts the first time the tab opens; it no longer re-initializes
+the session or removes the navigation. Google sign-in from the tab returns to it.
+The standalone takeover mode remains in code but is no longer reached from the page.
+Tests: four browser suites (updated for the tab), npm pass, pilot preflight pass.
+Pending question to David: count the 651 earlier class reviews on the map.
+
 ## December10 — homepage AI ratings LIVE (deployed by David)
 
 Version `7d83c921-d998-412b-ae0a-883568465fb1`, snapshot

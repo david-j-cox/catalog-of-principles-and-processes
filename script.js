@@ -238,11 +238,6 @@ function initializeCommunityAuth() {
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', async function() {
-    if (new URL(location.href).searchParams.get('validate') === '1') {
-        if (window.CatalogValidation) await window.CatalogValidation.start();
-        else document.querySelector('.main-content').textContent = 'The article validation workspace could not be loaded. Reload to try again.';
-        return;
-    }
     if (new URL(location.href).searchParams.get('coding') === '1') {
         // Fail closed if the optional controller is unavailable: never load
         // canonical classifications as a fallback in source-first coding mode.
@@ -262,6 +257,10 @@ document.addEventListener('DOMContentLoaded', async function() {
     if (loadingIndicator) loadingIndicator.classList.add('hidden');
     initializeNavigation();
     void loadLiveReviewMap();
+    // Header "Validate articles" button and ?validate=1 links open the tab in place.
+    const validateTab = document.querySelector('.nav-btn[data-view="validate"]');
+    document.getElementById('validation-mode-link')?.addEventListener('click', event => { if (validateTab && !validateTab.hidden) { event.preventDefault(); validateTab.click(); } });
+    if (new URL(location.href).searchParams.get('validate') === '1' && validateTab && !validateTab.hidden) validateTab.click();
     populateTable(behavioralData);
     const subtitle = document.getElementById('catalog-subtitle');
     if (subtitle) {
@@ -331,6 +330,14 @@ function initializeNavigation() {
             // Update active content section
             contentSections.forEach(section => section.classList.remove('active'));
             document.getElementById(targetView + '-view').classList.add('active');
+            // Validation lives in a tab; start it the first time the tab opens and keep the URL
+            // shareable (?validate=1) so a refresh or link returns to the same tab.
+            const url = new URL(location.href);
+            if (targetView === 'validate') {
+                url.searchParams.set('validate', '1');
+                if (window.CatalogValidation) void window.CatalogValidation.start({ container: document.getElementById('validate-view') });
+            } else url.searchParams.delete('validate');
+            history.replaceState(null, '', url);
             
             // Update statistics if switching to stats view
             if (targetView === 'catalog') renderPage();

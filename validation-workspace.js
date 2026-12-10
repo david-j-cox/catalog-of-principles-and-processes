@@ -338,11 +338,15 @@ window.CatalogValidation = (() => {
         wireProposal(task, captured);
         update();
     }
-    async function start() {
-        if (started) return; started = true; document.body.classList.add('validation-mode');
-        document.querySelector('.nav-bar')?.remove();
-        document.querySelector('.main-content').innerHTML = '<section class="validation-workspace coding-workspace"><div class="validation-header"><h1>Label articles</h1><button id="validation-term-flag" class="submit-btn" type="button" hidden>Term proposals</button><a id="validation-back" class="auth-btn" href="./">Back to catalog</a><button id="validation-reload" class="submit-btn" type="button" hidden>Reload my article</button></div><div id="validation-stats" class="validation-stats" aria-label="Your saved contribution credit" aria-live="polite"></div><p id="validation-status" role="status" aria-live="polite">Checking validation availability…</p><div id="validation-article"></div></section>';
-        if (new URL(location.href).searchParams.get('snapshot') === '1') document.getElementById('validation-back').href = '?snapshot=1';
+    // embedded: render inside the main page's "Validate Articles" tab (the page has already
+    // initialized the account session). Otherwise take over the page (?validate=1 standalone).
+    async function start({ container = null } = {}) {
+        if (started) return; started = true;
+        const embedded = !!container;
+        if (!embedded) { document.body.classList.add('validation-mode'); document.querySelector('.nav-bar')?.remove(); }
+        (container || document.querySelector('.main-content')).innerHTML = '<section class="validation-workspace coding-workspace"><div class="validation-header"><h1>Label articles</h1><button id="validation-term-flag" class="submit-btn" type="button" hidden>Term proposals</button><a id="validation-back" class="auth-btn" href="./">Back to catalog</a><button id="validation-reload" class="submit-btn" type="button" hidden>Reload my article</button></div><div id="validation-stats" class="validation-stats" aria-label="Your saved contribution credit" aria-live="polite"></div><p id="validation-status" role="status" aria-live="polite">Checking validation availability…</p><div id="validation-article"></div></section>';
+        if (embedded) document.getElementById('validation-back')?.remove();
+        else if (new URL(location.href).searchParams.get('snapshot') === '1') document.getElementById('validation-back').href = '?snapshot=1';
         document.getElementById('validation-reload').onclick = () => load(active?.id);
         // Operator flag: pending term proposals waiting for review.
         const flag = document.getElementById('validation-term-flag');
@@ -365,7 +369,8 @@ window.CatalogValidation = (() => {
             if (initialized) { landing(); if (enabled() && user()) void load(); }
         });
         try {
-            await CatalogCommunity.initialize({ validationOnly: true }); knownUser = user() || null; initialized = true; landing(); void refreshTermFlag();
+            if (!embedded) await CatalogCommunity.initialize({ validationOnly: true });
+            knownUser = user() || null; initialized = true; landing(); void refreshTermFlag();
             if (enabled() && user()) await load(); else message('');
         } catch (error) { initialized = true; area().textContent = 'Validation could not be initialized. Reload this page to try again.'; message(error.message, true); }
     }

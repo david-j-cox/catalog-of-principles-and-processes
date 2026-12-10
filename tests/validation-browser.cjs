@@ -70,8 +70,9 @@ async function runValidationBrowser(options = {}) {
             else if (url.pathname === '/api/auth/verify') { assert.equal(body.token, '123456'); identity = USER; value = { verified: true }; }
             else if (url.pathname === '/api/auth/logout') { identity = null; value = { signedOut: true }; }
             else if (url.pathname === '/api/profile') { assert.equal(request.method(), 'PATCH'); assert.deepEqual(Object.keys(body).sort(), ['displayName', 'publicCredit']); profileSaves.push(body); displayName = body.displayName; publicCredit = body.publicCredit; value = { saved: true }; }
-            else if (url.pathname === '/api/catalog' && publicMode) value = [];
-            else if (url.pathname === '/api/contributors' && publicMode) value = publicCredit ? [{ display_name: displayName, corrections: 2, reviews: 3, submissions: 1, validations: credit(USER).completed }] : [];
+            else if (url.pathname === '/api/catalog') value = [];
+            else if (url.pathname === '/api/review-map') value = url.searchParams.get('part') === 'ai' ? [] : {};
+            else if (url.pathname === '/api/contributors') value = publicCredit ? [{ display_name: displayName, corrections: 2, reviews: 3, submissions: 1, validations: credit(USER).completed }] : [];
             else if (url.pathname === '/api/terms/proposals' && request.method() === 'POST') { assert.ok(identity); assert.deepEqual(Object.keys(body).sort(), ['definition','kind','rationale','requestId','similarTerms','taskId','term']); termProposals.push(body); status = 201; value = { id: 'p1', term: body.term, status: 'pending' }; }
             else if (url.pathname === '/api/terms/disputes') { assert.ok(identity); assert.deepEqual(Object.keys(body).sort(), ['problem','requestId','subject','suggested','taskId']); disputes.push(body); status = 201; value = { id: 'd1', status: 'pending' }; }
             else if (url.pathname === '/api/validation/stats') { assert.ok(identity); value = credit(identity); }
@@ -97,11 +98,13 @@ async function runValidationBrowser(options = {}) {
             if (delayed && delayed.path === url.pathname) { const wait = delayed; delayed = null; wait.reached(); await wait.gate; }
             await route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(value) });
         });
-        const forbidden = () => requests.filter(value => /^\/api\/(catalog|articles|search|coding|proposals|moderation)|^\/(catalog-index|catalog-search|articles\/)/.test(value));
+        const forbidden = () => requests.filter(value => /^\/api\/(coding|proposals|moderation)/.test(value));
         const form = () => page.locator('#validation-form');
         const mobile = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'validation must fit mobile width');
         await page.goto(preview.origin + '/?validate=1', { waitUntil: 'domcontentloaded' });
-        await page.getByText('AI-assisted validation is not enabled on this deployment. This page is read-only.').waitFor();
+        // Read-only/disabled: the main page loads and the Validate Articles tab stays hidden.
+        await page.locator('.nav-bar').waitFor(); await page.waitForTimeout(300);
+        assert.equal(await page.locator('.nav-btn[data-view="validate"]').isHidden(), true);
         assert.deepEqual(forbidden(), []); assert.equal(requests.some(value => value.startsWith('/api/validation/')), false);
 
         mode = 'live'; feature = true; await page.reload();
@@ -117,7 +120,7 @@ async function runValidationBrowser(options = {}) {
         await page.waitForFunction(() => !document.getElementById('community-dialog'));
         assert.deepEqual(profileSaves, [{ displayName: '', publicCredit: false }]);
         await page.getByRole('heading', { name: /^Fixture validation 1/ }).waitFor();
-        assert.equal(await page.locator('.nav-bar').count(), 0); assert.equal(await page.locator('#article-detail-modal').isVisible(), false);
+        assert.equal(await page.locator('.nav-btn[data-view="validate"]').getAttribute('aria-selected'), 'true', 'validation opens as a tab on the main page'); assert.equal(await page.locator('#article-detail-modal').isVisible(), false);
         assert.equal(await page.locator('#validation-next').count(), 0); assert.equal(await page.locator('#validation-form').count(), 1);
         assert.equal(await page.getByRole('button', { name: /^Start with AI/ }).count(), 0);
         assert.equal(await page.getByRole('heading',{name:'Article labels',exact:true}).count(),1);
@@ -207,7 +210,7 @@ async function runValidationBrowser(options = {}) {
         // Only the reader-window preference may be stored; no drafts, labels or account data.
         assert.deepEqual(await page.evaluate(()=>({local:Object.entries(localStorage),session:Object.keys(sessionStorage)})),{local:[['catalog-article-reader','window']],session:[]});
         emptyQueue=true;await page.reload();await page.getByRole('heading',{name:'You’re caught up',exact:true}).waitFor();
-        feature=false;const beforeDisabled=requests.length;await page.reload();await page.getByText('AI-assisted validation is not enabled on this deployment. This page is read-only.').waitFor();
+        feature=false;const beforeDisabled=requests.length;await page.reload();await page.locator('.nav-bar').waitFor();await page.waitForTimeout(300);assert.equal(await page.locator('.nav-btn[data-view="validate"]').isHidden(),true);
         assert.equal(requests.slice(beforeDisabled).some(p=>p.startsWith('/api/validation/')),false);assert.deepEqual(forbidden(),[]);assert.deepEqual(pageErrors,[]);
         console.log('Validation browser: one-click confirm, edits/five kinds, embedded reader/rights, optional notes, credit, stale/withdrawn history, duplicate saves, account race, XSS/mobile passed.');
     } finally { if (browser) await browser.close(); await preview.close(); }
