@@ -230,7 +230,7 @@ function initializeCommunityAuth() {
         if (modal.style.display === 'block' && reviewMapState.selectedArticle) openArticleDetailModal(reviewMapState.selectedArticle);
     });
     document.addEventListener('catalog-change', async () => {
-        try { await loadData(); populateFilters(); applyFilters(); updateStatistics(); renderReviewMap(); }
+        try { await loadData(); populateFilters(); applyFilters(); updateStatistics(); renderReviewMap(); void loadLiveReviewMap(); }
         catch (error) { showErrorMessage(error.message); }
     });
     updateContributionControls();
@@ -261,6 +261,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     const loadingIndicator = document.getElementById('loading-indicator');
     if (loadingIndicator) loadingIndicator.classList.add('hidden');
     initializeNavigation();
+    void loadLiveReviewMap();
     populateTable(behavioralData);
     const subtitle = document.getElementById('catalog-subtitle');
     if (subtitle) {
@@ -1295,13 +1296,39 @@ const REVIEW_MAP_STATUSES = {
     human3: { label: '3+ agreements', color: '#3fb950' }
 };
 
+// Live data from the database (live deployments): articles with both AI reviews, and the
+// number of people who saved a review of each article. Static fields remain the fallback.
+const reviewMapLive = { ai: null, reviewers: null, timer: null };
+
 function getReviewMapStatus(article) {
-    const count = humanSignoffs(article).length;
+    const count = Math.max(humanSignoffs(article).length, reviewMapLive.reviewers?.get(String(article.id)) || 0);
     if (count >= SIGNOFF_THRESHOLD) return 'human3';
     if (count === 2) return 'human2';
     if (count === 1) return 'human1';
-    if (article['ai-reviewed'] === true || article['ai-signoffs'] > 0) return 'ai';
+    if (reviewMapLive.ai?.has(String(article.id)) || article['ai-reviewed'] === true || article['ai-signoffs'] > 0) return 'ai';
     return 'none';
+}
+
+async function loadLiveReviewMap() {
+    if (CatalogCommunity.config.mode !== 'live') return;
+    try {
+        const [ai, reviewers] = await Promise.all([CatalogCommunity.reviewMap('ai'), CatalogCommunity.reviewMap('reviewers')]);
+        if (Array.isArray(ai)) reviewMapLive.ai = new Set(ai.map(String));
+        if (reviewers && typeof reviewers === 'object' && !Array.isArray(reviewers)) reviewMapLive.reviewers = new Map(Object.entries(reviewers));
+        renderReviewMap();
+    } catch (_) { /* Keep the static view if the live map is unavailable. */ }
+    if (!reviewMapLive.timer) reviewMapLive.timer = setInterval(refreshLiveReviewers, 60000);
+}
+
+async function refreshLiveReviewers() {
+    if (document.hidden) return;
+    try {
+        const reviewers = await CatalogCommunity.reviewMap('reviewers');
+        if (!reviewers || typeof reviewers !== 'object' || Array.isArray(reviewers)) return;
+        const next = new Map(Object.entries(reviewers));
+        if (JSON.stringify([...next].sort()) === JSON.stringify([...(reviewMapLive.reviewers || new Map())].sort())) return;
+        reviewMapLive.reviewers = next; renderReviewMap();
+    } catch (_) { /* Try again at the next interval. */ }
 }
 
 function initializeReviewMap() {

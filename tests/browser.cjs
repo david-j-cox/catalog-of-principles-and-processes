@@ -168,6 +168,8 @@ async function run() {
             if (url.pathname === '/api/config') body = { mode: 'live', authEnabled: true, githubEnabled: false };
             else if (url.pathname === '/api/session') body = { user: signedIn ? { id: 'test-user', email: 'reader@example.org', displayName: 'Test reader', publicCredit: false, role: moderator ? 'moderator' : 'contributor' } : null };
             else if (url.pathname === '/api/catalog') body = [article];
+            else if (url.pathname === '/api/review-map') body = url.searchParams.get('part') === 'ai' ? [article.id] : { [article.id]: 2 };
+            else if (url.pathname === `/api/articles/${article.id}/ai`) body = { A: { labels: [{ term: 'Shaping', kind: 'process' }, { term: 'Delay', kind: 'measure' }], article_kind: 'empirical' }, B: { labels: [{ term: 'Shaping', kind: 'process' }], article_kind: 'empirical' } };
             else if (url.pathname.startsWith('/api/articles/')) body = article;
             else if (url.pathname === '/api/auth/email') { assert.equal(req.postDataJSON().email, 'reader@example.org'); body = { ok: true }; }
             else if (url.pathname === '/api/auth/verify') { assert.equal(req.postDataJSON().token, '123456'); signedIn = true; body = { ok: true }; }
@@ -183,7 +185,12 @@ async function run() {
             await route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
         });
         await live.goto(preview.origin, { waitUntil: 'domcontentloaded' }); await ready(live);
+        await live.waitForFunction(() => /2 agreements\s*1/.test(document.getElementById('review-map-legend')?.textContent || ''));
         await openFirst(live);
+        await live.locator('.detail-ai-labels .detail-ai-chip').first().waitFor();
+        assert.ok((await live.locator('.detail-ai-labels').innerText()).includes('Both AI reviews: Shaping'), 'AI labels shown in the article details');
+        assert.ok((await live.locator('.detail-ai-labels').innerText()).includes('AI A'));
+        assert.ok((await live.locator('.review-map-detail-status').innerText()).includes('2 agreements'), 'live reviewer count drives the status');
         assert.equal(await live.locator('#article-detail-content img').count(), 0, 'Record text is escaped');
         await live.locator('.detail-review-btn').click();
         await live.locator('#password-signin-form [name=email]').fill('reader@example.org');

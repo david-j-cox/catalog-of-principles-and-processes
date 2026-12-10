@@ -162,6 +162,9 @@ window.CatalogCommunity = (() => {
         review: (status = 'pending') => request(`/api/terms/review?status=${encodeURIComponent(status)}`),
         decide: (id, decision, note) => request(`/api/terms/review/${encodeURIComponent(id)}/decision`, { method: 'POST', body: JSON.stringify({ decision, note }) }),
     };
+    // Live review map and AI label suggestions (live deployments only).
+    const reviewMap = part => request(`/api/review-map?part=${encodeURIComponent(part)}`);
+    const articleAi = id => request(`/api/articles/${encodeURIComponent(id)}/ai`);
     const capital = value => String(value || '').charAt(0).toUpperCase() + String(value || '').slice(1);
 
     async function showTermReview(status = 'pending') {
@@ -501,6 +504,6 @@ window.CatalogCommunity = (() => {
     }
 
     return { get user() { return state.user; }, get config() { return state.config; }, initialize, refreshSession,
-        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, history, contributors, coding, validation, terms, showTermReview,
+        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, history, contributors, coding, validation, terms, showTermReview, reviewMap, articleAi,
         clearCache() { details.clear(); searchIndex = undefined; } };
 })();

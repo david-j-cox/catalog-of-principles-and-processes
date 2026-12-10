@@ -830,3 +830,18 @@ test('Google sign-in reuses the PKCE provider flow and can return to the review 
   response = await app.fetch(request('/api/auth/callback?code=abc123&next=https://evil.example', { headers: { Cookie: '__Host-catalog-auth-code-verifier=verifier' } }));
   assert.equal(response.headers.get('Location'), `${ORIGIN}/`);
 });
+
+test('review map and AI labels are public, validated and contain no identities', async () => {
+  const responses = { review_map_ai: [ID], review_map_reviewers: { [ID]: 2 }, article_ai_labels: { A: { labels: [{ term: 'Shaping', kind: 'process', support: 'secret' }], article_kind: 'empirical' }, B: { labels: [], article_kind: 'empirical' } } };
+  const app = harness({ rpc: name => responses[name] !== undefined ? { data: responses[name], error: null } : undefined });
+  assert.deepEqual(await (await app.fetch(request('/api/review-map?part=ai'))).json(), [ID]);
+  assert.deepEqual(await (await app.fetch(request('/api/review-map?part=reviewers'))).json(), { [ID]: 2 });
+  assert.deepEqual(await (await app.fetch(request(`/api/articles/${ID}/ai`))).json(), { A: { labels: [{ term: 'Shaping', kind: 'process' }], article_kind: 'empirical' }, B: { labels: [], article_kind: 'empirical' } });
+  assert.ok(app.calls.filter(call => call.name.startsWith('review_map') || call.name === 'article_ai_labels').every(call => call.kind === 'anon'), 'public reads use the anonymous client');
+  await expectError(await app.fetch(request('/api/review-map')), 400);
+  await expectError(await app.fetch(request('/api/articles/not-a-uuid/ai')), 400);
+  const bad = harness({ rpc: name => name === 'review_map_reviewers' ? { data: { 'not-a-uuid': 1 }, error: null } : undefined });
+  await expectError(await bad.fetch(request('/api/review-map?part=reviewers')), 503);
+  const readonly = harness({ env: { READONLY_PREVIEW: 'true' } });
+  assert.deepEqual(await (await readonly.fetch(request('/api/review-map?part=ai'))).json(), { available: false });
+});

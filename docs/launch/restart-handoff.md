@@ -1,5 +1,20 @@
 # Restart Handoff
 
+## December10 — homepage AI ratings and live review map (built; upload pending)
+
+David approved publishing AI-suggested labels (terms and types only) for all
+articles and chose map colors = number of people who saved a review (existing
+legend/colors kept). Built: migration `20261210120000_add_ai_label_summaries.sql`
+(SHA256 9cd16825dd83588817b08428deeb36a19a218a8ae7b2449e3e0ba17960961409): private table ai_label_summaries plus public read-only
+RPCs review_map_ai, review_map_reviewers, article_ai_labels. Upload tool
+`tools/release/prepare-ai-labels.mjs` (terms/types/article kind/review hash only):
+23,028 rows, 11,514 articles, all paired, all in catalog, 61,885 labels, 16
+batches <= 400 KB. Worker routes /api/review-map?part=ai|reviewers and
+/api/articles/:id/ai; homepage loads AI list once, polls reviewer counts every
+60 s; article details show AI A/B labels. Tests: DB 11 new assertions, Worker
+100/100, npm pass, four browser suites, preview shows 0 without AI / 10,973 with.
+NOT yet installed or uploaded to hosted Supabase; awaiting David's go-ahead.
+
 ## December10 — first real human review saved (acceptance complete)
 
 Read-only check: one saved review by David (Google sign-in, linked to his original

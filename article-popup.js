@@ -37,6 +37,28 @@ function initializeArticleLabelPicker(container, id, vocabularyId) {
     render();
 }
 
+// AI A/B label suggestions for the open article (terms and types only).
+async function showAiLabels(article, requestId) {
+    if (CatalogCommunity.config.mode !== 'live') return;
+    const detail = document.getElementById('article-detail-content');
+    const anchor = detail?.querySelector('.review-map-detail-actions');
+    if (!anchor) return;
+    anchor.insertAdjacentHTML('afterend', '<section class="detail-ai-labels" aria-live="polite"><h4>AI suggested labels</h4><p>Loading…</p></section>');
+    const section = detail.querySelector('.detail-ai-labels');
+    let value;
+    try { value = await CatalogCommunity.articleAi(article.id); } catch (_) { value = undefined; }
+    if (requestId !== articleOpenRequest || !section.isConnected) return;
+    if (!value || (!value.A && !value.B)) { section.querySelector('p').textContent = value === undefined ? 'AI suggestions could not be loaded.' : 'No AI review recorded for this article.'; return; }
+    const terms = pass => new Map((value[pass]?.labels || []).map(label => [label.term, label.kind]));
+    const a = terms('A'), b = terms('B');
+    const chip = (term, kind, note = '') => `<span class="detail-ai-chip">${escapeHtml(term)} <small>${escapeHtml(kind.charAt(0).toUpperCase() + kind.slice(1))}${note}</small></span>`;
+    const both = [...a].filter(([term]) => b.has(term)).sort(([x], [y]) => x.localeCompare(y));
+    const one = [...[...a].filter(([term]) => !b.has(term)).map(([term, kind]) => [term, kind, ' · AI A']), ...[...b].filter(([term]) => !a.has(term)).map(([term, kind]) => [term, kind, ' · AI B'])].sort(([x], [y]) => x.localeCompare(y));
+    section.innerHTML = `<h4>AI suggested labels</h4><p class="detail-ai-note">Suggestions from two independent AI reviews. Human reviewers confirm or change them.</p>
+        <p><strong>Both AI reviews:</strong> ${both.length ? both.map(([term, kind]) => chip(term, kind)).join(' ') : 'None'}</p>
+        ${one.length ? `<p><strong>One AI review:</strong> ${one.map(([term, kind, note]) => chip(term, kind, note)).join(' ')}</p>` : ''}`;
+}
+
 async function openArticleDetailModal(summary, mode) {
     if (window.CatalogLocalReview?.enabled) return window.CatalogLocalReview.open(summary);
     if (window.CatalogCoding?.enabled) return window.CatalogCoding.open(summary);
@@ -107,6 +129,7 @@ async function openArticleDetailModal(summary, mode) {
         ${CatalogCommunity.history(article)}
         ${createEntryCreditContent(article)}
     `;
+    void showAiLabels(article, requestId);
     const edit = detail.querySelector('#article-detail-edit-form');
     const review = detail.querySelector('#article-detail-review-form');
     detail.querySelector('.detail-edit-btn').addEventListener('click', () => {

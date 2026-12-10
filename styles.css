@@ -2139,3 +2139,8 @@ tr:hover .signoff-btn { opacity: 1; }
 .validation-term-pop button:hover { border-color: var(--accent-teal); }
 .google-signin { display: block; text-align: center; text-decoration: none; padding: 12px 16px; margin-bottom: 8px; }
 .signin-divider { text-align: center; opacity: 0.75; margin: 8px 0 4px; }
+.detail-ai-labels { margin: 14px 0; padding: 12px 14px; border: 1px solid var(--border-color); border-radius: 8px; }
+.detail-ai-labels h4 { margin: 0 0 6px; }
+.detail-ai-note { opacity: 0.75; font-size: 0.85rem; margin: 0 0 8px; }
+.detail-ai-chip { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 10px; border: 1px solid #9b7cff; border-radius: 999px; font-size: 0.85rem; }
+.detail-ai-chip small { opacity: 0.7; margin-left: 4px; }

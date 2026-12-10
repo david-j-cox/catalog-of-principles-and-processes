@@ -409,6 +409,7 @@ export function createWorker(dependencies = {}) {
       }
       if (name === 'session') return json({ user: null });
       if (name === 'contributors') return json([]);
+      if (name === 'review_map' || name === 'article_ai') return json({ available: false });
       if (name === 'catalog' || name === 'article') return staticCatalog(name, id, env, url, controller);
       if (config.privacyPending) {
         fail(503, 'PRIVACY_NOT_READY', 'Account registration and contributions are unavailable until the privacy notice is finalized.');
@@ -434,7 +435,7 @@ export function createWorker(dependencies = {}) {
         fail(403, 'ORIGIN_MISMATCH', 'Start sign-in from this application.');
       }
     }
-    const publicRead = ['catalog', 'article', 'contributors', 'search'].includes(name);
+    const publicRead = ['catalog', 'article', 'contributors', 'search', 'review_map', 'article_ai'].includes(name);
     if (!publicRead) await rateLimit(config, 'ip', request.headers.get('CF-Connecting-IP') || 'unknown', controller);
     const body = mutation ? await readJson(request, bodyTimeoutMs) : null;
     let server;
@@ -495,6 +496,21 @@ export function createWorker(dependencies = {}) {
         auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
         global: { fetch: upstreamFetch(controller) },
       });
+      if (name === 'review_map') {
+        // ai: articles with both AI passes (load once); reviewers: people who saved a review (poll).
+        const part = url.searchParams.get('part');
+        if (!['ai', 'reviewers'].includes(part)) fail(400, 'INVALID_INPUT', 'Choose part=ai or part=reviewers.');
+        const value = await rpc(part === 'ai' ? 'review_map_ai' : 'review_map_reviewers', undefined, anon);
+        if (part === 'ai' && (!Array.isArray(value) || value.some(item => typeof item !== 'string' || !UUID.test(item)))) fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
+        if (part === 'reviewers' && (!isObject(value) || Object.entries(value).some(([key, count]) => !UUID.test(key) || !Number.isSafeInteger(count) || count < 1))) fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
+        return json(value);
+      }
+      if (name === 'article_ai') {
+        const value = await rpc('article_ai_labels', { p_id: uuid(id) }, anon);
+        const pass = entry => isObject(entry) && Array.isArray(entry.labels) && entry.labels.every(label => isObject(label) && typeof label.term === 'string' && typeof label.kind === 'string');
+        if (value !== null && (!isObject(value) || Object.keys(value).some(key => !['A', 'B'].includes(key)) || !Object.values(value).every(pass))) fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
+        return json(value ? { A: value.A ? { labels: value.A.labels.map(({ term, kind }) => ({ term, kind })), article_kind: value.A.article_kind ?? null } : null, B: value.B ? { labels: value.B.labels.map(({ term, kind }) => ({ term, kind })), article_kind: value.B.article_kind ?? null } : null } : null);
+      }
       const data = await rpc(name === 'catalog' ? 'catalog_index' : name === 'article' ? 'catalog_article' :
         name === 'search' ? 'catalog_search' : 'catalog_contributors',
         name === 'article' ? { p_id: uuid(id) } : name === 'search' ? { p_query: query } : undefined, anon);
@@ -749,7 +765,7 @@ function matchRoute(path) {
     '/api/session': ['session', ['GET']], '/api/auth/email': ['email', ['POST']],
     '/api/auth/verify': ['verify', ['POST']], '/api/auth/password': ['password', ['POST']], '/api/auth/password/set': ['set_password', ['POST']], '/api/auth/github': ['github', ['GET']], '/api/auth/google': ['google', ['GET']],
     '/api/auth/callback': ['callback', ['GET']], '/api/auth/logout': ['logout', ['POST']],
-    '/api/catalog': ['catalog', ['GET']], '/api/contributors': ['contributors', ['GET']], '/api/search': ['search', ['GET']],
+    '/api/catalog': ['catalog', ['GET']], '/api/review-map': ['review_map', ['GET']], '/api/contributors': ['contributors', ['GET']], '/api/search': ['search', ['GET']],
     '/api/proposals': ['proposals', ['GET', 'POST']], '/api/moderation': ['moderation', ['GET']],
     '/api/profile': ['profile', ['PATCH']],
     '/api/moderators/application': ['moderator_application', ['GET', 'POST']],
@@ -763,6 +779,8 @@ function matchRoute(path) {
     '/api/validation/decision': ['validation_decision', ['POST']],
   };
   if (Object.hasOwn(routes, path)) return { name: routes[path][0], methods: routes[path][1] };
+  const articleAi = /^\/api\/articles\/([^/]+)\/ai$/.exec(path);
+  if (articleAi) return { name: 'article_ai', methods: ['GET'], id: articleAi[1] };
   const article = /^\/api\/articles\/([^/]+)$/.exec(path);
   if (article) return { name: 'article', methods: ['GET'], id: article[1] };
   const decision = /^\/api\/proposals\/([^/]+)\/decision$/.exec(path);

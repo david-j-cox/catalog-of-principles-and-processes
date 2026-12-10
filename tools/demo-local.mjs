@@ -7,6 +7,8 @@ import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createWorker } from '../worker/index.mjs';
+import { readdir } from 'node:fs/promises';
+import { summarize } from './release/prepare-ai-labels.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const args = process.argv.slice(2);
@@ -30,6 +32,17 @@ const tasks = manifest.items.map((item, index) => {
   };
 });
 const byId = new Map(tasks.map(task => [task.id, task]));
+// AI label summaries for the homepage map, read from the private local review files if present.
+const aiLabels = new Map();
+const reviewsDir = process.env.CATALOG_AI_REVIEWS || path.join(root, 'evidence/dual-review/reviews');
+for (const pass of ['A', 'B']) {
+  try {
+    for (const name of (await readdir(path.join(reviewsDir, pass))).filter(name => name.endsWith('.json'))) {
+      const row = summarize(JSON.parse(await readFile(path.join(reviewsDir, pass, name), 'utf8')), pass);
+      aiLabels.set(row.article_id, { ...aiLabels.get(row.article_id), [pass]: { labels: row.labels, article_kind: row.article_kind } });
+    }
+  } catch (_) { /* No local review files: the map falls back to the static view. */ }
+}
 const user = { id: '90000000-0000-4000-8000-000000000001', email: 'preview@localhost', displayName: 'Local preview', publicCredit: false, role: 'admin' };
 const proposals = [];
 let current = null, serial = 0;
@@ -56,6 +69,9 @@ function api(method, url, body) {
     case '/api/profile': return [200, { saved: true }];
     case '/api/auth/logout': return [200, { signedOut: true }];
     case '/api/validation/stats': return [200, stats()];
+    case '/api/review-map':
+      if (url.searchParams.get('part') === 'ai') return [200, [...aiLabels].filter(([, value]) => value.A && value.B).map(([id]) => id)];
+      return [200, Object.fromEntries(tasks.filter(task => task.saved).map(task => [task.article_id, 1]))];
     case '/api/validation/task': return [200, byId.get(url.searchParams.get('task_id')) || null];
     case '/api/validation/next':
       if (!current || current.saved) current = tasks.find(task => !task.saved) || null;
@@ -82,6 +98,8 @@ function api(method, url, body) {
       return [200, { pending_count: proposals.filter(item => item.status === 'pending').length, proposals: proposals.filter(item => item.status === status) }];
     }
     default: {
+      const ai = /^\/api\/articles\/([^/]+)\/ai$/.exec(url.pathname);
+      if (ai) return [200, aiLabels.get(ai[1].toLowerCase()) || null];
       const match = /^\/api\/terms\/review\/([^/]+)\/decision$/.exec(url.pathname);
       const item = match && proposals.find(entry => entry.id === match[1]);
       if (!item) return null;
