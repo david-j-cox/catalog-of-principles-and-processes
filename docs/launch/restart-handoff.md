@@ -1,5 +1,16 @@
 # Restart Handoff
 
+## December10 — AI label summaries INSTALLED and uploaded (David approved)
+
+Rehearsal (migration + batch 1, rolled back; 1,500/1,500 rows matched catalog
+articles). Installed 20261210120000 with history row (hash matches) and loaded all
+16 batches (checksums verified against manifest first). Read-only result: 23,028
+rows (11,514 A + 11,514 B), 61,885 labels; review_map_ai lists 11,320 of 11,360
+visible articles (40 visible articles have no AI review; 194 reviewed articles
+are excluded); table private (direct REST read returns not found), RPCs public.
+Reviewer counts live: 3 saved reviews on 3 articles (student demo). Homepage
+change needs David's deploy. Research Grade deferred to David's future criteria.
+
 ## December10 — homepage AI ratings and live review map (built; upload pending)
 
 David approved publishing AI-suggested labels (terms and types only) for all
