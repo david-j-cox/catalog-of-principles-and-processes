@@ -1,5 +1,280 @@
 # Restart Handoff
 
+## December10 — first real human review saved (acceptance complete)
+
+Read-only check: one saved review by David (Google sign-in, linked to his original
+account, operator role intact) at 2026-12-10T14:22:03Z on "Low cognitive competence
+as a vulnerability factor for behavioral despair in rats": labels Aversive Stimuli
+(measure, a formerly held term), Radial-Arm Maze, Spatial Memory; outcome changed;
+AI A labels unchanged (Radial-Arm Maze; Spatial Memory); no held marker; 1 save,
+2 tasks. Real account -> save -> credit on the live site is now verified.
+David is demoing to a student; resume when he returns. Open items: research-grade
+(3 agreeing reviewers) status, SMTP/domain, vocabulary TSV edits, commit decision.
+
+## December10 — held-terms form change LIVE
+
+David deployed version `8466c57c-3ab6-458f-aa7c-915d03b5750e`, snapshot
+`sha256-8cf3458accee2cd85ec4ccf38bc4e124f27589332034dc8847bed9031ad5fa38`. Live
+validation-workspace.js hash matches dist; it contains no hold block or tag.
+
+## December10 — held terms: no flag (David's decision)
+
+David: allow held terms with no flag. Quality comes from multiple reviewers
+agreeing over time (like iNaturalist "research grade" at 3 agreeing humans).
+Migration `20261210110000_remove_held_term_marker.sql` (SHA256
+8c8f188e9b570dbe84530ebecad2925c359ba1817a6b09390a54e454aca7a0e4) replaces
+save_validation_decision without held_terms; installed and verified (history hash
+matches, no hold block, kind_overrides kept, grants unchanged, 0 saves). Form
+shows no "on hold" tag or note. Tests: DB suites pass, npm 339/0, four browser
+suites. Needs David's publish for the form change.
+
+## December10 — held terms allowed for human reviewers (David's decision)
+
+David: reviewers must be able to use the 32 codebook terms marked
+unresolved_boundary. Migration `20261210100000_allow_held_terms_for_reviewers.sql`
+(SHA256 dc2a0fc26dd7fb37a34805bd7339b3355e2241740ee18764222b04099ec628f8) replaces
+save_validation_decision: held terms are accepted and listed in `held_terms` on the
+saved assessment; unknown terms still rejected; saves without held terms unchanged.
+Rollback rehearsal, install with history row, read-only verification passed. Form
+shows an "on hold" tag and the hold reason in the pop-up. 7 new DB assertions,
+Worker 99/99, npm 339 pass/0 fail, four browser suites pass. Needs David's publish
+for the form change. Same check showed David's Google sign-in linked to his
+existing account (1 account, 1 Google identity), so operator role is preserved.
+
+## December10 — decision: keep password sign-up
+
+David decided (Dec 10) to keep email/password account creation alongside Google:
+some people may not have or want to use Google. Do not disable password sign-ups.
+Known residual risk while email confirmation is off: an address can be
+pre-registered by someone else before its owner signs in with Google. Planned
+mitigation: turn email confirmation back on once a sending domain and SMTP exist.
+Open question to David: held (unresolved_boundary) terms for human reviewers:
+allow with a "held" marker (recommended) or keep blocked with clear labelling.
+
+## December10 — Google sign-in LIVE (deployed by David)
+
+David configured the Google OAuth client and Supabase (Google provider on, Site URL
+and redirect `<pilot>/api/auth/callback**`; verified read-only via config diff and
+/auth/v1/settings) and deployed version `1cdbc214-744a-4a91-9dd9-2d912b06fd47`,
+snapshot `sha256-5d1067fbd98946021c4786c0b9633aa80a166940042a0221177132dd81949873`.
+Live checks: config googleEnabled true; JS/CSS hashes match dist; privacy names
+Google; same-origin start 303 to Supabase authorize, cross-site start 403; a real
+browser reached accounts.google.com from the dialog. No Google sign-in completed
+by the assistant. Pending: David's own Google sign-in (verify account linking and
+operator role); decision on disabling new password sign-ups.
+
+## December10 — Google sign-in built (local); needs David's Google/Supabase setup
+
+- Worker: `ENABLE_GOOGLE_AUTH`, route `/api/auth/google` reusing the existing PKCE
+  provider flow (same-origin start, verifier cookie, fixed callback). Optional
+  `?next=validate` returns to `/?validate=1`; any other value is ignored. Callback
+  works when GitHub or Google is enabled.
+- Dialog: "Continue with Google" first (also on the review page), email/password
+  below. Landing and privacy text updated. `pilot` env sets ENABLE_GOOGLE_AUTH=true;
+  pilot-local keeps it false.
+- Checks: Worker 98/98 (new Google test), npm 338 pass/0 fail, four browser suites,
+  pilot preflight passed. NOT deployed.
+- Before deploying, David must: create a Google OAuth web client (redirect URI
+  https://xwnyfpzepbwqnghsjqwm.supabase.co/auth/v1/callback), enable Google in
+  Supabase with that client ID/secret, set Site URL to the pilot origin and add
+  redirect URL <pilot origin>/api/auth/callback** . Deploying first would show a
+  Google button that fails.
+- Risk to discuss: with email confirmation off, someone could pre-register a
+  student's address with a password before that student uses Google. Recommend
+  disabling new password sign-ups once Google works.
+
+## December8 — PILOT SITE LIVE (deployed by David)
+
+David ran `deploy.mjs --execute --env pilot`. Live at
+https://catalog-of-behavioral-principles-and-processes-pilot.behavioral-process-catalog.workers.dev
+Worker version `ba1ea78d-08f7-4d61-8486-0844c9c1648f`, snapshot
+`sha256-dbbbb98df9aaebaafe4d9167a493f4487add61f11bd8bc6b89bf90ee8c34f422`,
+manifest `98c0d85a6c7e074e2ddb118d0020be34dfd8a23adcc784789894c435abec5b7d`.
+Read-only checks after deploy: pages 200 (privacy.html 307 -> /privacy, normal),
+/api/config live with validation on, health 200, security headers present (CSP,
+HSTS, COOP same-origin-allow-popups, nosniff, DENY framing, no-referrer); live
+JS/CSS/privacy hashes match local dist; unauthenticated validation 401;
+cross-origin auth POST 403; browser load of review page and sign-in dialog with
+no page errors. No account created by the assistant.
+Post-deploy local fix not yet live: landing text now says "email and a password"
+instead of "email code"; goes out with the next deploy.
+Next: David's first real review on the live site; then the assistant verifies the
+receipt/credit read-only.
+
+## December8 — hosted migrations installed; pilot release ready for David to run
+
+- With David's approval, installed 20261208150000 (reviewer type changes) and
+  20261208170000 (definition disputes): rollback rehearsal of both, then each
+  migration with its history row in one transaction. Read-only check: history
+  SHA256 matches both files; grants correct; pool 20/tasks 1/saves 0/proposals 0.
+  `hosted-migration-map.json` now lists 9 migrations.
+- Privacy notice updated for password sign-in, unverified pilot emails and the
+  reader-window preference in local storage.
+- Release candidate: `deploy.mjs --check --env pilot` passed; Wrangler dry run
+  bundled 854.55 KiB with expected bindings. npm 337 pass/0 fail; four browser
+  suites pass. NOT deployed: campus rules forbid the assistant from publishing.
+  David runs `node tools/release/deploy.mjs --execute --env pilot` from this
+  worktree. Target: https://catalog-of-behavioral-principles-and-processes-pilot.behavioral-process-catalog.workers.dev
+- Known pilot limits: no email delivery (forgotten passwords need manual help),
+  no email verification, Supabase leaked-password protection still off, and no
+  real human save yet.
+
+## December8 — definition pop-ups and definition disputes
+
+- Definitions show as a pop-up: hover/focus an "i" (category or term) to preview;
+  click to pin. Pinned pop-ups offer "Put this term under" (selected terms) and
+  "Suggest a change to this definition" (problem required, 20+ chars; suggested
+  wording optional). Escape, Close or an outside click dismisses.
+- Disputes go to the same operator queue as new terms ("Definition change: ...").
+  Accepting records a decision only; the codebook is not changed.
+- DB: `supabase/definition-disputes.sql` = migration
+  `20261208170000_add_definition_disputes.sql`, SHA256
+  `61187bcdb0012792385182af30dcc687839abfc5b86476f61bdd9d9cefc1b480`. Adds
+  `proposal_type` to term_proposals, relaxes definition/rationale checks only for
+  definition changes, and adds `propose_definition_change`. 13 new DB assertions;
+  the 24 term-proposal assertions still pass. NOT installed in hosted Supabase.
+- Pending hosted installs awaiting David: 20261208150000 (reviewer type changes)
+  and 20261208170000 (definition disputes). Install in that order.
+
+## December8 — term info, reviewer type changes, vocabulary review file
+
+- `reports/vocabulary-review/term-types.tsv`: all 225 pilot vocabulary terms with
+  current type, batch (152 Aug 27 reviewed set, 72 v2 Sep 21, 1 v2.1 Sep 22),
+  codebook use-when/not-when/confusions, and blank YOUR_type/definition/notes
+  columns for David. 73 terms (all September additions) have no coding rules; no
+  plain-language definitions exist anywhere in the project.
+- Review form: "i" button on each selected term and AI suggestion opens the
+  codebook rules (or "No definition has been written for this term yet") and, for
+  selected terms, "Put this term under" any of the five types. Moved terms show
+  dashed under the new type; the review then counts as changed.
+- Saved as optional `kind_overrides` (term -> type) beside the unchanged labels,
+  which keep the vocabulary type. Saves without moves are byte-identical to before.
+- DB: `supabase/validation-kind-overrides.sql` = migration
+  `20261208150000_add_validation_kind_overrides.sql`, SHA256 `bfe09d6fcca36870c2910b072d37addeb26899b2cdebcd2b3d2765ea9a028373`;
+  replaces save_validation_decision (same signature/grants). 11 new DB assertions
+  plus existing 16 quick-save assertions pass. NOT installed in hosted Supabase;
+  awaiting David's approval. Until then, moving a term on the real pilot is
+  rejected by the hosted save function; the preview fully works.
+
+## December8 — article windows piling up (PubMed Central)
+
+PMC/Europe PMC send `Cross-Origin-Opener-Policy: same-origin`; Chrome then cuts
+the article window off from the review page, so it can be neither reused nor
+closed. Live run before fix: 4 windows after 3 confirms. Now: non-PMC windows are
+reused; after a PMC article, Confirm does not open another window and the bar
+asks the reviewer to close the PMC window, then open the next article. Live run
+after fix: never more than 2 windows. Publisher headers untouched.
+
+## December8 — reviewer term proposals (local; hosted migration NOT installed)
+
+David asked for a controlled way to suggest new vocabulary terms.
+
+- Review form: "Term not in the list? Propose a new term" (term, type, definition,
+  closest existing terms from the vocabulary, required rationale of 30+ chars).
+  Existing terms are rejected client-side; Enter never submits the review; the
+  proposal never adds a label to the review.
+- Operator: "Term proposals to review (N)" button on the review page header and
+  "Review term proposals" in My account; Pending/Accepted/Declined tabs; accept or
+  decline with an optional note. Contributors see their proposals and decisions in
+  My account. Accepting records a decision only; vocabulary, AI records and saved
+  reviews are unchanged (asserted in DB test).
+- DB: `supabase/term-proposals.sql` = migration
+  `20261208120000_add_term_proposals.sql`, SHA256
+  `109a4e5fd88ba0294bf03cfc1a14fce6cb1d5a866a3a7b9a8a7a303ca2d62e89`. Private RLS
+  table, no direct grants, 4 authenticated RPCs (`propose_term`,
+  `my_term_proposals`, operator-only `term_proposals`, `decide_term_proposal`),
+  idempotent request IDs, one pending copy per user/term, 20 pending cap.
+- INSTALLED in hosted Supabase Dec 8 with David's approval: rollback rehearsal
+  (table + 4 functions created, then nothing left), then migration plus history
+  row in one transaction. Read-only check: history SHA256 matches the file, RLS on,
+  no direct table access, anon denied, pool 20/tasks 1/human saves 0/operators 1
+  unchanged. Added to `supabase/hosted-migration-map.json`.
+- Tagging form now groups selected labels by type (Processes, Principles,
+  Measures, Phenomena, Models; empty types show None); search list and other-AI
+  suggestions show each term's type. Display only; saved values unchanged.
+- Checks: DB 24 new assertions plus existing suites pass (run with
+  `LC_ALL=en_US.UTF-8`; the older coding-concurrency script needs `rg`, which is
+  not installed here, and fails for that reason). Worker 48/48, npm 335 pass/0 fail,
+  four browser suites pass.
+
+## December7 (later) — auto-advance and remembered article window
+
+- Confirm, Save changes and Can't assess now load the next article directly
+  ("Saved and credited. Here is your next article."). No receipt screen.
+- Links-only articles: a compact bar offers "Beside this form" (side window, left
+  half of screen) or "In a new tab". The choice is remembered in localStorage
+  (`catalog-article-reader`, only that key) and the same window/tab is reused, so
+  each next article loads there automatically.
+- Reuse required changing `Cross-Origin-Opener-Policy` from `same-origin` to
+  `same-origin-allow-popups`; `same-origin` severed the page's handle once the
+  window loaded a publisher page. Tradeoff: an opened publisher page can see
+  `window.opener` and could navigate this tab (reverse tabnabbing). Pages opened
+  are only the pinned publisher/DOI/PMC links.
+- Checks: npm 336/334/0 fail/2 skips; four browser suites pass; reuse verified
+  in both modes against the local preview with real pilot links (stubbed pages).
+
+## December7 (later) — passwords and a no-login local preview
+
+David asked for passwords instead of email codes, and a local view without login.
+
+- `npm run demo` (tools/demo-local.mjs) serves the built site at
+  `http://127.0.0.1:54198/?validate=1` with no sign-in, no hosted database and
+  in-memory saves only. It uses the 20 pilot articles and original A/B
+  suggestions from the private local manifest. A banner states nothing is saved.
+- Email + password sign-in and Create account are now the main dialog. The email
+  code flow remains under "No password yet, or forgot it?". My account has a
+  "Set password" form. Routes: `/api/auth/password`, `/api/auth/password/set`;
+  password 8-72 characters; tokens never returned. pilot-local restricts the new
+  route to the same approved address and was restarted (PID 14083) on 54197.
+- With David's approval, David ran `supabase config push` from the one-line
+  config `/tmp/aa041c1b-authcfg` (declares only `auth.email.enable_confirmations
+  = false`). A read-only `config diff` afterward shows 0 updates; the 12
+  undeclared hosted values are unchanged (OTP length 8, max frequency 1m, site
+  URL, MFA, pooler, storage). Password signups now get a session with no email.
+  Tradeoff accepted for the pilot: signup does not prove address ownership.
+  Turn confirmations back on once a sending domain and SMTP provider exist.
+- Checks: npm 336/334 pass/0 fail/2 skips; four browser suites passed.
+
+## December7 — links-only reader fix, backup check, pilot release candidate
+
+Work done in worktree `campus-worktrees/aa041c1b` (branch `campus-agent/aa041c1b`),
+which mirrors the main checkout's uncommitted state; the main checkout was not
+modified. Patch of these changes: `docs/launch/dec7-changes.patch`.
+
+Demo restarted on the same origin `http://127.0.0.1:54197/?validate=1` (it was
+not running after reboot). The pinned Supabase CLI v2.117.0 was restored from the
+official release; archive SHA256 matched GitHub's published digest
+`c8a298065b374836a42945f5d78ab9348d328bcfd099c14d3e5b0b537791209b`. Saved CLI
+login reused; no new login, inbox access or code request.
+
+Reader defect fixed: every pilot article is links-only, and the publisher hosts
+refuse framing (checked by response headers: PMC `X-Frame-Options: DENY`; Europe
+PMC and ScienceDirect `SAMEORIGIN`; doi.apa.org 403). The embedded frame showed
+only an error for all 20 pilot items. For links-only articles the form now shows
+an "Open article beside this form" button that opens the publisher page in a
+separate window on the left half of the screen (noopener, noreferrer), plus a
+new-tab link. Licensed source text is still shown inline. No proxying or header
+changes. Also fixed singular/plural totals and grouped the header buttons.
+
+Hosted read-only check (read-only transaction): 20 pool items, 1 task, 0 human
+saves, 1 account, last sign-in 2026-12-05T01:31:46Z. Real save/credit acceptance
+is still pending David.
+
+Provider recovery: `supabase backups list` shows daily physical backups, 7 kept
+(2026-11-30 to 2026-12-06), PITR disabled. The privacy notice now states daily
+backups kept about seven days. No restoration was performed: a logical dump needs
+the database password, and a physical restore targets the live project or a new
+paid project. Operational log retention (Supabase, Cloudflare) is not yet verified.
+
+Release candidate: new Wrangler env `pilot` (workers.dev, live mode, validation on,
+coding and GitHub off, PRIVACY_READY=true as a pending operator attestation, new
+AUTH_LIMITER namespace 29120903). `deploy.mjs --check --env pilot` passed; nothing
+was released. Student signup still requires custom SMTP (the built-in Supabase
+sender only reaches project team members, about 2 per hour).
+
+Checks: npm 334 total/332 pass/0 fail/2 optional skips; all four browser suites
+passed, including a popup test confirming the article URL and a null opener.
+
 ## December6 — simple confirmation flow installed and demo running
 
 David's latest request supersedes the detailed validation questionnaire below.

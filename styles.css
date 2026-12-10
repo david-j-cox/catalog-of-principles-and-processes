@@ -2023,7 +2023,8 @@ tr:hover .signoff-btn { opacity: 1; }
 .validation-decision .validation-actions { margin-top: 18px; }
 @media (max-width: 850px) { .validation-review-layout { grid-template-columns: minmax(0, 1fr); } .validation-decision { position: static; } .validation-reader iframe { height: 45vh; min-height: 300px; } }
 .validation-header, .validation-actions, .validation-base-choices { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.validation-header { justify-content: space-between; margin-bottom: 16px; }
+.validation-header { margin-bottom: 16px; }
+.validation-header h1 { margin-right: auto; }
 .validation-stats { display: flex; gap: 16px; flex-wrap: wrap; padding: 14px 0; color: var(--text-muted); }
 .validation-form { display: block; min-width: 0; }
 .validation-workspace select, .validation-workspace textarea { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; color: var(--text-bright); background: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 6px; padding: 10px; }
@@ -2090,3 +2091,51 @@ tr:hover .signoff-btn { opacity: 1; }
         opacity: 1;
     }
 }
+/* Links-only articles: no empty reader column. A compact bar sits above a single-column form. */
+.validation-review-layout:has(.validation-reader-external) { grid-template-columns: minmax(0, 1fr); max-width: 900px; gap: 16px; }
+.validation-review-layout:has(.validation-reader-external) .validation-decision { position: static; }
+.validation-reader-external { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 16px; border: 1px solid var(--border-color); border-radius: 8px; }
+#validation-title:focus { outline: none; } /* focus moves here for screen readers; no visible box needed */
+.validation-propose-term { margin: 12px 0 4px; padding: 10px 14px; border: 1px dashed var(--border-color); border-radius: 8px; }
+.validation-propose-term summary { cursor: pointer; }
+.validation-propose-term label { display: block; margin: 12px 0 6px; }
+.validation-propose-term input, .validation-propose-term textarea, .validation-propose-term select { width: 100%; }
+.validation-propose-term .article-label-entry input { width: auto; flex: 1; }
+.validation-propose-term #term-submit { margin-top: 12px; }
+.label-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--border-color); }
+.label-group:last-child { border-bottom: none; }
+.label-group-name { flex: 0 0 104px; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary, #9aa4b2); }
+.label-group-empty { font-size: 0.85rem; color: var(--text-secondary, #9aa4b2); opacity: 0.7; }
+.coding-copy-evidence small { opacity: 0.7; margin-left: 4px; }
+#validation-labels { display: block; }
+.label-chip-wrap { display: inline-flex; align-items: center; gap: 2px; }
+.label-info { width: 22px; height: 22px; padding: 0; border-radius: 50%; font-size: 0.75rem; font-style: italic; font-weight: 700; line-height: 20px; text-align: center; background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary, #9aa4b2); cursor: pointer; }
+.label-info[aria-expanded="true"] { border-color: var(--accent-teal); color: var(--accent-teal); }
+.label-moved .article-label-chip { border-style: dashed; }
+.validation-term-info { margin: 10px 0; padding: 12px 16px; border: 1px solid var(--accent-teal); border-radius: 8px; }
+.validation-term-info h4 { margin: 0 0 6px; }
+.validation-term-info ul { margin: 4px 0 8px 18px; padding: 0; }
+.validation-term-info label { display: block; margin: 10px 0 6px; }
+.validation-term-info select { display: block; margin-top: 6px; width: 100%; }
+.label-info { flex: 0 0 22px; min-width: 22px; max-width: 22px; min-height: 0; max-height: 22px; box-sizing: border-box; }
+/* Label pills: info button inside the pill, to the left of the term. */
+.label-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px 2px 4px; border: 1px solid var(--accent-teal); border-radius: 999px; }
+.label-pill.label-suggestion { border-color: var(--border-color); }
+.label-pill.label-moved { border-style: dashed; }
+.label-pill-remove { background: none; border: none; color: inherit; padding: 4px 2px; font-size: 0.85rem; cursor: pointer; }
+.label-pill .label-info, .label-group-name .label-info { flex: 0 0 18px; width: 18px; min-width: 18px; max-width: 18px; height: 18px; max-height: 18px; line-height: 16px; font-size: 0.7rem; }
+.label-group-name { flex-basis: 124px; display: inline-flex; align-items: center; gap: 6px; }
+/* 24px circle meets the WCAG 2.2 minimum target size without the 44px workspace button height. */
+.validation-workspace .label-info { min-height: 24px; height: 24px; max-height: 24px; width: 24px; min-width: 24px; max-width: 24px; flex: 0 0 24px; padding: 0; line-height: 22px; font-size: 0.72rem; }
+.validation-workspace .label-pill-remove { min-height: 30px; }
+.validation-term-pop { position: absolute; z-index: 9000; margin: 0; background: var(--bg-card, #161b22); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); max-height: 60vh; overflow: auto; font-size: 0.9rem; }
+.validation-term-pop .term-pop-hint { opacity: 0.75; font-style: italic; }
+.definition-dispute { margin: 10px 0; }
+.definition-dispute summary { cursor: pointer; color: var(--accent-teal); }
+.definition-dispute label { display: block; margin: 8px 0 4px; }
+.definition-dispute textarea { width: 100%; box-sizing: border-box; }
+.validation-term-pop textarea, .validation-term-pop select { background: var(--bg-dark, #0d1117); color: inherit; border: 1px solid var(--border-color); border-radius: 6px; padding: 8px; font: inherit; }
+.validation-term-pop button { background: var(--bg-card, #161b22); color: inherit; border: 1px solid var(--border-color); border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; margin-right: 8px; }
+.validation-term-pop button:hover { border-color: var(--accent-teal); }
+.google-signin { display: block; text-align: center; text-decoration: none; padding: 12px 16px; margin-bottom: 8px; }
+.signin-divider { text-align: center; opacity: 0.75; margin: 8px 0 4px; }

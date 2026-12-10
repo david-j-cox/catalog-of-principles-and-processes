@@ -25,6 +25,10 @@ run "$CODING_ROOT/supabase/coding-review.sql" coding
 run "$CODING_ROOT/supabase/validation-review.sql" validation
 run "$CODING_ROOT/supabase/moderator-applications.sql" moderator-schema
 run "$CODING_ROOT/supabase/validation-decisions.sql" validation-decisions-schema
+run "$CODING_ROOT/supabase/term-proposals.sql" term-proposals-schema
+run "$CODING_ROOT/supabase/validation-kind-overrides.sql" kind-overrides-schema
+run "$CODING_ROOT/supabase/definition-disputes.sql" definition-disputes-schema
+run "$CODING_ROOT/supabase/validation-held-terms.sql" held-terms-schema
 run "$CODING_TMP/seed.sql" seed
 if [[ ${1:-} == --pilot-only ]]; then
  run "$CODING_TMP/pilot-rollback.sql" pilot-rollback
@@ -43,6 +47,14 @@ run "$CODING_ROOT/tests/database/validation-decisions.sql" validation-decisions-
 printf 'PASS quick validation decisions/security (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/validation-decisions-regression.log")"
 run "$CODING_ROOT/tests/database/moderator-applications.sql" moderator-regression
 printf 'PASS moderator applications/operator security (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/moderator-regression.log")"
+run "$CODING_ROOT/tests/database/term-proposals.sql" term-proposals-regression
+printf 'PASS term proposals/operator review (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/term-proposals-regression.log")"
+run "$CODING_ROOT/tests/database/validation-kind-overrides.sql" kind-overrides-regression
+printf 'PASS reviewer type changes (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/kind-overrides-regression.log")"
+run "$CODING_ROOT/tests/database/definition-disputes.sql" definition-disputes-regression
+printf 'PASS definition disputes (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/definition-disputes-regression.log")"
+run "$CODING_ROOT/tests/database/validation-held-terms.sql" held-terms-regression
+printf 'PASS held terms for reviewers (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/held-terms-regression.log")"
 printf 'PASS validation SQL/security regression (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/validation-regression.log")"
 run "$CODING_ROOT/tests/database/coding-review.sql" regression
 printf 'PASS coding SQL/security regression (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/regression.log")"

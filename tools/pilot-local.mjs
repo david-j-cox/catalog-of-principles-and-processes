@@ -46,7 +46,7 @@ const server = http.createServer(async (incoming, outgoing) => {
     if (incoming.headers.host !== new URL(origin).host) { outgoing.writeHead(403); outgoing.end('Invalid host'); return; }
     const body = !['GET', 'HEAD'].includes(incoming.method) ? incoming : undefined;
     const request = new Request(url, { method: incoming.method, headers: incoming.headers, body, ...(body ? { duplex: 'half' } : {}) });
-    if (['/api/auth/email', '/api/auth/verify'].includes(url.pathname)) {
+    if (['/api/auth/email', '/api/auth/verify', '/api/auth/password'].includes(url.pathname)) {
       let payload;
       try {
         const reader = request.clone().body.getReader(), chunks = []; let size = 0;
@@ -62,7 +62,7 @@ const server = http.createServer(async (incoming, outgoing) => {
       }
     }
     const result = await worker.fetch(request, { ASSETS: assets, ENVIRONMENT: 'development', APP_ORIGIN: origin,
-      SUPABASE_URL: `https://${project}.supabase.co`, SUPABASE_PUBLISHABLE_KEY: keys[0], ENABLE_GITHUB_AUTH: 'false',
+      SUPABASE_URL: `https://${project}.supabase.co`, SUPABASE_PUBLISHABLE_KEY: keys[0], ENABLE_GITHUB_AUTH: 'false', ENABLE_GOOGLE_AUTH: 'false',
       ENABLE_VALIDATION: 'true', ENABLE_CODING: 'false', PRIVACY_READY: 'false' }, {});
     result.headers.forEach((value, name) => { if (name !== 'set-cookie') outgoing.setHeader(name, value); });
     const cookies = result.headers.getSetCookie();

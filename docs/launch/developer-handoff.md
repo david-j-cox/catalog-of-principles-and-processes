@@ -1,6 +1,11 @@
 # Catalog reviewer demo — developer handoff
 
-Current demo: http://127.0.0.1:54197/?validate=1 (local computer only).
+To show David the site, use the no-login preview: `npm run demo`, then
+http://127.0.0.1:54198/?validate=1 . No account, no email, nothing saved. Do not
+send David to a login screen just to look at the site.
+
+Real-account pilot (only for real saves): http://127.0.0.1:54197/?validate=1 (local computer only).
+David signs in with email + password (set Dec 7).
 It uses the real hosted Supabase pilot, email-code accounts and contribution
 credit. The public Cloudflare staging site remains read-only. No public launch
 or production deployment is authorized by this handoff.

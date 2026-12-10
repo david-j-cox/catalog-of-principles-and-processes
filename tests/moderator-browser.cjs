@@ -26,6 +26,8 @@ async function runModeratorBrowser() {
                 let data;
                 if (url.pathname === '/api/config') data = { mode: 'live', authEnabled: true, githubEnabled: false, validationEnabled: false };
                 else if (url.pathname === '/api/session') data = { user: { id: role === 'admin' ? '10000000-0000-4000-8000-000000000001' : '10000000-0000-4000-8000-000000000002', email: 'fixture@example.test', displayName: role === 'admin' ? 'Operator' : 'Reviewer', publicCredit: false, role } };
+                else if (url.pathname === '/api/terms/proposals' && method === 'GET') data = [];
+                else if (url.pathname === '/api/terms/review' && method === 'GET') data = { pending_count: 0, proposals: [] };
                 else if (url.pathname === '/api/moderators/application') {
                     if (method === 'POST') {
                         assert.deepEqual(Object.keys(body).sort(), ['requestId', 'statement']);

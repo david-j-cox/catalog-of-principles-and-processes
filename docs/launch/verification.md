@@ -1,5 +1,14 @@
 # Launch Verification
 
+December7 — links-only reader, backups, pilot candidate (see restart-handoff).
+
+- Publisher frame headers checked for pilot hosts; all refuse framing. Links-only
+  articles now open in a side window; inline licensed text unchanged.
+- Hosted read-only: 20 pool/1 task/0 human saves/1 account.
+- Backups: daily physical, 7 retained, PITR off. No restore rehearsal yet.
+- `deploy.mjs --check --env pilot` passed; not released. npm 332 pass/0 fail/
+  2 skips; four browser suites passed.
+
 December6 — simplified data entry and same-origin demo restored.
 
 - Current form: prefilled editable labels/type, optional notes, one-click Confirm,

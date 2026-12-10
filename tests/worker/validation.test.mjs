@@ -80,3 +80,20 @@ test('withdrawal projects only owned saved work, with no released source or AI f
   for (const key of ['source', 'method', 'citation', 'bindings', 'ai_assessments']) assert.equal(result[key], undefined);
   await assert.rejects(invoke('validation_task', { query: '?task_id=' + TASK, value: { ...upstream, stale: false } }).result, { status: 503 });
 });
+test('reviewer type changes are forwarded only for selected terms and valid types',async()=>{
+ const values={labels:['Shaping'],article_kind:'empirical',notes:'',kind_overrides:{Shaping:'principle'}};
+ const body={taskId:TASK,bindingKey:H,articleVersion:1,values,decision:'save',requestId:REQUEST};
+ const x=invoke('validation_decision',{body,value:{...receipt,outcome:'changed',workflow:'quick_validation_v1'}});
+ assert.equal((await x.result).status,201);assert.deepEqual(x.calls[0].args.p_values,values);
+ for(const kind_overrides of [{Other:'principle'},{Shaping:'widget'},['Shaping'],{Shaping:null}]){const y=invoke('validation_decision',{body:{...body,values:{...values,kind_overrides}}});await assert.rejects(y.result,{status:400});assert.equal(y.calls.length,0);}
+ const quick={workflow:'quick_validation_v1',decision:'save',labels:[{term:'Shaping',kind:'process'}],article_kind:'empirical',notes:'',ai_exposure:true,source_access:'not_reported',comparison_basis:'label_terms_and_article_kind',kind_overrides:{Shaping:'principle'}};
+ const upstream={...structuredClone(task),saved:{...receipt,workflow:'quick_validation_v1',assessment:quick}};
+ assert.deepEqual((await invoke('validation_task',{query:'?task_id='+TASK,value:upstream}).result).data.saved.assessment,quick);
+ await assert.rejects(invoke('validation_task',{query:'?task_id='+TASK,value:{...upstream,saved:{...upstream.saved,assessment:{...quick,kind_overrides:{}}}}}).result,{status:503});
+});
+test('saved reviews may mark held terms that are among the labels',async()=>{
+ const quick={workflow:'quick_validation_v1',decision:'save',labels:[{term:'Shaping',kind:'process'}],article_kind:'empirical',notes:'',ai_exposure:true,source_access:'not_reported',comparison_basis:'label_terms_and_article_kind',held_terms:['Shaping']};
+ const upstream={...structuredClone(task),saved:{...receipt,workflow:'quick_validation_v1',assessment:quick}};
+ assert.deepEqual((await invoke('validation_task',{query:'?task_id='+TASK,value:upstream}).result).data.saved.assessment,quick);
+ for(const held_terms of [[],['Other'],'Shaping'])await assert.rejects(invoke('validation_task',{query:'?task_id='+TASK,value:{...upstream,saved:{...upstream.saved,assessment:{...quick,held_terms}}}}).result,{status:503});
+});

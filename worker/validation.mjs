@@ -24,10 +24,14 @@ export async function handleValidation({name,url,body,rpc,fail,uuid,fields}){
   if(!['full_text','abstract','metadata','not_accessed'].includes(x.evidence.basis)||!text(x.evidence.locator,4000,true)||!text(x.evidence.rationale)||!safe(x.evidence.source_url)||x.evidence.source_url===''||typeof x.prior_exposure.canonical!=='boolean'||x.prior_exposure.ai!==true||!['packet_text','external_source','not_accessed'].includes(x.source_alignment)||!Array.isArray(x.ai_feedback)||x.ai_feedback.length!==2)invalid();
   const passes=new Set();for(const f of x.ai_feedback){exact(f,['pass','review_hash','outcome','rationale']);if(!['A','B'].includes(f.pass)||passes.has(f.pass)||!HASH.test(f.review_hash)||!['agree','disagree','insufficient'].includes(f.outcome)||!text(f.rationale))invalid();passes.add(f.pass);}
  }
- function decisionValues(x,check=invalid){exact(x,['labels','article_kind','notes'],check);if(!Array.isArray(x.labels)||x.labels.length>200||!x.labels.every(t=>text(t,500))||new Set(x.labels).size!==x.labels.length||!['empirical','simulation','mixed','review','biographical','other','undetermined'].includes(x.article_kind)||!text(x.notes,4000,true))check();}
+ // Optional kind_overrides: reviewer places a selected term under a different type than the vocabulary.
+ function overridesOk(o,labels){return object(o)&&Object.keys(o).length<=200&&Object.entries(o).every(([t,k])=>labels.includes(t)&&labelKind(k));}
+ function decisionValues(x,check=invalid){exact(x,Object.hasOwn(x||{},'kind_overrides')?['labels','article_kind','notes','kind_overrides']:['labels','article_kind','notes'],check);if(Object.hasOwn(x,'kind_overrides')&&(!Array.isArray(x.labels)||!overridesOk(x.kind_overrides,x.labels)))check();if(!Array.isArray(x.labels)||x.labels.length>200||!x.labels.every(t=>text(t,500))||new Set(x.labels).size!==x.labels.length||!['empirical','simulation','mixed','review','biographical','other','undetermined'].includes(x.article_kind)||!text(x.notes,4000,true))check();}
  function savedAssessment(x){
   if(x?.workflow!=='quick_validation_v1'){assessment(x);return;}
-  exact(x,['workflow','decision','labels','article_kind','notes','ai_exposure','source_access','comparison_basis']);
+  const keys=['workflow','decision','labels','article_kind','notes','ai_exposure','source_access','comparison_basis'];exact(x,[...keys,...['kind_overrides','held_terms'].filter(k=>Object.hasOwn(x,k))]);
+  if(Object.hasOwn(x,'held_terms')&&(!Array.isArray(x.held_terms)||!x.held_terms.length||!Array.isArray(x.labels)||!x.held_terms.every(t=>x.labels.some(l=>l?.term===t))))invalid();
+  if(Object.hasOwn(x,'kind_overrides')&&(!Array.isArray(x.labels)||!overridesOk(x.kind_overrides,x.labels.map(l=>l.term))||!Object.keys(x.kind_overrides).length))invalid();
   if(!Array.isArray(x.labels)||!x.labels.every(l=>object(l)&&Object.keys(l).length===2&&labelKind(l.kind)))invalid();
   decisionValues({labels:x.labels.map(l=>l.term),article_kind:x.article_kind,notes:x.notes});
   if(!['save','insufficient'].includes(x.decision)||x.ai_exposure!==true||x.comparison_basis!=='label_terms_and_article_kind'||x.source_access!==(x.decision==='insufficient'?'not_accessed':'not_reported')||x.decision==='insufficient'&&(x.labels.length||x.article_kind!=='undetermined'))invalid();

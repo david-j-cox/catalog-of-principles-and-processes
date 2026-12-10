@@ -320,6 +320,7 @@ async function run() {
         assert.ok(!signinRequests.some(url => url.startsWith('/api/coding/')));
         await signin.locator('#account-button').click();
         assert.equal(await signin.locator('.oauth-link').count(), 0, 'OAuth must not navigate into the normal catalog from coding mode');
+        await signin.locator('.email-code-signin summary').click();
         await signin.locator('#email-signin-form [name="email"]').fill('fixture@example.org');
         await signin.locator('#email-signin-form button').click();
         await signin.locator('#code-signin-form [name="token"]').fill('123456');

@@ -49,7 +49,8 @@ window.CatalogCommunity = (() => {
             const config = await request('/api/config');
             if (!['live', 'readonly'].includes(config?.mode) || typeof config.authEnabled !== 'boolean' || typeof config.githubEnabled !== 'boolean' || (config.mode === 'readonly' && config.authEnabled)
                 || (Object.hasOwn(config, 'codingEnabled') && typeof config.codingEnabled !== 'boolean')
-                || (Object.hasOwn(config, 'validationEnabled') && typeof config.validationEnabled !== 'boolean')) {
+                || (Object.hasOwn(config, 'validationEnabled') && typeof config.validationEnabled !== 'boolean')
+                || (Object.hasOwn(config, 'googleEnabled') && typeof config.googleEnabled !== 'boolean')) {
                 throw new Error('The catalog service returned an invalid configuration.');
             }
             state.config = config;
@@ -145,6 +146,55 @@ window.CatalogCommunity = (() => {
         if (!state.user || state.config.validationEnabled !== true) throw new Error('Article validation is not enabled for this session.');
         return request(`/api/validation/${path}`, options);
     }
+    // Proposed vocabulary terms go to the operator for review; nothing is added to the list here.
+    const terms = {
+        propose(payload) {
+            const key = JSON.stringify({ user: state.user?.id, termProposal: payload });
+            if (!requestIds.has(key)) requestIds.set(key, crypto.randomUUID());
+            return request('/api/terms/proposals', { method: 'POST', body: JSON.stringify({ ...payload, requestId: requestIds.get(key) }) });
+        },
+        dispute(payload) {
+            const key = JSON.stringify({ user: state.user?.id, definitionDispute: payload });
+            if (!requestIds.has(key)) requestIds.set(key, crypto.randomUUID());
+            return request('/api/terms/disputes', { method: 'POST', body: JSON.stringify({ ...payload, requestId: requestIds.get(key) }) });
+        },
+        mine: () => request('/api/terms/proposals'),
+        review: (status = 'pending') => request(`/api/terms/review?status=${encodeURIComponent(status)}`),
+        decide: (id, decision, note) => request(`/api/terms/review/${encodeURIComponent(id)}/decision`, { method: 'POST', body: JSON.stringify({ decision, note }) }),
+    };
+    const capital = value => String(value || '').charAt(0).toUpperCase() + String(value || '').slice(1);
+
+    async function showTermReview(status = 'pending') {
+        const userId = state.user?.id;
+        if (!userId || state.user.role !== 'admin') return;
+        const root = dialog('Term proposals', '<div class="term-review-content" aria-live="polite">Loading proposals…</div>');
+        try {
+            const result = await terms.review(status);
+            if (!root.isConnected || state.user?.id !== userId) return;
+            const tabs = ['pending', 'accepted', 'declined'].map(value => `<button type="button" data-term-status="${value}" ${value === status ? 'class="submit-btn" aria-pressed="true"' : 'aria-pressed="false"'}>${capital(value)}${value === 'pending' ? ` (${Number(result.pending_count) || 0})` : ''}</button>`).join('');
+            root.querySelector('.term-review-content').innerHTML = `<p>New terms and definition changes from reviewers. Accepting records your decision only. It does not change the label list, the definitions or any saved review; apply accepted items in the next vocabulary revision.</p><div class="validation-actions">${tabs}</div>
+                ${result.proposals.length ? result.proposals.map(item => `<article class="proposal-item">${item.proposal_type === 'definition_change' ? `<h3>Definition change: ${['process', 'principle', 'measure', 'phenomenon', 'model'].includes(item.term) ? `the ${esc(capital(item.term))} type` : `${esc(item.term)} <small>${esc(capital(item.kind))}</small>`}</h3>
+                <p><strong>Problem:</strong> ${esc(item.rationale)}</p>
+                <p><strong>Suggested wording:</strong> ${item.definition ? esc(item.definition) : 'None given'}</p>` : `<h3>New term: ${esc(item.term)} <small>${esc(capital(item.kind))}</small></h3>
+                <p><strong>Definition:</strong> ${esc(item.definition)}</p>
+                <p><strong>Closest existing terms:</strong> ${item.similar_terms?.length ? esc(item.similar_terms.join('; ')) : 'None given'}</p>
+                <p><strong>Why it is different:</strong> ${esc(item.rationale)}</p>`}
+                <p>From ${esc(item.proposer || 'a contributor')}${item.article_title ? ` while reviewing “${esc(item.article_title)}”` : ''} · ${esc(new Date(item.created_at).toLocaleDateString())}</p>
+                ${item.status === 'pending' ? `<form class="community-form term-decision-form" data-id="${esc(item.id)}"><label>Note to the contributor (optional)<textarea name="note" maxlength="1000" rows="2"></textarea></label><div class="validation-actions"><button class="submit-btn" type="submit" value="accepted">Accept term</button><button type="submit" value="declined">Decline</button></div></form>` : `<p>${esc(capital(item.status))}${item.decision_note ? `: ${esc(item.decision_note)}` : ''}</p>`}
+                </article>`).join('') : `<p>No ${esc(status)} proposals.</p>`}`;
+            root.querySelectorAll('[data-term-status]').forEach(button => button.addEventListener('click', () => { root.close(); showTermReview(button.dataset.termStatus); }));
+            root.querySelectorAll('.term-decision-form').forEach(form => form.addEventListener('submit', async event => {
+                event.preventDefault();
+                form.querySelectorAll('button').forEach(button => { button.disabled = true; });
+                try {
+                    if (state.user?.id !== userId) throw new Error('Your account changed. Reopen term proposals.');
+                    await terms.decide(form.dataset.id, event.submitter?.value, new FormData(form).get('note').trim());
+                    root.close(); showTermReview(status); document.dispatchEvent(new CustomEvent('catalog-terms-changed'));
+                } catch (error) { errorMessage(root, error); form.querySelectorAll('button').forEach(button => { button.disabled = false; }); }
+            }));
+        } catch (error) { if (state.user?.id === userId) errorMessage(root, error); }
+    }
+
     const validation = {
         next: () => validationRequest('next', { method: 'POST', body: '{}' }),
         task: id => validationRequest(`task?task_id=${encodeURIComponent(id)}`),
@@ -186,13 +236,42 @@ window.CatalogCommunity = (() => {
             showErrorMessage('This deployment is read-only. Account access has not been configured.');
             return;
         }
-        const root = dialog(codingOnly ? 'Sign in for assigned source review' : 'Create an account or sign in', `<p>Enter your email to receive a one-time code. New here? The same verified-email flow creates your account. No password is needed.</p><form id="email-signin-form" class="community-form">
+        const google = state.config.googleEnabled === true && !codingOnly ? `<a class="submit-btn google-signin" href="/api/auth/google${validationOnly ? '?next=validate' : ''}">Continue with Google</a><p class="signin-divider">or use your email and a password</p>` : '';
+        const root = dialog(codingOnly ? 'Sign in for assigned source review' : 'Create an account or sign in', `${google}<form id="password-signin-form" class="community-form">
+            <label>Email<input type="email" name="email" autocomplete="username" required maxlength="254"></label>
+            <label>Password<input type="password" name="password" autocomplete="current-password" required minlength="8" maxlength="72"></label>
+            <div class="validation-actions"><button class="submit-btn" type="submit" value="signin">Sign in</button><button type="submit" value="create">Create account</button></div>
+            <p>New here? Enter your email, choose a password of at least 8 characters, then select Create account.</p></form>
+            <details class="email-code-signin"><summary>No password yet, or forgot it? Sign in with an email code</summary>
+            <form id="email-signin-form" class="community-form">
             <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
             <button class="submit-btn" type="submit">Email a sign-in code</button></form>
             <form id="code-signin-form" class="community-form" hidden><label>Sign-in code<input name="token" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required></label><button class="submit-btn" type="submit">Sign in</button></form>
+            <p>After signing in with a code, you can set a password under My account.</p></details>
             ${state.config.githubEnabled && !codingOnly && !validationOnly ? '<a class="auth-btn oauth-link" href="/api/auth/github">Continue with GitHub</a>' : ''}
-            ${codingOnly ? '<p>Email-code sign-in keeps you in this source-first workspace.</p>' : ''}
             <p class="privacy-link"><a href="privacy.html" target="_blank" rel="noopener">Privacy and public contributions</a></p>`);
+        async function signedIn() {
+            await refreshSession();
+            if (!state.user) throw new Error('The sign-in could not be confirmed. Please try again.');
+            root.close();
+            if (!codingOnly && !state.user.displayName) showProfile();
+            showSuccessMessage('Signed in.');
+        }
+        root.querySelector('#password-signin-form').addEventListener('submit', async event => {
+            event.preventDefault();
+            const create = event.submitter?.value === 'create';
+            const buttons = event.target.querySelectorAll('button'); buttons.forEach(button => { button.disabled = true; });
+            const form = new FormData(event.target);
+            try {
+                const result = await request('/api/auth/password', { method: 'POST', body: JSON.stringify({ email: form.get('email').trim(), password: form.get('password'), create }) });
+                if (result?.confirmationRequired) {
+                    root.querySelector('.form-message').textContent = 'Check your email to confirm this address, then sign in with your password.';
+                    return;
+                }
+                await signedIn();
+            } catch (error) { errorMessage(root, error); }
+            finally { buttons.forEach(button => { button.disabled = false; }); }
+        });
         let email;
         root.querySelector('#email-signin-form').addEventListener('submit', async event => {
             event.preventDefault();
@@ -212,11 +291,7 @@ window.CatalogCommunity = (() => {
             const button = event.target.querySelector('button'); button.disabled = true;
             try {
                 await request('/api/auth/verify', { method: 'POST', body: JSON.stringify({ email, token: new FormData(event.target).get('token').trim() }) });
-                await refreshSession();
-                if (!state.user) throw new Error('The sign-in could not be confirmed. Please try again.');
-                root.close();
-                if (!codingOnly && !state.user.displayName) showProfile();
-                showSuccessMessage('Signed in. Your contributions will be submitted for review.');
+                await signedIn();
             } catch (error) { errorMessage(root, error); }
             finally { button.disabled = false; }
         });
@@ -257,7 +332,17 @@ window.CatalogCommunity = (() => {
             <p>Your completed reviews stay credited to your account. Public attribution is optional; you can change this preference later.</p>
             <button class="submit-btn" type="submit">Save preferences</button></form>
             ${state.config.validationEnabled === true ? '<p class="account-validation-credit" role="status">Loading your review credit…</p><a href="?validate=1">Continue validating articles</a>' : ''}
+            <form id="set-password-form" class="community-form"><label>New password<input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="72"></label><button type="submit">Set password</button></form>
+            ${state.user.role === 'admin' ? '<p><button type="button" id="term-review-action">Review term proposals</button></p>' : ''}
+            <section class="my-term-proposals" hidden><h3>Your term proposals</h3><ul></ul></section>
             <p><button type="button" id="moderator-account-action">${state.user.role === 'admin' ? 'Manage moderators' : 'Moderator application'}</button></p>`);
+        root.querySelector('#term-review-action')?.addEventListener('click', () => { root.close(); showTermReview(); });
+        terms.mine().then(items => {
+            if (!root.isConnected || state.user?.id !== userId || !Array.isArray(items) || !items.length) return;
+            const section = root.querySelector('.my-term-proposals');
+            section.querySelector('ul').innerHTML = items.map(item => `<li>${item.proposal_type === 'definition_change' ? 'Definition change for ' : ''}${esc(item.term)}: ${esc(capital(item.status))}${item.decision_note ? ` (${esc(item.decision_note)})` : ''}</li>`).join('');
+            section.hidden = false;
+        }).catch(() => {});
         root.querySelector('#moderator-account-action').addEventListener('click', () => {
             if (state.user?.id !== userId) return;
             if (state.user.role === 'admin') showModeratorManagement(); else showModeratorApplication();
@@ -265,6 +350,16 @@ window.CatalogCommunity = (() => {
         if (state.config.validationEnabled === true) validation.stats().then(stats => {
             if (root.isConnected && state.user?.id === userId) root.querySelector('.account-validation-credit').textContent = `${Number(stats.completed) || 0} saved AI-assisted review contributions across ${Number(stats.articles) || 0} articles. Saved reviews are counted separately from approved catalog changes.`;
         }).catch(() => { if (root.isConnected && state.user?.id === userId) root.querySelector('.account-validation-credit').textContent = 'Your review credit could not be loaded. Reload your account to try again.'; });
+        root.querySelector('#set-password-form').addEventListener('submit', async event => {
+            event.preventDefault();
+            const button = event.target.querySelector('button'); button.disabled = true;
+            try {
+                if (state.user?.id !== userId) throw new Error('Your account changed. Reopen My account before saving.');
+                await request('/api/auth/password/set', { method: 'POST', body: JSON.stringify({ password: new FormData(event.target).get('password') }) });
+                event.target.reset(); root.querySelector('.form-message').textContent = 'Password saved. Next time, sign in with your email and password.';
+            } catch (error) { errorMessage(root, error); }
+            finally { button.disabled = false; }
+        });
         root.querySelector('[name="publicCredit"]').addEventListener('change', event => {
             root.querySelector('[name="displayName"]').required = event.target.checked;
         });
@@ -406,6 +501,6 @@ window.CatalogCommunity = (() => {
     }
 
     return { get user() { return state.user; }, get config() { return state.config; }, initialize, refreshSession,
-        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, history, contributors, coding, validation,
+        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, history, contributors, coding, validation, terms, showTermReview,
         clearCache() { details.clear(); searchIndex = undefined; } };
 })();

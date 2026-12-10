@@ -61,17 +61,19 @@ export function validateConfiguration(env = {}, { rateLimiter } = {}) {
     configurationError();
   }
   const githubEnabled = env.ENABLE_GITHUB_AUTH === 'true' || env.ENABLE_GITHUB_AUTH === true;
+  if (env.ENABLE_GOOGLE_AUTH !== undefined && !['true', 'false', true, false, ''].includes(env.ENABLE_GOOGLE_AUTH)) configurationError();
+  const googleEnabled = env.ENABLE_GOOGLE_AUTH === 'true' || env.ENABLE_GOOGLE_AUTH === true;
   const origin = env.APP_ORIGIN ? configuredOrigin(env.APP_ORIGIN, development).origin : null;
   if (env.READONLY_PREVIEW !== undefined && !['true', 'false', ''].includes(env.READONLY_PREVIEW)) configurationError();
   // Preview deployments cannot enable accounts, even if live bindings are added accidentally.
   if (env.READONLY_PREVIEW === 'true') {
-    return { mode: 'readonly', authEnabled: false, githubEnabled: false, origin, development };
+    return { mode: 'readonly', authEnabled: false, githubEnabled: false, googleEnabled: false, origin, development };
   }
   const hasUrl = Boolean(env.SUPABASE_URL);
   const hasKey = Boolean(env.SUPABASE_PUBLISHABLE_KEY);
   if (!hasUrl && !hasKey) {
-    if (githubEnabled) configurationError();
-    return { mode: 'readonly', authEnabled: false, githubEnabled: false, origin, development };
+    if (githubEnabled || googleEnabled) configurationError();
+    return { mode: 'readonly', authEnabled: false, githubEnabled: false, googleEnabled: false, origin, development };
   }
   if (!hasUrl || !hasKey || !origin) configurationError();
   const supabaseUrl = configuredOrigin(env.SUPABASE_URL, development).origin;
@@ -82,9 +84,9 @@ export function validateConfiguration(env = {}, { rateLimiter } = {}) {
   if (!limiter || typeof limiter.limit !== 'function') configurationError();
   const localDevelopment = development && isLoopback(new URL(origin).hostname);
   if (!localDevelopment && env.PRIVACY_READY !== 'true') {
-    return { mode: 'readonly', authEnabled: false, githubEnabled: false, origin, development, privacyPending: true };
+    return { mode: 'readonly', authEnabled: false, githubEnabled: false, googleEnabled: false, origin, development, privacyPending: true };
   }
-  return { mode: 'live', authEnabled: true, githubEnabled, origin, development, supabaseUrl, limiter };
+  return { mode: 'live', authEnabled: true, githubEnabled, googleEnabled, origin, development, supabaseUrl, limiter };
 }
 
 function json(value, status = 200, headers = {}) {
@@ -108,7 +110,7 @@ function secureResponse(response, request, cookies = [], env = {}) {
   headers.set('X-Frame-Options', 'DENY');
   headers.set('Referrer-Policy', 'no-referrer');
   headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
-  headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+  headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   headers.set('Cross-Origin-Resource-Policy', 'same-origin');
   if (new URL(request.url).protocol === 'https:') headers.set('Strict-Transport-Security', 'max-age=31536000');
   if (isApiPath(new URL(request.url).pathname) || cookies.length || response.status >= 400) {
@@ -272,6 +274,14 @@ function email(value) {
   return result;
 }
 
+function password(value) {
+  // Supabase hashes with bcrypt, which ignores bytes after 72.
+  if (typeof value !== 'string' || value.length < 8 || new TextEncoder().encode(value).length > 72 || value.includes('\u0000')) {
+    fail(400, 'INVALID_PASSWORD', 'Use a password of 8 to 72 characters.');
+  }
+  return value;
+}
+
 function proposalInput(body) {
   fields(body, ['articleId', 'baseVersion', 'kind', 'patch', 'evidence', 'outcome', 'requestId']);
   if (!['edit', 'review', 'new'].includes(body.kind)) fail(400, 'INVALID_INPUT', 'Choose a valid proposal kind.');
@@ -384,7 +394,7 @@ export function createWorker(dependencies = {}) {
   async function handle(route, request, env, config, cookies, controller) {
     const { name, id } = route;
     const url = new URL(request.url);
-    if (name === 'config') return json({ mode: config.mode, authEnabled: config.authEnabled, githubEnabled: config.githubEnabled,
+    if (name === 'config') return json({ mode: config.mode, authEnabled: config.authEnabled, githubEnabled: config.githubEnabled, googleEnabled: config.googleEnabled,
       ...(env.ENABLE_CODING === undefined ? {} : { codingEnabled: config.authEnabled && (env.ENABLE_CODING === 'true' || env.ENABLE_CODING === true) }),
       ...(env.ENABLE_VALIDATION === undefined ? {} : { validationEnabled: config.authEnabled && (env.ENABLE_VALIDATION === 'true' || env.ENABLE_VALIDATION === true) }) });
     if (name === 'health') return json({ status: 'ok', mode: config.mode });
@@ -413,13 +423,15 @@ export function createWorker(dependencies = {}) {
       if ((request.headers.has('Origin') && request.headers.get('Origin') !== config.origin)
         || request.headers.get('Sec-Fetch-Site') === 'cross-site') fail(403, 'ORIGIN_MISMATCH', 'The request origin is not allowed.');
     }
-    if (['github', 'callback'].includes(name) && !config.githubEnabled) fail(404, 'AUTH_DISABLED', 'GitHub sign-in is disabled.');
-    if (name === 'github') {
+    if (name === 'github' && !config.githubEnabled) fail(404, 'AUTH_DISABLED', 'GitHub sign-in is disabled.');
+    if (name === 'google' && !config.googleEnabled) fail(404, 'AUTH_DISABLED', 'Google sign-in is disabled.');
+    if (name === 'callback' && !config.githubEnabled && !config.googleEnabled) fail(404, 'AUTH_DISABLED', 'Provider sign-in is disabled.');
+    if (name === 'github' || name === 'google') {
       const site = request.headers.get('Sec-Fetch-Site');
       let refererOrigin;
       try { refererOrigin = new URL(request.headers.get('Referer')).origin; } catch { /* Legacy clients need a same-origin Referer. */ }
       if (site !== 'same-origin' && (site || refererOrigin !== config.origin)) {
-        fail(403, 'ORIGIN_MISMATCH', 'Start GitHub sign-in from this application.');
+        fail(403, 'ORIGIN_MISMATCH', 'Start sign-in from this application.');
       }
     }
     const publicRead = ['catalog', 'article', 'contributors', 'search'].includes(name);
@@ -523,23 +535,64 @@ export function createWorker(dependencies = {}) {
         return json({ user: await identity() });
       } catch (error) { cookies.clear(); throw error; }
     }
-    if (name === 'github') {
+    if (name === 'password') {
+      fields(body, ['email', 'password', 'create']);
+      const address = email(body.email);
+      const secret = password(body.password);
+      if (typeof body.create !== 'boolean') fail(400, 'INVALID_INPUT', 'A field has an invalid value.');
+      await rateLimit(config, 'email', address, controller);
+      const sdk = await client();
+      if (body.create) {
+        const { data, error } = await sdk.auth.signUp({ email: address, password: secret });
+        if (error) {
+          if (error.code === 'weak_password') fail(400, 'WEAK_PASSWORD', 'Choose a longer or less common password.');
+          if (error.code === 'user_already_exists') fail(409, 'ACCOUNT_EXISTS', 'An account already uses this email. Sign in instead.');
+          authError(error);
+        }
+        // With email confirmation on, the provider returns no session (and hides existing accounts).
+        if (!data?.session) return json({ user: null, confirmationRequired: true });
+        return json({ user: await identity() });
+      }
+      const { error } = await sdk.auth.signInWithPassword({ email: address, password: secret });
+      if (error) {
+        if (error.code === 'email_not_confirmed') fail(403, 'EMAIL_NOT_CONFIRMED', 'Confirm your email address first, or sign in with an email code.');
+        if (error.status === 400 || error.code === 'invalid_credentials') fail(400, 'INVALID_CREDENTIALS', 'Email or password is incorrect. If you have only signed in with email codes, your account has no password yet.');
+        authError(error);
+      }
+      return json({ user: await identity() });
+    }
+    if (name === 'set_password') {
+      fields(body, ['password']);
+      const secret = password(body.password);
+      await identity();
+      const { error } = await server.auth.updateUser({ password: secret });
+      if (error) {
+        if (error.code === 'weak_password') fail(400, 'WEAK_PASSWORD', 'Choose a longer or less common password.');
+        if (error.code === 'same_password') return json({ saved: true });
+        authError(error);
+      }
+      return json({ saved: true });
+    }
+    if (name === 'github' || name === 'google') {
+      const label = name === 'google' ? 'Google' : 'GitHub';
+      // Only one fixed return destination is accepted: the review page.
+      const next = url.searchParams.get('next') === 'validate'; // anything else is ignored
       const sdk = await client();
       const { data, error } = await sdk.auth.signInWithOAuth({
-        provider: 'github', options: { redirectTo: `${config.origin}/api/auth/callback`, skipBrowserRedirect: true },
+        provider: name, options: { redirectTo: `${config.origin}/api/auth/callback${next ? '?next=validate' : ''}`, skipBrowserRedirect: true },
       });
       if (error) authError(error);
       let redirect;
-      try { redirect = new URL(data?.url); } catch { fail(503, 'AUTH_UNAVAILABLE', 'GitHub sign-in is unavailable.'); }
+      try { redirect = new URL(data?.url); } catch { fail(503, 'AUTH_UNAVAILABLE', `${label} sign-in is unavailable.`); }
       if (redirect.origin !== config.supabaseUrl || redirect.pathname !== '/auth/v1/authorize') {
-        fail(503, 'AUTH_UNAVAILABLE', 'GitHub sign-in is unavailable.');
+        fail(503, 'AUTH_UNAVAILABLE', `${label} sign-in is unavailable.`);
       }
       return new Response(null, { status: 303, headers: { Location: redirect.href } });
     }
     if (name === 'callback') {
       const codes = url.searchParams.getAll('code');
       if (url.searchParams.has('error') || codes.length !== 1 || !/^[A-Za-z0-9._~-]{1,2048}$/.test(codes[0]) || !cookies.hasVerifier()) {
-        fail(400, 'AUTH_FAILED', 'GitHub sign-in could not be verified. Start sign-in again.');
+        fail(400, 'AUTH_FAILED', 'Sign-in could not be verified. Start sign-in again.');
       }
       try {
         const sdk = await client();
@@ -547,7 +600,7 @@ export function createWorker(dependencies = {}) {
         if (error) authError(error);
         await identity();
         cookies.commitSession();
-        return new Response(null, { status: 303, headers: { Location: `${config.origin}/` } });
+        return new Response(null, { status: 303, headers: { Location: `${config.origin}/${url.searchParams.get('next') === 'validate' ? '?validate=1' : ''}` } });
       } finally { cookies.clearVerifier(); }
     }
     if (name === 'logout') {
@@ -579,6 +632,38 @@ export function createWorker(dependencies = {}) {
       fields(body, ['decision', 'note']);
       if (!['accept', 'reject'].includes(body.decision)) fail(400, 'INVALID_INPUT', 'Choose accept or reject.');
       return json(await rpc('decide_proposal', { p_id: uuid(id), p_decision: body.decision, p_note: string(body.note, 4000, { empty: true }) }));
+    }
+    if (name === 'term_proposals') {
+      if (request.method === 'GET') return json(await rpc('my_term_proposals'));
+      fields(body, ['term', 'kind', 'definition', 'rationale', 'similarTerms', 'taskId', 'requestId']);
+      const term = string(body.term, 120), definition = string(body.definition, 2000), rationale = string(body.rationale, 3000);
+      if (term.length < 2) fail(400, 'INVALID_TERM', 'Enter the proposed term.');
+      if (!['process', 'principle', 'measure', 'phenomenon', 'model'].includes(body.kind)) fail(400, 'INVALID_TERM', 'Choose a term type.');
+      if (definition.length < 20) fail(400, 'INVALID_TERM', 'Define the term in at least 20 characters.');
+      if (rationale.length < 30) fail(400, 'INVALID_TERM', 'Explain in at least 30 characters how it differs from existing terms.');
+      if (!Array.isArray(body.similarTerms) || body.similarTerms.length > 10) fail(400, 'INVALID_TERM', 'List up to 10 similar existing terms.');
+      const similar = body.similarTerms.map(value => string(value, 120));
+      return json(await rpc('propose_term', { p_term: term, p_kind: body.kind, p_definition: definition, p_rationale: rationale,
+        p_similar_terms: similar, p_task_id: body.taskId == null ? null : uuid(body.taskId), p_request_id: uuid(body.requestId) }), 201);
+    }
+    if (name === 'definition_dispute') {
+      fields(body, ['subject', 'problem', 'suggested', 'taskId', 'requestId']);
+      const subject = string(body.subject, 120), problem = string(body.problem, 3000);
+      const suggested = body.suggested == null ? '' : string(body.suggested, 2000, { empty: true });
+      if (problem.length < 20) fail(400, 'INVALID_DISPUTE', 'Describe the problem with this definition in at least 20 characters.');
+      return json(await rpc('propose_definition_change', { p_subject: subject, p_problem: problem, p_suggested: suggested, p_task_id: uuid(body.taskId), p_request_id: uuid(body.requestId) }), 201);
+    }
+    if (name === 'term_review' || name === 'term_decision') {
+      if (user.role !== 'admin') fail(403, 'FORBIDDEN', 'Only the operator can review term proposals.');
+      if (name === 'term_review') {
+        const status = url.searchParams.get('status') || 'pending';
+        if (!['pending', 'accepted', 'declined'].includes(status)) fail(400, 'INVALID_INPUT', 'Unknown status.');
+        return json(await rpc('term_proposals', { p_status: status }));
+      }
+      fields(body, ['decision', 'note']);
+      if (!['accepted', 'declined'].includes(body.decision)) fail(400, 'INVALID_DECISION', 'Choose accept or decline.');
+      const note = body.note == null ? '' : string(body.note, 1000, { empty: true });
+      return json(await rpc('decide_term_proposal', { p_id: uuid(id), p_decision: body.decision, p_note: note }));
     }
     if (name === 'moderator_application') {
       if (request.method === 'GET') return json(await rpc('my_moderator_application'));
@@ -662,13 +747,14 @@ function matchRoute(path) {
   const routes = {
     '/api/config': ['config', ['GET']], '/api/health': ['health', ['GET']],
     '/api/session': ['session', ['GET']], '/api/auth/email': ['email', ['POST']],
-    '/api/auth/verify': ['verify', ['POST']], '/api/auth/github': ['github', ['GET']],
+    '/api/auth/verify': ['verify', ['POST']], '/api/auth/password': ['password', ['POST']], '/api/auth/password/set': ['set_password', ['POST']], '/api/auth/github': ['github', ['GET']], '/api/auth/google': ['google', ['GET']],
     '/api/auth/callback': ['callback', ['GET']], '/api/auth/logout': ['logout', ['POST']],
     '/api/catalog': ['catalog', ['GET']], '/api/contributors': ['contributors', ['GET']], '/api/search': ['search', ['GET']],
     '/api/proposals': ['proposals', ['GET', 'POST']], '/api/moderation': ['moderation', ['GET']],
     '/api/profile': ['profile', ['PATCH']],
     '/api/moderators/application': ['moderator_application', ['GET', 'POST']],
     '/api/moderators/applications': ['moderator_applications', ['GET']],
+    '/api/terms/proposals': ['term_proposals', ['GET', 'POST']], '/api/terms/review': ['term_review', ['GET']], '/api/terms/disputes': ['definition_dispute', ['POST']],
     '/api/coding/tasks': ['coding_tasks', ['GET']], '/api/coding/task': ['coding_task', ['GET']],
     '/api/coding/baseline': ['coding_baseline', ['POST']], '/api/coding/reveal': ['coding_reveal', ['POST']],
     '/api/coding/assisted': ['coding_assisted', ['POST']],
@@ -681,6 +767,8 @@ function matchRoute(path) {
   if (article) return { name: 'article', methods: ['GET'], id: article[1] };
   const decision = /^\/api\/proposals\/([^/]+)\/decision$/.exec(path);
   if (decision) return { name: 'decision', methods: ['POST'], id: decision[1] };
+  const termAction = /^\/api\/terms\/review\/([^/]+)\/decision$/.exec(path);
+  if (termAction) return { name: 'term_decision', methods: ['POST'], id: termAction[1] };
   const moderatorAction = /^\/api\/moderators\/applications\/([^/]+)\/(decision|revoke)$/.exec(path);
   if (moderatorAction) return { name: `moderator_${moderatorAction[2]}`, methods: ['POST'], id: moderatorAction[1] };
   return null;

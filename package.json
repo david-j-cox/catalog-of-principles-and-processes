@@ -23,7 +23,8 @@
     "preview": "npm run build && node tools/preview.mjs",
     "test:database": "bash tests/database/run-local.sh",
     "deploy:check": "node tools/release/deploy.mjs --check",
-    "deploy": "node tools/release/deploy.mjs --execute"
+    "deploy": "node tools/release/deploy.mjs --execute",
+    "demo": "npm run build && node tools/demo-local.mjs"
   },
   "engines": {
     "node": ">=22.12.0"

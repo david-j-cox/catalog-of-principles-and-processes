@@ -22,7 +22,7 @@ async function runValidationBrowser(options = {}) {
     const source = 'Synthetic methods and results only. '.repeat(900) + '\n<script>window.__validationXSS=1</script>\nEND_OF_SOURCE';
     const states = new Map(TASKS.map(id => [id, { stale: false, saved: new Map() }]));
     let mode = 'readonly', feature = false, identity = null, assigned = null, emptyQueue = false, duplicateNext = false, delayed = null, serial = 0, displayName = '', publicCredit = false, publicMode = false;
-    const profileSaves = [];
+    const profileSaves = [], termProposals = [], disputes = [];
     const requests = [], saves = [], pageErrors = [], forbiddenExternal = [];
     const ordered = value => Array.isArray(value) ? value.map(ordered) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(key => [key, ordered(value[key])])) : value;
     const scientific = value => Object.fromEntries(['labels', 'candidates', 'article_kind', 'disposition', 'empty_reasons', 'gaps'].map(key => [key, value[key]]));
@@ -33,7 +33,7 @@ async function runValidationBrowser(options = {}) {
         return { pass, review_hash: H(pass.toLowerCase()), review: { article_kind: limited ? 'undetermined' : 'empirical', disposition: limited ? 'insufficient_source' : 'supported', labels: labels.map(label => pass === 'A' ? Object.fromEntries(Object.entries(label).reverse()) : label), candidates: [], empty_reasons: { processes: limited ? 'No article text.' : '', principles: 'No qualifying observed principle comparison.', other_tags: limited || pass === 'A' ? 'No qualifying other tag.' : '' }, gaps: [limited ? 'No article URL or text is available.' : 'Figures are absent.'], inspected_coverage: 'AI_COVERAGE_MUST_NOT_BECOME_HUMAN_READING' } };
     }
     function task(id, owner = identity) {
-        const number = TASKS.indexOf(id) + 1, limited = number === 3, permission = number !== 2 && !limited;
+        const number = TASKS.indexOf(id) + 1, limited = number === 3, permission = ![2, 4].includes(number) && !limited;
         if (states.get(id).withdrawn) return { id, article_id: `10000000-0000-4000-8000-${String(number).padStart(12, '0')}`, article_version: number, binding_key: H(String(number)), exposed_at: at, stale: true, access_withdrawn: true, saved: states.get(id).saved.get(owner) || null };
         return { id, article_id: `10000000-0000-4000-8000-${String(number).padStart(12, '0')}`, article_version: number, binding_key: H(String(number)), exposed_at: at, stale: states.get(id).stale,
             citation: { title: `Fixture validation ${number}${number === 1 ? ' <img src=x onerror="window.__validationXSS=2">' : ''}`, authors: ['Synthetic Author'], year: 2026, journal: 'Synthetic test', url: limited || number === 2 ? null : 'https://example.test/paper', doi: null },
@@ -63,14 +63,17 @@ async function runValidationBrowser(options = {}) {
             if (!url.pathname.startsWith('/api/')) return route.continue();
             const body = request.postData() ? request.postDataJSON() : null;
             let status = 200, value;
-            if (url.pathname === '/api/config') value = { mode, authEnabled: mode === 'live', githubEnabled: false, codingEnabled: true, validationEnabled: feature };
+            if (url.pathname === '/api/config') value = { mode, authEnabled: mode === 'live', githubEnabled: false, googleEnabled: true, codingEnabled: true, validationEnabled: feature };
             else if (url.pathname === '/api/session') value = { user: identity ? { id: identity, email: 'synthetic@example.test', displayName: identity === USER ? displayName : 'Second synthetic reviewer', publicCredit: identity === USER && publicCredit, role: 'contributor' } : null };
             else if (url.pathname === '/api/auth/email') { assert.equal(body.email, 'synthetic@example.test'); value = { sent: true }; }
+            else if (url.pathname === '/api/auth/password') { assert.deepEqual(body, { email: 'synthetic@example.test', password: 'correct horse', create: true }); identity = USER; value = { user: {} }; }
             else if (url.pathname === '/api/auth/verify') { assert.equal(body.token, '123456'); identity = USER; value = { verified: true }; }
             else if (url.pathname === '/api/auth/logout') { identity = null; value = { signedOut: true }; }
             else if (url.pathname === '/api/profile') { assert.equal(request.method(), 'PATCH'); assert.deepEqual(Object.keys(body).sort(), ['displayName', 'publicCredit']); profileSaves.push(body); displayName = body.displayName; publicCredit = body.publicCredit; value = { saved: true }; }
             else if (url.pathname === '/api/catalog' && publicMode) value = [];
             else if (url.pathname === '/api/contributors' && publicMode) value = publicCredit ? [{ display_name: displayName, corrections: 2, reviews: 3, submissions: 1, validations: credit(USER).completed }] : [];
+            else if (url.pathname === '/api/terms/proposals' && request.method() === 'POST') { assert.ok(identity); assert.deepEqual(Object.keys(body).sort(), ['definition','kind','rationale','requestId','similarTerms','taskId','term']); termProposals.push(body); status = 201; value = { id: 'p1', term: body.term, status: 'pending' }; }
+            else if (url.pathname === '/api/terms/disputes') { assert.ok(identity); assert.deepEqual(Object.keys(body).sort(), ['problem','requestId','subject','suggested','taskId']); disputes.push(body); status = 201; value = { id: 'd1', status: 'pending' }; }
             else if (url.pathname === '/api/validation/stats') { assert.ok(identity); value = credit(identity); }
             else if (url.pathname === '/api/validation/next') { assert.equal(request.method(), 'POST'); assert.deepEqual(body, {}); assert.ok(identity); value = { task: next() }; }
             else if (url.pathname === '/api/validation/task') { assert.ok(identity); value = task(url.searchParams.get('task_id')); }
@@ -103,10 +106,10 @@ async function runValidationBrowser(options = {}) {
 
         mode = 'live'; feature = true; await page.reload();
         await page.getByRole('button', { name: 'Create account or sign in', exact: true }).click();
-        await page.locator('#email-signin-form [name="email"]').fill('synthetic@example.test');
-        await page.locator('#email-signin-form button').click();
-        await page.locator('#code-signin-form [name="token"]').fill('123456');
-        await page.locator('#code-signin-form button').click();
+        assert.equal(await page.getByRole('link',{name:'Continue with Google'}).getAttribute('href'),'/api/auth/google?next=validate','Google sign-in returns to the review page');
+        await page.locator('#password-signin-form [name="email"]').fill('synthetic@example.test');
+        await page.locator('#password-signin-form [name="password"]').fill('correct horse');
+        await page.getByRole('button', { name: 'Create account', exact: true }).click();
         await page.getByRole('heading', { name: 'My account', exact: true }).waitFor();
         assert.equal(await page.locator('#community-dialog [name="displayName"]').inputValue(), '');
         assert.equal(await page.locator('#community-dialog [name="displayName"]').getAttribute('required'), null);
@@ -121,7 +124,10 @@ async function runValidationBrowser(options = {}) {
         assert.equal(await page.getByRole('link',{name:'Open article in a new tab'}).getAttribute('href'),'https://example.test/paper');
         assert.ok((await page.locator('.validation-source-text').innerText()).endsWith('END_OF_SOURCE'));
         assert.equal(await page.locator('#validation-save').innerText(),'Confirm');
-        assert.equal(await page.locator('#validation-labels').innerText(),'Shaping ×');
+        assert.deepEqual(await page.locator('#validation-labels [data-remove]').allInnerTexts(),['Shaping ×']);
+        assert.equal(await page.locator('.label-group[data-kind="process"] [data-remove="Shaping"]').count(),1,'labels appear under their type');
+        assert.deepEqual((await page.locator('.label-group-name').allInnerTexts()).map(t=>t.replace(/^i\s*/,'')),['Processes','Principles','Measures','Phenomena','Models']);
+        await page.locator('[data-kind-info="measure"]').click();assert.ok((await page.locator('#validation-term-info').innerText()).startsWith('Measures'));await page.locator('#validation-term-info-close').click();
         for(const name of ['coverage','reasoning','source-access','canonical-exposure','feedback-A','feedback-B'])assert.equal(await form().locator(`[name="${name}"]`).count(),0);
         assert.ok(!(await page.locator('#validation-article').innerText()).includes('AI source support and limits'));
         assert.equal(await page.locator('#validation-article img').count(),0);await mobile();
@@ -129,30 +135,60 @@ async function runValidationBrowser(options = {}) {
         await page.setViewportSize({width:1440,height:1000});
         const left=await page.locator('.validation-reader').boundingBox(),right=await page.locator('.validation-decision').boundingBox();assert.ok(right.x>left.x+left.width);
         await page.screenshot({path:path.join(output,'validation-desktop.png'),fullPage:true});
+        await page.locator('#validation-propose-term summary').click();
+        await page.locator('#term-name').fill('shaping');await page.locator('#term-submit').click();
+        assert.ok((await page.locator('#validation-status').innerText()).includes('already in the list'));assert.equal(termProposals.length,0);
+        await page.locator('#term-name').fill('Response Latency Drift');await page.locator('#term-name').press('Enter');assert.equal(saves.length,0,'Enter in a proposal must not save the review');
+        await page.locator('#term-similar-search').fill('Not a term');await page.locator('#term-similar-search').press('Enter');assert.ok((await page.locator('#validation-status').innerText()).includes('existing list'));
+        await page.locator('#term-similar-search').fill('Response Rate');await page.locator('#term-similar-search').press('Enter');
+        await page.locator('#term-definition').fill('Change in response latency across trials in a session.');await page.locator('#term-rationale').fill('Response Rate counts responses; this tracks a latency trend.');
+        await page.locator('#term-kind').selectOption('measure');await page.locator('#term-submit').click();
+        await page.waitForFunction(()=>document.getElementById('validation-status').textContent.includes('sent for review'));
+        assert.deepEqual({...termProposals[0],requestId:'x'},{term:'Response Latency Drift',kind:'measure',definition:'Change in response latency across trials in a session.',rationale:'Response Rate counts responses; this tracks a latency trend.',similarTerms:['Response Rate'],taskId:TASKS[0],requestId:'x'});
+        assert.deepEqual(await page.locator('#validation-labels [data-remove]').allInnerTexts(),['Shaping ×'],'a proposal never adds a label to the review');
+        await page.locator('[data-info="Shaping"]').hover();assert.ok((await page.locator('#validation-term-info').innerText()).includes('Listed as a process'),'hover shows the definition pop-up');
+        assert.equal(await page.locator('#validation-term-kind').count(),0,'hover preview has no controls');
+        await page.locator('#validation-title').hover();assert.equal(await page.locator('#validation-term-info').isHidden(),true,'pop-up closes when the pointer leaves');
+        await page.locator('[data-info="Shaping"]').click();assert.ok((await page.locator('#validation-term-info').innerText()).includes('Listed as a process'));
+        await page.locator('#validation-term-kind').selectOption('principle');assert.equal(await page.locator('.label-group[data-kind="principle"] [data-remove="Shaping"]').count(),1,'moved term shows under the new type');
+        assert.equal(await page.locator('#validation-save').innerText(),'Save changes');
+        await page.locator('#validation-term-kind').selectOption('process');assert.equal(await page.locator('#validation-save').innerText(),'Confirm','moving back restores the original');
+        await page.locator('.definition-dispute summary').click();await page.locator('#dispute-problem').fill('too short');await page.locator('#dispute-submit').click();
+        assert.ok((await page.locator('#validation-status').innerText()).includes('at least 20 characters'));assert.equal(disputes.length,0);
+        await page.locator('#dispute-problem').fill('The rule omits shaping by fading prompts.');await page.locator('#dispute-submit').click();
+        await page.waitForFunction(()=>document.getElementById('validation-status').textContent.includes('sent for review'));
+        assert.deepEqual({...disputes[0],requestId:'x'},{subject:'Shaping',problem:'The rule omits shaping by fading prompts.',suggested:'',taskId:TASKS[0],requestId:'x'});
+        assert.equal(await page.locator('#validation-term-info').isHidden(),true,'pop-up closes after sending');
         await page.evaluate(()=>{document.getElementById('validation-save').click();document.getElementById('validation-save').click();});
-        await page.locator('#validation-saved').waitFor();assert.equal(saves.length,1);assert.equal(saves[0].values.notes,'');assert.equal(credit(USER).completed,1);
-        await page.waitForFunction(()=>document.getElementById('validation-stats').textContent.includes('1 saved reviews'));
+        // Confirm moves straight to the next article.
+        await page.getByRole('heading',{name:'Fixture validation 2',exact:true}).waitFor();assert.ok((await page.locator('#validation-status').innerText()).includes('Saved and credited'));assert.equal(saves.length,1);assert.equal(saves[0].values.notes,'');assert.equal(credit(USER).completed,1);
+        await page.waitForFunction(()=>document.getElementById('validation-stats').textContent.includes('1 saved review'));
         await page.reload();await page.locator('#validation-form').waitFor();
         // The mock next() advances to the second item. The live DB similarly resumes only unfinished tasks.
         await page.getByRole('heading',{name:'Fixture validation 2',exact:true}).waitFor();
         assert.equal(await page.locator('.validation-source-text').count(),0);assert.ok(!(await page.locator('#validation-article').innerText()).includes('DENIED_SOURCE_TEXT'));
-        assert.equal(await page.locator('#validation-source-frame').getAttribute('src'),'https://pubmed.ncbi.nlm.nih.gov/32165180/');
-        assert.equal(await page.locator('#validation-source-frame').getAttribute('referrerpolicy'),'no-referrer');
-        assert.ok(!(await page.locator('#validation-source-frame').getAttribute('sandbox')).includes('allow-top-navigation'));
+        assert.equal(await page.locator('#validation-source-frame').count(),0);
+        assert.equal(await page.getByRole('button',{name:'Beside this form',exact:true}).getAttribute('data-href'),'https://pubmed.ncbi.nlm.nih.gov/32165180/');
+        for(const host of ['https://pubmed.ncbi.nlm.nih.gov/**','https://example.test/**'])await page.context().route(host,route=>route.fulfill({status:200,contentType:'text/html',body:'<title>Publisher fixture</title>'}));
+        const [reader]=await Promise.all([page.waitForEvent('popup'),page.getByRole('button',{name:'Beside this form',exact:true}).click()]);
+        await reader.waitForURL('https://pubmed.ncbi.nlm.nih.gov/32165180/');
+        assert.equal(await page.evaluate(()=>localStorage.getItem('catalog-article-reader')),'window');
+        assert.ok((await page.locator('#validation-reader-status').innerText()).includes('side window'));
+        assert.equal(await page.locator('#validation-form').count(),1);await page.screenshot({path:path.join(output,'validation-external-desktop.png')});
         for(const term of ['Response Rate','Matching Law','Habituation','Positive Reinforcement']){await page.locator('#validation-label-search').fill(term);await page.locator('#validation-label-search').press('Enter');}
         await page.locator('#validation-label-search').fill('Stimulus Control');await page.locator('#validation-label-add').click();
-        assert.ok((await page.locator('#validation-status').innerText()).includes('further scientific review'));
-        assert.equal(await page.locator('[data-remove="Stimulus Control"]').count(),0);
+        assert.equal(await page.locator('[data-remove="Stimulus Control"]').count(),1,'held terms can be chosen');
+        assert.ok(!(await page.locator('[data-remove="Stimulus Control"]').innerText()).includes('hold'),'held terms are not flagged');
         await page.locator('summary').filter({hasText:'Add a note'}).click();await form().locator('[name="notes"]').fill('<img src=x onerror="window.__validationXSS=3"> My optional note.');
         await page.evaluate(()=>CatalogCommunity.refreshSession());assert.ok((await form().locator('[name="notes"]').inputValue()).includes('optional note'));
-        await page.locator('#validation-save').click();await page.locator('#validation-saved').waitFor();assert.equal(saves[1].values.labels.length,5);assert.equal(credit(USER).changed,1);
-        assert.equal(await page.locator('#validation-saved img').count(),0);
-        await page.locator('#validation-next').click();await page.getByRole('heading',{name:'Fixture validation 3',exact:true}).waitFor();
-        assert.equal(await page.locator('#validation-source-frame').count(),0);await page.locator('#validation-unavailable').click();await page.locator('#validation-saved').waitFor();
+        await page.locator('#validation-save').click();await page.getByRole('heading',{name:'Fixture validation 3',exact:true}).waitFor();assert.equal(saves[1].values.labels.length,6);assert.ok(saves[1].values.labels.includes('Stimulus Control'));assert.equal(credit(USER).changed,1);
+        assert.equal(await page.locator('#validation-article img').count(),0);
+        assert.equal(await page.locator('#validation-source-frame').count(),0);await page.locator('#validation-unavailable').click();await page.getByRole('heading',{name:'Fixture validation 4',exact:true}).waitFor();
         assert.deepEqual(saves[2].values,{labels:[],article_kind:'undetermined',notes:''});assert.equal(saves[2].decision,'insufficient');assert.equal(credit(USER).insufficient,1);
         states.get(TASKS[2]).withdrawn=true;assigned=TASKS[2];
         await page.evaluate(id=>CatalogCommunity.validation.task(id),TASKS[2]);
-        await page.locator('#validation-next').click();await page.getByRole('heading',{name:'Fixture validation 4',exact:true}).waitFor();
+        // The side window left open earlier now shows the next links-only article automatically.
+        await reader.waitForURL('https://example.test/paper');assert.ok((await page.locator('#validation-reader-status').innerText()).includes('side window'));await reader.close();
         duplicateNext=true;await page.locator('#validation-save').click();await page.locator('#validation-check-save').waitFor();
         assert.equal(await page.locator('#validation-save').isDisabled(),true);
         await page.locator('#validation-check-save').click();await page.locator('#validation-saved').waitFor();assert.equal(credit(USER).completed,4);
@@ -168,7 +204,8 @@ async function runValidationBrowser(options = {}) {
         await page.locator('#validation-check-save').click();await page.getByText('This version is read-only.',{exact:false}).waitFor();assert.equal(await page.locator('#validation-form').count(),0);
         await page.setViewportSize({width:390,height:844});await mobile();
         assert.equal(await page.evaluate(()=>window.__validationXSS),undefined);
-        assert.deepEqual(await page.evaluate(()=>({local:Object.keys(localStorage),session:Object.keys(sessionStorage)})),{local:[],session:[]});
+        // Only the reader-window preference may be stored; no drafts, labels or account data.
+        assert.deepEqual(await page.evaluate(()=>({local:Object.entries(localStorage),session:Object.keys(sessionStorage)})),{local:[['catalog-article-reader','window']],session:[]});
         emptyQueue=true;await page.reload();await page.getByRole('heading',{name:'You’re caught up',exact:true}).waitFor();
         feature=false;const beforeDisabled=requests.length;await page.reload();await page.getByText('AI-assisted validation is not enabled on this deployment. This page is read-only.').waitFor();
         assert.equal(requests.slice(beforeDisabled).some(p=>p.startsWith('/api/validation/')),false);assert.deepEqual(forbidden(),[]);assert.deepEqual(pageErrors,[]);

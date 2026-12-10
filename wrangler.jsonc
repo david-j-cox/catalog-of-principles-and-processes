@@ -47,6 +47,31 @@
         "traces": { "enabled": true, "head_sampling_rate": 0.01 }
       }
     },
+    "pilot": {
+      "name": "catalog-of-behavioral-principles-and-processes-pilot",
+      "account_id": "7365f3badb59a6c9d247bae566824e0a",
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": {
+        "ENVIRONMENT": "production",
+        "APP_ORIGIN": "https://catalog-of-behavioral-principles-and-processes-pilot.behavioral-process-catalog.workers.dev",
+        "SUPABASE_URL": "https://xwnyfpzepbwqnghsjqwm.supabase.co",
+        "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_AjIcUR5awgkzyuCPRLMoTw_KmG_vPGF",
+        "ENABLE_GITHUB_AUTH": "false",
+        "ENABLE_GOOGLE_AUTH": "true",
+        "ENABLE_CODING": "false",
+        "ENABLE_VALIDATION": "true",
+        "PRIVACY_READY": "true"
+      },
+      "ratelimits": [
+        { "name": "AUTH_LIMITER", "namespace_id": "29120903", "simple": { "limit": 20, "period": 60 } }
+      ],
+      "observability": {
+        "enabled": true,
+        "logs": { "enabled": true, "head_sampling_rate": 0.1 },
+        "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+      }
+    },
     "preview": {
       "name": "catalog-of-behavioral-principles-and-processes-preview",
       "account_id": "7365f3badb59a6c9d247bae566824e0a",

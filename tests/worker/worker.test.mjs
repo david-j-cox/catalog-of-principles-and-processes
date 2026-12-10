@@ -63,6 +63,18 @@ function harness(options = {}) {
           setCookies();
           return { data: { session: { access_token: 'do-not-return', refresh_token: 'do-not-return' } }, error: options.verifyError || null };
         },
+        async signInWithPassword(args) {
+          record('signInWithPassword', args);
+          if (!options.passwordError) setCookies();
+          return { data: options.passwordError ? {} : { session: { access_token: 'do-not-return' } }, error: options.passwordError || null };
+        },
+        async signUp(args) {
+          record('signUp', args);
+          if (options.signUpNoSession) return { data: { user: { id: 'hidden' }, session: null }, error: null };
+          setCookies();
+          return { data: { session: { access_token: 'do-not-return' } }, error: options.signUpError || null };
+        },
+        async updateUser(args) { record('updateUser', args); return { data: {}, error: options.updateError || null }; },
         async signInWithOAuth(args) {
           record('signInWithOAuth', args);
           config.cookies.setAll([{ name: `${config.cookieOptions.name}-code-verifier`, value: 'verifier', options: {} }]);
@@ -168,7 +180,7 @@ async function expectError(response, status, code) {
 
 test('readonly config, session, contributors and health never pretend to authenticate', async () => {
   const app = harness({ env: { SUPABASE_URL: undefined, SUPABASE_PUBLISHABLE_KEY: undefined, AUTH_LIMITER: undefined } });
-  assert.deepEqual(await (await app.fetch(request('/api/config'))).json(), { mode: 'readonly', authEnabled: false, githubEnabled: false });
+  assert.deepEqual(await (await app.fetch(request('/api/config'))).json(), { mode: 'readonly', authEnabled: false, githubEnabled: false, googleEnabled: false });
   assert.deepEqual(await (await app.fetch(request('/api/session'))).json(), { user: null });
   assert.deepEqual(await (await app.fetch(request('/api/contributors'))).json(), []);
   assert.deepEqual(await (await app.fetch(request('/api/health'))).json(), { status: 'ok', mode: 'readonly' });
@@ -183,7 +195,7 @@ test('readonly preview blocks accounts even with live bindings and marks every r
   const app = harness({ env: { READONLY_PREVIEW: 'true', ENABLE_GITHUB_AUTH: 'true',
     ASSETS: { fetch: async () => new Response('preview', { headers: { 'Content-Type': 'text/html' } }) } } });
   const config = await app.fetch(request('/api/config'));
-  assert.deepEqual(await config.json(), { mode: 'readonly', authEnabled: false, githubEnabled: false });
+  assert.deepEqual(await config.json(), { mode: 'readonly', authEnabled: false, githubEnabled: false, googleEnabled: false });
   assert.deepEqual(await (await app.fetch(request('/api/session'))).json(), { user: null });
   for (const [path, method] of [
     ['/api/auth/email', 'POST'], ['/api/auth/verify', 'POST'], ['/api/auth/github', 'GET'],
@@ -225,7 +237,7 @@ test('configuration rejects partial auth, privileged keys, missing limiters and 
 test('production registration stays disabled until the privacy notice launch gate is explicitly ready', async () => {
   for (const readiness of [undefined, '', 'false']) {
     const app = harness({ env: { PRIVACY_READY: readiness, ENABLE_GITHUB_AUTH: 'true' } });
-    assert.deepEqual(await (await app.fetch(request('/api/config'))).json(), { mode: 'readonly', authEnabled: false, githubEnabled: false });
+    assert.deepEqual(await (await app.fetch(request('/api/config'))).json(), { mode: 'readonly', authEnabled: false, githubEnabled: false, googleEnabled: false });
     assert.deepEqual(await (await app.fetch(request('/api/session'))).json(), { user: null });
     for (const path of ['/api/auth/email', '/api/auth/verify', '/api/proposals']) {
       await expectError(await app.fetch(request(path, { method: 'POST', body: {} })), 503, 'PRIVACY_NOT_READY');
@@ -719,4 +731,102 @@ test('request deadline returns a generic timeout and cannot write response cooki
   finish();
   await new Promise(resolve => setTimeout(resolve, 5));
   assert.ok(!app.calls.some(call => call.name === 'catalog_session_profile'));
+});
+
+test('password sign-in and signup return the profile, never tokens, and validate input', async () => {
+  let app = harness();
+  let response = await app.fetch(request('/api/auth/password', { method: 'POST', body: { email: ' Reader@Example.com ', password: 'correct horse', create: false } }));
+  assert.deepEqual(await response.json(), { user: { id: USER_ID, email: USER.email, displayName: 'Reader', publicCredit: false, role: 'contributor' } });
+  assert.deepEqual(app.calls[0], { kind: 'server', name: 'signInWithPassword', args: { email: USER.email, password: 'correct horse' } });
+  for (const cookie of response.headers.getSetCookie()) { assert.match(cookie, /HttpOnly/); assert.ok(!cookie.includes('do-not-return') || cookie.startsWith('__Host-')); }
+  app = harness();
+  response = await app.fetch(request('/api/auth/password', { method: 'POST', body: { email: USER.email, password: 'correct horse', create: true } }));
+  assert.equal((await response.json()).user.id, USER_ID);
+  assert.equal(app.calls[0].name, 'signUp');
+  app = harness({ signUpNoSession: true });
+  response = await app.fetch(request('/api/auth/password', { method: 'POST', body: { email: USER.email, password: 'correct horse', create: true } }));
+  assert.deepEqual(await response.json(), { user: null, confirmationRequired: true });
+  app = harness({ passwordError: { status: 400, code: 'invalid_credentials', message: 'Invalid login credentials' } });
+  await expectError(await app.fetch(request('/api/auth/password', { method: 'POST', body: { email: USER.email, password: 'wrong password', create: false } })), 400, 'INVALID_CREDENTIALS');
+  for (const password of ['short', 'x'.repeat(73), 12345678]) {
+    app = harness();
+    await expectError(await app.fetch(request('/api/auth/password', { method: 'POST', body: { email: USER.email, password, create: false } })), 400, 'INVALID_PASSWORD');
+    assert.equal(app.calls.length, 0);
+  }
+  app = harness();
+  await expectError(await app.fetch(request('/api/auth/password', { method: 'POST', body: { email: USER.email, password: 'correct horse' } })), 400);
+});
+
+test('setting a password requires a signed-in user', async () => {
+  let app = harness();
+  let response = await app.fetch(request('/api/auth/password/set', { method: 'POST', body: { password: 'a new password' } }));
+  assert.deepEqual(await response.json(), { saved: true });
+  assert.deepEqual(app.calls.map(call => call.name), ['getUser', 'catalog_session_profile', 'updateUser']);
+  app = harness({ user: null });
+  await expectError(await app.fetch(request('/api/auth/password/set', { method: 'POST', body: { password: 'a new password' } })), 401);
+  assert.ok(!app.calls.some(call => call.name === 'updateUser'));
+});
+
+test('term proposals validate input, never grant vocabulary changes, and only the operator can review', async () => {
+  const valid = { term: 'Response Latency Drift', kind: 'measure', definition: 'Change in response latency across trials.', rationale: 'Existing latency terms describe one measurement, not a trend.', similarTerms: ['Latency'], taskId: ID, requestId: REQUEST_ID };
+  let app = harness();
+  let response = await app.fetch(request('/api/terms/proposals', { method: 'POST', body: valid }));
+  assert.equal(response.status, 201);
+  const call = app.calls.find(entry => entry.name === 'propose_term');
+  assert.deepEqual(call.args, { p_term: valid.term, p_kind: 'measure', p_definition: valid.definition, p_rationale: valid.rationale, p_similar_terms: ['Latency'], p_task_id: ID, p_request_id: REQUEST_ID });
+  for (const change of [{ kind: 'widget' }, { rationale: 'too short' }, { definition: 'short' }, { similarTerms: 'Latency' }, { extra: true }]) {
+    app = harness();
+    await expectError(await app.fetch(request('/api/terms/proposals', { method: 'POST', body: { ...valid, ...change } })), 400);
+    assert.ok(!app.calls.some(entry => entry.name === 'propose_term'));
+  }
+  for (const role of ['contributor', 'moderator']) {
+    app = harness({ profile: { ...PROFILE, role } });
+    await expectError(await app.fetch(request('/api/terms/review')), 403, 'FORBIDDEN');
+    await expectError(await app.fetch(request(`/api/terms/review/${ID}/decision`, { method: 'POST', body: { decision: 'accepted' } })), 403, 'FORBIDDEN');
+    assert.ok(!app.calls.some(entry => ['term_proposals', 'decide_term_proposal'].includes(entry.name)));
+  }
+  app = harness({ profile: { ...PROFILE, role: 'admin' } });
+  await app.fetch(request('/api/terms/review'));
+  assert.deepEqual(app.calls.find(entry => entry.name === 'term_proposals').args, { p_status: 'pending' });
+  await app.fetch(request(`/api/terms/review/${ID}/decision`, { method: 'POST', body: { decision: 'accepted', note: 'Distinct; add next revision.' } }));
+  assert.deepEqual(app.calls.find(entry => entry.name === 'decide_term_proposal').args, { p_id: ID, p_decision: 'accepted', p_note: 'Distinct; add next revision.' });
+  await expectError(await app.fetch(request(`/api/terms/review/${ID}/decision`, { method: 'POST', body: { decision: 'approve' } })), 400);
+});
+
+test('definition disputes require a problem description and an owned task', async () => {
+  const valid = { subject: 'Stimulus Discriminability', problem: 'Thresholds are not the only accepted estimate.', suggested: '', taskId: ID, requestId: REQUEST_ID };
+  let app = harness();
+  const response = await app.fetch(request('/api/terms/disputes', { method: 'POST', body: valid }));
+  assert.equal(response.status, 201);
+  assert.deepEqual(app.calls.find(entry => entry.name === 'propose_definition_change').args, { p_subject: valid.subject, p_problem: valid.problem, p_suggested: '', p_task_id: ID, p_request_id: REQUEST_ID });
+  for (const change of [{ problem: 'too short' }, { taskId: 'nope' }, { extra: 1 }, { subject: '' }]) {
+    app = harness();
+    await expectError(await app.fetch(request('/api/terms/disputes', { method: 'POST', body: { ...valid, ...change } })), 400);
+    assert.ok(!app.calls.some(entry => entry.name === 'propose_definition_change'));
+  }
+});
+
+test('Google sign-in reuses the PKCE provider flow and can return to the review page', async () => {
+  let app = harness();
+  await expectError(await app.fetch(request('/api/auth/google', { headers: { 'Sec-Fetch-Site': 'same-origin' } })), 404);
+  app = harness({ env: { ENABLE_GOOGLE_AUTH: 'true' } });
+  assert.equal((await (await app.fetch(request('/api/config'))).json()).googleEnabled, true);
+  await expectError(await app.fetch(request('/api/auth/google', { headers: { 'Sec-Fetch-Site': 'cross-site' } })), 403);
+  await expectError(await app.fetch(request('/api/auth/github', { headers: { 'Sec-Fetch-Site': 'same-origin' } })), 404);
+  let response = await app.fetch(request('/api/auth/google?next=validate', { headers: { 'Sec-Fetch-Site': 'same-origin' } }));
+  assert.equal(response.status, 303);
+  assert.equal(new URL(response.headers.get('Location')).origin, app.env.SUPABASE_URL);
+  assert.deepEqual(app.calls.find(call => call.name === 'signInWithOAuth').args, {
+    provider: 'google', options: { redirectTo: `${ORIGIN}/api/auth/callback?next=validate`, skipBrowserRedirect: true },
+  });
+  app = harness({ env: { ENABLE_GOOGLE_AUTH: 'true' } });
+  await app.fetch(request('/api/auth/google?next=https://evil.example', { headers: { 'Sec-Fetch-Site': 'same-origin' } }));
+  assert.equal(app.calls.find(call => call.name === 'signInWithOAuth').args.options.redirectTo, `${ORIGIN}/api/auth/callback`);
+  app = harness({ env: { ENABLE_GOOGLE_AUTH: 'true' } });
+  response = await app.fetch(request('/api/auth/callback?code=abc123&next=validate', { headers: { Cookie: '__Host-catalog-auth-code-verifier=verifier' } }));
+  assert.equal(response.status, 303);
+  assert.equal(response.headers.get('Location'), `${ORIGIN}/?validate=1`);
+  app = harness({ env: { ENABLE_GOOGLE_AUTH: 'true' } });
+  response = await app.fetch(request('/api/auth/callback?code=abc123&next=https://evil.example', { headers: { Cookie: '__Host-catalog-auth-code-verifier=verifier' } }));
+  assert.equal(response.headers.get('Location'), `${ORIGIN}/`);
 });
