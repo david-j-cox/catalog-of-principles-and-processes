@@ -499,9 +499,9 @@ export function createWorker(dependencies = {}) {
       if (name === 'review_map') {
         // ai: articles with both AI passes (load once); reviewers: people who saved a review (poll).
         const part = url.searchParams.get('part');
-        if (!['ai', 'reviewers'].includes(part)) fail(400, 'INVALID_INPUT', 'Choose part=ai or part=reviewers.');
-        const value = await rpc(part === 'ai' ? 'review_map_ai' : 'review_map_reviewers', undefined, anon);
-        if (part === 'ai' && (!Array.isArray(value) || value.some(item => typeof item !== 'string' || !UUID.test(item)))) fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
+        if (!['ai', 'reviewers', 'class'].includes(part)) fail(400, 'INVALID_INPUT', 'Choose part=ai, reviewers or class.');
+        const value = await rpc(part === 'ai' ? 'review_map_ai' : part === 'class' ? 'review_map_class_reviews' : 'review_map_reviewers', undefined, anon);
+        if (part !== 'reviewers' && (!Array.isArray(value) || value.some(item => typeof item !== 'string' || !UUID.test(item)))) fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
         if (part === 'reviewers' && (!isObject(value) || Object.entries(value).some(([key, count]) => !UUID.test(key) || !Number.isSafeInteger(count) || count < 1))) fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
         return json(value);
       }

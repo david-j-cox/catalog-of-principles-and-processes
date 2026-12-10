@@ -1,5 +1,14 @@
 # Restart Handoff
 
+## December10 — last year's 651 class reviews counted (David approved)
+
+Migration 20261210130000_count_class_reviews (SHA256 dc819e6f...0f38b1) installed
+after rollback rehearsal: review_map_reviewers adds articles.legacy_review_count
+(one unattributed class review on 651 visible articles) to new reviewers;
+review_map_class_reviews lists them for labelling. Result: 654 human-reviewed
+articles (651 class + 3 new, no overlap). Live map counts change immediately; the
+"Human reviews: N (including 1 class review from 2025)" detail label needs deploy.
+
 ## December10 — Validate Articles is now a main-page tab (built; needs deploy)
 
 David: validation should not load a separate page. "Validate Articles" is a tab

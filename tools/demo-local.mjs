@@ -32,6 +32,8 @@ const tasks = manifest.items.map((item, index) => {
   };
 });
 const byId = new Map(tasks.map(task => [task.id, task]));
+// Last year's class reviews (one unattributed sign-off per article in the local catalog file).
+const classReviewIds = JSON.parse(await readFile(path.join(root, 'data.json'), 'utf8')).filter(record => (record.signoffs || []).some(value => typeof value === 'string' && value.trim())).map(record => String(record.id));
 // AI label summaries for the homepage map, read from the private local review files if present.
 const aiLabels = new Map();
 const reviewsDir = process.env.CATALOG_AI_REVIEWS || path.join(root, 'evidence/dual-review/reviews');
@@ -71,7 +73,8 @@ function api(method, url, body) {
     case '/api/validation/stats': return [200, stats()];
     case '/api/review-map':
       if (url.searchParams.get('part') === 'ai') return [200, [...aiLabels].filter(([, value]) => value.A && value.B).map(([id]) => id)];
-      return [200, Object.fromEntries(tasks.filter(task => task.saved).map(task => [task.article_id, 1]))];
+      if (url.searchParams.get('part') === 'class') return [200, classReviewIds];
+      { const counts = Object.fromEntries(classReviewIds.map(id => [id, 1])); for (const task of tasks.filter(item => item.saved)) counts[task.article_id] = (counts[task.article_id] || 0) + 1; return [200, counts]; }
     case '/api/validation/task': return [200, byId.get(url.searchParams.get('task_id')) || null];
     case '/api/validation/next':
       if (!current || current.saved) current = tasks.find(task => !task.saved) || null;

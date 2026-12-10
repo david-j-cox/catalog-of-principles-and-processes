@@ -1305,7 +1305,7 @@ const REVIEW_MAP_STATUSES = {
 
 // Live data from the database (live deployments): articles with both AI reviews, and the
 // number of people who saved a review of each article. Static fields remain the fallback.
-const reviewMapLive = { ai: null, reviewers: null, timer: null };
+const reviewMapLive = { ai: null, reviewers: null, classReviews: null, timer: null };
 
 function getReviewMapStatus(article) {
     const count = Math.max(humanSignoffs(article).length, reviewMapLive.reviewers?.get(String(article.id)) || 0);
@@ -1319,8 +1319,9 @@ function getReviewMapStatus(article) {
 async function loadLiveReviewMap() {
     if (CatalogCommunity.config.mode !== 'live') return;
     try {
-        const [ai, reviewers] = await Promise.all([CatalogCommunity.reviewMap('ai'), CatalogCommunity.reviewMap('reviewers')]);
+        const [ai, reviewers, classReviews] = await Promise.all([CatalogCommunity.reviewMap('ai'), CatalogCommunity.reviewMap('reviewers'), CatalogCommunity.reviewMap('class').catch(() => null)]);
         if (Array.isArray(ai)) reviewMapLive.ai = new Set(ai.map(String));
+        if (Array.isArray(classReviews)) reviewMapLive.classReviews = new Set(classReviews.map(String));
         if (reviewers && typeof reviewers === 'object' && !Array.isArray(reviewers)) reviewMapLive.reviewers = new Map(Object.entries(reviewers));
         renderReviewMap();
     } catch (_) { /* Keep the static view if the live map is unavailable. */ }
