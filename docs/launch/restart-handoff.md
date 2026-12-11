@@ -1,5 +1,14 @@
 # Restart Handoff
 
+## December11 — definitions policy (David's decision)
+
+Where sources differ, our definitions and Catania (Learning) take precedence;
+Cooper, Heron & Heward is shown as a reference alongside each term. Our
+definitions are to be derived from the research literature, Catania and CHH, in
+our own words with page citations (no textbook text on the site). David is
+considering a browsable Terms page where people read and debate definitions and
+labels, in addition to tagging articles.
+
 ## December11 — vocabulary compared with Cooper, Heron & Heward glossary
 
 David photographed CHH glossary pp. 786-803 (18 pages). Three agents compared
