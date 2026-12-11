@@ -1,5 +1,17 @@
 # Restart Handoff
 
+## December11 — Terms page and contributed definitions: decisions
+
+David approved: a Terms page where each term shows the catalog definition (used for
+tagging), citations to Catania, Learning (2013) and Cooper, Heron & Heward, Applied
+Behavior Analysis, 3rd ed. (2020) with our difference notes, usage counts, and
+discussion. Signed-in users may add definitions from the literature: structured
+citation (DOI auto-fill from the public DOI registry; ISBN lookup for books), quoted
+(max 50 words, page required) or paraphrased; visible only after moderator approval;
+contributor credit; removal contact. Order: (1) draft catalog definitions for the
+225 terms in our own words (Catania wins over CHH where they differ), batched by
+category, starting with Processes; (2) Terms page; (3) contributed definitions.
+
 ## December11 — definitions policy (David's decision)
 
 Where sources differ, our definitions and Catania (Learning) take precedence;
