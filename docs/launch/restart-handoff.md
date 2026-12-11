@@ -1,5 +1,16 @@
 # Restart Handoff
 
+## December11 — Research Grade (David's definition) installed; display needs deploy
+
+David: Research Grade = two or more humans agree on all labels. Implemented as
+review_map_research_grade(): articles where >=2 distinct people saved identical
+label-term sets (article type, notes and type placements ignored; "can't assess"
+and empty reviews excluded; class reviews have no per-rater labels and cannot take
+part). Migration 20261211090000 installed after rollback rehearsal; hash matches;
+0 articles qualify yet (3 saves). Page shows a "Research Grade N" legend count and a
+detail badge after David's deploy. Open: definitions vs. textbooks (needs David's
+copies); domain and email service next.
+
 ## December11 — class-review label LIVE
 
 Version a954510a-6ea8-40d9-9f94-a4044bf3f0ea. Live script.js/article-popup.js match

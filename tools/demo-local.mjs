@@ -74,6 +74,7 @@ function api(method, url, body) {
     case '/api/review-map':
       if (url.searchParams.get('part') === 'ai') return [200, [...aiLabels].filter(([, value]) => value.A && value.B).map(([id]) => id)];
       if (url.searchParams.get('part') === 'class') return [200, classReviewIds];
+      if (url.searchParams.get('part') === 'grade') return [200, []];
       { const counts = Object.fromEntries(classReviewIds.map(id => [id, 1])); for (const task of tasks.filter(item => item.saved)) counts[task.article_id] = (counts[task.article_id] || 0) + 1; return [200, counts]; }
     case '/api/validation/task': return [200, byId.get(url.searchParams.get('task_id')) || null];
     case '/api/validation/next':

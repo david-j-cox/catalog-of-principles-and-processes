@@ -31,6 +31,7 @@ run "$CODING_ROOT/supabase/definition-disputes.sql" definition-disputes-schema
 run "$CODING_ROOT/supabase/validation-held-terms.sql" held-terms-schema
 run "$CODING_ROOT/supabase/ai-label-summaries.sql" ai-labels-schema
 run "$CODING_ROOT/supabase/class-review-counts.sql" class-reviews-schema
+run "$CODING_ROOT/supabase/research-grade.sql" research-grade-schema
 run "$CODING_TMP/seed.sql" seed
 if [[ ${1:-} == --pilot-only ]]; then
  run "$CODING_TMP/pilot-rollback.sql" pilot-rollback
@@ -61,6 +62,8 @@ run "$CODING_ROOT/tests/database/ai-label-summaries.sql" ai-labels-regression
 printf 'PASS AI label summaries and review map (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/ai-labels-regression.log")"
 run "$CODING_ROOT/tests/database/class-review-counts.sql" class-reviews-regression
 printf 'PASS class review counts (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/class-reviews-regression.log")"
+run "$CODING_ROOT/tests/database/research-grade.sql" research-grade-regression
+printf 'PASS research grade (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/research-grade-regression.log")"
 printf 'PASS validation SQL/security regression (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/validation-regression.log")"
 run "$CODING_ROOT/tests/database/coding-review.sql" regression
 printf 'PASS coding SQL/security regression (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/regression.log")"

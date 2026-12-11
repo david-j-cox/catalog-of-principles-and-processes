@@ -1305,7 +1305,7 @@ const REVIEW_MAP_STATUSES = {
 
 // Live data from the database (live deployments): articles with both AI reviews, and the
 // number of people who saved a review of each article. Static fields remain the fallback.
-const reviewMapLive = { ai: null, reviewers: null, classReviews: null, timer: null };
+const reviewMapLive = { ai: null, reviewers: null, classReviews: null, grade: null, timer: null };
 
 function getReviewMapStatus(article) {
     const count = Math.max(humanSignoffs(article).length, reviewMapLive.reviewers?.get(String(article.id)) || 0);
@@ -1319,7 +1319,8 @@ function getReviewMapStatus(article) {
 async function loadLiveReviewMap() {
     if (CatalogCommunity.config.mode !== 'live') return;
     try {
-        const [ai, reviewers, classReviews] = await Promise.all([CatalogCommunity.reviewMap('ai'), CatalogCommunity.reviewMap('reviewers'), CatalogCommunity.reviewMap('class').catch(() => null)]);
+        const [ai, reviewers, classReviews, grade] = await Promise.all([CatalogCommunity.reviewMap('ai'), CatalogCommunity.reviewMap('reviewers'), CatalogCommunity.reviewMap('class').catch(() => null), CatalogCommunity.reviewMap('grade').catch(() => null)]);
+        if (Array.isArray(grade)) reviewMapLive.grade = new Set(grade.map(String));
         if (Array.isArray(ai)) reviewMapLive.ai = new Set(ai.map(String));
         if (Array.isArray(classReviews)) reviewMapLive.classReviews = new Set(classReviews.map(String));
         if (reviewers && typeof reviewers === 'object' && !Array.isArray(reviewers)) reviewMapLive.reviewers = new Map(Object.entries(reviewers));
@@ -1331,7 +1332,8 @@ async function loadLiveReviewMap() {
 async function refreshLiveReviewers() {
     if (document.hidden) return;
     try {
-        const reviewers = await CatalogCommunity.reviewMap('reviewers');
+        const [reviewers, grade] = await Promise.all([CatalogCommunity.reviewMap('reviewers'), CatalogCommunity.reviewMap('grade').catch(() => null)]);
+        if (Array.isArray(grade)) reviewMapLive.grade = new Set(grade.map(String));
         if (!reviewers || typeof reviewers !== 'object' || Array.isArray(reviewers)) return;
         const next = new Map(Object.entries(reviewers));
         if (JSON.stringify([...next].sort()) === JSON.stringify([...(reviewMapLive.reviewers || new Map())].sort())) return;
@@ -1418,7 +1420,7 @@ function renderReviewMapLegend() {
             ${escapeHtml(cfg.label)}
             <strong>${(counts[key] || 0).toLocaleString()}</strong>
         </span>
-    `).join('');
+    `).join('') + (reviewMapLive.grade ? `<span class="review-map-legend-item research-grade-legend" title="Two or more people saved identical labels">Research Grade <strong>${reviewMapLive.grade.size.toLocaleString()}</strong></span>` : '');
 }
 
 function renderReviewMap() {

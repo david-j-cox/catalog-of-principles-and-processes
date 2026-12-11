@@ -832,11 +832,12 @@ test('Google sign-in reuses the PKCE provider flow and can return to the review 
 });
 
 test('review map and AI labels are public, validated and contain no identities', async () => {
-  const responses = { review_map_ai: [ID], review_map_class_reviews: [ID], review_map_reviewers: { [ID]: 2 }, article_ai_labels: { A: { labels: [{ term: 'Shaping', kind: 'process', support: 'secret' }], article_kind: 'empirical' }, B: { labels: [], article_kind: 'empirical' } } };
+  const responses = { review_map_ai: [ID], review_map_class_reviews: [ID], review_map_research_grade: [ID], review_map_reviewers: { [ID]: 2 }, article_ai_labels: { A: { labels: [{ term: 'Shaping', kind: 'process', support: 'secret' }], article_kind: 'empirical' }, B: { labels: [], article_kind: 'empirical' } } };
   const app = harness({ rpc: name => responses[name] !== undefined ? { data: responses[name], error: null } : undefined });
   assert.deepEqual(await (await app.fetch(request('/api/review-map?part=ai'))).json(), [ID]);
   assert.deepEqual(await (await app.fetch(request('/api/review-map?part=reviewers'))).json(), { [ID]: 2 });
   assert.deepEqual(await (await app.fetch(request('/api/review-map?part=class'))).json(), [ID]);
+  assert.deepEqual(await (await app.fetch(request('/api/review-map?part=grade'))).json(), [ID]);
   assert.deepEqual(await (await app.fetch(request(`/api/articles/${ID}/ai`))).json(), { A: { labels: [{ term: 'Shaping', kind: 'process' }], article_kind: 'empirical' }, B: { labels: [], article_kind: 'empirical' } });
   assert.ok(app.calls.filter(call => call.name.startsWith('review_map') || call.name === 'article_ai_labels').every(call => call.kind === 'anon'), 'public reads use the anonymous client');
   await expectError(await app.fetch(request('/api/review-map')), 400);

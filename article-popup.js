@@ -55,7 +55,8 @@ async function showAiLabels(article, requestId) {
     const both = [...a].filter(([term]) => b.has(term)).sort(([x], [y]) => x.localeCompare(y));
     const one = [...[...a].filter(([term]) => !b.has(term)).map(([term, kind]) => [term, kind, ' · AI A']), ...[...b].filter(([term]) => !a.has(term)).map(([term, kind]) => [term, kind, ' · AI B'])].sort(([x], [y]) => x.localeCompare(y));
     const reviewers = reviewMapLive.reviewers?.get(String(article.id)) || 0, classReview = reviewMapLive.classReviews?.has(String(article.id));
-    const humans = reviewers ? `<p class="detail-ai-note">Human reviews: ${reviewers}${classReview ? ` (including 1 class review from 2025)` : ''}</p>` : '';
+    const grade = reviewMapLive.grade?.has(String(article.id)) ? ' · <strong class="research-grade-badge">Research Grade</strong> (two or more people saved identical labels)' : '';
+    const humans = reviewers ? `<p class="detail-ai-note">Human reviews: ${reviewers}${classReview ? ` (including 1 class review from 2025)` : ''}${grade}</p>` : '';
     section.innerHTML = `<h4>AI suggested labels</h4><p class="detail-ai-note">Suggestions from two independent AI reviews. Human reviewers confirm or change them.</p>${humans}
         <p><strong>Both AI reviews:</strong> ${both.length ? both.map(([term, kind]) => chip(term, kind)).join(' ') : 'None'}</p>
         ${one.length ? `<p><strong>One AI review:</strong> ${one.map(([term, kind, note]) => chip(term, kind, note)).join(' ')}</p>` : ''}`;

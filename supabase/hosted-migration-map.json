@@ -16,6 +16,7 @@
     {"local_file": "20261210100000_allow_held_terms_for_reviewers.sql", "hosted_version": "20261210100000", "sha256": "dc2a0fc26dd7fb37a34805bd7339b3355e2241740ee18764222b04099ec628f8"},
     {"local_file": "20261210110000_remove_held_term_marker.sql", "hosted_version": "20261210110000", "sha256": "8c8f188e9b570dbe84530ebecad2925c359ba1817a6b09390a54e454aca7a0e4"},
     {"local_file": "20261210120000_add_ai_label_summaries.sql", "hosted_version": "20261210120000", "sha256": "9cd16825dd83588817b08428deeb36a19a218a8ae7b2449e3e0ba17960961409"},
-    {"local_file": "20261210130000_count_class_reviews.sql", "hosted_version": "20261210130000", "sha256": "dc819e6f76d01354017ba46e9f3ebaebfcdabf524211b49d51efeb20fd0f38b1"}
+    {"local_file": "20261210130000_count_class_reviews.sql", "hosted_version": "20261210130000", "sha256": "dc819e6f76d01354017ba46e9f3ebaebfcdabf524211b49d51efeb20fd0f38b1"},
+    {"local_file": "20261211090000_add_research_grade.sql", "hosted_version": "20261211090000", "sha256": "0e4ac87a3d87327aea76464df5500c917d66daa8a564cbade23b57b05d7737e8"}
   ]
 }
