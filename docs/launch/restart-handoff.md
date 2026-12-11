@@ -1,5 +1,19 @@
 # Restart Handoff
 
+## December11 — vocabulary compared with Cooper, Heron & Heward glossary
+
+David photographed CHH glossary pp. 786-803 (18 pages). Three agents compared
+entries with our 225 terms (paraphrases only; first attempt hit the usage limit
+and was resumed). Private (git-ignored): evidence/vocabulary-review/chh-comparison.tsv
+(164 records) and chh-not-in-our-vocabulary.tsv (144 headwords). Public
+term-types.tsv gains chh_page and chh_verdict. 89/225 terms have a CHH entry: 41
+match, 28 ours broader, 5 ours narrower, 7 conflict (Behavioral Momentum, Behavioral
+Variability, Omission Training, Overshadowing, Response Rate, Schedule:
+Interdependent, Stimulus Classes), 8 no rules. 82 terms in both glossaries, 74 in
+neither. Re-check estimate given to David: 5,510 articles / 10,376 article-term
+pairs touch Catania-differing terms; full pass ~143M evidence tokens; targeted
+re-check ~1/4 of that. Awaiting David's choice of order.
+
 ## December11 — vocabulary compared with Catania's Learning glossary
 
 David photographed glossary pp. 428-472 (45 pages) of his copy of Catania,
