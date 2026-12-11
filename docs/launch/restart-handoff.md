@@ -1,5 +1,12 @@
 # Restart Handoff
 
+## December11 — class-review label LIVE
+
+Version a954510a-6ea8-40d9-9f94-a4044bf3f0ea. Live script.js/article-popup.js match
+dist; /api/review-map?part=class returns 651. Live: 1 agreement 654, Human-coded
+entries 654, details show "Human reviews: 1 (including 1 class review from 2025)",
+Validate Articles tab present, no page errors.
+
 ## December10 — tab deploy live; class-review label still needs a deploy
 
 Version 16fb58c5-3a45-4f35-b18b-460a0449c102 is live with the Validate Articles
