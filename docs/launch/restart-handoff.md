@@ -1,5 +1,17 @@
 # Restart Handoff
 
+## December11 — vocabulary compared with Catania's Learning glossary
+
+David photographed glossary pp. 428-472 (45 pages) of his copy of Catania,
+Learning. Five agents compared entries with our 225 terms (paraphrases only).
+Private results (git-ignored): evidence/vocabulary-review/catania-learning-
+comparison.tsv (259 records) and catania-not-in-our-vocabulary.tsv (234 headwords).
+Public term-types.tsv gains only catania_page and catania_verdict columns.
+144/225 terms have a Catania entry: 64 match, 23 ours narrower, 18 ours broader,
+2 conflict (Bias p.430, Response Cost p.462), 29 have no coding rules to compare,
+8 cross-reference only; 81 not in the glossary. Photos converted in /tmp only.
+Cooper, Heron & Heward not yet provided.
+
 ## December11 — Research Grade (David's definition) installed; display needs deploy
 
 David: Research Grade = two or more humans agree on all labels. Implemented as
