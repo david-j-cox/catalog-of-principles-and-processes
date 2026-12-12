@@ -16,6 +16,7 @@ async function run() {
     const watch = page => page.on('pageerror', error => errors.push(error.message));
     const ready = page => page.waitForFunction(() => typeof reviewMapState !== 'undefined' && reviewMapState.lastCells.length > 0);
     const openFirst = async page => {
+        if (await page.locator('.nav-btn[data-view="review-map"]').getAttribute('aria-selected') !== 'true') await page.locator('.nav-btn[data-view="review-map"]').click();
         await page.locator('#map-reset').click();
         await page.locator('#review-map-canvas').focus();
         await page.keyboard.press('Enter');
@@ -34,8 +35,11 @@ async function run() {
         const response = await page.goto(preview.origin, { waitUntil: 'domcontentloaded' });
         assert.match(response.headers()['content-security-policy'], /script-src-attr 'none'/);
         await ready(page);
-        assert.equal(await page.locator('[role=tab]').first().innerText(), 'Map of Articles');
+        assert.equal(await page.locator('[role=tab]').first().innerText(), 'About Project');
         assert.equal(await page.locator('[role=tab]').first().getAttribute('aria-selected'), 'true');
+        assert.equal(await page.locator('#about-view').isVisible(), true);
+        await page.locator('.nav-btn[data-view="review-map"]').click();
+        assert.equal(await page.locator('.nav-btn[data-view="review-map"]').getAttribute('aria-selected'), 'true');
         assert.equal(await page.evaluate(() => reviewMapState.lastCells.length), manifest.counts.published);
         assert.equal(await page.evaluate(() => behavioralData.length), manifest.counts.published);
         assert.ok(!requests.includes('/data.json'));
@@ -133,6 +137,7 @@ async function run() {
             const firstTab = await mobile.locator('[role=tab]').first().boundingBox();
             assert.ok(firstTab.x >= 0 && firstTab.x + firstTab.width <= width + 1, `${width}px default tab is visible`);
             assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${width}px page fits viewport`);
+            await mobile.locator('.nav-btn[data-view="review-map"]').click();
             await mobile.locator('#review-map-stage').scrollIntoViewIfNeeded();
             await mobile.screenshot({ path: path.join(output, `map-${width}.png`), fullPage: true });
             await openFirst(mobile);
