@@ -13,9 +13,10 @@ in effect at review. Migration 20261212100000 installed after rollback rehearsal
 hash 16d8ccd0... matches; 3 existing assessments unchanged. DB tests 17 new
 assertions pass; npm 345 pass; all browser suites pass. Preview copy of the updates:
 supabase/vocabulary-updates.json (test checks it matches the SQL).
-IMPORTANT: the live Worker deployed before this change rejects the new type, so
-reviewer tasks fail until David deploys this build. Research Grade display verified
-live (version 975da60f).
+LIVE: David deployed version b2444997-d2fd-4ac1-9a47-fae5330540c1; live
+validation-workspace.js and community.js match dist (SHA256). Research Grade display
+verified live (version 975da60f). David: Open Field Test and Light-Dark Test stay
+Processes.
 
 ## December12 — textbook characterizations (public) and changed goal
 
