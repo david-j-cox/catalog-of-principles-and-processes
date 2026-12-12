@@ -2177,3 +2177,25 @@ tr:hover .signoff-btn { opacity: 1; }
 .term-suggest summary { cursor: pointer; color: var(--accent-hover); }
 .term-suggest form { margin-top: 8px; }
 .term-suggest-status { color: var(--text-muted); min-height: 1em; }
+.term-form { color: var(--text-muted); }
+.term-add { margin-top: 12px; }
+.term-add summary { cursor: pointer; color: var(--accent-hover); }
+.term-add form { margin-top: 8px; }
+.term-lookup { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+.term-lookup label { flex: 1 1 260px; }
+.term-cite-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.term-form-choice { border: 0; padding: 0; display: flex; gap: 16px; flex-wrap: wrap; }
+.term-add-status { color: var(--text-muted); min-height: 1em; }
+.terms-review-item { border-top: 1px solid var(--border-subtle); padding: 10px 0; }
+.term-add-form input:not([type="radio"]), .term-add-form select, .term-add-form textarea,
+.term-suggest textarea, .terms-review-item input {
+    width: 100%; box-sizing: border-box; padding: 7px 9px; margin-top: 4px; font: inherit;
+    background: var(--bg-panel); color: var(--text-bright); border: 1px solid var(--border-color); border-radius: 5px;
+}
+.term-add-form label, .term-suggest label, .terms-review-item label { display: block; color: var(--text-light); font-size: 0.9rem; }
+.term-form-choice legend { color: var(--text-light); font-size: 0.9rem; margin-bottom: 4px; }
+.term-form-choice label { display: inline-flex; align-items: center; gap: 6px; }
+.term-form-choice input { margin: 0; }
+.term-lookup .term-lookup-btn { margin-bottom: 1px; }
+.term-lookup .term-lookup-btn { background: var(--bg-panel); color: var(--text-bright); border: 1px solid var(--border-color); border-radius: 5px; padding: 8px 14px; cursor: pointer; }
+.term-lookup .term-lookup-btn:hover { border-color: var(--accent-hover); }

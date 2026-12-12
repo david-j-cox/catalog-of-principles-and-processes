@@ -6,7 +6,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { createWorker } from '../worker/index.mjs';
+import { createWorker, lookupCitation } from '../worker/index.mjs';
 import { readdir } from 'node:fs/promises';
 import { summarize } from './release/prepare-ai-labels.mjs';
 
@@ -53,7 +53,7 @@ for (const pass of ['A', 'B']) {
   } catch (_) { /* No local review files: the map falls back to the static view. */ }
 }
 const user = { id: '90000000-0000-4000-8000-000000000001', email: 'preview@localhost', displayName: 'Local preview', publicCredit: false, role: 'admin' };
-const proposals = [];
+const proposals = [], definitions = [];
 let current = null, serial = 0;
 const stats = () => {
   const saved = tasks.filter(task => task.saved).map(task => task.saved);
@@ -73,6 +73,15 @@ function decide(body) {
 }
 function api(method, url, body) {
   switch (url.pathname) {
+    case '/api/definitions/accepted': return [200, definitions.filter(item => item.status === 'accepted')];
+    case '/api/definitions/mine': return [200, definitions];
+    case '/api/definitions/review': return [200, { pending_count: definitions.filter(item => item.status === 'pending').length, definitions: definitions.filter(item => item.status === (url.searchParams.get('status') || 'pending')) }];
+    case '/api/definitions': {
+      if (!body?.term || !tasks[0].method.vocabulary[body.term]) return [400, { error: { code: 'INVALID_DEFINITION', message: 'Choose an existing term.' } }];
+      const item = { id: `60000000-0000-4000-8000-${String(definitions.length + 1).padStart(12, '0')}`, term: body.term, form: body.form, body: String(body.body).trim(), page: body.page || null,
+        citation: Object.fromEntries(Object.entries(body.citation || {}).filter(([, value]) => value)), status: 'pending', contributor: null, created_at: new Date().toISOString(), decided_at: null, decision_note: null };
+      definitions.push(item); return [201, item];
+    }
     case '/api/config': return [200, { mode: 'live', authEnabled: true, githubEnabled: false, codingEnabled: false, validationEnabled: true }];
     case '/api/session': return [200, { user }];
     case '/api/profile': return [200, { saved: true }];
@@ -111,6 +120,9 @@ function api(method, url, body) {
     default: {
       const ai = /^\/api\/articles\/([^/]+)\/ai$/.exec(url.pathname);
       if (ai) return [200, aiLabels.get(ai[1].toLowerCase()) || null];
+      const defined = /^\/api\/definitions\/review\/([^/]+)\/decision$/.exec(url.pathname);
+      const entry = defined && definitions.find(item => item.id === defined[1]);
+      if (entry) { Object.assign(entry, { status: body.decision, decision_note: body.note || null, decided_at: new Date().toISOString() }); return [200, entry]; }
       const match = /^\/api\/terms\/review\/([^/]+)\/decision$/.exec(url.pathname);
       const item = match && proposals.find(entry => entry.id === match[1]);
       if (!item) return null;
@@ -142,6 +154,11 @@ const server = http.createServer(async (incoming, outgoing) => {
       if (!['GET', 'HEAD'].includes(incoming.method)) {
         const chunks = []; for await (const chunk of incoming) chunks.push(chunk);
         try { body = JSON.parse(Buffer.concat(chunks).toString('utf8') || 'null'); } catch { body = null; }
+      }
+      if (url.pathname === '/api/citation') {
+        try { const value = await lookupCitation(url); outgoing.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); outgoing.end(JSON.stringify(value)); }
+        catch (error) { outgoing.writeHead(error.status || 502, { 'Content-Type': 'application/json' }); outgoing.end(JSON.stringify({ error: { code: error.code || 'LOOKUP_FAILED', message: error.message } })); }
+        return;
       }
       const answer = api(incoming.method, url, body);
       if (answer) {

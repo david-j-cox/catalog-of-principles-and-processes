@@ -34,6 +34,7 @@ run "$CODING_ROOT/supabase/class-review-counts.sql" class-reviews-schema
 run "$CODING_ROOT/supabase/research-grade.sql" research-grade-schema
 run "$CODING_ROOT/supabase/vocabulary-updates.sql" vocabulary-updates-schema
 run "$CODING_ROOT/supabase/definition-changes-without-article.sql" definition-changes-schema
+run "$CODING_ROOT/supabase/contributed-definitions.sql" contributed-definitions-schema
 run "$CODING_TMP/seed.sql" seed
 if [[ ${1:-} == --pilot-only ]]; then
  run "$CODING_TMP/pilot-rollback.sql" pilot-rollback
@@ -70,6 +71,8 @@ run "$CODING_ROOT/tests/database/vocabulary-updates.sql" vocabulary-updates-regr
 printf 'PASS vocabulary updates (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/vocabulary-updates-regression.log")"
 run "$CODING_ROOT/tests/database/definition-changes-without-article.sql" definition-changes-regression
 printf 'PASS definition changes from the Terms page (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/definition-changes-regression.log")"
+run "$CODING_ROOT/tests/database/contributed-definitions.sql" contributed-definitions-regression
+printf 'PASS contributed definitions (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/contributed-definitions-regression.log")"
 printf 'PASS validation SQL/security regression (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/validation-regression.log")"
 run "$CODING_ROOT/tests/database/coding-review.sql" regression
 printf 'PASS coding SQL/security regression (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/regression.log")"

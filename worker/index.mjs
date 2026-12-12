@@ -359,6 +359,44 @@ function oneRecord(value) {
   return Array.isArray(value) ? (value.length === 1 ? value[0] : null) : value;
 }
 
+// Citation lookup for contributed definitions: a DOI (Crossref) or ISBN (Open Library)
+// returns bibliographic fields only. The definition itself is always typed by the person.
+export async function lookupCitation(url, fetchImpl = globalThis.fetch) {
+  const doi = url.searchParams.get('doi'), isbn = url.searchParams.get('isbn');
+  if ((doi == null) === (isbn == null) || [...url.searchParams.keys()].length !== 1) fail(400, 'INVALID_INPUT', 'Enter a DOI or an ISBN.');
+  const headers = { Accept: 'application/json', 'User-Agent': 'BehavioralProcessCatalog/1.0 (citation lookup)' };
+  const get = async target => {
+    const response = await fetchImpl(target, { headers, signal: AbortSignal.timeout(8000) }).catch(() => null);
+    if (!response) fail(502, 'LOOKUP_FAILED', 'The citation service did not respond. Enter the details by hand.');
+    if (response.status === 404) fail(404, 'NOT_FOUND', 'No record was found for that identifier.');
+    if (!response.ok) fail(502, 'LOOKUP_FAILED', 'The citation service did not respond. Enter the details by hand.');
+    const text = await response.text();
+    if (text.length > 2_000_000) fail(502, 'LOOKUP_FAILED', 'The citation record was too large.');
+    try { return JSON.parse(text); } catch { fail(502, 'LOOKUP_FAILED', 'The citation service returned an unreadable record.'); }
+  };
+  const clip = value => typeof value === 'string' ? value.replace(/<[^>]*>/g, '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 600) : '';
+  const join = names => names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')}, & ${names.at(-1)}`;
+  if (doi != null) {
+    const value = doi.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '');
+    if (!/^10\.\d{4,9}\/\S+$/.test(value) || value.length > 300) fail(400, 'INVALID_INPUT', 'A DOI looks like 10.1037/h0054367.');
+    const record = (await get(`https://api.crossref.org/works/${encodeURIComponent(value)}`))?.message;
+    if (!isObject(record)) fail(502, 'LOOKUP_FAILED', 'The citation service returned an unreadable record.');
+    const initials = given => clip(given).split(/[\s-]+/).filter(Boolean).map(part => `${part[0].toUpperCase()}.`).join(' ');
+    const authors = (Array.isArray(record.author) ? record.author : []).slice(0, 20).map(a => a.family ? `${clip(a.family)}${a.given ? `, ${initials(a.given)}` : ''}` : clip(a.name)).filter(Boolean);
+    const year = [record.issued, record['published-print'], record['published-online'], record.created].map(d => d?.['date-parts']?.[0]?.[0]).find(Number.isInteger);
+    const type = { 'journal-article': 'article', book: 'book', monograph: 'book', 'edited-book': 'book', 'book-chapter': 'chapter' }[record.type] || 'other';
+    return { type, authors: join(authors), year: year ? String(year) : '', title: clip(record.title?.[0]), container: clip(record['container-title']?.[0]), publisher: clip(record.publisher),
+      volume: clip(record.volume), issue: clip(record.issue), pages: clip(record.page), doi: value, isbn: '', url: `https://doi.org/${value}` };
+  }
+  const value = isbn.replace(/[\s-]/g, '').toUpperCase();
+  if (!/^(\d{9}[\dX]|\d{13})$/.test(value)) fail(400, 'INVALID_INPUT', 'An ISBN has 10 or 13 digits.');
+  const record = (await get(`https://openlibrary.org/api/books?bibkeys=ISBN:${value}&format=json&jscmd=data`))?.[`ISBN:${value}`];
+  if (!isObject(record)) fail(404, 'NOT_FOUND', 'No record was found for that identifier.');
+  const year = /\b(1[5-9]|20)\d{2}\b/.exec(clip(record.publish_date))?.[0] || '';
+  return { type: 'book', authors: join((Array.isArray(record.authors) ? record.authors : []).slice(0, 20).map(a => clip(a.name)).filter(Boolean)), year, title: clip(record.title),
+    container: '', publisher: clip(record.publishers?.[0]?.name), volume: '', issue: '', pages: '', doi: '', isbn: value, url: '' };
+}
+
 export function createWorker(dependencies = {}) {
   const timeoutMs = dependencies.timeoutMs ?? 15000;
   const bodyTimeoutMs = dependencies.bodyTimeoutMs ?? 5000;
@@ -410,6 +448,7 @@ export function createWorker(dependencies = {}) {
       if (name === 'session') return json({ user: null });
       if (name === 'contributors') return json([]);
       if (name === 'review_map' || name === 'article_ai') return json({ available: false });
+      if (name === 'accepted_definitions') return json([]);
       if (name === 'catalog' || name === 'article') return staticCatalog(name, id, env, url, controller);
       if (config.privacyPending) {
         fail(503, 'PRIVACY_NOT_READY', 'Account registration and contributions are unavailable until the privacy notice is finalized.');
@@ -435,7 +474,7 @@ export function createWorker(dependencies = {}) {
         fail(403, 'ORIGIN_MISMATCH', 'Start sign-in from this application.');
       }
     }
-    const publicRead = ['catalog', 'article', 'contributors', 'search', 'review_map', 'article_ai'].includes(name);
+    const publicRead = ['catalog', 'article', 'contributors', 'search', 'review_map', 'article_ai', 'accepted_definitions'].includes(name);
     if (!publicRead) await rateLimit(config, 'ip', request.headers.get('CF-Connecting-IP') || 'unknown', controller);
     const body = mutation ? await readJson(request, bodyTimeoutMs) : null;
     let server;
@@ -504,6 +543,11 @@ export function createWorker(dependencies = {}) {
         if (part !== 'reviewers' && (!Array.isArray(value) || value.some(item => typeof item !== 'string' || !UUID.test(item)))) fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
         if (part === 'reviewers' && (!isObject(value) || Object.entries(value).some(([key, count]) => !UUID.test(key) || !Number.isSafeInteger(count) || count < 1))) fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
         return json(value);
+      }
+      if (name === 'accepted_definitions') {
+        const value = await rpc('accepted_definitions', undefined, anon);
+        if (!Array.isArray(value) || !value.every(item => isObject(item) && typeof item.term === 'string' && typeof item.body === 'string' && isObject(item.citation))) fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
+        return json(value.map(({ id, term, form, body, page, citation, contributor, decided_at }) => ({ id, term, form, body, page: page ?? null, citation, contributor: contributor ?? null, decided_at })));
       }
       if (name === 'article_ai') {
         const value = await rpc('article_ai_labels', { p_id: uuid(id) }, anon);
@@ -669,6 +713,31 @@ export function createWorker(dependencies = {}) {
       if (problem.length < 20) fail(400, 'INVALID_DISPUTE', 'Describe the problem with this definition in at least 20 characters.');
       return json(await rpc('propose_definition_change', { p_subject: subject, p_problem: problem, p_suggested: suggested, p_task_id: body.taskId == null ? null : uuid(body.taskId), p_request_id: uuid(body.requestId) }), 201);
     }
+    if (name === 'citation_lookup') return json(await lookupCitation(url, dependencies.fetch || globalThis.fetch));
+    if (name === 'definitions') {
+      fields(body, ['term', 'form', 'body', 'page', 'citation', 'requestId']);
+      if (!['quote', 'paraphrase'].includes(body.form)) fail(400, 'INVALID_DEFINITION', 'Choose quotation or paraphrase.');
+      const text = string(body.body, 1500), words = text.split(/\s+/).filter(Boolean).length;
+      if (text.length < 20) fail(400, 'INVALID_DEFINITION', 'Enter the definition (at least 20 characters).');
+      if (body.form === 'quote' && words > 50) fail(400, 'INVALID_DEFINITION', 'Quotations are limited to 50 words; paraphrase longer definitions.');
+      if (body.form === 'paraphrase' && words > 150) fail(400, 'INVALID_DEFINITION', 'Paraphrases are limited to 150 words.');
+      const page = body.page == null ? '' : string(body.page, 40, { empty: true });
+      if (body.form === 'quote' && !page) fail(400, 'INVALID_DEFINITION', 'A quotation needs a page number.');
+      if (!isObject(body.citation) || Object.values(body.citation).some(value => typeof value !== 'string' || value.length > 600)) fail(400, 'INVALID_DEFINITION', 'Enter the citation.');
+      return json(await rpc('contribute_definition', { p_term: string(body.term, 500), p_form: body.form, p_body: text, p_page: page || null, p_citation: body.citation, p_request_id: uuid(body.requestId) }), 201);
+    }
+    if (name === 'my_definitions') return json(await rpc('my_contributed_definitions'));
+    if (name === 'definition_review' || name === 'definition_decision') {
+      if (user.role !== 'moderator' && user.role !== 'admin') fail(403, 'FORBIDDEN', 'Moderator access is required.');
+      if (name === 'definition_review') {
+        const status = url.searchParams.get('status') || 'pending';
+        if (!['pending', 'accepted', 'declined'].includes(status)) fail(400, 'INVALID_INPUT', 'Unknown status.');
+        return json(await rpc('contributed_definitions_review', { p_status: status }));
+      }
+      fields(body, ['decision', 'note']);
+      if (!['accepted', 'declined'].includes(body.decision)) fail(400, 'INVALID_INPUT', 'Choose accept or decline.');
+      return json(await rpc('decide_contributed_definition', { p_id: uuid(id), p_decision: body.decision, p_note: body.note == null ? null : string(body.note, 2000, { empty: true }) }));
+    }
     if (name === 'term_review' || name === 'term_decision') {
       if (user.role !== 'admin') fail(403, 'FORBIDDEN', 'Only the operator can review term proposals.');
       if (name === 'term_review') {
@@ -770,6 +839,8 @@ function matchRoute(path) {
     '/api/profile': ['profile', ['PATCH']],
     '/api/moderators/application': ['moderator_application', ['GET', 'POST']],
     '/api/moderators/applications': ['moderator_applications', ['GET']],
+    '/api/definitions': ['definitions', ['POST']], '/api/definitions/accepted': ['accepted_definitions', ['GET']], '/api/definitions/mine': ['my_definitions', ['GET']],
+    '/api/definitions/review': ['definition_review', ['GET']], '/api/citation': ['citation_lookup', ['GET']],
     '/api/terms/proposals': ['term_proposals', ['GET', 'POST']], '/api/terms/review': ['term_review', ['GET']], '/api/terms/disputes': ['definition_dispute', ['POST']],
     '/api/coding/tasks': ['coding_tasks', ['GET']], '/api/coding/task': ['coding_task', ['GET']],
     '/api/coding/baseline': ['coding_baseline', ['POST']], '/api/coding/reveal': ['coding_reveal', ['POST']],
@@ -785,6 +856,8 @@ function matchRoute(path) {
   if (article) return { name: 'article', methods: ['GET'], id: article[1] };
   const decision = /^\/api\/proposals\/([^/]+)\/decision$/.exec(path);
   if (decision) return { name: 'decision', methods: ['POST'], id: decision[1] };
+  const definitionAction = /^\/api\/definitions\/review\/([^/]+)\/decision$/.exec(path);
+  if (definitionAction) return { name: 'definition_decision', methods: ['POST'], id: definitionAction[1] };
   const termAction = /^\/api\/terms\/review\/([^/]+)\/decision$/.exec(path);
   if (termAction) return { name: 'term_decision', methods: ['POST'], id: termAction[1] };
   const moderatorAction = /^\/api\/moderators\/applications\/([^/]+)\/(decision|revoke)$/.exec(path);

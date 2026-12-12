@@ -1,5 +1,16 @@
 # Restart Handoff
 
+## December12 — contributed definitions (built, local preview only)
+
+Terms page "From the literature" section and "Add a definition from the literature"
+form. A DOI (Crossref) or ISBN (Open Library) fills citation fields only, via the
+Worker route /api/citation (signed-in; generic User-Agent, no email); the contributor
+types the definition: quotation <=50 words with page, or paraphrase <=150 words.
+Public only after moderator acceptance (/api/definitions/accepted); name shown only
+with public credit; moderators cannot decide their own (operator may). Moderator
+queue sits at the top of the Terms page. Migration 20261212140000 written and tested
+locally (22 assertions); NOT installed: needs David's approval, then deploy.
+
 ## December12 — tab order LIVE; class-review names skipped
 
 Tabs: About Project (opens by default), Map of Articles, Catalog Database, Terms,

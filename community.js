@@ -162,6 +162,19 @@ window.CatalogCommunity = (() => {
         review: (status = 'pending') => request(`/api/terms/review?status=${encodeURIComponent(status)}`),
         decide: (id, decision, note) => request(`/api/terms/review/${encodeURIComponent(id)}/decision`, { method: 'POST', body: JSON.stringify({ decision, note }) }),
     };
+    // Definitions from the literature: public once a moderator accepts them.
+    const definitions = {
+        accepted: () => request('/api/definitions/accepted'),
+        lookup: ({ doi, isbn }) => request(`/api/citation?${doi ? `doi=${encodeURIComponent(doi)}` : `isbn=${encodeURIComponent(isbn)}`}`),
+        contribute(payload) {
+            const key = JSON.stringify({ user: state.user?.id, definition: payload });
+            if (!requestIds.has(key)) requestIds.set(key, crypto.randomUUID());
+            return request('/api/definitions', { method: 'POST', body: JSON.stringify({ ...payload, requestId: requestIds.get(key) }) });
+        },
+        mine: () => request('/api/definitions/mine'),
+        review: (status = 'pending') => request(`/api/definitions/review?status=${encodeURIComponent(status)}`),
+        decide: (id, decision, note) => request(`/api/definitions/review/${encodeURIComponent(id)}/decision`, { method: 'POST', body: JSON.stringify({ decision, note }) }),
+    };
     // Live review map and AI label suggestions (live deployments only).
     const reviewMap = part => request(`/api/review-map?part=${encodeURIComponent(part)}`);
     const articleAi = id => request(`/api/articles/${encodeURIComponent(id)}/ai`);
@@ -507,6 +520,6 @@ window.CatalogCommunity = (() => {
     }
 
     return { get user() { return state.user; }, get config() { return state.config; }, initialize, refreshSession,
-        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, history, contributors, coding, validation, terms, showTermReview, reviewMap, articleAi,
+        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, history, contributors, coding, validation, terms, definitions, showTermReview, reviewMap, articleAi,
         clearCache() { details.clear(); searchIndex = undefined; } };
 })();
