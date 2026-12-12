@@ -13,7 +13,10 @@ type filter, search, deep links (?terms=1&term=NAME), type descriptions, and a
 dev build accepts the previous ten-asset dist as 'previous-ten'.
 Migration 20261212120000 (suggestions without an article) installed with David's
 approval after rollback rehearsal; hash 20c21a14... matches; authenticated may
-execute, anon may not. Next: David deploys; then verify the live Terms tab.
+execute, anon may not. LIVE: David deployed version 45d05588-3ecc-4cf2-969d-20d6d96ec082;
+live terms.js, terms-data.json, script.js and styles.css match dist; the homepage has the
+Terms tab; headless check on the live site: 228 terms, search, aliases, type filter, deep
+links, no page errors. Next: contributed definitions (DOI auto-fill, moderator approval).
 
 ## December12 — Equipment or Apparatus type and random schedules
 
