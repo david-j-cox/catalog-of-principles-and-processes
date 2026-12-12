@@ -36,7 +36,7 @@ export async function handleValidation({name,url,body,rpc,fail,uuid,fields}){
   decisionValues({labels:x.labels.map(l=>l.term),article_kind:x.article_kind,notes:x.notes});
   if(!['save','insufficient'].includes(x.decision)||x.ai_exposure!==true||x.comparison_basis!=='label_terms_and_article_kind'||x.source_access!==(x.decision==='insufficient'?'not_accessed':'not_reported')||x.decision==='insufficient'&&(x.labels.length||x.article_kind!=='undetermined'))invalid();
  }
- function labelKind(x){return ['process','principle','measure','phenomenon','model'].includes(x);}
+ function labelKind(x){return ['process','principle','measure','phenomenon','model','apparatus'].includes(x);}
  function receipt(x,id){ensure(object(x)&&UUID.test(x.id)&&UUID.test(x.task_id)&&(!id||id===x.task_id)&&x.phase==='ai_assisted_first'&&['A','B'].includes(x.base_pass)&&['confirmed','changed','insufficient'].includes(x.outcome)&&instant(x.created_at)&&(x.workflow===undefined||x.workflow==='quick_validation_v1'));return Object.fromEntries(['id','task_id','phase','base_pass','outcome','created_at',...(x.workflow?['workflow']:[])].map(k=>[k,x[k]]));}
  function task(x){
   ensure(object(x)&&UUID.test(x.id)&&UUID.test(x.article_id)&&version(x.article_version)&&HASH.test(x.binding_key)&&instant(x.exposed_at)&&typeof x.stale==='boolean');
@@ -52,7 +52,7 @@ export async function handleValidation({name,url,body,rpc,fail,uuid,fields}){
   ensure(object(s)&&safe(s.url)&&['full_text','ocr_text','verified_abstract','stored_abstract','title_only','unavailable'].includes(s.tier)&&text(s.coverage)&&!local(s.coverage)&&object(s.redistribution)&&typeof s.redistribution.allowed==='boolean'&&(s.redistribution.license===null||text(s.redistribution.license,2000))&&(!s.redistribution.allowed||text(s.redistribution.license,2000)));
   const source={url:s.url,tier:s.tier,coverage:s.coverage,redistribution:{allowed:s.redistribution.allowed,license:s.redistribution.license}};
   if(s.redistribution.allowed&&s.text!=null){ensure(text(s.text,2000000));source.text=s.text;}
-  ensure(object(m)&&text(m.protocol,200000)&&object(m.vocabulary)&&object(m.codebook)&&JSON.stringify(m.vocabulary).length<=1000000&&JSON.stringify(m.codebook).length<=1000000&&Object.values(m.vocabulary).every(kind=>['process','principle','measure','phenomenon','model'].includes(kind)));
+  ensure(object(m)&&text(m.protocol,200000)&&object(m.vocabulary)&&object(m.codebook)&&JSON.stringify(m.vocabulary).length<=1000000&&JSON.stringify(m.codebook).length<=1000000&&Object.values(m.vocabulary).every(kind=>['process','principle','measure','phenomenon','model','apparatus'].includes(kind)));
   ensure(object(b)&&b.uuid===x.article_id&&b.title===citation.title&&b.article_version===x.article_version&&b.evidence_tier===s.tier&&['evidence_hash','citation_hash','vocabulary_hash','protocol_hash','codebook_hash'].every(k=>HASH.test(b[k])));
   ensure(Array.isArray(x.ai_assessments)&&x.ai_assessments.length===2);const passes=new Set();
   const ai_assessments=x.ai_assessments.map(a=>{ensure(object(a)&&['A','B'].includes(a.pass)&&!passes.has(a.pass)&&HASH.test(a.review_hash));passes.add(a.pass);const review=science(a.review,()=>ensure(false));ensure(!local(JSON.stringify(review)));return{pass:a.pass,review_hash:a.review_hash,review};});

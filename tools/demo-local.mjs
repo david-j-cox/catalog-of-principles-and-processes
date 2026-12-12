@@ -17,6 +17,13 @@ const port = args.length ? Number(args[1]) : 54198;
 
 const manifest = JSON.parse(await readFile(path.join(root, 'evidence/validation-pilot-20261204-manifest.json'), 'utf8'));
 const parse = value => typeof value === 'string' ? JSON.parse(value) : value;
+// Vocabulary updates layered over each article's pinned method copy, as the hosted task view does.
+const updates = JSON.parse(await readFile(path.join(root, 'supabase/vocabulary-updates.json'), 'utf8'));
+const withUpdates = (codebook, vocabulary) => ({
+  vocabulary: { ...vocabulary, ...Object.fromEntries(Object.entries(updates.terms).map(([term, value]) => [term, value.kind])) },
+  codebook: { ...codebook, kind_rules: { ...codebook.kind_rules, ...updates.kind_rules },
+    labels: { ...codebook.labels, ...Object.fromEntries(Object.entries(updates.terms).map(([term, value]) => [term, { ...(value.entry || codebook.labels?.[term] || {}), kind: value.kind }])) } },
+});
 const tasks = manifest.items.map((item, index) => {
   const method = item.method_bytes;
   return {
@@ -24,7 +31,7 @@ const tasks = manifest.items.map((item, index) => {
     article_id: item.article_id, article_version: item.article_version, binding_key: item.binding_key,
     exposed_at: new Date().toISOString(), stale: false,
     citation: item.citation, source: item.source,
-    method: { protocol: method.protocol, codebook: parse(method.codebook), vocabulary: parse(method.vocabulary) },
+    method: { protocol: method.protocol, ...withUpdates(parse(method.codebook), parse(method.vocabulary)) },
     bindings: {},
     ai_assessments: item.assessments.map(entry => ({ pass: entry.assignment.pass, review_hash: entry.review_hash, review: JSON.parse(entry.review_bytes) }))
       .sort((a, b) => a.pass.localeCompare(b.pass)),
@@ -89,7 +96,7 @@ function api(method, url, body) {
         article_title: byId.get(body.taskId)?.citation.title || null });
       return [201, proposals.at(-1)];
     case '/api/terms/disputes': {
-      const task = byId.get(body?.taskId), kinds = ['process', 'principle', 'measure', 'phenomenon', 'model'];
+      const task = byId.get(body?.taskId), kinds = ['process', 'principle', 'measure', 'phenomenon', 'model', 'apparatus'];
       const kind = kinds.includes(body?.subject) ? body.subject : task?.method.vocabulary[body?.subject];
       if (!kind) return [400, { error: { code: 'INVALID_DISPUTE', message: 'Choose an existing term or label type.' } }];
       if (String(body.problem || '').trim().length < 20) return [400, { error: { code: 'INVALID_DISPUTE', message: 'Describe the problem with this definition in at least 20 characters.' } }];

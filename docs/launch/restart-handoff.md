@@ -1,5 +1,22 @@
 # Restart Handoff
 
+## December12 — Equipment or Apparatus type and random schedules
+
+David approved the type name "Equipment or Apparatus" (key: apparatus) and adding
+Schedule: Random Ratio / Random Interval / Random Time (distinct from VR/VI/VT).
+The four maze terms (Elevated Plus, Radial-Arm, T-, Water) moved to the new type.
+Pinned per-article method copies are not edited: catalog_private.vocabulary_updates
+and kind_rule_updates are layered over them by public.validation_task (the original
+view is kept as private catalog_private.validation_task_pinned), and by
+save_validation_decision and propose_definition_change. Saved labels record the type
+in effect at review. Migration 20261212100000 installed after rollback rehearsal;
+hash 16d8ccd0... matches; 3 existing assessments unchanged. DB tests 17 new
+assertions pass; npm 345 pass; all browser suites pass. Preview copy of the updates:
+supabase/vocabulary-updates.json (test checks it matches the SQL).
+IMPORTANT: the live Worker deployed before this change rejects the new type, so
+reviewer tasks fail until David deploys this build. Research Grade display verified
+live (version 975da60f).
+
 ## December12 — textbook characterizations (public) and changed goal
 
 David changed the goal: do not merge definitions. Show our existing codebook

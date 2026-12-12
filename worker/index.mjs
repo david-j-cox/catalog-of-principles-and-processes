@@ -654,7 +654,7 @@ export function createWorker(dependencies = {}) {
       fields(body, ['term', 'kind', 'definition', 'rationale', 'similarTerms', 'taskId', 'requestId']);
       const term = string(body.term, 120), definition = string(body.definition, 2000), rationale = string(body.rationale, 3000);
       if (term.length < 2) fail(400, 'INVALID_TERM', 'Enter the proposed term.');
-      if (!['process', 'principle', 'measure', 'phenomenon', 'model'].includes(body.kind)) fail(400, 'INVALID_TERM', 'Choose a term type.');
+      if (!['process', 'principle', 'measure', 'phenomenon', 'model', 'apparatus'].includes(body.kind)) fail(400, 'INVALID_TERM', 'Choose a term type.');
       if (definition.length < 20) fail(400, 'INVALID_TERM', 'Define the term in at least 20 characters.');
       if (rationale.length < 30) fail(400, 'INVALID_TERM', 'Explain in at least 30 characters how it differs from existing terms.');
       if (!Array.isArray(body.similarTerms) || body.similarTerms.length > 10) fail(400, 'INVALID_TERM', 'List up to 10 similar existing terms.');

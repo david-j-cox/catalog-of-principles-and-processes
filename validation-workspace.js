@@ -3,7 +3,7 @@ window.CatalogValidation = (() => {
     'use strict';
     const esc = value => escapeHtml(value ?? '');
     const kinds = ['empirical', 'simulation', 'mixed', 'review', 'biographical', 'other', 'undetermined'];
-    const labelKinds = ['process', 'principle', 'measure', 'phenomenon', 'model'];
+    const labelKinds = ['process', 'principle', 'measure', 'phenomenon', 'model', 'apparatus'];
     const categories = ['processes', 'principles', 'other_tags'];
     const outcomes = { confirmed: 'AI proposal confirmed', changed: 'AI proposal changed', insufficient: 'Insufficient source evidence' };
     const options = values => '<option value="">Choose…</option>' + values.map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`).join('');
@@ -170,14 +170,15 @@ window.CatalogValidation = (() => {
         const next = document.getElementById('validation-next'); if (next) next.onclick = () => { if (current(captured, true)) load(); };
         document.getElementById('validation-title').focus();
     }
-    const termKinds = ['process', 'principle', 'measure', 'phenomenon', 'model'];
+    const termKinds = ['process', 'principle', 'measure', 'phenomenon', 'model', 'apparatus'];
     const capital = value => value.charAt(0).toUpperCase() + value.slice(1);
-    const labelGroups = { process: 'Processes', principle: 'Principles', measure: 'Measures', phenomenon: 'Phenomena', model: 'Models' };
+    const kindLabel = value => value === 'apparatus' ? 'Equipment or apparatus' : capital(value);
+    const labelGroups = { process: 'Processes', principle: 'Principles', measure: 'Measures', phenomenon: 'Phenomena', model: 'Models', apparatus: 'Equipment or Apparatus' };
     function proposalForm() {
         return `<details id="validation-propose-term" class="validation-propose-term"><summary>Term not in the list? Propose a new term</summary>
             <p>Proposals go to the catalog operator for review. The term is not added to the list or to this review unless it is approved later.</p>
             <label>Proposed term<input id="term-name" maxlength="120" autocomplete="off"></label>
-            <label>Type<select id="term-kind">${termKinds.map(kind => `<option value="${kind}">${capital(kind)}</option>`).join('')}</select></label>
+            <label>Type<select id="term-kind">${termKinds.map(kind => `<option value="${kind}">${kindLabel(kind)}</option>`).join('')}</select></label>
             <label>Definition<textarea id="term-definition" rows="2" maxlength="2000" placeholder="What the term refers to, in one or two sentences."></textarea></label>
             <label>Closest existing terms</label><div id="term-similar" class="article-label-chips"></div>
             <div class="article-label-entry"><input id="term-similar-search" list="validation-vocabulary" placeholder="Find an existing term" aria-label="Find a closest existing term"><button id="term-similar-add" type="button" class="article-label-add">Add</button></div>
@@ -222,7 +223,7 @@ window.CatalogValidation = (() => {
         const other = task.ai_assessments.find(entry => entry.pass === 'B').review;
         const selected = new Set(seed.labels.map(label => label.term));
         const suggestions = [...new Set([...seed.labels, ...other.labels].map(label => label.term))];
-        document.getElementById('validation-editor').innerHTML = `<h3>Article labels</h3><p>AI suggestions are prefilled. Make any changes, then confirm.</p><form id="validation-form" class="validation-form"><div id="validation-labels" class="article-label-chips" aria-label="Selected article labels"></div><div class="article-label-entry"><input id="validation-label-search" list="validation-vocabulary" placeholder="Find a label" aria-label="Find a label"><button id="validation-label-add" type="button" class="article-label-add">Add</button></div><datalist id="validation-vocabulary">${Object.keys(task.method.vocabulary).sort().map(term => `<option value="${esc(term)}" label="${esc(capital(task.method.vocabulary[term]))}"></option>`).join('')}</datalist><div id="validation-other-suggestions"></div>${proposalForm()}<label for="validation-kind">Article type</label><select id="validation-kind" name="kind">${kinds.map(kind => `<option value="${kind}"${kind === seed.article_kind ? ' selected' : ''}>${kind.charAt(0).toUpperCase() + kind.slice(1).replaceAll('_', ' ')}</option>`).join('')}</select><details><summary>Add a note (optional)</summary><textarea name="notes" rows="3" maxlength="4000" aria-label="Optional note"></textarea></details><div class="validation-actions"><button id="validation-save" class="submit-btn" type="submit">Confirm</button><button id="validation-unavailable" type="button" class="coding-copy-evidence">Can’t assess this article</button></div></form>`;
+        document.getElementById('validation-editor').innerHTML = `<h3>Article labels</h3><p>AI suggestions are prefilled. Make any changes, then confirm.</p><form id="validation-form" class="validation-form"><div id="validation-labels" class="article-label-chips" aria-label="Selected article labels"></div><div class="article-label-entry"><input id="validation-label-search" list="validation-vocabulary" placeholder="Find a label" aria-label="Find a label"><button id="validation-label-add" type="button" class="article-label-add">Add</button></div><datalist id="validation-vocabulary">${Object.keys(task.method.vocabulary).sort().map(term => `<option value="${esc(term)}" label="${esc(kindLabel(task.method.vocabulary[term]))}"></option>`).join('')}</datalist><div id="validation-other-suggestions"></div>${proposalForm()}<label for="validation-kind">Article type</label><select id="validation-kind" name="kind">${kinds.map(kind => `<option value="${kind}"${kind === seed.article_kind ? ' selected' : ''}>${kind.charAt(0).toUpperCase() + kind.slice(1).replaceAll('_', ' ')}</option>`).join('')}</select><details><summary>Add a note (optional)</summary><textarea name="notes" rows="3" maxlength="4000" aria-label="Optional note"></textarea></details><div class="validation-actions"><button id="validation-save" class="submit-btn" type="submit">Confirm</button><button id="validation-unavailable" type="button" class="coding-copy-evidence">Can’t assess this article</button></div></form>`;
         const form = document.getElementById('validation-form'), input = document.getElementById('validation-label-search');
         // Reviewer type choices for selected terms; only differences from the vocabulary are kept.
         const overrides = {};
@@ -293,7 +294,7 @@ window.CatalogValidation = (() => {
                 return `<div class="label-group" data-kind="${kind}"><span class="label-group-name"><button type="button" class="label-info" data-kind-info="${kind}" aria-label="What counts as ${heading.toLowerCase()}" aria-expanded="${infoTerm === 'kind:' + kind}">i</button>${heading}</span>${terms.length ? terms.map(term => `<span class="label-pill${overrides[term] ? ' label-moved' : ''}"><button type="button" class="label-info" data-info="${esc(term)}" aria-label="About ${esc(term)}" aria-expanded="${infoTerm === term}">i</button><button type="button" class="label-pill-remove" data-remove="${esc(term)}" aria-label="Remove ${esc(term)}">${esc(term)} <span aria-hidden="true">×</span></button></span>`).join('') : '<span class="label-group-empty">None</span>'}</div>`;
             }).join('');
             const alternatives = suggestions.filter(term => !selected.has(term));
-            document.getElementById('validation-other-suggestions').innerHTML = (alternatives.length ? '<p>Other AI suggestions</p>' : '') + alternatives.map(term => `<span class="label-pill label-suggestion"><button type="button" class="label-info" data-info="${esc(term)}" aria-label="About ${esc(term)}" aria-expanded="${infoTerm === term}">i</button><button type="button" class="label-pill-remove" data-suggest="${esc(term)}">+ ${esc(term)} <small>${esc(capital(task.method.vocabulary[term] || ''))}</small></button></span>`).join('');
+            document.getElementById('validation-other-suggestions').innerHTML = (alternatives.length ? '<p>Other AI suggestions</p>' : '') + alternatives.map(term => `<span class="label-pill label-suggestion"><button type="button" class="label-info" data-info="${esc(term)}" aria-label="About ${esc(term)}" aria-expanded="${infoTerm === term}">i</button><button type="button" class="label-pill-remove" data-suggest="${esc(term)}">+ ${esc(term)} <small>${esc(kindLabel(task.method.vocabulary[term] || ''))}</small></button></span>`).join('');
             form.querySelectorAll('[data-remove]').forEach(button => { button.onclick = () => { selected.delete(button.dataset.remove); delete overrides[button.dataset.remove]; if (infoTerm === button.dataset.remove) showInfo(null); else update(); }; });
             form.querySelectorAll('[data-info], [data-kind-info]').forEach(button => {
                 const term = button.dataset.info ?? 'kind:' + button.dataset.kindInfo;

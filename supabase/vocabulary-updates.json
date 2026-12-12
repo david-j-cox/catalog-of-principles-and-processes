@@ -1,0 +1,96 @@
+{
+ "kind_rules": {
+  "apparatus": "A named piece of equipment or testing arrangement used in the study, such as a maze or test arena. Record the apparatus as the article describes it; label the procedure run in it and the behavior measured separately."
+ },
+ "terms": {
+  "Elevated Plus Maze": {
+   "kind": "apparatus",
+   "entry": null
+  },
+  "Radial-Arm Maze": {
+   "kind": "apparatus",
+   "entry": null
+  },
+  "T-Maze": {
+   "kind": "apparatus",
+   "entry": null
+  },
+  "Water Maze": {
+   "kind": "apparatus",
+   "entry": null
+  },
+  "Schedule: Random Ratio": {
+   "kind": "process",
+   "entry": {
+    "working_definition": "Reinforcing each response with the same fixed probability, so the number of responses per reinforcer varies with no preset list of ratios.",
+    "inclusion_criteria": [
+     "Identify the per-response probability or the RR value (mean ratio, 1/p).",
+     "Locate the rule that applies the same probability to every response."
+    ],
+    "exclusions": [
+     "Ratios drawn from a fixed list or progression (VR)."
+    ],
+    "nearest_confusions": [
+     {
+      "label": "Schedule: Variable Ratio",
+      "distinction": "VR samples from a preset list of ratios; RR applies a constant probability to each response."
+     }
+    ],
+    "unresolved_boundary": false,
+    "notes": ""
+   }
+  },
+  "Schedule: Random Interval": {
+   "kind": "process",
+   "entry": {
+    "working_definition": "A reinforcer becomes available with the same fixed probability in each short time unit; the first response after it becomes available is reinforced.",
+    "inclusion_criteria": [
+     "Identify the cycle length and the per-cycle probability, or the stated mean interval.",
+     "Locate the response requirement once the reinforcer is available."
+    ],
+    "exclusions": [
+     "Intervals drawn from a fixed list or progression (VI).",
+     "Delivery with no response requirement (RT)."
+    ],
+    "nearest_confusions": [
+     {
+      "label": "Schedule: Variable Interval",
+      "distinction": "VI samples from a preset list of intervals; RI sets up reinforcement with a constant probability per time unit."
+     },
+     {
+      "label": "Schedule: Random Time",
+      "distinction": "RT delivers without a response."
+     }
+    ],
+    "unresolved_boundary": false,
+    "notes": ""
+   }
+  },
+  "Schedule: Random Time": {
+   "kind": "process",
+   "entry": {
+    "working_definition": "Delivering a reinforcer with the same fixed probability in each short time unit, regardless of responding.",
+    "inclusion_criteria": [
+     "Identify the cycle length and the per-cycle probability, or the stated mean time.",
+     "Locate response-independent delivery."
+    ],
+    "exclusions": [
+     "Times drawn from a fixed list or progression (VT).",
+     "Delivery that requires a response (RI)."
+    ],
+    "nearest_confusions": [
+     {
+      "label": "Schedule: Variable Time",
+      "distinction": "VT samples from a preset list of times; RT uses a constant probability per time unit."
+     },
+     {
+      "label": "Schedule: Random Interval",
+      "distinction": "RI requires a response once the reinforcer is available."
+     }
+    ],
+    "unresolved_boundary": false,
+    "notes": ""
+   }
+  }
+ }
+}

@@ -166,6 +166,7 @@ window.CatalogCommunity = (() => {
     const reviewMap = part => request(`/api/review-map?part=${encodeURIComponent(part)}`);
     const articleAi = id => request(`/api/articles/${encodeURIComponent(id)}/ai`);
     const capital = value => String(value || '').charAt(0).toUpperCase() + String(value || '').slice(1);
+    const kindName = value => value === 'apparatus' ? 'Equipment or Apparatus' : capital(value);
 
     async function showTermReview(status = 'pending') {
         const userId = state.user?.id;
@@ -176,9 +177,9 @@ window.CatalogCommunity = (() => {
             if (!root.isConnected || state.user?.id !== userId) return;
             const tabs = ['pending', 'accepted', 'declined'].map(value => `<button type="button" data-term-status="${value}" ${value === status ? 'class="submit-btn" aria-pressed="true"' : 'aria-pressed="false"'}>${capital(value)}${value === 'pending' ? ` (${Number(result.pending_count) || 0})` : ''}</button>`).join('');
             root.querySelector('.term-review-content').innerHTML = `<p>New terms and definition changes from reviewers. Accepting records your decision only. It does not change the label list, the definitions or any saved review; apply accepted items in the next vocabulary revision.</p><div class="validation-actions">${tabs}</div>
-                ${result.proposals.length ? result.proposals.map(item => `<article class="proposal-item">${item.proposal_type === 'definition_change' ? `<h3>Definition change: ${['process', 'principle', 'measure', 'phenomenon', 'model'].includes(item.term) ? `the ${esc(capital(item.term))} type` : `${esc(item.term)} <small>${esc(capital(item.kind))}</small>`}</h3>
+                ${result.proposals.length ? result.proposals.map(item => `<article class="proposal-item">${item.proposal_type === 'definition_change' ? `<h3>Definition change: ${['process', 'principle', 'measure', 'phenomenon', 'model', 'apparatus'].includes(item.term) ? `the ${esc(kindName(item.term))} type` : `${esc(item.term)} <small>${esc(kindName(item.kind))}</small>`}</h3>
                 <p><strong>Problem:</strong> ${esc(item.rationale)}</p>
-                <p><strong>Suggested wording:</strong> ${item.definition ? esc(item.definition) : 'None given'}</p>` : `<h3>New term: ${esc(item.term)} <small>${esc(capital(item.kind))}</small></h3>
+                <p><strong>Suggested wording:</strong> ${item.definition ? esc(item.definition) : 'None given'}</p>` : `<h3>New term: ${esc(item.term)} <small>${esc(kindName(item.kind))}</small></h3>
                 <p><strong>Definition:</strong> ${esc(item.definition)}</p>
                 <p><strong>Closest existing terms:</strong> ${item.similar_terms?.length ? esc(item.similar_terms.join('; ')) : 'None given'}</p>
                 <p><strong>Why it is different:</strong> ${esc(item.rationale)}</p>`}

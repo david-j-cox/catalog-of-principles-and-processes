@@ -129,7 +129,7 @@ async function runValidationBrowser(options = {}) {
         assert.equal(await page.locator('#validation-save').innerText(),'Confirm');
         assert.deepEqual(await page.locator('#validation-labels [data-remove]').allInnerTexts(),['Shaping ×']);
         assert.equal(await page.locator('.label-group[data-kind="process"] [data-remove="Shaping"]').count(),1,'labels appear under their type');
-        assert.deepEqual((await page.locator('.label-group-name').allInnerTexts()).map(t=>t.replace(/^i\s*/,'')),['Processes','Principles','Measures','Phenomena','Models']);
+        assert.deepEqual((await page.locator('.label-group-name').allInnerTexts()).map(t=>t.replace(/^i\s*/,'')),['Processes','Principles','Measures','Phenomena','Models','Equipment or Apparatus']);
         await page.locator('[data-kind-info="measure"]').click();assert.ok((await page.locator('#validation-term-info').innerText()).startsWith('Measures'));await page.locator('#validation-term-info-close').click();
         for(const name of ['coverage','reasoning','source-access','canonical-exposure','feedback-A','feedback-B'])assert.equal(await form().locator(`[name="${name}"]`).count(),0);
         assert.ok(!(await page.locator('#validation-article').innerText()).includes('AI source support and limits'));
