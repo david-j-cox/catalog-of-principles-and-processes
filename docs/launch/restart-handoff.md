@@ -1,5 +1,20 @@
 # Restart Handoff
 
+## December12 — textbook characterizations (public) and changed goal
+
+David changed the goal: do not merge definitions. Show our existing codebook
+definitions and the Catania and CHH positions side by side, plus community
+contributions; no judging. Textbook wording must be paraphrased, never reproduced.
+The first close paraphrases (para-in source_summary) were rejected as too near the
+books and stay private. The replacements are short characterizations of each book's
+position (at most 18 words, hyphenated words counted as two, no quotation marks,
+no 3-word run shared with the private summary except technical terms such as
+"three-term contingency"). 327 items (165 Catania, 162 CHH) covering 144 terms were
+checked and saved to reports/vocabulary-review/textbook-characterizations.tsv with
+page citations. The draft_definition columns in term-types.tsv are set aside.
+Next: build the Terms page from these. Open questions to David: the name of the
+equipment/apparatus category, and whether to add random-ratio/interval/time terms.
+
 ## December12 — draft definitions for the 100 process terms
 
 First drafts were lost when /tmp was cleared by a restart; regenerated into
