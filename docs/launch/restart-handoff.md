@@ -9,7 +9,8 @@ types the definition: quotation <=50 words with page, or paraphrase <=150 words.
 Public only after moderator acceptance (/api/definitions/accepted); name shown only
 with public credit; moderators cannot decide their own (operator may). Moderator
 queue sits at the top of the Terms page. Migration 20261212140000 written and tested
-locally (22 assertions); NOT installed: needs David's approval, then deploy.
+locally (22 assertions). Installed with David's approval after rollback rehearsal;
+hash 03473d46... matches; row security on; anon may read accepted only. Next: deploy.
 
 ## December12 — tab order LIVE; class-review names skipped
 
