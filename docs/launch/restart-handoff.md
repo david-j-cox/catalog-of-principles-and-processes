@@ -10,7 +10,10 @@ Public only after moderator acceptance (/api/definitions/accepted); name shown o
 with public credit; moderators cannot decide their own (operator may). Moderator
 queue sits at the top of the Terms page. Migration 20261212140000 written and tested
 locally (22 assertions). Installed with David's approval after rollback rehearsal;
-hash 03473d46... matches; row security on; anon may read accepted only. Next: deploy.
+hash 03473d46... matches; row security on; anon may read accepted only. LIVE: David
+deployed version 14bf1841-cb93-4793-ac5e-bc1a08967f87; terms.js, community.js, styles.css
+match dist; /api/definitions/accepted returns []; /api/citation returns 401 signed out.
+Signed-in submission not yet tried live.
 
 ## December12 — tab order LIVE; class-review names skipped
 
