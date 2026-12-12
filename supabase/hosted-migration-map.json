@@ -18,6 +18,7 @@
     {"local_file": "20261210120000_add_ai_label_summaries.sql", "hosted_version": "20261210120000", "sha256": "9cd16825dd83588817b08428deeb36a19a218a8ae7b2449e3e0ba17960961409"},
     {"local_file": "20261210130000_count_class_reviews.sql", "hosted_version": "20261210130000", "sha256": "dc819e6f76d01354017ba46e9f3ebaebfcdabf524211b49d51efeb20fd0f38b1"},
     {"local_file": "20261211090000_add_research_grade.sql", "hosted_version": "20261211090000", "sha256": "0e4ac87a3d87327aea76464df5500c917d66daa8a564cbade23b57b05d7737e8"},
-    {"local_file": "20261212100000_add_vocabulary_updates.sql", "hosted_version": "20261212100000", "sha256": "16d8ccd00c276cf2d14c2dc178009f7707e47a0ba2d7b95f11d18fe2963032e7"}
+    {"local_file": "20261212100000_add_vocabulary_updates.sql", "hosted_version": "20261212100000", "sha256": "16d8ccd00c276cf2d14c2dc178009f7707e47a0ba2d7b95f11d18fe2963032e7"},
+    {"local_file": "20261212120000_definition_changes_without_article.sql", "hosted_version": "20261212120000", "sha256": "20c21a147998fa90cb6a7c89c26c97b1b9576d5b21170e0dce17f727495413f7"}
   ]
 }

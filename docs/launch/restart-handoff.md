@@ -11,9 +11,9 @@ descriptions with page citations (side by side, not merged or ranked), other nam
 type filter, search, deep links (?terms=1&term=NAME), type descriptions, and a
 "Suggest a change" form. FRONTEND_FILES gains terms.js and terms-data.json; the
 dev build accepts the previous ten-asset dist as 'previous-ten'.
-Migration 20261212120000 (suggestions without an article) is written and tested
-locally (8 assertions) but NOT installed: the hosted install needs David's explicit
-approval. Install it before deploying, or suggestions from the Terms page fail live.
+Migration 20261212120000 (suggestions without an article) installed with David's
+approval after rollback rehearsal; hash 20c21a14... matches; authenticated may
+execute, anon may not. Next: David deploys; then verify the live Terms tab.
 
 ## December12 — Equipment or Apparatus type and random schedules
 
