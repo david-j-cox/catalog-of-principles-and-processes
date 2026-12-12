@@ -25,7 +25,7 @@ async function fixture(t, value = config()) {
   await writeFile(path.join(root, 'worker', 'index.mjs'), '// fixture');
   await mkdir(path.join(root, 'node_modules', 'wrangler', 'bin'), { recursive: true });
   await writeFile(path.join(root, 'node_modules', 'wrangler', 'bin', 'wrangler.js'), '// never executed by tests');
-  for (const name of FRONTEND_FILES) await writeFile(path.join(root, name), name);
+  for (const name of FRONTEND_FILES) await writeFile(path.join(root, name), name.endsWith('.json') ? JSON.stringify({ fixture: name }) : name);
   await writeFile(path.join(root, 'data.json'), JSON.stringify([{ id: 'd6e9f1e7-4566-46d9-b9f4-3d01b721a44b', title: 'Fixture article', signoffs: [] }]));
   return { root, config: configPath, variables: {} };
 }

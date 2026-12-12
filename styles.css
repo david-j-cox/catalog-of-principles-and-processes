@@ -2145,3 +2145,35 @@ tr:hover .signoff-btn { opacity: 1; }
 .detail-ai-chip { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 10px; border: 1px solid #9b7cff; border-radius: 999px; font-size: 0.85rem; }
 .detail-ai-chip small { opacity: 0.7; margin-left: 4px; }
 .research-grade-legend strong, .research-grade-badge { color: #3fb950; }
+
+/* Terms page */
+.terms-intro { max-width: 900px; margin: 0 auto 16px; color: var(--text-light); }
+.terms-intro p { margin: 0 0 8px; }
+.term-cite { color: var(--text-muted); font-size: 0.85rem; }
+.terms-types { max-width: 900px; margin: 0 auto 16px; border: 1px solid var(--border-color); border-radius: 6px; padding: 8px 12px; background: var(--bg-card); }
+.terms-types summary { cursor: pointer; color: var(--text-bright); }
+.terms-type h4 { margin: 12px 0 4px; color: var(--text-bright); }
+.terms-type p { margin: 0; color: var(--text-light); }
+.terms-controls { max-width: 900px; margin: 0 auto 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.terms-controls input[type="search"] { flex: 1 1 280px; padding: 8px 10px; background: var(--bg-panel); color: var(--text-bright); border: 1px solid var(--border-color); border-radius: 5px; }
+.terms-count { color: var(--text-muted); font-size: 0.9rem; }
+.terms-list { max-width: 900px; margin: 0 auto; display: grid; gap: 6px; }
+.term-card { border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-card); }
+.term-card > summary { cursor: pointer; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.term-card[open] > summary { border-bottom: 1px solid var(--border-subtle); }
+.term-name { color: var(--text-bright); font-weight: 600; }
+.term-kind { font-size: 0.75rem; padding: 1px 8px; border-radius: 10px; background: var(--tag-process-bg); color: var(--accent-teal); }
+.term-usage, .term-aliases { font-size: 0.8rem; color: var(--text-muted); }
+.term-body { padding: 4px 14px 14px; color: var(--text-light); }
+.term-body h4 { margin: 14px 0 6px; color: var(--text-bright); font-size: 0.95rem; }
+.term-body h5 { margin: 10px 0 4px; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.term-body ul { margin: 0; padding-left: 20px; }
+.term-body p { margin: 0 0 6px; }
+.term-sources { list-style: none; padding-left: 0 !important; display: grid; gap: 8px; }
+.term-sources li { border-left: 3px solid var(--border-color); padding-left: 10px; }
+.term-empty { color: var(--text-muted); font-style: italic; }
+.term-link { background: none; border: 0; padding: 0; color: var(--accent-hover); cursor: pointer; font: inherit; text-decoration: underline; }
+.term-suggest { margin-top: 14px; }
+.term-suggest summary { cursor: pointer; color: var(--accent-hover); }
+.term-suggest form { margin-top: 8px; }
+.term-suggest-status { color: var(--text-muted); min-height: 1em; }

@@ -13,7 +13,7 @@ const records = [{ id, title: 'First article', signoffs: [] }, { id: secondId, t
 async function fixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'catalog-dev-test-'));
   t.after(() => rm(root, { recursive: true, force: true }));
-  for (const name of FRONTEND_FILES) await writeFile(path.join(root, name), name);
+  for (const name of FRONTEND_FILES) await writeFile(path.join(root, name), name.endsWith('.json') ? JSON.stringify({ fixture: name }) : name);
   await writeFile(path.join(root, 'data.json'), JSON.stringify(records));
   return root;
 }
@@ -36,6 +36,7 @@ async function previousEight(t) {
   delete manifest.files['coding-workspace.js'];
   await rm(path.join(directory, 'validation-workspace.js'));
   delete manifest.files['validation-workspace.js'];
+  for (const name of ['terms.js', 'terms-data.json']) { await rm(path.join(directory, name)); delete manifest.files[name]; }
   await rewriteManifest(directory, manifest);
   return { root, directory, manifest };
 }
@@ -125,13 +126,28 @@ test('dev replacement accepts only the exact previous nine-asset coding profile'
   const directory = path.join(root, 'dist');
   const manifest = JSON.parse(await readFile(path.join(directory, 'manifest.json'), 'utf8'));
   await rm(path.join(directory, 'validation-workspace.js'));
-  delete manifest.files['validation-workspace.js']; await rewriteManifest(directory, manifest);
+  delete manifest.files['validation-workspace.js'];
+  for (const name of ['terms.js', 'terms-data.json']) { await rm(path.join(directory, name)); delete manifest.files[name]; }
+  await rewriteManifest(directory, manifest);
   await assert.rejects(verifySnapshot({ directory }), /frontend profile/);
   assert.equal((await verifyPreviousDevelopmentSnapshot({ directory })).previous_frontend_profile, 'previous-nine');
   const result = await devBuild({ root });
   assert.equal(result.previous_frontend_profile, 'previous-nine');
   await verifySnapshot({ directory, source: path.join(root, 'data.json'), expectedSha256: result.manifest_sha256 });
   assert.equal(await readFile(path.join(directory, 'validation-workspace.js'), 'utf8'), 'validation-workspace.js');
+});
+
+test('dev replacement accepts the exact previous ten-asset validation profile', async t => {
+  const root = await fixture(t); await devBuild({ root });
+  const directory = path.join(root, 'dist');
+  const manifest = JSON.parse(await readFile(path.join(directory, 'manifest.json'), 'utf8'));
+  for (const name of ['terms.js', 'terms-data.json']) { await rm(path.join(directory, name)); delete manifest.files[name]; }
+  await rewriteManifest(directory, manifest);
+  await assert.rejects(verifySnapshot({ directory }), /frontend profile/);
+  assert.equal((await verifyPreviousDevelopmentSnapshot({ directory })).previous_frontend_profile, 'previous-ten');
+  const result = await devBuild({ root });
+  assert.equal(result.previous_frontend_profile, 'previous-ten');
+  await verifySnapshot({ directory, source: path.join(root, 'data.json'), expectedSha256: result.manifest_sha256 });
 });
 
 test('old-profile hash mismatch and unrecognized missing/extra assets preserve the original dist', async t => {

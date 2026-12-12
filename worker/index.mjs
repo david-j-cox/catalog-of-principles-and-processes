@@ -667,7 +667,7 @@ export function createWorker(dependencies = {}) {
       const subject = string(body.subject, 120), problem = string(body.problem, 3000);
       const suggested = body.suggested == null ? '' : string(body.suggested, 2000, { empty: true });
       if (problem.length < 20) fail(400, 'INVALID_DISPUTE', 'Describe the problem with this definition in at least 20 characters.');
-      return json(await rpc('propose_definition_change', { p_subject: subject, p_problem: problem, p_suggested: suggested, p_task_id: uuid(body.taskId), p_request_id: uuid(body.requestId) }), 201);
+      return json(await rpc('propose_definition_change', { p_subject: subject, p_problem: problem, p_suggested: suggested, p_task_id: body.taskId == null ? null : uuid(body.taskId), p_request_id: uuid(body.requestId) }), 201);
     }
     if (name === 'term_review' || name === 'term_decision') {
       if (user.role !== 'admin') fail(403, 'FORBIDDEN', 'Only the operator can review term proposals.');

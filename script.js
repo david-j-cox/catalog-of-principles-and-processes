@@ -261,6 +261,8 @@ document.addEventListener('DOMContentLoaded', async function() {
     const validateTab = document.querySelector('.nav-btn[data-view="validate"]');
     document.getElementById('validation-mode-link')?.addEventListener('click', event => { if (validateTab && !validateTab.hidden) { event.preventDefault(); validateTab.click(); } });
     if (new URL(location.href).searchParams.get('validate') === '1' && validateTab && !validateTab.hidden) validateTab.click();
+    const startUrl = new URL(location.href);
+    if (startUrl.searchParams.get('terms') === '1' || startUrl.searchParams.has('term')) document.querySelector('.nav-btn[data-view="terms"]')?.click();
     populateTable(behavioralData);
     const subtitle = document.getElementById('catalog-subtitle');
     if (subtitle) {
@@ -337,6 +339,10 @@ function initializeNavigation() {
                 url.searchParams.set('validate', '1');
                 if (window.CatalogValidation) void window.CatalogValidation.start({ container: document.getElementById('validate-view') });
             } else url.searchParams.delete('validate');
+            if (targetView === 'terms') {
+                url.searchParams.set('terms', '1');
+                if (window.CatalogTerms) void window.CatalogTerms.start({ container: document.getElementById('terms-view') });
+            } else { url.searchParams.delete('terms'); url.searchParams.delete('term'); }
             history.replaceState(null, '', url);
             
             // Update statistics if switching to stats view

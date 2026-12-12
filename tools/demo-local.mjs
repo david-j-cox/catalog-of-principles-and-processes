@@ -97,7 +97,7 @@ function api(method, url, body) {
       return [201, proposals.at(-1)];
     case '/api/terms/disputes': {
       const task = byId.get(body?.taskId), kinds = ['process', 'principle', 'measure', 'phenomenon', 'model', 'apparatus'];
-      const kind = kinds.includes(body?.subject) ? body.subject : task?.method.vocabulary[body?.subject];
+      const kind = kinds.includes(body?.subject) ? body.subject : (task || tasks[0]).method.vocabulary[body?.subject];
       if (!kind) return [400, { error: { code: 'INVALID_DISPUTE', message: 'Choose an existing term or label type.' } }];
       if (String(body.problem || '').trim().length < 20) return [400, { error: { code: 'INVALID_DISPUTE', message: 'Describe the problem with this definition in at least 20 characters.' } }];
       proposals.push({ id: `50000000-0000-4000-8000-${String(proposals.length + 1).padStart(12, '0')}`, proposal_type: 'definition_change', term: body.subject, kind, definition: String(body.suggested || '').trim(), rationale: body.problem.trim(),

@@ -28,7 +28,7 @@ async function fixture(t, records = [article(), article({ id: EXCLUDED_ID, exclu
   const root = path.join(temporary, 'source');
   const out = path.join(temporary, 'output');
   await mkdir(root);
-  for (const file of FRONTEND_FILES) await writeFile(path.join(root, file), `Public fixture for ${file}`);
+  for (const file of FRONTEND_FILES) await writeFile(path.join(root, file), file.endsWith('.json') ? JSON.stringify({ fixture: file }) : `Public fixture for ${file}`);
   await writeFile(path.join(root, 'data.json'), JSON.stringify(records));
   return { root, out, source: path.join(root, 'data.json'), temporary };
 }
@@ -77,7 +77,7 @@ test('allowlist cannot copy docs, validation, reports, secrets or unrelated fron
   await build(options);
   assert.deepEqual((await readdir(options.out)).sort(), [...FRONTEND_FILES, 'articles', 'catalog-index.json', 'catalog-search.json', 'manifest.json'].sort());
   const manifest = JSON.parse(await readFile(path.join(options.out, 'manifest.json'), 'utf8'));
-  assert.doesNotMatch(JSON.stringify(manifest), /SECRET-SENTINEL|credentials|data\.json|private\.txt/);
+  assert.doesNotMatch(JSON.stringify(manifest), /SECRET-SENTINEL|credentials|(?<![-\w])data\.json|private\.txt/);
 });
 
 test('source validation rejects missing, invalid and case-insensitive duplicate IDs including excluded IDs', () => {
