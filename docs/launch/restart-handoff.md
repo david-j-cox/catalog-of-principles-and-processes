@@ -1,5 +1,15 @@
 # Restart Handoff
 
+## December12 — draft definitions for the 100 process terms
+
+First drafts were lost when /tmp was cleared by a restart; regenerated into
+evidence/vocabulary-review/drafts/ (git-ignored, persistent). Merged into
+term-types.tsv as draft_definition, draft_confidence, draft_catania_note,
+draft_chh_note, draft_review_note (our own words; <=40-word definitions).
+Confidence: 50 high, 36 medium, 14 low. 76 terms carry a decision note. Next:
+David reviews (YOUR_ columns); then measures, phenomena, principles, models.
+Research Grade display still needs David's deploy.
+
 ## December11 — Terms page and contributed definitions: decisions
 
 David approved: a Terms page where each term shows the catalog definition (used for
