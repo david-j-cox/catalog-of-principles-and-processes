@@ -12,6 +12,15 @@ Switch plan after purchase: pilot vars APP_ORIGIN=https://<domain>,
 REDIRECT_FROM_HOSTS=<workers.dev host>; custom domain attached in Cloudflare; Supabase
 Site URL and redirect allowlist; Google OAuth settings if prompted; deploy; everyone
 signs in once on the new address.
+DONE Dec 13: both domains registered by David in Cloudflare (expire 2027-12-13, Cloudflare
+nameservers). Step 1 (version cec3a095) attached four custom domains; step 2 (version
+9962949b) set APP_ORIGIN=https://catalog-of-behavioral-principles-and-processes.org and
+REDIRECT_FROM_HOSTS (workers.dev pilot host, www.<main>, bpcatalog.org, www.bpcatalog.org).
+David set Supabase Site URL to the new origin and added <new>/api/auth/callback** to the
+redirect list (old entry kept). Verified: /api/config live; all four old/short hosts 301 to
+the new origin with path and query; Google sign-in start -> Supabase -> accounts.google.com
+with redirect_to=<new>/api/auth/callback. Next: Resend domain (bpcatalog.org sender),
+Supabase SMTP, email templates, test; then decide on email confirmation.
 
 ## December12 — contributed definitions (built, local preview only)
 
