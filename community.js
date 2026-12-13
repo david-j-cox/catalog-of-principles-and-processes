@@ -253,20 +253,30 @@ window.CatalogCommunity = (() => {
             showErrorMessage('This deployment is read-only. Account access has not been configured.');
             return;
         }
-        const google = state.config.googleEnabled === true && !codingOnly ? `<a class="submit-btn google-signin" href="/api/auth/google${validationOnly || new URL(location.href).searchParams.get('validate') === '1' ? '?next=validate' : ''}">Continue with Google</a><p class="signin-divider">or use your email and a password</p>` : '';
-        const root = dialog(codingOnly ? 'Sign in for assigned source review' : 'Create an account or sign in', `${google}<form id="password-signin-form" class="community-form">
+        const google = state.config.googleEnabled === true && !codingOnly ? `<a class="submit-btn google-signin" href="/api/auth/google${validationOnly || new URL(location.href).searchParams.get('validate') === '1' ? '?next=validate' : ''}">Continue with Google</a><p class="signin-divider">or use your email</p>` : '';
+        // Two ways to use an email address, shown one at a time: a password (default) or a one-time code.
+        const root = dialog(codingOnly ? 'Sign in for assigned source review' : 'Create an account or sign in', `${google}<div class="signin-panel" data-panel="password"><form id="password-signin-form" class="community-form">
             <label>Email<input type="email" name="email" autocomplete="username" required maxlength="254"></label>
             <label>Password<input type="password" name="password" autocomplete="current-password" required minlength="8" maxlength="72"></label>
             <div class="validation-actions"><button class="submit-btn" type="submit" value="signin">Sign in</button><button type="submit" value="create">Create account</button></div>
             <p>New here? Enter your email, choose a password of at least 8 characters, then select Create account.</p></form>
-            <details class="email-code-signin"><summary>No password yet, or forgot it? Sign in with an email code</summary>
+            <p><button type="button" class="link-button" data-show-panel="code">Forgot your password, or don't have one? Get a sign-in code by email</button></p></div>
+            <div class="signin-panel email-code-signin" data-panel="code" hidden>
             <form id="email-signin-form" class="community-form">
             <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
-            <button class="submit-btn" type="submit">Email a sign-in code</button></form>
+            <button class="submit-btn" type="submit">Email me a sign-in code</button></form>
             <form id="code-signin-form" class="community-form" hidden><label>Sign-in code<input name="token" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required></label><button class="submit-btn" type="submit">Sign in</button></form>
-            <p>After signing in with a code, you can set a password under My account.</p></details>
+            <p>We'll email you an 8-digit code. After signing in, you can set a password under My account.</p>
+            <p><button type="button" class="link-button" data-show-panel="password">Sign in with a password instead</button></p></div>
             ${state.config.githubEnabled && !codingOnly && !validationOnly ? '<a class="auth-btn oauth-link" href="/api/auth/github">Continue with GitHub</a>' : ''}
             <p class="privacy-link"><a href="privacy.html" target="_blank" rel="noopener">Privacy and public contributions</a></p>`);
+        root.querySelectorAll('[data-show-panel]').forEach(button => button.addEventListener('click', () => {
+            const target = button.dataset.showPanel, from = root.querySelector('.signin-panel:not([hidden]) input[type=email]')?.value;
+            root.querySelectorAll('.signin-panel').forEach(panel => { panel.hidden = panel.dataset.panel !== target; });
+            const email = root.querySelector(`.signin-panel[data-panel="${target}"] input[type=email]`);
+            if (email && from && !email.value) email.value = from;
+            email?.focus();
+        }));
         async function signedIn() {
             await refreshSession();
             if (!state.user) throw new Error('The sign-in could not be confirmed. Please try again.');

@@ -203,9 +203,11 @@ async function run() {
         await live.getByRole('button', { name: 'Sign in', exact: true }).first().click();
         await live.getByText('Email or password is incorrect.').waitFor();
         assert.equal(passwordAttempts.at(-1).create, false);
-        await live.locator('.email-code-signin summary').click();
-        await live.locator('#email-signin-form [name=email]').fill('reader@example.org');
-        await live.getByRole('button', { name: 'Email a sign-in code' }).click();
+        assert.equal(await live.locator('#email-signin-form').isVisible(), false, 'code view starts hidden');
+        await live.locator('[data-show-panel="code"]').click();
+        assert.equal(await live.locator('#password-signin-form').isVisible(), false, 'password view hides when the code view opens');
+        assert.equal(await live.locator('#email-signin-form [name=email]').inputValue(), 'reader@example.org', 'email carries over');
+        await live.getByRole('button', { name: 'Email me a sign-in code' }).click();
         await live.locator('[name=token]').fill('123456');
         await live.locator('#code-signin-form button').click();
         await live.waitForFunction(() => !!CatalogCommunity.user);
