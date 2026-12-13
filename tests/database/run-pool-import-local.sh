@@ -17,7 +17,7 @@ python3 -I "$ROOT/tools/coding-review/pool_import_fixture.py" "$BATCHES" "$TMP"
 run(){ if ! "$BIN/psql" -X -q -v ON_ERROR_STOP=1 -f "$1" >"$TMP/$2.log" 2>&1; then tail -n 30 "$TMP/$2.log"; exit 1; fi; }
 run "$ROOT/tests/database/bootstrap.sql" bootstrap
 run "$ROOT/supabase/migrations/202609120001_catalog.sql" catalog
-for f in coding-review validation-review moderator-applications validation-decisions term-proposals validation-kind-overrides definition-disputes validation-held-terms ai-label-summaries class-review-counts research-grade vocabulary-updates definition-changes-without-article contributed-definitions; do
+for f in coding-review validation-review moderator-applications validation-decisions term-proposals validation-kind-overrides definition-disputes validation-held-terms ai-label-summaries class-review-counts research-grade vocabulary-updates definition-changes-without-article contributed-definitions human-labels-any-source-tier; do
   run "$ROOT/supabase/$f.sql" "schema-$f"
 done
 run "$TMP/seed.sql" seed
