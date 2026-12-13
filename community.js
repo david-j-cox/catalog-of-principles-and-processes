@@ -284,6 +284,7 @@ window.CatalogCommunity = (() => {
             if (!codingOnly && !state.user.displayName) showProfile();
             showSuccessMessage('Signed in.');
         }
+        let email;
         root.querySelector('#password-signin-form').addEventListener('submit', async event => {
             event.preventDefault();
             const create = event.submitter?.value === 'create';
@@ -292,14 +293,20 @@ window.CatalogCommunity = (() => {
             try {
                 const result = await request('/api/auth/password', { method: 'POST', body: JSON.stringify({ email: form.get('email').trim(), password: form.get('password'), create }) });
                 if (result?.confirmationRequired) {
-                    root.querySelector('.form-message').textContent = 'Check your email to confirm this address, then sign in with your password.';
+                    // The confirmation email carries an 8-digit code; ask for it here to finish creating the account.
+                    email = form.get('email').trim();
+                    root.querySelectorAll('.signin-panel').forEach(panel => { panel.hidden = panel.dataset.panel !== 'code'; });
+                    root.querySelector('#email-signin-form [name="email"]').value = email;
+                    root.querySelector('#email-signin-form button').textContent = 'Send another code';
+                    root.querySelector('#code-signin-form').hidden = false;
+                    root.querySelector('[name="token"]').focus();
+                    root.querySelector('.form-message').textContent = `We emailed an 8-digit code to ${email}. Enter it to finish creating your account. If you don't see it, check your spam folder.`;
                     return;
                 }
                 await signedIn();
             } catch (error) { errorMessage(root, error); }
             finally { buttons.forEach(button => { button.disabled = false; }); }
         });
-        let email;
         root.querySelector('#email-signin-form').addEventListener('submit', async event => {
             event.preventDefault();
             const button = event.target.querySelector('button'); button.disabled = true;
@@ -308,7 +315,7 @@ window.CatalogCommunity = (() => {
                 await request('/api/auth/email', { method: 'POST', body: JSON.stringify({ email }) });
                 root.querySelector('#code-signin-form').hidden = false;
                 root.querySelector('[name="token"]').focus();
-                root.querySelector('.form-message').textContent = 'Check your email for the sign-in code.';
+                root.querySelector('.form-message').textContent = 'Check your email for the sign-in code. If you don\'t see it, check your spam folder.';
                 button.textContent = 'Send another code';
             } catch (error) { errorMessage(root, error); }
             finally { button.disabled = false; }

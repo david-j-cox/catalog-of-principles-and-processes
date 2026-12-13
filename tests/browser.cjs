@@ -178,7 +178,7 @@ async function run() {
             else if (url.pathname.startsWith('/api/articles/')) body = article;
             else if (url.pathname === '/api/auth/email') { assert.equal(req.postDataJSON().email, 'reader@example.org'); body = { ok: true }; }
             else if (url.pathname === '/api/auth/verify') { assert.equal(req.postDataJSON().token, '123456'); signedIn = true; body = { ok: true }; }
-            else if (url.pathname === '/api/auth/password') { const input = req.postDataJSON(); assert.deepEqual(Object.keys(input).sort(), ['create', 'email', 'password']); passwordAttempts.push(input); if (input.password === 'correct horse') { signedIn = true; body = { user: {} }; } else { status = 400; body = { error: { code: 'INVALID_CREDENTIALS', message: 'Email or password is incorrect.' } }; } }
+            else if (url.pathname === '/api/auth/password') { const input = req.postDataJSON(); assert.deepEqual(Object.keys(input).sort(), ['create', 'email', 'password']); passwordAttempts.push(input); if (input.password === 'correct horse') { signedIn = true; body = { user: {} }; } else if (input.create && input.password === 'new account pass') { body = { user: null, confirmationRequired: true }; } else { status = 400; body = { error: { code: 'INVALID_CREDENTIALS', message: 'Email or password is incorrect.' } }; } }
             else if (url.pathname === '/api/auth/logout') { signedIn = false; body = { ok: true }; }
             else if (url.pathname === '/api/proposals' && req.method() === 'POST') {
                 sent.push(req.postDataJSON());
@@ -204,10 +204,16 @@ async function run() {
         await live.getByText('Email or password is incorrect.').waitFor();
         assert.equal(passwordAttempts.at(-1).create, false);
         assert.equal(await live.locator('#email-signin-form').isVisible(), false, 'code view starts hidden');
+        await live.locator('#password-signin-form [name=password]').fill('new account pass');
+        await live.getByRole('button', { name: 'Create account', exact: true }).click();
+        await live.locator('#code-signin-form').waitFor({ state: 'visible' });
+        assert.equal(await live.locator('#password-signin-form').isVisible(), false, 'confirmation asks for the code in place');
+        assert.ok((await live.locator('.form-message').innerText()).includes('reader@example.org'), 'confirmation names the address');
+        await live.locator('[data-show-panel="password"]').click();
         await live.locator('[data-show-panel="code"]').click();
         assert.equal(await live.locator('#password-signin-form').isVisible(), false, 'password view hides when the code view opens');
         assert.equal(await live.locator('#email-signin-form [name=email]').inputValue(), 'reader@example.org', 'email carries over');
-        await live.getByRole('button', { name: 'Email me a sign-in code' }).click();
+        await live.locator('#email-signin-form button').click();
         await live.locator('[name=token]').fill('123456');
         await live.locator('#code-signin-form button').click();
         await live.waitForFunction(() => !!CatalogCommunity.user);
