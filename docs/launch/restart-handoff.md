@@ -15,7 +15,15 @@ only, no tasks. Held: title_only 1,715; stored_abstract 593; excluded 194; citat
 Baseline env CATALOG_LEGACY_SOURCE_BASELINE=evidence/dual-review/source-continuity-candidates/
 4a1e6635-...json (sha fcb3e3c2...). Full local rehearsal PASSED: 522 batches committed,
 8,955 items, 17,910 AI rows, pool enabled, test reviewer claimed an imported article
-(logs /tmp/catalog-pool-db.VqpBzN, ~1.2 GB local). Hosted load NOT run: needs David's OK.
+(logs /tmp/catalog-pool-db.VqpBzN, ~1.2 GB local).
+HOSTED LOAD DONE Dec 13 with David's approval. 3 MB requests are rejected (HTTP 413);
+2 MB batches pass (rollback tests left hosted unchanged). Re-prepared the same 8,955
+articles as 800 batches (/private/tmp/catalog-hosted-20261204/pool/full2, done.txt lists
+all 800). One transport error on batch 8 (not committed, verified) stopped the first run;
+runner now retries network errors after checking the batch did not commit (66f3bb7); 21
+retries, 0 duplicates. Hosted totals: 8,975 current items, 17,950 AI rows, 0 without a pair,
+8,975 enabled pool, 0 text copies, 0 tasks, 8 saved reviews unchanged; DB 733 MB. Existing
+accounts have 8,969-8,975 articles still available each.
 
 ## December13 — domain and email (in progress)
 
