@@ -1,5 +1,22 @@
 # Restart Handoff
 
+## December13 — load every reviewable article into the validation pool (prepared, local only)
+
+Only the 20 pilot articles were in the pool, so each reviewer could do at most 20.
+David approved loading everything reviewable. Tools (60a00eb): prepare_online.build_item
+(unchanged per-article sealed-artifact checks), tools/coding-review/prepare_pool_import.py,
+pool_import_fixture.py + tests/database/run-pool-import-local.sh (local rehearsal),
+run_pool_import.sh (hosted runner; one transaction per batch, stops on error, resumes via
+done.txt). Read-only hosted snapshot (11,920 articles, 560 excluded, 20 loaded, all v1) at
+/private/tmp/catalog-hosted-20261204/pool/hosted-snapshot.json. Prepared (rollback mode)
+in /private/tmp/catalog-hosted-20261204/pool/full: 8,955 articles, 522 batches <=3 MB, links
+only, no tasks. Held: title_only 1,715; stored_abstract 593; excluded 194; citation differs
+31; already loaded 20; no successful reviewer receipt 6 (total 11,514 with both passes).
+Baseline env CATALOG_LEGACY_SOURCE_BASELINE=evidence/dual-review/source-continuity-candidates/
+4a1e6635-...json (sha fcb3e3c2...). Full local rehearsal PASSED: 522 batches committed,
+8,955 items, 17,910 AI rows, pool enabled, test reviewer claimed an imported article
+(logs /tmp/catalog-pool-db.VqpBzN, ~1.2 GB local). Hosted load NOT run: needs David's OK.
+
 ## December13 — domain and email (in progress)
 
 David chose catalog-of-behavioral-principles-and-processes.org (RDAP: unregistered on
