@@ -10,7 +10,7 @@ const IMPORT_FIELDS = new Set([
   'id', 'title', 'authors', 'url', 'journal', 'year', 'volume', 'issue', 'pages',
   'abstract', 'process', 'processes', 'principles', 'static-equation',
   'static-equation-definitions', 'recursive-equation', 'recursive-equation-definitions',
-  'doi', 'topics', 'unmapped', 'equation-provenance', 'ai-reviewed', 'ai-signoffs',
+  'doi', 'topics', 'unmapped', 'equation-provenance', 'ai-reviewed', 'ai-signoffs', 'evidence-tier',
   'signoffs', 'reviewed', 'correctors', 'review-history', 'contributor', 'needs-human', 'excluded',
   'source', 'provenance', 'ai-provenance', 'ai-review-history', 'source-provenance',
 ]);

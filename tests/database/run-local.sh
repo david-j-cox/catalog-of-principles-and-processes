@@ -25,6 +25,8 @@ run_sql "$DB_TEST_ROOT/tests/database/bootstrap.sql" bootstrap
 run_sql "$DB_TEST_ROOT/supabase/migrations/202609120001_catalog.sql" migration
 run_sql "$DB_TEST_ROOT/tests/database/rls-helper.sql" rls-helper
 run_sql "$DB_TEST_ROOT/supabase/migrations/20260913000421_set_based_catalog_index.sql" index-migration
+run_sql "$DB_TEST_ROOT/supabase/migrations/20261213150000_import_evidence_tier.sql" evidence-tier-migration
+run_sql "$DB_TEST_ROOT/tests/database/import-evidence-tier.sql" evidence-tier-import
 run_sql "$DB_TEST_ROOT/tests/database/regression.sql" regression
 PG_BINDIR="$DB_TEST_BIN" bash "$DB_TEST_ROOT/tests/database/concurrency.sh"
 PG_BINDIR="$DB_TEST_BIN" node "$DB_TEST_ROOT/tests/database/catalog-data-check.cjs"
