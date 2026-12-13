@@ -24,6 +24,16 @@ runner now retries network errors after checking the batch did not commit (66f3b
 retries, 0 duplicates. Hosted totals: 8,975 current items, 17,950 AI rows, 0 without a pair,
 8,975 enabled pool, 0 text copies, 0 tasks, 8 saved reviews unchanged; DB 733 MB. Existing
 accounts have 8,969-8,975 articles still available each.
+ALL REVIEWABLE ARTICLES LOADED (David: "need to get all the articles loaded"). Migration
+20261213170000_human_labels_any_source_tier installed (hash 5b8fee7f...): human labels no
+longer depend on the AI packet tier; labels still need empirical/simulation/mixed. Loaded
+2,308 title_only/stored_abstract articles (193 batches, 7 network retries; AI suggested no
+labels for any of them). Corrected 31 hosted citations (28 titles with scan damage, 3 page
+typos) to the catalog-file values: version 2 + 'edit' revision each, proposal_id null; list
+in evidence/citation-corrections-20261213.json (private); then loaded those 31. Hosted:
+11,314 current items = pool, 22,628 AI rows, 0 unpaired, 0 text copies, 8 saved reviews,
+DB 892 MB. Visible catalog 11,360; not loadable without new AI runs: 40 lacking both AI
+passes, 6 with an AI run missing its receipt.
 
 ## December13 — domain and email (in progress)
 

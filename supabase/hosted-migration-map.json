@@ -21,6 +21,7 @@
     {"local_file": "20261212100000_add_vocabulary_updates.sql", "hosted_version": "20261212100000", "sha256": "16d8ccd00c276cf2d14c2dc178009f7707e47a0ba2d7b95f11d18fe2963032e7"},
     {"local_file": "20261212120000_definition_changes_without_article.sql", "hosted_version": "20261212120000", "sha256": "20c21a147998fa90cb6a7c89c26c97b1b9576d5b21170e0dce17f727495413f7"},
     {"local_file": "20261212140000_add_contributed_definitions.sql", "hosted_version": "20261212140000", "sha256": "03473d4601a4d2ce975fd91a67159f98990ce2e94694de1420522840f92b6a82"},
-    {"local_file": "20261213150000_import_evidence_tier.sql", "hosted_version": "20261213150000", "sha256": "6e01d59b88859e16ac33759908211d3adfb97ce6bb747eafdc84581340ea9dfd"}
+    {"local_file": "20261213150000_import_evidence_tier.sql", "hosted_version": "20261213150000", "sha256": "6e01d59b88859e16ac33759908211d3adfb97ce6bb747eafdc84581340ea9dfd"},
+    {"local_file": "20261213170000_human_labels_any_source_tier.sql", "hosted_version": "20261213170000", "sha256": "5b8fee7fe69900468478cbd28f619cacf66c87dd8e120b978fcbc7d9700f9a64"}
   ]
 }
