@@ -29,6 +29,10 @@ the key was never seen here. Checked in the Supabase dashboard (browser, at Davi
 Magic link/OTP and Confirm sign-up templates already show {{ .Token }} with catalog wording;
 email rate limit already 30/h; nothing changed. Next: David requests a code to his own
 address on the new site; then decide whether to turn Confirm email back on.
+Test Dec 13: code email reached David's Endicott inbox via spam ([EXTERNAL] filter);
+code signed him in. Sign-in box now shows password or email-code view one at a time
+(version b9e9f877, live files match dist). Suggested: Endicott IT allowlist for
+bpcatalog.org; DMARC to quarantine after a few weeks. Pending decision: Confirm email.
 
 ## December12 — contributed definitions (built, local preview only)
 
