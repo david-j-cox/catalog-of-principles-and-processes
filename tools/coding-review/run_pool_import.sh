@@ -14,8 +14,20 @@ for f in "$DIR"/batch-*.sql; do
   (( i < FIRST || i > LAST )) && continue
   grep -qx "$name" "$DONE_FILE" && continue
   sed -E '$ s/^(rollback|commit);$/commit;/' "$f" > "$WORK/$name.sql"
-  out=$("$CLI" db query --linked --project-ref "$REF" --file "$WORK/$name.sql" 2>&1) || { echo "FAIL $name"; echo "$out" | tail -5; exit 1; }
-  if ! grep -q '"items_inserted"' <<<"$out"; then echo "FAIL $name (no import result)"; echo "$out" | tail -5; exit 1; fi
+  # Network errors (no database answer) are retried; before each retry, check whether the
+  # batch already committed so a batch is never loaded twice. Database errors stop the run.
+  attempt=0
+  while :; do
+    attempt=$((attempt+1))
+    out=$("$CLI" db query --linked --project-ref "$REF" --file "$WORK/$name.sql" 2>&1) && grep -q '"items_inserted"' <<<"$out" && break
+    if grep -q 'Transport error\|timed out\|connection reset\|50[234]' <<<"$out" && (( attempt < 4 )); then
+      ids=$(python3 -I -c "import json,sys;b=json.load(open(sys.argv[1]))['batches'][int(sys.argv[2])-1];print(','.join(\"'\"+x+\"'\" for x in b))" "$DIR/articles.json" "$i")
+      landed=$("$CLI" db query --linked --project-ref "$REF" "select count(*) as landed from catalog_private.coding_items where current and article_id::text in ($ids)" 2>&1 | grep -o '"landed": *[0-9]*' | grep -o '[0-9]*$' || true)
+      if [[ -n "$landed" && "$landed" -gt 0 ]]; then out='"items_inserted": (already committed)'; break; fi
+      echo "RETRY $name after network error (attempt $attempt)"; sleep $((attempt * 15)); continue
+    fi
+    echo "FAIL $name"; echo "$out" | tail -5; exit 1
+  done
   echo "$name" >> "$DONE_FILE"
   echo "OK $name $(grep -o '"items_inserted": *[0-9]*' <<<"$out" | head -1)"
   rm -f "$WORK/$name.sql"
