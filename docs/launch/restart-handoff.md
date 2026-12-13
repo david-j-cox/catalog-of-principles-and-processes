@@ -36,6 +36,12 @@ bpcatalog.org (David sent the request); DMARC to quarantine after a few weeks.
 Confirm email turned ON in Supabase at David's request (public settings:
 mailer_autoconfirm=false). Create account now switches straight to the 8-digit code box
 (version bf07e5c2, live community.js matches dist). Branch then fast-forwarded into main.
+main CI (first run) failed at the database step: data.json has carried evidence-tier since
+Sept 17 and seed_catalog/prepare-import rejected it. Fixed in 4fc5a18 (migration
+20261213150000_import_evidence_tier: stored with public AI-review fields; values
+full_text/verified_abstract/stored_abstract/title_only/unavailable). main CI now green
+(run 49154252197). Hosted DB: migration NOT installed yet (awaiting David's approval);
+hosted articles have no evidence-tier (0 of 11920), so only future imports are affected.
 
 ## December12 — contributed definitions (built, local preview only)
 
