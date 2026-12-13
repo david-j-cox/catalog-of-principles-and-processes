@@ -397,6 +397,14 @@ export async function lookupCitation(url, fetchImpl = globalThis.fetch) {
     container: '', publisher: clip(record.publishers?.[0]?.name), volume: '', issue: '', pages: '', doi: '', isbn: value, url: '' };
 }
 
+export function redirectTarget(url, env = {}) {
+  const from = String(env.REDIRECT_FROM_HOSTS || '').split(',').map(host => host.trim().toLowerCase()).filter(Boolean);
+  if (!from.length || !env.APP_ORIGIN) return null;
+  const target = new URL(env.APP_ORIGIN);
+  if (target.protocol !== 'https:' || !from.includes(url.hostname.toLowerCase()) || url.hostname.toLowerCase() === target.hostname) return null;
+  return `${target.origin}${url.pathname}${url.search}`;
+}
+
 export function createWorker(dependencies = {}) {
   const timeoutMs = dependencies.timeoutMs ?? 15000;
   const bodyTimeoutMs = dependencies.bodyTimeoutMs ?? 5000;
@@ -408,6 +416,9 @@ export function createWorker(dependencies = {}) {
       const controller = new AbortController();
       try {
         const url = new URL(request.url);
+        // Old addresses listed in REDIRECT_FROM_HOSTS move permanently to APP_ORIGIN (same path and query).
+        const moved = redirectTarget(url, env);
+        if (moved) return new Response(null, { status: 301, headers: { Location: moved, 'Cache-Control': 'public, max-age=3600' } });
         if (!isApiPath(url.pathname)) {
           if (!['GET', 'HEAD'].includes(request.method)) fail(405, 'METHOD_NOT_ALLOWED', 'This method is not allowed.', { Allow: 'GET, HEAD' });
           if (!env.ASSETS?.fetch) fail(503, 'ASSETS_UNAVAILABLE', 'The catalog assets are unavailable.');

@@ -1,5 +1,18 @@
 # Restart Handoff
 
+## December13 — domain and email (in progress)
+
+David chose catalog-of-behavioral-principles-and-processes.org (RDAP: unregistered on
+Dec 12-13; .com/.net also unregistered) plus a short forwarding domain, bought by David
+in Cloudflare (same account as the Worker). Email via David's existing Resend account;
+SMTP credentials are entered by David in Supabase, never handled here. Prepared: Worker
+redirect, opt-in and inert until configured: REDIRECT_FROM_HOSTS (comma-separated old
+hostnames) -> 301 to APP_ORIGIN with path and query (tests/worker/redirect.test.mjs).
+Switch plan after purchase: pilot vars APP_ORIGIN=https://<domain>,
+REDIRECT_FROM_HOSTS=<workers.dev host>; custom domain attached in Cloudflare; Supabase
+Site URL and redirect allowlist; Google OAuth settings if prompted; deploy; everyone
+signs in once on the new address.
+
 ## December12 — contributed definitions (built, local preview only)
 
 Terms page "From the literature" section and "Add a definition from the literature"
