@@ -21,6 +21,14 @@ redirect list (old entry kept). Verified: /api/config live; all four old/short h
 the new origin with path and query; Google sign-in start -> Supabase -> accounts.google.com
 with redirect_to=<new>/api/auth/callback. Next: Resend domain (bpcatalog.org sender),
 Supabase SMTP, email templates, test; then decide on email confirmation.
+EMAIL Dec 13: Resend domain bpcatalog.org verified (DKIM TXT resend._domainkey, CNAME send,
+CNAME rsend added by Resend auto-configure; DMARC TXT _dmarc "v=DMARC1; p=none;" added by
+David). David created a sending-only Resend key and entered Supabase custom SMTP
+(smtp.resend.com:465, user resend, sender Behavioral Process Catalog <no-reply@bpcatalog.org>);
+the key was never seen here. Checked in the Supabase dashboard (browser, at David's request):
+Magic link/OTP and Confirm sign-up templates already show {{ .Token }} with catalog wording;
+email rate limit already 30/h; nothing changed. Next: David requests a code to his own
+address on the new site; then decide whether to turn Confirm email back on.
 
 ## December12 — contributed definitions (built, local preview only)
 
