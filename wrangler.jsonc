@@ -52,6 +52,14 @@
       "account_id": "7365f3badb59a6c9d247bae566824e0a",
       "workers_dev": true,
       "preview_urls": false,
+      // Custom domains (bought Dec 13 by David). Step 1 attaches them; APP_ORIGIN still the
+      // workers.dev address until step 2 switches it and turns on REDIRECT_FROM_HOSTS.
+      "routes": [
+        { "pattern": "catalog-of-behavioral-principles-and-processes.org", "custom_domain": true },
+        { "pattern": "www.catalog-of-behavioral-principles-and-processes.org", "custom_domain": true },
+        { "pattern": "bpcatalog.org", "custom_domain": true },
+        { "pattern": "www.bpcatalog.org", "custom_domain": true }
+      ],
       "vars": {
         "ENVIRONMENT": "production",
         "APP_ORIGIN": "https://catalog-of-behavioral-principles-and-processes-pilot.behavioral-process-catalog.workers.dev",
