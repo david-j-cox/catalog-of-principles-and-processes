@@ -40,8 +40,8 @@ main CI (first run) failed at the database step: data.json has carried evidence-
 Sept 17 and seed_catalog/prepare-import rejected it. Fixed in 4fc5a18 (migration
 20261213150000_import_evidence_tier: stored with public AI-review fields; values
 full_text/verified_abstract/stored_abstract/title_only/unavailable). main CI now green
-(run 49154252197). Hosted DB: migration NOT installed yet (awaiting David's approval);
-hosted articles have no evidence-tier (0 of 11920), so only future imports are affected.
+(run 49154252197). Hosted DB: migration installed with David's approval after rollback
+rehearsal; hash 6e01d59b... matches; seed_catalog stays private; 11920 articles unchanged.
 
 ## December12 — contributed definitions (built, local preview only)
 
