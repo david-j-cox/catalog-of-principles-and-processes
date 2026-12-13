@@ -32,7 +32,10 @@ address on the new site; then decide whether to turn Confirm email back on.
 Test Dec 13: code email reached David's Endicott inbox via spam ([EXTERNAL] filter);
 code signed him in. Sign-in box now shows password or email-code view one at a time
 (version b9e9f877, live files match dist). Suggested: Endicott IT allowlist for
-bpcatalog.org; DMARC to quarantine after a few weeks. Pending decision: Confirm email.
+bpcatalog.org (David sent the request); DMARC to quarantine after a few weeks.
+Confirm email turned ON in Supabase at David's request (public settings:
+mailer_autoconfirm=false). Create account now switches straight to the 8-digit code box
+(version bf07e5c2, live community.js matches dist). Branch then fast-forwarded into main.
 
 ## December12 — contributed definitions (built, local preview only)
 
