@@ -1,0 +1,102 @@
+# Launch outreach drafts (2026-12-14)
+
+Drafts for David to edit and post. Nothing here has been posted or sent.
+
+Video: `~/Desktop/catalog-walkthrough.mp4` (60 s, 1280x720, H.264, captions burned in,
+no audio). Thumbnail: `~/Desktop/catalog-walkthrough-thumbnail.png`. Re-record with
+`npm run demo` running, then `node docs/outreach/record-walkthrough.cjs` (writes to
+/tmp/catalog-video/raw; convert with ffmpeg as in the handoff).
+
+Facts used below, checked against the live site on 2026-12-14: 11,320 articles; JEAB,
+Behavioural Processes, JEP: Animal Learning and Cognition; 1958 to 2026; two independent
+AI reviews per article; Research Grade = two or more people saved identical labels;
+228 terms; moderator applications reviewed by David.
+
+---
+
+## LinkedIn post
+
+Behavior analysis has more than 65 years of experimental literature. What we do not have
+is a map of it: which behavioral processes and principles each experiment studied, and
+which of them combine to make up a behavioral system.
+
+The Catalog of Behavioral Principles and Processes is an attempt to build that map. It
+indexes about 11,000 articles from JEAB, Behavioural Processes, and JEP: Animal Learning
+and Cognition, published from 1958 to 2026. Every article has been labeled by two
+independent AI reviews. Those labels are a first pass. The catalog becomes useful for
+research only after people who know this literature check them.
+
+That is where I could use help. If you are a faculty member, student, researcher, or
+practitioner with a background in the experimental analysis of behavior, you can:
+
+- Create a free account and review articles. You confirm or correct the AI labels; when
+  two people independently save the same labels, the article is marked Research Grade.
+- Add definitions from the literature, or suggest new terms, on the Terms page.
+- Volunteer as a moderator to review suggested terms, definitions, and corrections.
+
+The one-minute walkthrough below shows how each of these works.
+
+bpcatalog.org
+
+#BehaviorAnalysis #ExperimentalAnalysisOfBehavior #OpenScience
+
+---
+
+## Listserv email
+
+Subject: Help check the Catalog of Behavioral Principles and Processes (about 11,000 EAB articles)
+
+Colleagues,
+
+I am writing to ask for help with a project that may interest people who work with the
+basic behavior-analytic literature.
+
+The Catalog of Behavioral Principles and Processes (bpcatalog.org) indexes about 11,000
+articles from JEAB, Behavioural Processes, and JEP: Animal Learning and Cognition,
+published from 1958 to 2026. The goal is to identify which behavioral processes and
+principles each experiment studied, so that we can ask which of them combine to make up
+a behavioral system, and so that anyone can search the literature by process, principle,
+author, or equation.
+
+Every article has already been labeled by two independent AI reviews. Those labels are a
+starting point, not a result. The catalog needs people with training in behavior analysis
+to check them. There are three ways to help:
+
+1. Review articles. Create a free account and open Validate Articles. You see the article
+   beside the AI labels and confirm or correct them. When two people independently save
+   the same labels, the article is marked Research Grade.
+2. Improve the vocabulary. The Terms page lists each catalog definition beside how
+   Catania (2013) and Cooper, Heron, and Heward (2020) treat the same term. You can add a
+   definition from the literature with a citation, or suggest a new term.
+3. Moderate. Moderators review suggested terms, contributed definitions, and catalog
+   corrections. You can apply from the Contributors page or your account menu; I review
+   each application.
+
+A one-minute walkthrough: [VIDEO LINK]
+
+Contributors can choose to be credited by name on the site. Questions and suggestions are
+welcome at contact@bpcatalog.org.
+
+Thank you for considering it, and please forward this to students or colleagues who
+might be interested.
+
+David J. Cox
+
+---
+
+## Optional narration (about 140 words, read over the 60-second video)
+
+[0:00 About] This is the Catalog of Behavioral Principles and Processes: about eleven
+thousand experimental articles from JEAB, Behavioural Processes, and JEP: Animal Learning
+and Cognition.
+[0:10] The question is simple to state: what processes and principles did each experiment
+study, and which combine to make up a behavioral system?
+[0:18 Map] Every article was labeled by two independent AI reviews. Each square here is
+an article; the colors show how many people have checked it.
+[0:26 Catalog] You can search by process, principle, author, or equation.
+[0:33 Terms] The Terms page shows each definition beside how two standard textbooks treat
+it.
+[0:42 Validate] The main way to help is reviewing: confirm or correct the AI labels. When
+two people agree, the article becomes Research Grade.
+[0:50 Contributors] If you want to do more, volunteer as a moderator.
+[0:56] Create a free account at bpcatalog.org.
