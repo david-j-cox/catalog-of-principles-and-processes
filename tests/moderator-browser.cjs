@@ -54,6 +54,12 @@ async function runModeratorBrowser() {
                 await page.goto(preview.origin + '/?validate=1');
                 await page.locator('#account-button').click();
             }
+            await page.goto(preview.origin + '/');
+            await page.locator('.nav-btn[data-view="contributors"]').click();
+            await page.locator('#contributors-view .volunteer-moderator').click();
+            await page.getByText('Apply to be a moderator', { exact: true }).waitFor();
+            assert.equal(await page.locator('#about-view .volunteer-moderator').count(), 1, 'About page also links to the application');
+            await page.keyboard.press('Escape');
             await account();
             await page.getByRole('button', { name: 'Moderator application', exact: true }).click();
             const statement = 'I have experience checking scientific evidence. <img src=x onerror="window.__moderatorXSS=1">';

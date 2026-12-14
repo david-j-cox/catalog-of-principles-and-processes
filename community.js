@@ -347,6 +347,7 @@ window.CatalogCommunity = (() => {
 
     function bindAccount() {
         document.getElementById('account-button').addEventListener('click', () => state.user ? showProfile() : showAuth());
+        document.querySelectorAll('.volunteer-moderator').forEach(button => button.addEventListener('click', volunteer));
         document.getElementById('activity-button').addEventListener('click', () => { if (!codingOnly && !validationOnly) showActivity(false); });
         document.getElementById('moderation-button').addEventListener('click', () => { if (!codingOnly && !validationOnly) showActivity(true); });
         document.getElementById('signout-button').addEventListener('click', async () => {
@@ -410,6 +411,13 @@ window.CatalogCommunity = (() => {
             } catch (error) { errorMessage(root, error); }
             finally { button.disabled = false; }
         });
+    }
+
+    // Public entry point for the moderator application (Contributors and About pages).
+    function volunteer() {
+        if (!state.config?.authEnabled) { showErrorMessage('Accounts are not available on this copy of the catalog. Visit catalog-of-behavioral-principles-and-processes.org to volunteer.'); return; }
+        if (!state.user) { showAuth(); return; }
+        if (state.user.role === 'admin') showModeratorManagement(); else showModeratorApplication();
     }
 
     async function showModeratorApplication() {
@@ -537,6 +545,6 @@ window.CatalogCommunity = (() => {
     }
 
     return { get user() { return state.user; }, get config() { return state.config; }, initialize, refreshSession,
-        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, history, contributors, coding, validation, terms, definitions, showTermReview, reviewMap, articleAi,
+        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, volunteer, history, contributors, coding, validation, terms, definitions, showTermReview, reviewMap, articleAi,
         clearCache() { details.clear(); searchIndex = undefined; } };
 })();
