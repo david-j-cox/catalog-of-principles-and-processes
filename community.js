@@ -424,7 +424,7 @@ window.CatalogCommunity = (() => {
                 content.innerHTML = `<p>Application status: <strong>${esc(application.status)}</strong></p><p>${esc(application.statement)}</p>
                     ${application.decision_note ? `<p>Operator's response: ${esc(application.decision_note)}</p>` : ''}
                     ${application.status === 'approved' ? `<p>Moderator access: ${application.active ? 'active' : 'removed'}</p>` : ''}
-                    <p>For reconsideration, contact <a href="mailto:cox.david.j@gmail.com">David J. Cox</a>.</p>`;
+                    <p>For reconsideration, contact <a href="mailto:contact@bpcatalog.org">contact@bpcatalog.org</a>.</p>`;
                 return;
             }
             if (state.user.role === 'moderator') { content.textContent = 'You already have moderator access.'; return; }

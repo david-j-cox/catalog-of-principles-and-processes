@@ -1,4 +1,4 @@
-// Behavioral Process Catalog - JavaScript Functionality
+// Catalog of Behavioral Principles and Processes - JavaScript Functionality
 
 // HTML-escape a string to prevent XSS when inserting into innerHTML
 function escapeHtml(str) {
