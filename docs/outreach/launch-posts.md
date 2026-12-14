@@ -2,10 +2,12 @@
 
 Drafts for David to edit and post. Nothing here has been posted or sent.
 
-Video: `~/Desktop/catalog-walkthrough.mp4` (75 s, 1280x720, H.264, captions burned in,
-no audio). Starts signed out and walks through sign-up with a placeholder account
-(jordan.reviewer@example.org; all sign-up calls answered by the recording script, no real
-account). Draft with synthetic narration: `~/Desktop/catalog-walkthrough-narrated-draft.mp4`. Thumbnail: `~/Desktop/catalog-walkthrough-thumbnail.png`. Re-record with
+Video: `~/Desktop/catalog-walkthrough-narrated.mp4` (78 s, 1280x720, H.264 + AAC, captions
+burned in, narration in David's ElevenLabs voice clone from oh-behave-podcast/.env, rendered
+with `python3 -I docs/outreach/render-narration.py lines.tsv outdir`). Silent version:
+`~/Desktop/catalog-walkthrough.mp4`. Starts signed out and walks through sign-up with a
+placeholder account (jordan.reviewer@example.org; all sign-up calls answered by the
+recording script, no real account). Thumbnail: `~/Desktop/catalog-walkthrough-thumbnail.png`. Re-record with
 `npm run demo` running, then `node docs/outreach/record-walkthrough.cjs` (writes to
 /tmp/catalog-video/raw; convert with ffmpeg as in the handoff).
 
@@ -86,7 +88,7 @@ David J. Cox
 
 ---
 
-## Narration (timed to the 75-second video; start times in seconds)
+## Narration (each line starts when its caption appears)
 
 - 1 s: This is the Catalog of Behavioral Principles and Processes: about eleven thousand articles from three journals.
 - 7 s: What processes and principles did each experiment study, and which combine to make up a behavioral system?

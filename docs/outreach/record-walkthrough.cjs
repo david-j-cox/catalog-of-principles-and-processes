@@ -29,7 +29,7 @@ const BASE = 'http://127.0.0.1:54198';
     let el = document.getElementById('vid-caption');
     if (!el) { el = document.createElement('div'); el.id = 'vid-caption';
       Object.assign(el.style, { position: 'fixed', left: '50%', bottom: '28px', transform: 'translateX(-50%)', zIndex: 99999, maxWidth: '1040px', width: 'calc(100% - 120px)',
-        background: 'rgba(8,12,18,0.92)', color: '#fff', border: '1px solid #4a9eba', borderRadius: '10px', padding: '14px 22px', font: '600 24px/1.35 Inter, system-ui, sans-serif', textAlign: 'center', boxShadow: '0 6px 24px rgba(0,0,0,.5)' }); }
+        background: 'rgba(8,12,18,0.92)', color: '#fff', border: '1px solid #4a9eba', borderRadius: '10px', padding: '14px 22px', font: '600 24px/1.35 Inter, system-ui, sans-serif', textAlign: 'center', textWrap: 'balance', boxShadow: '0 6px 24px rgba(0,0,0,.5)' }); }
     const host = document.querySelector('dialog[open]') || document.body; if (el.parentElement !== host) { host.appendChild(el); if (host.tagName === 'DIALOG') host.style.overflow = 'visible'; }
     el.innerHTML = t + (s ? `<div style="font-weight:400;font-size:18px;color:#c9d1d9;margin-top:4px">${s}</div>` : '');
   }, [text, sub]));
@@ -40,16 +40,16 @@ const BASE = 'http://127.0.0.1:54198';
   // 1. What it is and why
   await page.goto(BASE + '/'); await page.waitForLoadState('networkidle'); await clean();
   await caption('Catalog of Behavioral Principles and Processes', 'About 11,000 articles from JEAB, Behavioural Processes, and JEP: Animal Learning &amp; Cognition, 1958 to 2026');
-  await wait(5000);
+  await wait(6300);
   await page.mouse.wheel(0, 420); await wait(700);
-  await caption('The question: what behavioral processes and principles has each experiment studied?', 'And which ones combine to make up a behavioral system?');
-  await wait(5500);
+  await caption('What behavioral processes and principles did each experiment study?', 'And which ones combine to make up a behavioral system?');
+  await wait(6400);
 
   // 2. What anyone can do without an account
   await tab('review-map'); await wait(1000);
   await page.evaluate(() => { const el = document.querySelector('#review-map-stage'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 170); }); await wait(300);
   await caption('Every article was labeled by two independent AI reviews', 'Each square is an article, by year. Colors show how many people have checked it.');
-  await wait(5500);
+  await wait(5900);
   await tab('catalog'); await wait(700);
   await caption('Anyone can search the catalog', 'by process, principle, author, or equation');
   const search = page.locator('#search-input, input[type="search"]').first();
@@ -64,7 +64,7 @@ const BASE = 'http://127.0.0.1:54198';
   // 3. Sign up
   await tab('validate'); await page.evaluate(() => window.scrollTo(0, 0)); await wait(1200);
   await caption('The AI labels need checking by people who know this literature', 'To help, create a free account');
-  await wait(4000);
+  await wait(4500);
   await page.click('#validation-signin'); await page.waitForSelector('dialog[open] #password-signin-form'); await wait(300);
   await caption('Sign up with Google, or with your email and a password');
   await wait(1500);
