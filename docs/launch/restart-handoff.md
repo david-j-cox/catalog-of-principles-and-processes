@@ -1,5 +1,15 @@
 # Restart Handoff
 
+## December14 — moderators, volunteer button, Pages forward, pre-share fixes
+
+Pre-share fixes (David approved, via Chrome): Supabase leaked-password protection ON
+(reopened to confirm); Cloudflare RUM/Web Analytics disabled for the .org zone (beacon gone
+from live HTML ~30 s later). Volunteer as a moderator button on Contributors + About
+(096b3b1). Moderators may now review/decide term proposals and definition changes, never
+their own (operator may): migration 20261214090000 installed after rollback rehearsal, hash
+462768e8...; Worker/UI allow moderator role (6585c81). GitHub Pages copy now forwards to the
+.org (script.js) once main is updated. Needs David's deploy for the UI parts.
+
 ## December14 — site name, link previews, contact address (LIVE)
 
 One name everywhere: "Catalog of Behavioral Principles and Processes" (header, tab, footer,
