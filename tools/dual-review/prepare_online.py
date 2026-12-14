@@ -45,6 +45,14 @@ def reject_local_pointers(value):
             reject_local_pointers(item)
 
 
+def _invalid(review, answer, assignment):
+    try:
+        review.validate(answer, assignment)
+        return False
+    except (ValueError, KeyError, TypeError):
+        return True
+
+
 def build_item(review, rows, entry, seen):
     """Build one exact import item from the original sealed A/B artifacts; raises on any mismatch."""
     require(set(entry) <= {'uuid', 'article_version', 'user_ids', 'expected_current', 'redistribution'} and {'uuid', 'article_version', 'user_ids'} <= set(entry), 'Invalid import plan fields')
@@ -77,11 +85,24 @@ def build_item(review, rows, entry, seen):
         matching = [record for record in packet['records'] if record['uuid'] == aid]
         require(len(matching) == 1 and matching[0] == source, 'Original packet evidence differs from current source')
         receipt = load(review.runtime / 'executions' / assignment['assignment_id'] / 'receipt.json')
-        require(receipt and receipt['reviewer_id'] == row['reviewer_id'] and receipt['status'] in ('complete', 'partial_rejected'), 'Actual successful reviewer receipt required')
+        require(receipt and receipt['reviewer_id'] == row['reviewer_id'] and receipt['status'] in ('complete', 'partial_rejected', 'failed'), 'Actual successful reviewer receipt required')
+        recovered = receipt['status'] == 'failed'
+        if recovered:
+            # David, 2026-12-14: a run marked failed only because other articles' answers broke a
+            # coding rule at ingest. Accept this article's answer only if it is present unchanged in
+            # the run's own output and passes full validation; the original receipt is untouched.
+            require('ingest' in str(receipt.get('error', '')) and 'ValueError' in str(receipt.get('error', '')), 'Actual successful reviewer receipt required')
+            output = packet_dir / 'output.jsonl'
+            answers = [json.loads(line) for line in output.read_text().splitlines() if line.strip()] if output.is_file() else []
+            require(sum(1 for answer in answers if answer.get('uuid') == aid) == 1 and row in answers, 'Actual successful reviewer receipt required')
+            review.validate(row, assignment)
+            require(any(answer != row and _invalid(review, answer, assignment) for answer in answers), 'Actual successful reviewer receipt required')
         threads = receipt.get('thread_ids', [])
         require(len(threads) == 1 and isinstance(threads[0], str) and threads[0], 'Actual reviewer thread identity required')
         assessments.append({'review_bytes': canonical(row), 'review_hash': digest(row), 'assignment': assignment,
                             'reviewer_id': row['reviewer_id'], 'thread_id': threads[0]})
+        if recovered:
+            assessments[-1]['recovered_from_failed_run'] = True
     require(assessments[0]['reviewer_id'] != assessments[1]['reviewer_id'] and assessments[0]['thread_id'] != assessments[1]['thread_id'] and assessments[0]['assignment']['assignment_id'] != assessments[1]['assignment']['assignment_id'], 'Independent reviewer identities required')
     index = review.index.get(aid, {})
     link = public_link(index.get('source_url') or source['citation'].get('url'))

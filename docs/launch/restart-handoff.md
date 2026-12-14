@@ -34,6 +34,15 @@ in evidence/citation-corrections-20261213.json (private); then loaded those 31. 
 11,314 current items = pool, 22,628 AI rows, 0 unpaired, 0 text copies, 8 saved reviews,
 DB 892 MB. Visible catalog 11,360; not loadable without new AI runs: 40 lacking both AI
 passes, 6 with an AI run missing its receipt.
+Dec 14 (David): the 40 were catalog duplicates (data.json excluded='duplicate', hosted not);
+originals all in the pool. Marked the 40 excluded on hosted after a rollback rehearsal (ids
+in evidence/duplicates-excluded-20261214.json, private); hosted excluded 560 -> 600. The 6:
+two Nov 14 runs (A 88037284..., B cc7e4bad...) were marked failed at ingest by OTHER
+articles' invalid answers; these 6 answers (11 passes) are present unchanged in each run's
+output.jsonl and validate. prepare_online.build_item now accepts a 'failed' receipt only
+in that case (ingest ValueError, this answer unchanged in output and valid, another answer
+invalid) and marks the assessment recovered_from_failed_run; receipts untouched. Loaded the
+6. FINAL: every visible article (11,320) is in the pool; 22,640 AI rows, 0 unpaired.
 
 ## December13 — domain and email (in progress)
 
