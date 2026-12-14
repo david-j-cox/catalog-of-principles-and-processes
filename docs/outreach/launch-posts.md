@@ -2,8 +2,10 @@
 
 Drafts for David to edit and post. Nothing here has been posted or sent.
 
-Video: `~/Desktop/catalog-walkthrough.mp4` (60 s, 1280x720, H.264, captions burned in,
-no audio). Thumbnail: `~/Desktop/catalog-walkthrough-thumbnail.png`. Re-record with
+Video: `~/Desktop/catalog-walkthrough.mp4` (75 s, 1280x720, H.264, captions burned in,
+no audio). Starts signed out and walks through sign-up with a placeholder account
+(jordan.reviewer@example.org; all sign-up calls answered by the recording script, no real
+account). Draft with synthetic narration: `~/Desktop/catalog-walkthrough-narrated-draft.mp4`. Thumbnail: `~/Desktop/catalog-walkthrough-thumbnail.png`. Re-record with
 `npm run demo` running, then `node docs/outreach/record-walkthrough.cjs` (writes to
 /tmp/catalog-video/raw; convert with ffmpeg as in the handoff).
 
@@ -84,19 +86,19 @@ David J. Cox
 
 ---
 
-## Optional narration (about 140 words, read over the 60-second video)
+## Narration (timed to the 75-second video; start times in seconds)
 
-[0:00 About] This is the Catalog of Behavioral Principles and Processes: about eleven
-thousand experimental articles from JEAB, Behavioural Processes, and JEP: Animal Learning
-and Cognition.
-[0:10] The question is simple to state: what processes and principles did each experiment
-study, and which combine to make up a behavioral system?
-[0:18 Map] Every article was labeled by two independent AI reviews. Each square here is
-an article; the colors show how many people have checked it.
-[0:26 Catalog] You can search by process, principle, author, or equation.
-[0:33 Terms] The Terms page shows each definition beside how two standard textbooks treat
-it.
-[0:42 Validate] The main way to help is reviewing: confirm or correct the AI labels. When
-two people agree, the article becomes Research Grade.
-[0:50 Contributors] If you want to do more, volunteer as a moderator.
-[0:56] Create a free account at bpcatalog.org.
+- 1 s: This is the Catalog of Behavioral Principles and Processes: about eleven thousand articles from three journals.
+- 7 s: What processes and principles did each experiment study, and which combine to make up a behavioral system?
+- 14 s: Every article was labeled by two independent AI reviews. The colors show how many people have checked it.
+- 20 s: Anyone can search the catalog by process, principle, author, or equation.
+- 26 s: The Terms page defines every label, beside how two standard textbooks treat it.
+- 33 s: These AI labels need checking by people who know this literature.
+- 37 s: Sign up with Google, or with your email and a password.
+- 42 s: Enter the code we email you.
+- 46 s: Add your name, and choose whether to be credited.
+- 50 s: Each article opens beside the AI labels. Add or remove labels.
+- 55 s: Then select Confirm. When two people agree, the article becomes Research Grade.
+- 61 s: Want to do more? Volunteer as a moderator.
+- 64 s: Tell us about your experience, and submit.
+- 70 s: Get started at bpcatalog.org.
