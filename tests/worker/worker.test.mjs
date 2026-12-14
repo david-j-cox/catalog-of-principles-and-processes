@@ -767,7 +767,7 @@ test('setting a password requires a signed-in user', async () => {
   assert.ok(!app.calls.some(call => call.name === 'updateUser'));
 });
 
-test('term proposals validate input, never grant vocabulary changes, and only the operator can review', async () => {
+test('term proposals validate input, never grant vocabulary changes, and only moderators or the operator can review', async () => {
   const valid = { term: 'Response Latency Drift', kind: 'measure', definition: 'Change in response latency across trials.', rationale: 'Existing latency terms describe one measurement, not a trend.', similarTerms: ['Latency'], taskId: ID, requestId: REQUEST_ID };
   let app = harness();
   let response = await app.fetch(request('/api/terms/proposals', { method: 'POST', body: valid }));
@@ -779,12 +779,15 @@ test('term proposals validate input, never grant vocabulary changes, and only th
     await expectError(await app.fetch(request('/api/terms/proposals', { method: 'POST', body: { ...valid, ...change } })), 400);
     assert.ok(!app.calls.some(entry => entry.name === 'propose_term'));
   }
-  for (const role of ['contributor', 'moderator']) {
+  for (const role of ['contributor']) {
     app = harness({ profile: { ...PROFILE, role } });
     await expectError(await app.fetch(request('/api/terms/review')), 403, 'FORBIDDEN');
     await expectError(await app.fetch(request(`/api/terms/review/${ID}/decision`, { method: 'POST', body: { decision: 'accepted' } })), 403, 'FORBIDDEN');
     assert.ok(!app.calls.some(entry => ['term_proposals', 'decide_term_proposal'].includes(entry.name)));
   }
+  app = harness({ profile: { ...PROFILE, role: 'moderator' } });
+  await app.fetch(request('/api/terms/review'));
+  assert.deepEqual(app.calls.find(entry => entry.name === 'term_proposals').args, { p_status: 'pending' }, 'moderators can open the queue');
   app = harness({ profile: { ...PROFILE, role: 'admin' } });
   await app.fetch(request('/api/terms/review'));
   assert.deepEqual(app.calls.find(entry => entry.name === 'term_proposals').args, { p_status: 'pending' });

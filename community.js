@@ -183,7 +183,7 @@ window.CatalogCommunity = (() => {
 
     async function showTermReview(status = 'pending') {
         const userId = state.user?.id;
-        if (!userId || state.user.role !== 'admin') return;
+        if (!userId || !['moderator', 'admin'].includes(state.user.role)) return;
         const root = dialog('Term proposals', '<div class="term-review-content" aria-live="polite">Loading proposals…</div>');
         try {
             const result = await terms.review(status);
@@ -370,7 +370,7 @@ window.CatalogCommunity = (() => {
             <button class="submit-btn" type="submit">Save preferences</button></form>
             ${state.config.validationEnabled === true ? '<p class="account-validation-credit" role="status">Loading your review credit…</p><a href="?validate=1">Continue validating articles</a>' : ''}
             <form id="set-password-form" class="community-form"><label>New password<input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="72"></label><button type="submit">Set password</button></form>
-            ${state.user.role === 'admin' ? '<p><button type="button" id="term-review-action">Review term proposals</button></p>' : ''}
+            ${['moderator', 'admin'].includes(state.user.role) ? '<p><button type="button" id="term-review-action">Review term proposals</button></p>' : ''}
             <section class="my-term-proposals" hidden><h3>Your term proposals</h3><ul></ul></section>
             <p><button type="button" id="moderator-account-action">${state.user.role === 'admin' ? 'Manage moderators' : 'Moderator application'}</button></p>`);
         root.querySelector('#term-review-action')?.addEventListener('click', () => { root.close(); showTermReview(); });

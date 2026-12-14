@@ -750,7 +750,7 @@ export function createWorker(dependencies = {}) {
       return json(await rpc('decide_contributed_definition', { p_id: uuid(id), p_decision: body.decision, p_note: body.note == null ? null : string(body.note, 2000, { empty: true }) }));
     }
     if (name === 'term_review' || name === 'term_decision') {
-      if (user.role !== 'admin') fail(403, 'FORBIDDEN', 'Only the operator can review term proposals.');
+      if (user.role !== 'moderator' && user.role !== 'admin') fail(403, 'FORBIDDEN', 'Moderator access is required to review term proposals.');
       if (name === 'term_review') {
         const status = url.searchParams.get('status') || 'pending';
         if (!['pending', 'accepted', 'declined'].includes(status)) fail(400, 'INVALID_INPUT', 'Unknown status.');

@@ -1,5 +1,10 @@
 // Catalog of Behavioral Principles and Processes - JavaScript Functionality
 
+// The read-only GitHub Pages copy forwards visitors to the live site (David, 2026-12-14).
+if (location.hostname === 'david-j-cox.github.io') {
+    location.replace('https://catalog-of-behavioral-principles-and-processes.org/' + location.search + location.hash);
+}
+
 // HTML-escape a string to prevent XSS when inserting into innerHTML
 function escapeHtml(str) {
     if (str == null || str === '') return '';

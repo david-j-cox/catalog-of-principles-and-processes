@@ -353,7 +353,7 @@ window.CatalogValidation = (() => {
         const flag = document.getElementById('validation-term-flag');
         flag.onclick = () => CatalogCommunity.showTermReview();
         async function refreshTermFlag() {
-            if (CatalogCommunity.user?.role !== 'admin') { flag.hidden = true; return; }
+            if (!['moderator', 'admin'].includes(CatalogCommunity.user?.role)) { flag.hidden = true; return; }
             try {
                 const count = Number((await CatalogCommunity.terms.review()).pending_count) || 0;
                 flag.textContent = count ? `Term proposals to review (${count})` : 'Term proposals';
