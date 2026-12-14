@@ -8,7 +8,10 @@ from live HTML ~30 s later). Volunteer as a moderator button on Contributors + A
 (096b3b1). Moderators may now review/decide term proposals and definition changes, never
 their own (operator may): migration 20261214090000 installed after rollback rehearsal, hash
 462768e8...; Worker/UI allow moderator role (6585c81). GitHub Pages copy now forwards to the
-.org (script.js) once main is updated. Needs David's deploy for the UI parts.
+.org (verified: Pages ?terms=1 lands on the .org ?terms=1). LIVE: David deployed version
+87c1bb4a; live index/script/community/validation-workspace match dist; volunteer buttons
+present; no analytics beacon; smoke test (all tabs, 228 terms, 11,320 map cells, Validate) no
+page errors. Site cleared for public sharing.
 
 ## December14 — site name, link previews, contact address (LIVE)
 
