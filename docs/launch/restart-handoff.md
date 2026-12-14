@@ -8,8 +8,9 @@ replaces David's Gmail on the privacy page and moderator-decision message (7f37f
 Cloudflare Email Routing for bpcatalog.org set up by David: destination Gmail verified,
 rule contact@ -> Gmail active, catch-all disabled (drop), MX route1/2/3.mx.cloudflare.net,
 SPF include:_spf.mx.cloudflare.net, DKIM cf2024-1; Resend records and DMARC unchanged.
-Deployed by David, version 6457a81f. Pending: Supabase sender name/templates still use old
-names (ask David before changing).
+Deployed by David, version 6457a81f. Supabase (David approved, via Chrome): SMTP sender name
+now 'Catalog of Behavioral Principles and Processes' (sender no-reply@bpcatalog.org, host and
+stored key unchanged); Magic link and Confirm sign-up templates renamed, code placeholder intact.
 
 ## December13 — load every reviewable article into the validation pool (prepared, local only)
 
