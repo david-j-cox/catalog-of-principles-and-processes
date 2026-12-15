@@ -1,5 +1,18 @@
 # Restart Handoff
 
+## December15 — contributor profiles; walkthrough video
+
+Contributor profiles (David approved build + install): My account opens with "Your
+contributions" (reviews, Research Grade articles, accepted additions, confirmed/changed/
+couldn't-assess, top 10 processes and principles, first review month). Public profile only
+for people with public credit and a display name, opened from their name on Contributors.
+Counts only; no email, user id or article list. Migration 20261215100000 installed after
+rollback rehearsal, hash 2524de2f...; live read-only check: expected fields, no leaks.
+Worker routes /api/profile/summary (signed in) and /api/contributors/:id (public).
+Tests: 21 DB assertions, worker test, full unit + browser suites pass. Needs David's deploy.
+Catalog has no automatic article intake (scheduled checks stay deleted); refresh is
+on request. Walkthrough video and outreach drafts: docs/outreach/.
+
 ## December14 — moderators, volunteer button, Pages forward, pre-share fixes
 
 Pre-share fixes (David approved, via Chrome): Supabase leaked-password protection ON

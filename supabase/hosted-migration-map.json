@@ -23,6 +23,7 @@
     {"local_file": "20261212140000_add_contributed_definitions.sql", "hosted_version": "20261212140000", "sha256": "03473d4601a4d2ce975fd91a67159f98990ce2e94694de1420522840f92b6a82"},
     {"local_file": "20261213150000_import_evidence_tier.sql", "hosted_version": "20261213150000", "sha256": "6e01d59b88859e16ac33759908211d3adfb97ce6bb747eafdc84581340ea9dfd"},
     {"local_file": "20261213170000_human_labels_any_source_tier.sql", "hosted_version": "20261213170000", "sha256": "5b8fee7fe69900468478cbd28f619cacf66c87dd8e120b978fcbc7d9700f9a64"},
-    {"local_file": "20261214090000_moderators_review_term_proposals.sql", "hosted_version": "20261214090000", "sha256": "462768e8211e950f2d82d2f00d84bd16f956ed93a37affac161f4dbb84b8cac2"}
+    {"local_file": "20261214090000_moderators_review_term_proposals.sql", "hosted_version": "20261214090000", "sha256": "462768e8211e950f2d82d2f00d84bd16f956ed93a37affac161f4dbb84b8cac2"},
+    {"local_file": "20261215100000_add_contributor_profiles.sql", "hosted_version": "20261215100000", "sha256": "2524de2fa9088428c1345addcc18d0fd9247a4ea8efb2adccad61a6ee7e658da"}
   ]
 }
