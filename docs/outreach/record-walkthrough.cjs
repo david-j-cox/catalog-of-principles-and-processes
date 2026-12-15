@@ -40,7 +40,7 @@ const BASE = 'http://127.0.0.1:54198';
   // 1. What it is and why
   await page.goto(BASE + '/'); await page.waitForLoadState('networkidle'); await clean();
   await caption('Catalog of Behavioral Principles and Processes', 'About 11,000 articles from JEAB, Behavioural Processes, and JEP: Animal Learning &amp; Cognition, 1958 to 2026');
-  await wait(6300);
+  await wait(6900);
   await page.mouse.wheel(0, 420); await wait(700);
   await caption('What behavioral processes and principles did each experiment study?', 'And which ones combine to make up a behavioral system?');
   await wait(6400);
@@ -49,7 +49,7 @@ const BASE = 'http://127.0.0.1:54198';
   await tab('review-map'); await wait(1000);
   await page.evaluate(() => { const el = document.querySelector('#review-map-stage'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 170); }); await wait(300);
   await caption('Every article was labeled by two independent AI reviews', 'Each square is an article, by year. Colors show how many people have checked it.');
-  await wait(5900);
+  await wait(6400);
   await tab('catalog'); await wait(700);
   await caption('Anyone can search the catalog', 'by process, principle, author, or equation');
   const search = page.locator('#search-input, input[type="search"]').first();
@@ -64,7 +64,7 @@ const BASE = 'http://127.0.0.1:54198';
   // 3. Sign up
   await tab('validate'); await page.evaluate(() => window.scrollTo(0, 0)); await wait(1200);
   await caption('The AI labels need checking by people who know this literature', 'To help, create a free account');
-  await wait(4500);
+  await wait(4800);
   await page.click('#validation-signin'); await page.waitForSelector('dialog[open] #password-signin-form'); await wait(300);
   await caption('Sign up with Google, or with your email and a password');
   await wait(1500);
@@ -87,16 +87,16 @@ const BASE = 'http://127.0.0.1:54198';
   await page.waitForSelector('#validation-save', { timeout: 15000 }); await wait(400);
   await page.evaluate(() => { const el = document.querySelector('#validation-save')?.closest('form') || document.querySelector('#validation-save'); const h = [...document.querySelectorAll('h3,h4,strong')].find(x => /Article labels/i.test(x.textContent)); const t = h || el; window.scrollTo(0, t.getBoundingClientRect().top + scrollY - 200); }); await wait(300);
   await caption('Start reviewing: each article opens beside the AI labels', 'Read the article, then add or remove labels');
-  await wait(4500);
+  await wait(4900);
   await page.locator('#validation-save').scrollIntoViewIfNeeded(); await page.mouse.wheel(0, 120); await wait(600);
   await caption('Select Confirm to save your review', 'When two people save the same labels, the article becomes Research Grade');
-  await wait(4500);
+  await wait(5500);
 
   // 5. Do more
   await tab('contributors'); await wait(900);
   await page.evaluate(() => { const el = document.querySelector('#contributors-view .volunteer-panel'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 140); }); await wait(400);
   await caption('Want to do more? Volunteer as a moderator', 'Moderators review suggested terms, definitions from the literature, and catalog corrections');
-  await wait(2500);
+  await wait(4000);
   await page.locator('#contributors-view .volunteer-moderator').click(); await page.waitForSelector('dialog[open] .moderator-content textarea'); await wait(200);
   await caption('Tell us about your experience and submit', 'David J. Cox reviews each application');
   await type('dialog[open] .moderator-content textarea', 'Graduate student in behavior analysis; I have read widely in the choice literature.');
