@@ -11,6 +11,9 @@ const BASE = 'http://127.0.0.1:54198';
   let user = null;
   const newUser = { id: '90000000-0000-4000-8000-000000000002', email: 'jordan.reviewer@example.org', displayName: '', publicCredit: false, role: 'contributor' };
   const ok = (r, body) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+  // Map of Articles: use the live site's public review-map data (saved from the live API before recording).
+  await page.route('**/api/review-map*', r => { const part = new URL(r.request().url()).searchParams.get('part');
+    r.fulfill({ status: 200, contentType: 'application/json', body: require('fs').readFileSync(`/tmp/catalog-video/live-${part}.json`, 'utf8') }); });
   await page.route('**/api/config', r => ok(r, { mode: 'live', authEnabled: true, githubEnabled: false, googleEnabled: true, codingEnabled: false, validationEnabled: true }));
   await page.route('**/api/session', r => ok(r, { user }));
   await page.route('**/api/auth/password', r => ok(r, { confirmationRequired: true }));
