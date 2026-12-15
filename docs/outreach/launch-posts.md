@@ -3,7 +3,7 @@
 Drafts for David to edit and post. Nothing here has been posted or sent.
 
 Video: `~/Desktop/catalog-walkthrough-narrated.mp4` (83 s, 1280x720, H.264 + AAC, captions
-burned in, narration in the ElevenLabs premade voice Matilda (XrExE9yKIg1WjnnlVkGX), key from
+burned in, narration in ElevenLabs voice DODLEQrClDo8wCz460ld (chosen by David), key from
 oh-behave-podcast/.env, rendered with
 `python3 -I docs/outreach/render-narration.py lines.tsv outdir VOICE_ID`). Silent version:
 `~/Desktop/catalog-walkthrough.mp4`. Starts signed out and walks through sign-up with a
