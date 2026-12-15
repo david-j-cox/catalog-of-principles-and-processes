@@ -176,6 +176,10 @@ window.CatalogCommunity = (() => {
         decide: (id, decision, note) => request(`/api/definitions/review/${encodeURIComponent(id)}/decision`, { method: 'POST', body: JSON.stringify({ decision, note }) }),
     };
     // Live review map and AI label suggestions (live deployments only).
+    const profiles = {
+        mine: () => request('/api/profile/summary'),
+        get: id => request(`/api/contributors/${encodeURIComponent(id)}`),
+    };
     const reviewMap = part => request(`/api/review-map?part=${encodeURIComponent(part)}`);
     const articleAi = id => request(`/api/articles/${encodeURIComponent(id)}/ai`);
     const capital = value => String(value || '').charAt(0).toUpperCase() + String(value || '').slice(1);
@@ -360,15 +364,45 @@ window.CatalogCommunity = (() => {
         });
     }
 
+    // Contributor profile summary (own or public). Counts only; no article-level detail.
+    function profileSummary(data, own) {
+        const n = value => (Number(value) || 0).toLocaleString();
+        const reviews = data.reviews || {}, accepted = data.accepted || {};
+        const acceptedTotal = (Number(accepted.corrections) || 0) + (Number(accepted.terms) || 0) + (Number(accepted.definitions) || 0);
+        const since = data.first_review ? new Date(`${data.first_review}-01T00:00:00Z`).toLocaleDateString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+        const list = (title, items) => `<div class="profile-terms"><h4>${title}</h4>${items?.length ? `<ol>${items.map(item => `<li><span>${esc(item.term)}</span><span class="profile-count">${n(item.count)}</span></li>`).join('')}</ol>` : '<p class="profile-empty">None yet</p>'}</div>`;
+        const empty = !Number(reviews.completed) && !acceptedTotal;
+        return `<section class="contributor-profile" aria-label="Contributions">
+            ${own ? '<h3>Your contributions</h3>' : ''}
+            ${since ? `<p class="profile-since">Reviewing since ${esc(since)}</p>` : ''}
+            <div class="profile-stats">
+              <div><strong>${n(reviews.completed)}</strong><span>Articles reviewed</span></div>
+              <div><strong>${n(data.research_grade)}</strong><span>Research Grade articles</span></div>
+              <div><strong>${n(acceptedTotal)}</strong><span>Accepted additions</span></div>
+            </div>
+            <p class="profile-breakdown">${n(reviews.confirmed)} confirmed the AI labels · ${n(reviews.changed)} changed them · ${n(reviews.insufficient)} could not be assessed</p>
+            ${empty ? `<p class="profile-empty">${own ? 'Review an article to start your profile.' : 'No saved reviews yet.'}</p>` : `<div class="profile-term-lists">${list('Processes reviewed most', data.top_processes)}${list('Principles reviewed most', data.top_principles)}</div>`}
+            ${acceptedTotal ? `<p class="profile-breakdown">Accepted: ${n(accepted.corrections)} catalog corrections · ${n(accepted.terms)} terms · ${n(accepted.definitions)} definitions</p>` : ''}
+            <p class="profile-note">Research Grade: two or more people saved the same labels for an article. Counts include only articles where this person's labels matched.</p>
+          </section>`;
+    }
+
+    async function showContributor(id, name) {
+        const root = dialog(name || 'Contributor', '<div class="contributor-profile-slot" aria-live="polite">Loading profile…</div>');
+        try {
+            const data = await profiles.get(id);
+            if (root.isConnected) root.querySelector('.contributor-profile-slot').innerHTML = profileSummary(data, false);
+        } catch (error) { if (root.isConnected) root.querySelector('.contributor-profile-slot').textContent = error.message; }
+    }
+
     function showProfile() {
         const userId = state.user?.id;
         if (!userId) return;
-        const root = dialog('My account', `<form class="community-form"><p>${esc(state.user.email)}</p>
+        const root = dialog('My account', `${state.config.validationEnabled === true ? '<div class="account-validation-credit" role="status">Loading your contributions…</div><p><a href="?validate=1">Continue validating articles</a></p><h3 class="account-settings-heading">Account settings</h3>' : ''}<form class="community-form"><p>${esc(state.user.email)}</p>
             <label>Display name · optional unless you want public credit<input name="displayName" value="${esc(state.user.displayName || '')}" minlength="2" maxlength="80" ${state.user.publicCredit ? 'required' : ''}></label>
             <label class="checkbox-label"><input name="publicCredit" type="checkbox" ${state.user.publicCredit ? 'checked' : ''}>Show my name on public contribution records</label>
             <p>Your completed reviews stay credited to your account. Public attribution is optional; you can change this preference later.</p>
             <button class="submit-btn" type="submit">Save preferences</button></form>
-            ${state.config.validationEnabled === true ? '<p class="account-validation-credit" role="status">Loading your review credit…</p><a href="?validate=1">Continue validating articles</a>' : ''}
             <form id="set-password-form" class="community-form"><label>New password<input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="72"></label><button type="submit">Set password</button></form>
             ${['moderator', 'admin'].includes(state.user.role) ? '<p><button type="button" id="term-review-action">Review term proposals</button></p>' : ''}
             <section class="my-term-proposals" hidden><h3>Your term proposals</h3><ul></ul></section>
@@ -384,9 +418,10 @@ window.CatalogCommunity = (() => {
             if (state.user?.id !== userId) return;
             if (state.user.role === 'admin') showModeratorManagement(); else showModeratorApplication();
         });
-        if (state.config.validationEnabled === true) validation.stats().then(stats => {
-            if (root.isConnected && state.user?.id === userId) root.querySelector('.account-validation-credit').textContent = `${Number(stats.completed) || 0} saved AI-assisted review contributions across ${Number(stats.articles) || 0} articles. Saved reviews are counted separately from approved catalog changes.`;
-        }).catch(() => { if (root.isConnected && state.user?.id === userId) root.querySelector('.account-validation-credit').textContent = 'Your review credit could not be loaded. Reload your account to try again.'; });
+        if (state.config.validationEnabled === true) profiles.mine().then(data => {
+            if (root.isConnected && state.user?.id === userId) root.querySelector('.account-validation-credit').innerHTML = profileSummary(data, true)
+                + (data.public_id ? '<p class="profile-note">Your profile is public on the Contributors page because you chose public credit.</p>' : '<p class="profile-note">Only you can see this. Turn on public credit to show it on the Contributors page.</p>');
+        }).catch(() => { if (root.isConnected && state.user?.id === userId) root.querySelector('.account-validation-credit').textContent = 'Your contributions could not be loaded. Reload your account to try again.'; });
         root.querySelector('#set-password-form').addEventListener('submit', async event => {
             event.preventDefault();
             const button = event.target.querySelector('button'); button.disabled = true;
@@ -540,11 +575,12 @@ window.CatalogCommunity = (() => {
         try {
             const rows = state.config.mode === 'live' ? await request('/api/contributors') : [];
             const hasValidation = rows.some(row => Object.hasOwn(row, 'validations'));
-            container.innerHTML = rows.length ? `${hasValidation ? '<p>AI-assisted review credit counts completed reviews. Approved catalog changes are listed separately.</p>' : ''}<div class="table-container"><table class="leaderboard-table"><thead><tr><th>Contributor</th><th>Accepted corrections</th><th>Accepted reviews</th><th>Accepted submissions</th>${hasValidation ? '<th>AI-assisted reviews</th>' : ''}</tr></thead><tbody>${rows.map(row => `<tr><td>${esc(row.display_name)}</td><td>${Number(row.corrections) || 0}</td><td>${Number(row.reviews) || 0}</td><td>${Number(row.submissions) || 0}</td>${hasValidation ? `<td>${Number(row.validations) || 0}</td>` : ''}</tr>`).join('')}</tbody></table></div>` : '<p>No opted-in community contribution credits yet. Historical credit remains attached to the source records.</p>';
+            container.innerHTML = rows.length ? `${hasValidation ? '<p>AI-assisted review credit counts completed reviews. Approved catalog changes are listed separately.</p>' : ''}<div class="table-container"><table class="leaderboard-table"><thead><tr><th>Contributor</th><th>Accepted corrections</th><th>Accepted reviews</th><th>Accepted submissions</th>${hasValidation ? '<th>AI-assisted reviews</th>' : ''}</tr></thead><tbody>${rows.map(row => `<tr><td>${row.id ? `<button type="button" class="link-button contributor-link" data-id="${esc(row.id)}">${esc(row.display_name)}</button>` : esc(row.display_name)}</td><td>${Number(row.corrections) || 0}</td><td>${Number(row.reviews) || 0}</td><td>${Number(row.submissions) || 0}</td>${hasValidation ? `<td>${Number(row.validations) || 0}</td>` : ''}</tr>`).join('')}</tbody></table></div>` : '<p>No opted-in community contribution credits yet. Historical credit remains attached to the source records.</p>';
+            container.querySelectorAll('.contributor-link').forEach(button => button.addEventListener('click', () => showContributor(button.dataset.id, button.textContent)));
         } catch (error) { container.textContent = error.message; }
     }
 
     return { get user() { return state.user; }, get config() { return state.config; }, initialize, refreshSession,
-        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, volunteer, history, contributors, coding, validation, terms, definitions, showTermReview, reviewMap, articleAi,
+        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, showContributor, volunteer, history, contributors, coding, validation, terms, definitions, showTermReview, reviewMap, articleAi,
         clearCache() { details.clear(); searchIndex = undefined; } };
 })();

@@ -71,8 +71,29 @@ function decide(body) {
   task.saved = { ...receipt, assessment: { ...body.values, labels: body.values.labels.map(term => ({ term, kind: task.method.vocabulary[term] })) } };
   return [201, receipt];
 }
+// Contributor profile from this preview's saved reviews (same shape as the hosted summary).
+const PREVIEW_PUBLIC_ID = '90000000-0000-4000-8000-0000000000aa';
+function profileSummary() {
+  const saved = tasks.filter(task => task.saved).map(task => task.saved);
+  const labels = saved.filter(row => row.outcome !== 'insufficient').flatMap(row => row.assessment.labels || []);
+  const top = kind => Object.entries(labels.filter(label => label.kind === kind).reduce((acc, label) => ({ ...acc, [label.term]: (acc[label.term] || 0) + 1 }), {}))
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10).map(([term, count]) => ({ term, count }));
+  const count = outcome => saved.filter(row => row.outcome === outcome).length;
+  return { display_name: user.displayName, public_id: user.publicCredit ? PREVIEW_PUBLIC_ID : null, public_credit: user.publicCredit,
+    first_review: saved.length ? saved.map(row => row.created_at).sort()[0].slice(0, 7) : null,
+    reviews: { completed: saved.length, confirmed: count('confirmed'), changed: count('changed'), insufficient: count('insufficient'), articles: saved.length },
+    research_grade: 0, label_types: labels.reduce((acc, label) => ({ ...acc, [label.kind]: (acc[label.kind] || 0) + 1 }), {}),
+    top_processes: top('process'), top_principles: top('principle'),
+    accepted: { corrections: 0, terms: proposals.filter(item => item.status === 'accepted').length, definitions: definitions.filter(item => item.status === 'accepted').length } };
+}
 function api(method, url, body) {
   switch (url.pathname) {
+    case '/api/profile/summary': return [200, profileSummary()];
+    case '/api/contributors': {
+      const mine = profileSummary();
+      return [200, user.publicCredit && mine.reviews.completed ? [{ id: PREVIEW_PUBLIC_ID, display_name: user.displayName, corrections: 0, reviews: 0, submissions: 0, score: 0, validations: mine.reviews.completed }] : []];
+    }
+    case `/api/contributors/${PREVIEW_PUBLIC_ID}`: { const { public_credit, ...rest } = profileSummary(); return user.publicCredit ? [200, rest] : [404, { error: { code: 'NOT_FOUND', message: 'Contributor not found.' } }]; }
     case '/api/definitions/accepted': return [200, definitions.filter(item => item.status === 'accepted')];
     case '/api/definitions/mine': return [200, definitions];
     case '/api/definitions/review': return [200, { pending_count: definitions.filter(item => item.status === 'pending').length, definitions: definitions.filter(item => item.status === (url.searchParams.get('status') || 'pending')) }];
@@ -84,7 +105,7 @@ function api(method, url, body) {
     }
     case '/api/config': return [200, { mode: 'live', authEnabled: true, githubEnabled: false, codingEnabled: false, validationEnabled: true }];
     case '/api/session': return [200, { user }];
-    case '/api/profile': return [200, { saved: true }];
+    case '/api/profile': if (body && typeof body.displayName === 'string') Object.assign(user, { displayName: body.displayName || 'Local preview', publicCredit: body.publicCredit === true }); return [200, { saved: true }];
     case '/api/auth/logout': return [200, { signedOut: true }];
     case '/api/validation/stats': return [200, stats()];
     case '/api/review-map':

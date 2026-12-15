@@ -355,6 +355,29 @@ function publicData(value) {
   return Object.fromEntries(Object.entries(value).filter(([key]) => !forbidden.test(key)).map(([key, item]) => [key, publicData(item)]));
 }
 
+// Contributor profile summaries: pass through only the known, counted fields.
+function contributorProfile(value, own) {
+  const count = item => Number.isSafeInteger(item) && item >= 0;
+  const terms = list => Array.isArray(list) && list.length <= 10 && list.every(item => isObject(item) && typeof item.term === 'string' && count(item.count));
+  const reviews = value?.reviews, accepted = value?.accepted;
+  if (!isObject(value) || !isObject(reviews) || !['completed', 'confirmed', 'changed', 'insufficient', 'articles'].every(key => count(reviews[key]))
+    || !count(value.research_grade) || !isObject(accepted) || !['corrections', 'terms', 'definitions'].every(key => count(accepted[key]))
+    || !terms(value.top_processes) || !terms(value.top_principles) || !isObject(value.label_types) || !Object.values(value.label_types).every(count)
+    || (value.first_review !== null && !/^\d{4}-\d{2}$/.test(value.first_review)) || typeof value.display_name !== 'string'
+    || (value.public_id !== null && value.public_id !== undefined && !UUID.test(value.public_id))) {
+    fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
+  }
+  const pick = list => list.map(({ term, count: n }) => ({ term, count: n }));
+  return {
+    display_name: value.display_name, public_id: value.public_id ?? null, first_review: value.first_review ?? null,
+    reviews: Object.fromEntries(['completed', 'confirmed', 'changed', 'insufficient', 'articles'].map(key => [key, reviews[key]])),
+    research_grade: value.research_grade, label_types: { ...value.label_types },
+    top_processes: pick(value.top_processes), top_principles: pick(value.top_principles),
+    accepted: { corrections: accepted.corrections, terms: accepted.terms, definitions: accepted.definitions },
+    ...(own ? { public_credit: value.public_credit === true } : {}),
+  };
+}
+
 function oneRecord(value) {
   return Array.isArray(value) ? (value.length === 1 ? value[0] : null) : value;
 }
@@ -458,6 +481,7 @@ export function createWorker(dependencies = {}) {
       }
       if (name === 'session') return json({ user: null });
       if (name === 'contributors') return json([]);
+      if (name === 'contributor_profile') fail(404, 'NOT_FOUND', 'Contributor not found.');
       if (name === 'review_map' || name === 'article_ai') return json({ available: false });
       if (name === 'accepted_definitions') return json([]);
       if (name === 'catalog' || name === 'article') return staticCatalog(name, id, env, url, controller);
@@ -485,7 +509,7 @@ export function createWorker(dependencies = {}) {
         fail(403, 'ORIGIN_MISMATCH', 'Start sign-in from this application.');
       }
     }
-    const publicRead = ['catalog', 'article', 'contributors', 'search', 'review_map', 'article_ai', 'accepted_definitions'].includes(name);
+    const publicRead = ['catalog', 'article', 'contributors', 'contributor_profile', 'search', 'review_map', 'article_ai', 'accepted_definitions'].includes(name);
     if (!publicRead) await rateLimit(config, 'ip', request.headers.get('CF-Connecting-IP') || 'unknown', controller);
     const body = mutation ? await readJson(request, bodyTimeoutMs) : null;
     let server;
@@ -559,6 +583,11 @@ export function createWorker(dependencies = {}) {
         const value = await rpc('accepted_definitions', undefined, anon);
         if (!Array.isArray(value) || !value.every(item => isObject(item) && typeof item.term === 'string' && typeof item.body === 'string' && isObject(item.citation))) fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
         return json(value.map(({ id, term, form, body, page, citation, contributor, decided_at }) => ({ id, term, form, body, page: page ?? null, citation, contributor: contributor ?? null, decided_at })));
+      }
+      if (name === 'contributor_profile') {
+        const value = await rpc('contributor_profile', { p_id: uuid(id) }, anon);
+        if (value === null) fail(404, 'NOT_FOUND', 'Contributor not found.');
+        return json(contributorProfile(value, false));
       }
       if (name === 'article_ai') {
         const value = await rpc('article_ai_labels', { p_id: uuid(id) }, anon);
@@ -695,6 +724,7 @@ export function createWorker(dependencies = {}) {
       const result = await handleCoding({ name, url, body, rpc, fail, uuid, string, fields });
       return json(result.data, result.status);
     }
+    if (name === 'my_profile') return json(contributorProfile(await rpc('my_contributor_profile'), true));
     if (name === 'proposals' && request.method === 'GET') return json(await rpc('my_proposals'));
     if (name === 'proposals') return json(await rpc('submit_proposal', proposalInput(body)), 201);
     if (name === 'moderation' || name === 'decision') {
@@ -847,7 +877,7 @@ function matchRoute(path) {
     '/api/auth/callback': ['callback', ['GET']], '/api/auth/logout': ['logout', ['POST']],
     '/api/catalog': ['catalog', ['GET']], '/api/review-map': ['review_map', ['GET']], '/api/contributors': ['contributors', ['GET']], '/api/search': ['search', ['GET']],
     '/api/proposals': ['proposals', ['GET', 'POST']], '/api/moderation': ['moderation', ['GET']],
-    '/api/profile': ['profile', ['PATCH']],
+    '/api/profile': ['profile', ['PATCH']], '/api/profile/summary': ['my_profile', ['GET']],
     '/api/moderators/application': ['moderator_application', ['GET', 'POST']],
     '/api/moderators/applications': ['moderator_applications', ['GET']],
     '/api/definitions': ['definitions', ['POST']], '/api/definitions/accepted': ['accepted_definitions', ['GET']], '/api/definitions/mine': ['my_definitions', ['GET']],
@@ -861,6 +891,8 @@ function matchRoute(path) {
     '/api/validation/decision': ['validation_decision', ['POST']],
   };
   if (Object.hasOwn(routes, path)) return { name: routes[path][0], methods: routes[path][1] };
+  const contributor = /^\/api\/contributors\/([^/]+)$/.exec(path);
+  if (contributor) return { name: 'contributor_profile', methods: ['GET'], id: contributor[1] };
   const articleAi = /^\/api\/articles\/([^/]+)\/ai$/.exec(path);
   if (articleAi) return { name: 'article_ai', methods: ['GET'], id: articleAi[1] };
   const article = /^\/api\/articles\/([^/]+)$/.exec(path);

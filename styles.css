@@ -2201,3 +2201,20 @@ tr:hover .signoff-btn { opacity: 1; }
 .term-lookup .term-lookup-btn:hover { border-color: var(--accent-hover); }
 .link-button { background: none; border: 0; padding: 0; color: var(--accent-hover); cursor: pointer; font: inherit; text-decoration: underline; text-align: left; }
 button.link-button, dialog button.link-button { background: none !important; border: 0 !important; padding: 0 !important; min-height: 0 !important; box-shadow: none !important; color: var(--accent-hover) !important; }
+
+/* Contributor profiles (account dialog and Contributors page) */
+.contributor-profile { margin: 4px 0 16px; }
+.contributor-profile h3 { margin: 0 0 4px; }
+.profile-since { margin: 0 0 12px; color: var(--text-secondary, #9aa4b2); font-size: 0.9rem; }
+.profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+.profile-stats div { border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.profile-stats strong { font-size: 1.5rem; line-height: 1.2; }
+.profile-stats span { font-size: 0.85rem; color: var(--text-secondary, #9aa4b2); }
+.profile-breakdown, .profile-note, .profile-empty { font-size: 0.88rem; color: var(--text-secondary, #9aa4b2); margin: 6px 0; }
+.profile-term-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+.profile-terms h4 { margin: 0 0 6px; font-size: 0.95rem; }
+.profile-terms ol { margin: 0; padding: 0; list-style: none; }
+.profile-terms li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; }
+.profile-count { font-variant-numeric: tabular-nums; color: var(--text-secondary, #9aa4b2); }
+@media (max-width: 600px) { .profile-stats, .profile-term-lists { grid-template-columns: 1fr; } }
+.account-settings-heading { margin: 22px 0 6px; padding-top: 14px; border-top: 1px solid var(--border-color); }

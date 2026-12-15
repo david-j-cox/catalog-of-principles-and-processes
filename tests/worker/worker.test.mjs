@@ -850,3 +850,31 @@ test('review map and AI labels are public, validated and contain no identities',
   const readonly = harness({ env: { READONLY_PREVIEW: 'true' } });
   assert.deepEqual(await (await readonly.fetch(request('/api/review-map?part=ai'))).json(), { available: false });
 });
+
+test('contributor profiles: own profile needs sign-in, public profile is validated and stripped', async () => {
+  const summary = { display_name: 'Pat Reviewer', public_id: ID, public_credit: true, first_review: '2026-12', research_grade: 1,
+    reviews: { completed: 3, confirmed: 2, changed: 1, insufficient: 0, articles: 3 }, label_types: { process: 4, principle: 2 },
+    top_processes: [{ term: 'Shaping', count: 2, extra: 'x' }], top_principles: [{ term: 'Reinforcement', count: 2 }],
+    accepted: { corrections: 0, terms: 1, definitions: 0 }, email: 'pat@example.org', user_id: 'secret' };
+  const app = harness({ rpc: name => ['my_contributor_profile', 'contributor_profile'].includes(name) ? { data: summary, error: null } : undefined });
+  const own = await (await app.fetch(request('/api/profile/summary'))).json();
+  assert.equal(own.public_credit, true);
+  assert.equal(own.research_grade, 1);
+  assert.deepEqual(own.top_processes, [{ term: 'Shaping', count: 2 }]);
+  assert.ok(!('email' in own) && !('user_id' in own));
+  assert.ok(app.calls.filter(call => call.name === 'my_contributor_profile').every(call => call.kind === 'server'));
+  const pub = await (await app.fetch(request(`/api/contributors/${ID}`))).json();
+  assert.ok(!('public_credit' in pub) && !('email' in pub) && !('user_id' in pub));
+  assert.equal(pub.display_name, 'Pat Reviewer');
+  assert.ok(app.calls.filter(call => call.name === 'contributor_profile').every(call => call.kind === 'anon'), 'public profiles use the anonymous client');
+  await expectError(await app.fetch(request('/api/contributors/not-a-uuid')), 400);
+  const none = harness({ rpc: name => name === 'contributor_profile' ? { data: null, error: null } : undefined });
+  await expectError(await none.fetch(request(`/api/contributors/${ID}`)), 404, 'NOT_FOUND');
+  const bad = harness({ rpc: name => name === 'contributor_profile' ? { data: { ...summary, research_grade: -1 }, error: null } : undefined });
+  await expectError(await bad.fetch(request(`/api/contributors/${ID}`)), 503);
+  const missing = harness({ user: null });
+  await expectError(await missing.fetch(request('/api/profile/summary')), 401, 'UNAUTHENTICATED');
+  assert.equal(missing.calls.some(call => call.name === 'my_contributor_profile'), false);
+  const readonly = harness({ env: { READONLY_PREVIEW: 'true' } });
+  await expectError(await readonly.fetch(request(`/api/contributors/${ID}`)), 404, 'NOT_FOUND');
+});
