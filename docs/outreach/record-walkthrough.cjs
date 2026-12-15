@@ -15,7 +15,7 @@ const BASE = 'http://127.0.0.1:54198';
   await page.route('**/api/session', r => ok(r, { user }));
   await page.route('**/api/auth/password', r => ok(r, { confirmationRequired: true }));
   await page.route('**/api/auth/verify', r => { user = { ...newUser }; ok(r, {}); });
-  await page.route('**/api/profile', r => { const b = JSON.parse(r.request().postData() || '{}'); user = { ...user, displayName: b.displayName, publicCredit: b.publicCredit }; ok(r, {}); });
+  await page.route('**/api/profile', r => { const b = JSON.parse(r.request().postData() || '{}'); user = { ...user, displayName: b.displayName, publicCredit: b.publicCredit }; r.continue(); });
   await page.route('**/api/terms/proposals', r => ok(r, []));
   await page.route('**/api/moderators/application', r => r.request().method() === 'GET' ? r.fulfill({ status: 200, contentType: 'application/json', body: 'null' }) : r.continue());
   // The preview has no search server; answer searches from the catalog file, as the live site does.
@@ -25,7 +25,11 @@ const BASE = 'http://127.0.0.1:54198';
     r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ids) }); });
   const wait = ms => page.waitForTimeout(ms);
   const T0 = Date.now();
-  const caption = async (text, sub = '') => (console.log('CAP', ((Date.now()-T0)/1000).toFixed(1), text), page.evaluate(([t, s]) => {
+  const DUR = JSON.parse(require('fs').readFileSync(process.env.DURATIONS, 'utf8'));
+  let sceneStart = 0;
+  // Hold the current scene until its narration line has finished (plus a short pause).
+  const hold = async (i, pad = 0.6) => { const left = sceneStart + (DUR[i - 1] + pad) * 1000 - Date.now(); if (left > 0) await page.waitForTimeout(left); };
+  const caption = async (text, sub = '') => (sceneStart = Date.now(), console.log('CAP', ((Date.now()-T0)/1000).toFixed(2), text), page.evaluate(([t, s]) => {
     let el = document.getElementById('vid-caption');
     if (!el) { el = document.createElement('div'); el.id = 'vid-caption';
       Object.assign(el.style, { position: 'fixed', left: '50%', bottom: '28px', transform: 'translateX(-50%)', zIndex: 99999, maxWidth: '1040px', width: 'calc(100% - 120px)',
@@ -36,77 +40,88 @@ const BASE = 'http://127.0.0.1:54198';
   const clean = async () => page.evaluate(() => { document.querySelector('.coding-notice')?.remove(); if (!document.getElementById('vid-style')) { const st = document.createElement('style'); st.id = 'vid-style'; st.textContent = '.coding-notice{display:none!important}'; document.head.appendChild(st); } });
   const tab = async v => { await page.click(`.nav-btn[data-view="${v}"]`); await clean(); };
   const type = async (sel, text) => { const el = page.locator(sel).first(); await el.click(); await el.pressSequentially(text, { delay: 55 }); };
+  const toBody = () => page.evaluate(() => { const c = document.getElementById('vid-caption'); if (c) document.body.appendChild(c); });
 
-  // 1. What it is and why
+  // 1-2. What it is and why
   await page.goto(BASE + '/'); await page.waitForLoadState('networkidle'); await clean();
   await caption('Catalog of Behavioral Principles and Processes', 'About 11,000 articles from JEAB, Behavioural Processes, and JEP: Animal Learning &amp; Cognition, 1958 to 2026');
-  await wait(6900);
-  await page.mouse.wheel(0, 420); await wait(700);
-  await caption('What behavioral processes and principles did each experiment study?', 'And which ones combine to make up a behavioral system?');
-  await wait(6400);
+  await hold(1);
+  await page.mouse.wheel(0, 420); await wait(500);
+  await caption('What operant and respondent principles and processes have been studied?', 'How were they studied, and how precisely are they understood?');
+  await hold(2);
 
-  // 2. What anyone can do without an account
-  await tab('review-map'); await wait(1000);
+  // 3-5. What anyone can do without an account
+  await tab('review-map'); await wait(900);
   await page.evaluate(() => { const el = document.querySelector('#review-map-stage'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 170); }); await wait(300);
-  await caption('Every article was labeled by two independent AI reviews', 'Each square is an article, by year. Colors show how many people have checked it.');
-  await wait(6400);
-  await tab('catalog'); await wait(700);
+  await caption('Every article was labeled by two independent AI reviews', 'Each square is an article, by year. Colors show how many people have validated its labels.');
+  await hold(3);
+  await tab('catalog'); await wait(600);
   await caption('Anyone can search the catalog', 'by process, principle, author, or equation');
   const search = page.locator('#search-input, input[type="search"]').first();
-  await search.click(); await search.pressSequentially('delay discounting', { delay: 60 }); await search.press('Enter'); await wait(700); await page.mouse.wheel(0, 430); await wait(3300);
-  await tab('terms'); await wait(1000);
-  await caption('The Terms page defines every label', 'beside how Catania (2013) and Cooper, Heron &amp; Heward (2020) treat the same term');
-  await page.fill('#terms-search', 'shaping'); await wait(700);
-  await page.click('.term-card[data-term="Shaping"] > summary'); await wait(1000);
-  await page.mouse.wheel(0, 360); await wait(3500);
+  await search.click(); await search.pressSequentially('delay discounting', { delay: 60 }); await search.press('Enter'); await wait(700); await page.mouse.wheel(0, 430);
+  await hold(4);
+  await tab('terms'); await wait(900);
+  await caption('The Terms page gives the working definition of every label', 'beside how Catania (2013) and Cooper, Heron &amp; Heward (2020) define the same term');
+  await page.fill('#terms-search', 'shaping'); await wait(600);
+  await page.click('.term-card[data-term="Shaping"] > summary'); await wait(900);
+  await page.mouse.wheel(0, 360);
+  await hold(5);
   await page.mouse.wheel(0, -360);
 
-  // 3. Sign up
-  await tab('validate'); await page.evaluate(() => window.scrollTo(0, 0)); await wait(1200);
-  await caption('The AI labels need checking by people who know this literature', 'To help, create a free account');
-  await wait(4800);
-  await page.click('#validation-signin'); await page.waitForSelector('dialog[open] #password-signin-form'); await wait(300);
-  await caption('Sign up with Google, or with your email and a password');
-  await wait(1500);
+  // 6-9. Sign up
+  await tab('validate'); await page.evaluate(() => window.scrollTo(0, 0)); await wait(900);
+  await caption('A community, open-source project', 'Help curate and validate the catalog: create a free account');
+  await hold(6, 0.3);
+  await page.click('#validation-signin'); await page.waitForSelector('dialog[open] #password-signin-form'); await wait(200);
+  await caption('Sign up with Google, or with your email');
   await type('dialog[open] #password-signin-form [name="email"]', 'jordan.reviewer@example.org');
   await type('dialog[open] #password-signin-form [name="password"]', 'example-password');
-  await wait(500);
-  await page.click('dialog[open] #password-signin-form button[value="create"]'); await page.waitForSelector('dialog[open] #code-signin-form:not([hidden])'); await wait(300);
+  await hold(7, 0.3);
+  await page.click('dialog[open] #password-signin-form button[value="create"]'); await page.waitForSelector('dialog[open] #code-signin-form:not([hidden])'); await wait(200);
   await caption('Enter the 8-digit code we email you', 'Check your spam folder if it does not arrive');
-  await wait(2200);
-  await type('dialog[open] [name="token"]', '48213907'); await wait(400);
+  await type('dialog[open] [name="token"]', '48213907');
+  await hold(8, 1.0);
   await page.click('dialog[open] #code-signin-form button[type="submit"]');
-  await page.waitForSelector('dialog[open] [name="displayName"]'); await wait(300);
+  await page.waitForSelector('dialog[open] [name="displayName"]'); await wait(200);
   await caption('Add your name, and choose whether to be credited publicly');
-  await wait(1200);
   await type('dialog[open] [name="displayName"]', 'Jordan Reviewer');
-  await page.check('dialog[open] [name="publicCredit"]'); await wait(1200);
+  await page.check('dialog[open] [name="publicCredit"]');
+  await hold(9, 0.4);
   await page.click('dialog[open] form.community-form button[type="submit"]'); await wait(300);
 
-  // 4. Get started: review an article
-  await page.waitForSelector('#validation-save', { timeout: 15000 }); await wait(400);
-  await page.evaluate(() => { const el = document.querySelector('#validation-save')?.closest('form') || document.querySelector('#validation-save'); const h = [...document.querySelectorAll('h3,h4,strong')].find(x => /Article labels/i.test(x.textContent)); const t = h || el; window.scrollTo(0, t.getBoundingClientRect().top + scrollY - 200); }); await wait(300);
-  await caption('Start reviewing: each article opens beside the AI labels', 'Read the article, then add or remove labels');
-  await wait(4900);
-  await page.locator('#validation-save').scrollIntoViewIfNeeded(); await page.mouse.wheel(0, 120); await wait(600);
-  await caption('Select Confirm to save your review', 'When two people save the same labels, the article becomes Research Grade');
-  await wait(5500);
+  // 10-11. Review an article
+  await page.waitForSelector('#validation-save', { timeout: 15000 }); await wait(300);
+  await page.evaluate(() => { const h = [...document.querySelectorAll('h3,h4,strong')].find(x => /Article labels/i.test(x.textContent)); const t = h || document.querySelector('#validation-save'); window.scrollTo(0, t.getBoundingClientRect().top + scrollY - 200); }); await wait(300);
+  await caption('Each article opens beside the AI labels', 'Read the article, then add or remove labels');
+  await hold(10);
+  await page.locator('#validation-save').scrollIntoViewIfNeeded(); await page.mouse.wheel(0, 120); await wait(400);
+  await caption('Select Confirm to save your review', 'When two people agree on all labels, the article becomes Research Grade');
+  await wait(Math.max(0, (DUR[10] - 2.2) * 1000));
+  await page.click('#validation-save');
+  await hold(11, 0.4);
 
-  // 5. Do more
-  await tab('contributors'); await wait(900);
-  await page.evaluate(() => { const el = document.querySelector('#contributors-view .volunteer-panel'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 140); }); await wait(400);
+  // 12. Profile
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.click('#account-button'); await page.waitForSelector('dialog[open] .contributor-profile'); await wait(300);
+  await caption('Your profile tracks your contributions', 'Articles reviewed, Research Grade articles, and the principles and processes you review most');
+  await hold(12);
+  await toBody(); await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
+
+  // 13-14. Do more
+  await tab('contributors'); await wait(800);
+  await page.evaluate(() => { const el = document.querySelector('#contributors-view .volunteer-panel'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 140); }); await wait(300);
   await caption('Want to do more? Volunteer as a moderator', 'Moderators review suggested terms, definitions from the literature, and catalog corrections');
-  await wait(4000);
+  await hold(13, 0.2);
   await page.locator('#contributors-view .volunteer-moderator').click(); await page.waitForSelector('dialog[open] .moderator-content textarea'); await wait(200);
   await caption('Tell us about your experience and submit', 'David J. Cox reviews each application');
   await type('dialog[open] .moderator-content textarea', 'Graduate student in behavior analysis; I have read widely in the choice literature.');
-  await wait(1500);
-  await page.evaluate(() => { const c = document.getElementById('vid-caption'); if (c) document.body.appendChild(c); document.querySelectorAll('dialog[open]').forEach(d => d.close()); });
+  await hold(14, 0.4);
+  await toBody(); await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
 
-  await caption('bpcatalog.org', 'Create a free account and start reviewing');
+  // 15. End card
   await tab('about'); await page.evaluate(() => window.scrollTo(0, 0));
-  await caption('bpcatalog.org', 'Create a free account and start reviewing');
-  await wait(5000);
+  await caption('bpcatalog.org', 'Explore the catalog, or create a free account and start reviewing');
+  await hold(15, 1.8);
   await context.close(); await browser.close();
   console.log('errors', errors);
 })();
