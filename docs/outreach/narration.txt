@@ -1,0 +1,16 @@
+Walkthrough narration (voice DODLEQrClDo8wCz460ld). Edit the text after a number and tell me; I re-render only the changed lines.
+
+1. [0:01.0] This is the Catalog of Behavioral Principles and Processes: about eleven thousand articles from three journals publishing basic behavior analytic research.
+2. [0:08.9] The purpose of this project is to create a database of what operant and respondent behavioral principles and processes have been studied, how they've been studied, and how precise our understanding of them is. 
+3. [0:16.5] Every article was labeled by two independent AI reviews. And, the colors show how many people have validated those labels.
+4. [0:23.7] The database is open to anyone to search by process, principle, author, or equation.
+5. [0:29.8] The Terms page shows the current working definitions for every label as well as how several textbooks have defined it.
+6. [0:36.5] As a community, open-source project, we need your help to curate and validate this catalog for community use. 
+7. [0:41.7] To contribute, sign up with Google, or with your email.
+8. [0:46.7] Enter the code we email you.
+9. [0:50.2] Add your name, and choose whether to be credited for your contributions.
+10. [0:54.6] To help validate labels, each article opens beside what AI labeled it as containing. Then, simply add or remove labels based on the content of the research.
+11. [1:00.2] Once it's done, select Confirm. When two people agree precisely on all labels, the article becomes Research Grade.
+12. [1:07.1] Want to do more? Volunteer as a moderator to help confirm changes and submissions made by community members.
+13. [1:11.3] Tell us about your experience, and submit.
+14. [1:17.7] If you're interested in exploring the database or helping curate the labels, you can get started at B P catalog dot org.
