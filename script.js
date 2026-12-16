@@ -1309,9 +1309,9 @@ function renderContributors() { CatalogCommunity.contributors(); }
 const REVIEW_MAP_STATUSES = {
     none:   { label: 'No AI review recorded', color: '#3a414b' },
     ai:     { label: 'AI review recorded', color: '#9b7cff' },
-    human1: { label: '1 agreement',   color: '#d29922' },
-    human2: { label: '2 agreements',  color: '#58a6ff' },
-    human3: { label: '3+ agreements', color: '#3fb950' }
+    human1: { label: '1 human review',   color: '#d29922' },
+    human2: { label: '2 human reviews',  color: '#58a6ff' },
+    human3: { label: '3+ human reviews', color: '#3fb950' }
 };
 
 // Live data from the database (live deployments): articles with both AI reviews, and the

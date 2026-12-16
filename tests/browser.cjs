@@ -194,14 +194,14 @@ async function run() {
             await route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
         });
         await live.goto(preview.origin, { waitUntil: 'domcontentloaded' }); await ready(live);
-        await live.waitForFunction(() => /2 agreements\s*1/.test(document.getElementById('review-map-legend')?.textContent || ''));
+        await live.waitForFunction(() => /2 human reviews\s*1/.test(document.getElementById('review-map-legend')?.textContent || ''));
         await openFirst(live);
         await live.locator('.detail-ai-labels .detail-ai-chip').first().waitFor();
         assert.ok((await live.locator('.detail-ai-labels').innerText()).includes('Both AI reviews: Shaping'), 'AI labels shown in the article details');
         assert.ok((await live.locator('.detail-ai-labels').innerText()).includes('AI A'));
         assert.equal(await live.locator('.detail-human-reviews .human-review').count(), 2, 'each human review listed');
         assert.ok((await live.locator('.detail-human-reviews').innerText()).includes('Community reviewer') && (await live.locator('.detail-human-reviews').innerText()).includes('Removed: Delay'), 'unnamed reviewer and removed labels shown');
-        assert.ok((await live.locator('.review-map-detail-status').innerText()).includes('2 agreements'), 'live reviewer count drives the status');
+        assert.ok((await live.locator('.review-map-detail-status').innerText()).includes('2 human reviews'), 'live reviewer count drives the status');
         assert.equal(await live.locator('#article-detail-content img').count(), 0, 'Record text is escaped');
         await live.locator('.detail-review-btn').click();
         await live.locator('#password-signin-form [name=email]').fill('reader@example.org');

@@ -16,7 +16,9 @@ match dist; signed-out browser check of the BP article: 2 reviews (1 named, 1 Co
 reviewer), Article 104103, Radial-Arm Maze = Equipment or Apparatus, old lines gone, public
 profile opens, no page errors. Found: profile top lists used stored label types; fix
 migration 20261216120000 (current_kind in contributor_profile_data) written and tested
-locally, NOT yet installed.
+locally; installed (David approved) after rollback rehearsal, hash e39c9150...; live public
+profile now lists Radial-Arm Maze under apparatus. Map/article badges renamed from
+"N agreements" to "N human reviews" (they count reviewers, not matching labels); needs deploy.
 Supabase CLI v2.117.0 now lives at ~/Documents/campus-worktrees/supabase-cli-2.117.0/bin/
 (archive SHA c8a29806...209b re-verified; /private/tmp copy was cleared by macOS).
 
