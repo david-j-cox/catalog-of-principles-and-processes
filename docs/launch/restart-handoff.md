@@ -11,7 +11,12 @@ Processes/Principles fall back to agreed or both-AI labels; citation shows "Arti
 old contradictory review-status lines removed. Privacy page: reviews public as described,
 notes private, registration open. Migration 20261216100000 installed after rollback
 rehearsal, hash 1415aa51...; live read-only check OK (BP article: 2 reviews, 1 unnamed,
-no leaks). Needs David's deploy.
+no leaks). LIVE: David deployed version f228dcc5; article-popup/community/styles/privacy
+match dist; signed-out browser check of the BP article: 2 reviews (1 named, 1 Community
+reviewer), Article 104103, Radial-Arm Maze = Equipment or Apparatus, old lines gone, public
+profile opens, no page errors. Found: profile top lists used stored label types; fix
+migration 20261216120000 (current_kind in contributor_profile_data) written and tested
+locally, NOT yet installed.
 Supabase CLI v2.117.0 now lives at ~/Documents/campus-worktrees/supabase-cli-2.117.0/bin/
 (archive SHA c8a29806...209b re-verified; /private/tmp copy was cleared by macOS).
 

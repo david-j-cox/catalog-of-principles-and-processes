@@ -68,6 +68,10 @@ insert into catalog_private.vocabulary_updates(term,kind,entry,reason) values(:'
 set local role anon;
 select pg_temp.hcheck((select bool_and(l->>'kind'='apparatus') from jsonb_array_elements(public.article_reviews(:'article')->'ai'->'A'->'labels') l where l->>'term'=:'first_term')
  and (select bool_and(l->>'kind'='apparatus') from jsonb_array_elements(public.article_reviews(:'article')->'reviews'->0->'labels') l where l->>'term'=:'first_term'),'label types shown as currently defined');
+reset role;
+select pg_temp.hcheck(not exists(select 1 from jsonb_array_elements(catalog_private.contributor_profile_data('10000000-0000-0000-0000-0000000000f1')->'top_processes') t where t->>'term'=:'first_term')
+ and coalesce((catalog_private.contributor_profile_data('10000000-0000-0000-0000-0000000000f1')->'label_types'->>'apparatus')::int,0)>=1,'profile counts the moved term under its current type');
+set local role anon;
 
 -- Excluded articles disappear.
 reset role;

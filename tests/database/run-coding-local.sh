@@ -39,6 +39,7 @@ run "$CODING_ROOT/supabase/human-labels-any-source-tier.sql" human-labels-schema
 run "$CODING_ROOT/supabase/moderators-review-term-proposals.sql" moderators-terms-schema
 run "$CODING_ROOT/supabase/contributor-profiles.sql" contributor-profiles-schema
 run "$CODING_ROOT/supabase/article-human-reviews.sql" article-human-reviews-schema
+run "$CODING_ROOT/supabase/profile-current-label-types.sql" profile-kinds-schema
 run "$CODING_TMP/seed.sql" seed
 if [[ ${1:-} == --pilot-only ]]; then
  run "$CODING_TMP/pilot-rollback.sql" pilot-rollback
