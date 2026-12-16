@@ -139,6 +139,23 @@ function api(method, url, body) {
       return [200, { pending_count: proposals.filter(item => item.status === 'pending').length, proposals: proposals.filter(item => item.status === status) }];
     }
     default: {
+      const reviewsMatch = /^\/api\/articles\/([^/]+)\/reviews(\/mine)?$/.exec(url.pathname);
+      if (reviewsMatch) {
+        // Preview: one local reviewer (this preview account); AI labels from the local summaries.
+        const id = reviewsMatch[1].toLowerCase(), saved = tasks.filter(task => task.article_id === id && task.saved).map(task => task.saved);
+        const task0 = tasks.find(task => task.article_id === id);
+        const fromTask = pass => { const review = task0?.ai_assessments?.find(entry => entry.pass === pass)?.review; return review ? { labels: review.labels.map(label => ({ term: label.term, kind: label.kind })), article_kind: review.article_kind ?? null } : undefined; };
+        const ai = aiLabels.get(id) || (task0 ? { A: fromTask('A'), B: fromTask('B') } : {});
+        const base = new Set((ai.A?.labels || []).map(label => label.term));
+        const reviews = saved.map(row => {
+          const terms = row.outcome === 'insufficient' ? [] : (row.assessment.labels || []).map(label => label.term);
+          return { reviewer: user.publicCredit ? user.displayName : null, public_id: user.publicCredit ? PREVIEW_PUBLIC_ID : null, month: row.created_at.slice(0, 7), outcome: row.outcome,
+            labels: row.outcome === 'insufficient' ? [] : row.assessment.labels, added: terms.filter(term => !base.has(term)), removed: row.outcome === 'insufficient' ? [] : [...base].filter(term => !terms.includes(term)), agrees: false };
+        });
+        return [200, { count: reviews.length, reviewers: reviews.length ? 1 : 0, class_reviews: classReviewIds.includes(id) ? 1 : 0, research_grade: false, agreed_labels: null,
+          ai: Object.fromEntries(['A', 'B'].filter(pass => ai[pass]).map(pass => [pass, { labels: ai[pass].labels, article_kind: ai[pass].article_kind ?? null }])),
+          reviews, hidden: false, reviewed_by_me: reviews.length > 0 }];
+      }
       const ai = /^\/api\/articles\/([^/]+)\/ai$/.exec(url.pathname);
       if (ai) return [200, aiLabels.get(ai[1].toLowerCase()) || null];
       const defined = /^\/api\/definitions\/review\/([^/]+)\/decision$/.exec(url.pathname);

@@ -38,6 +38,7 @@ run "$CODING_ROOT/supabase/contributed-definitions.sql" contributed-definitions-
 run "$CODING_ROOT/supabase/human-labels-any-source-tier.sql" human-labels-schema
 run "$CODING_ROOT/supabase/moderators-review-term-proposals.sql" moderators-terms-schema
 run "$CODING_ROOT/supabase/contributor-profiles.sql" contributor-profiles-schema
+run "$CODING_ROOT/supabase/article-human-reviews.sql" article-human-reviews-schema
 run "$CODING_TMP/seed.sql" seed
 if [[ ${1:-} == --pilot-only ]]; then
  run "$CODING_TMP/pilot-rollback.sql" pilot-rollback
@@ -82,6 +83,8 @@ run "$CODING_ROOT/tests/database/moderators-review-term-proposals.sql" moderator
 printf 'PASS moderators review term proposals (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/moderators-terms-regression.log")"
 run "$CODING_ROOT/tests/database/contributor-profiles.sql" contributor-profiles-regression
 printf 'PASS contributor profiles (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/contributor-profiles-regression.log")"
+run "$CODING_ROOT/tests/database/article-human-reviews.sql" article-human-reviews-regression
+printf 'PASS article human reviews (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/article-human-reviews-regression.log")"
 printf 'PASS validation SQL/security regression (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/validation-regression.log")"
 run "$CODING_ROOT/tests/database/coding-review.sql" regression
 printf 'PASS coding SQL/security regression (%s assertions)\n' "$(awk '/PASS:/{n++} END{print n+0}' "$CODING_TMP/regression.log")"

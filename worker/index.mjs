@@ -355,6 +355,30 @@ function publicData(value) {
   return Object.fromEntries(Object.entries(value).filter(([key]) => !forbidden.test(key)).map(([key, item]) => [key, publicData(item)]));
 }
 
+// Human reviews for the catalog article page: pass through only known fields.
+function articleReviews(value) {
+  const count = item => Number.isSafeInteger(item) && item >= 0;
+  const label = item => isObject(item) && typeof item.term === 'string' && typeof item.kind === 'string';
+  const labels = list => Array.isArray(list) && list.length <= 300 && list.every(label);
+  const terms = list => Array.isArray(list) && list.length <= 300 && list.every(item => typeof item === 'string');
+  const review = item => isObject(item) && (item.reviewer === null || typeof item.reviewer === 'string') && (item.public_id === null || (typeof item.public_id === 'string' && UUID.test(item.public_id)))
+    && /^\d{4}-\d{2}$/.test(item.month) && ['confirmed', 'changed', 'insufficient'].includes(item.outcome) && labels(item.labels) && terms(item.added) && terms(item.removed) && typeof item.agrees === 'boolean';
+  const pass = item => isObject(item) && labels(item.labels);
+  if (!isObject(value) || !count(value.count) || !count(value.reviewers) || !count(value.class_reviews) || typeof value.research_grade !== 'boolean'
+    || !(value.agreed_labels === null || labels(value.agreed_labels)) || !isObject(value.ai) || Object.keys(value.ai).some(key => !['A', 'B'].includes(key)) || !Object.values(value.ai).every(pass)
+    || !Array.isArray(value.reviews) || value.reviews.length > 500 || !value.reviews.every(review)) {
+    fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
+  }
+  const pick = list => list.map(({ term, kind }) => ({ term, kind }));
+  return {
+    count: value.count, reviewers: value.reviewers, class_reviews: value.class_reviews, research_grade: value.research_grade,
+    agreed_labels: value.agreed_labels ? pick(value.agreed_labels) : null,
+    ai: Object.fromEntries(Object.entries(value.ai).map(([key, item]) => [key, { labels: pick(item.labels), article_kind: item.article_kind ?? null }])),
+    reviews: value.reviews.map(item => ({ reviewer: item.reviewer, public_id: item.public_id, month: item.month, outcome: item.outcome, labels: pick(item.labels), added: [...item.added], removed: [...item.removed], agrees: item.agrees })),
+    hidden: value.hidden === true, reviewed_by_me: value.reviewed_by_me === true,
+  };
+}
+
 // Contributor profile summaries: pass through only the known, counted fields.
 function contributorProfile(value, own) {
   const count = item => Number.isSafeInteger(item) && item >= 0;
@@ -482,7 +506,7 @@ export function createWorker(dependencies = {}) {
       if (name === 'session') return json({ user: null });
       if (name === 'contributors') return json([]);
       if (name === 'contributor_profile') fail(404, 'NOT_FOUND', 'Contributor not found.');
-      if (name === 'review_map' || name === 'article_ai') return json({ available: false });
+      if (name === 'review_map' || name === 'article_ai' || name === 'article_reviews') return json({ available: false });
       if (name === 'accepted_definitions') return json([]);
       if (name === 'catalog' || name === 'article') return staticCatalog(name, id, env, url, controller);
       if (config.privacyPending) {
@@ -509,7 +533,7 @@ export function createWorker(dependencies = {}) {
         fail(403, 'ORIGIN_MISMATCH', 'Start sign-in from this application.');
       }
     }
-    const publicRead = ['catalog', 'article', 'contributors', 'contributor_profile', 'search', 'review_map', 'article_ai', 'accepted_definitions'].includes(name);
+    const publicRead = ['catalog', 'article', 'article_reviews', 'contributors', 'contributor_profile', 'search', 'review_map', 'article_ai', 'accepted_definitions'].includes(name);
     if (!publicRead) await rateLimit(config, 'ip', request.headers.get('CF-Connecting-IP') || 'unknown', controller);
     const body = mutation ? await readJson(request, bodyTimeoutMs) : null;
     let server;
@@ -583,6 +607,11 @@ export function createWorker(dependencies = {}) {
         const value = await rpc('accepted_definitions', undefined, anon);
         if (!Array.isArray(value) || !value.every(item => isObject(item) && typeof item.term === 'string' && typeof item.body === 'string' && isObject(item.citation))) fail(503, 'INVALID_CATALOG_RESPONSE', 'The catalog service returned an invalid response.');
         return json(value.map(({ id, term, form, body, page, citation, contributor, decided_at }) => ({ id, term, form, body, page: page ?? null, citation, contributor: contributor ?? null, decided_at })));
+      }
+      if (name === 'article_reviews') {
+        const value = await rpc('article_reviews', { p_id: uuid(id) }, anon);
+        if (value === null) fail(404, 'NOT_FOUND', 'Article not found.');
+        return json(articleReviews(value));
       }
       if (name === 'contributor_profile') {
         const value = await rpc('contributor_profile', { p_id: uuid(id) }, anon);
@@ -723,6 +752,11 @@ export function createWorker(dependencies = {}) {
     if (name.startsWith('coding_')) {
       const result = await handleCoding({ name, url, body, rpc, fail, uuid, string, fields });
       return json(result.data, result.status);
+    }
+    if (name === 'article_reviews_mine') {
+      const value = await rpc('article_reviews_for_me', { p_id: uuid(id) });
+      if (value === null) fail(404, 'NOT_FOUND', 'Article not found.');
+      return json(articleReviews(value));
     }
     if (name === 'my_profile') return json(contributorProfile(await rpc('my_contributor_profile'), true));
     if (name === 'proposals' && request.method === 'GET') return json(await rpc('my_proposals'));
@@ -893,6 +927,10 @@ function matchRoute(path) {
   if (Object.hasOwn(routes, path)) return { name: routes[path][0], methods: routes[path][1] };
   const contributor = /^\/api\/contributors\/([^/]+)$/.exec(path);
   if (contributor) return { name: 'contributor_profile', methods: ['GET'], id: contributor[1] };
+  const articleReviewsMine = /^\/api\/articles\/([^/]+)\/reviews\/mine$/.exec(path);
+  if (articleReviewsMine) return { name: 'article_reviews_mine', methods: ['GET'], id: articleReviewsMine[1] };
+  const articleReviews = /^\/api\/articles\/([^/]+)\/reviews$/.exec(path);
+  if (articleReviews) return { name: 'article_reviews', methods: ['GET'], id: articleReviews[1] };
   const articleAi = /^\/api\/articles\/([^/]+)\/ai$/.exec(path);
   if (articleAi) return { name: 'article_ai', methods: ['GET'], id: articleAi[1] };
   const article = /^\/api\/articles\/([^/]+)$/.exec(path);

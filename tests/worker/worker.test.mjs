@@ -878,3 +878,26 @@ test('contributor profiles: own profile needs sign-in, public profile is validat
   const readonly = harness({ env: { READONLY_PREVIEW: 'true' } });
   await expectError(await readonly.fetch(request(`/api/contributors/${ID}`)), 404, 'NOT_FOUND');
 });
+
+test('article human reviews: public list for visitors, signed-in view via account, fields stripped', async () => {
+  const record = { count: 1, reviewers: 1, class_reviews: 1, research_grade: false, agreed_labels: null,
+    ai: { A: { labels: [{ term: 'Radial-Arm Maze', kind: 'apparatus', support: 'x' }], article_kind: 'empirical' } },
+    reviews: [{ reviewer: 'Pat', public_id: ID, month: '2026-12', outcome: 'changed', labels: [{ term: 'Shaping', kind: 'process' }], added: ['Shaping'], removed: ['Radial-Arm Maze'], agrees: false, notes: 'private', user_id: 'secret' }] };
+  const app = harness({ rpc: name => ['article_reviews', 'article_reviews_for_me'].includes(name) ? { data: { ...record, hidden: false, reviewed_by_me: name === 'article_reviews_for_me' }, error: null } : undefined });
+  const pub = await (await app.fetch(request(`/api/articles/${ID}/reviews`))).json();
+  assert.equal(pub.reviews[0].reviewer, 'Pat');
+  assert.ok(!('notes' in pub.reviews[0]) && !('user_id' in pub.reviews[0]) && !('support' in pub.ai.A.labels[0]));
+  assert.ok(app.calls.filter(call => call.name === 'article_reviews').every(call => call.kind === 'anon'), 'public list uses the anonymous client');
+  const mine = await (await app.fetch(request(`/api/articles/${ID}/reviews/mine`))).json();
+  assert.equal(mine.reviewed_by_me, true);
+  assert.ok(app.calls.filter(call => call.name === 'article_reviews_for_me').every(call => call.kind === 'server'));
+  await expectError(await app.fetch(request('/api/articles/not-a-uuid/reviews')), 400);
+  const missing = harness({ user: null });
+  await expectError(await missing.fetch(request(`/api/articles/${ID}/reviews/mine`)), 401, 'UNAUTHENTICATED');
+  const none = harness({ rpc: name => name === 'article_reviews' ? { data: null, error: null } : undefined });
+  await expectError(await none.fetch(request(`/api/articles/${ID}/reviews`)), 404, 'NOT_FOUND');
+  const bad = harness({ rpc: name => name === 'article_reviews' ? { data: { ...record, reviews: [{ ...record.reviews[0], outcome: 'hacked' }] }, error: null } : undefined });
+  await expectError(await bad.fetch(request(`/api/articles/${ID}/reviews`)), 503);
+  const readonly = harness({ env: { READONLY_PREVIEW: 'true' } });
+  assert.deepEqual(await (await readonly.fetch(request(`/api/articles/${ID}/reviews`))).json(), { available: false });
+});

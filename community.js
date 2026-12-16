@@ -182,6 +182,8 @@ window.CatalogCommunity = (() => {
     };
     const reviewMap = part => request(`/api/review-map?part=${encodeURIComponent(part)}`);
     const articleAi = id => request(`/api/articles/${encodeURIComponent(id)}/ai`);
+    // Signed-in people get the view that hides others' labels until they have reviewed the article.
+    const articleReviews = id => request(`/api/articles/${encodeURIComponent(id)}/reviews${state.user ? '/mine' : ''}`);
     const capital = value => String(value || '').charAt(0).toUpperCase() + String(value || '').slice(1);
     const kindName = value => value === 'apparatus' ? 'Equipment or Apparatus' : capital(value);
 
@@ -561,10 +563,11 @@ window.CatalogCommunity = (() => {
     function history(record) {
         const reviews = record.reviews || [];
         const legacy = Number(record.legacy_review_count || 0);
-        return `<section class="article-review-history"><h4>Review record</h4>
+        if (!legacy && !reviews.length && !record.revisions?.length) return '';
+        return `<section class="article-review-history"><h4>Catalog record history</h4>
             ${legacy ? `<p>${legacy} historical review marker${legacy === 1 ? '' : 's'} retained. These are not counted as authenticated reviews of this version.</p>` : ''}
             ${reviews.length ? reviews.map(review => `<div class="review-event"><strong>${esc(review.display_name || 'Community member')}</strong> · ${esc(review.outcome)} · Version ${esc(review.version ?? review.article_version)}${(review.version ?? review.article_version) === record._version ? ' (current)' : ' (historical)'}
-                <p>${esc(review.evidence?.rationale || '')}</p><p>${esc(review.evidence?.basis || '')} · ${esc(review.evidence?.locator || '')}</p>${safeURL(review.evidence?.source_url) ? `<a href="${esc(review.evidence.source_url)}" target="_blank" rel="noopener">Review source</a>` : ''}</div>`).join('') : '<p>No source-based community reviews recorded yet.</p>'}
+                <p>${esc(review.evidence?.rationale || '')}</p><p>${esc(review.evidence?.basis || '')} · ${esc(review.evidence?.locator || '')}</p>${safeURL(review.evidence?.source_url) ? `<a href="${esc(review.evidence.source_url)}" target="_blank" rel="noopener">Review source</a>` : ''}</div>`).join('') : ''}
             ${record.revisions?.length ? `<details><summary>Revision history</summary>${record.revisions.map(revision => `<details class="revision-event"><summary>Version ${esc(revision.version)} · ${esc(revision.kind || '')} · ${esc(revision.created_at || '')}${revision.display_name ? ' · ' + esc(revision.display_name) : ''}</summary><dl class="proposal-diff">${Object.entries(revision.data || {}).map(([key, value]) => `<dt>${esc(key)}</dt><dd>${esc(formatValue(value))}</dd>`).join('')}</dl></details>`).join('')}</details>` : ''}
         </section>`;
     }
@@ -581,6 +584,6 @@ window.CatalogCommunity = (() => {
     }
 
     return { get user() { return state.user; }, get config() { return state.config; }, initialize, refreshSession,
-        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, showContributor, volunteer, history, contributors, coding, validation, terms, definitions, showTermReview, reviewMap, articleAi,
+        index, article, search, evidenceFields, evidence, propose, showAuth, showActivity, showContributor, volunteer, history, contributors, coding, validation, terms, definitions, showTermReview, reviewMap, articleAi, articleReviews,
         clearCache() { details.clear(); searchIndex = undefined; } };
 })();

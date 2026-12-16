@@ -2218,3 +2218,14 @@ button.link-button, dialog button.link-button { background: none !important; bor
 .profile-count { font-variant-numeric: tabular-nums; color: var(--text-secondary, #9aa4b2); }
 @media (max-width: 600px) { .profile-stats, .profile-term-lists { grid-template-columns: 1fr; } }
 .account-settings-heading { margin: 22px 0 6px; padding-top: 14px; border-top: 1px solid var(--border-color); }
+
+/* Human reviews on the catalog article page */
+.detail-human-reviews { margin: 16px 0; padding: 14px 16px; border: 1px solid var(--border-color); border-radius: 8px; }
+.detail-human-reviews h4 { margin: 0 0 8px; }
+.human-review-list { list-style: none; margin: 0; padding: 0; }
+.human-review { padding: 10px 0; border-top: 1px solid var(--border-color); }
+.human-review:first-child { border-top: 0; padding-top: 2px; }
+.human-review-head { margin-bottom: 4px; }
+.human-review p { margin: 4px 0; }
+.human-review-agrees { border-left: 3px solid #3fb950; padding-left: 10px; }
+.detail-label-source { color: var(--text-secondary, #9aa4b2); font-size: 0.8rem; }

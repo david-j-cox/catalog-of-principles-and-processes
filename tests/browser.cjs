@@ -175,6 +175,10 @@ async function run() {
             else if (url.pathname === '/api/catalog') body = [article];
             else if (url.pathname === '/api/review-map') body = url.searchParams.get('part') === 'ai' ? [article.id] : { [article.id]: 2 };
             else if (url.pathname === `/api/articles/${article.id}/ai`) body = { A: { labels: [{ term: 'Shaping', kind: 'process' }, { term: 'Delay', kind: 'measure' }], article_kind: 'empirical' }, B: { labels: [{ term: 'Shaping', kind: 'process' }], article_kind: 'empirical' } };
+            else if (url.pathname === `/api/articles/${article.id}/reviews/mine` || url.pathname === `/api/articles/${article.id}/reviews`) body = { count: 2, reviewers: 2, class_reviews: 0, research_grade: false, agreed_labels: null, hidden: false, reviewed_by_me: true,
+                ai: { A: { labels: [{ term: 'Shaping', kind: 'process' }, { term: 'Delay', kind: 'measure' }], article_kind: 'empirical' }, B: { labels: [{ term: 'Shaping', kind: 'process' }], article_kind: 'empirical' } },
+                reviews: [{ reviewer: '<img src=x onerror=alert(1)>', public_id: null, month: '2026-12', outcome: 'changed', labels: [{ term: 'Shaping', kind: 'process' }], added: [], removed: ['Delay'], agrees: false },
+                  { reviewer: null, public_id: null, month: '2026-12', outcome: 'confirmed', labels: [{ term: 'Shaping', kind: 'process' }, { term: 'Delay', kind: 'measure' }], added: [], removed: [], agrees: false }] };
             else if (url.pathname.startsWith('/api/articles/')) body = article;
             else if (url.pathname === '/api/auth/email') { assert.equal(req.postDataJSON().email, 'reader@example.org'); body = { ok: true }; }
             else if (url.pathname === '/api/auth/verify') { assert.equal(req.postDataJSON().token, '123456'); signedIn = true; body = { ok: true }; }
@@ -195,6 +199,8 @@ async function run() {
         await live.locator('.detail-ai-labels .detail-ai-chip').first().waitFor();
         assert.ok((await live.locator('.detail-ai-labels').innerText()).includes('Both AI reviews: Shaping'), 'AI labels shown in the article details');
         assert.ok((await live.locator('.detail-ai-labels').innerText()).includes('AI A'));
+        assert.equal(await live.locator('.detail-human-reviews .human-review').count(), 2, 'each human review listed');
+        assert.ok((await live.locator('.detail-human-reviews').innerText()).includes('Community reviewer') && (await live.locator('.detail-human-reviews').innerText()).includes('Removed: Delay'), 'unnamed reviewer and removed labels shown');
         assert.ok((await live.locator('.review-map-detail-status').innerText()).includes('2 agreements'), 'live reviewer count drives the status');
         assert.equal(await live.locator('#article-detail-content img').count(), 0, 'Record text is escaped');
         await live.locator('.detail-review-btn').click();

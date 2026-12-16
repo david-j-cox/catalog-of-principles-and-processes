@@ -37,29 +37,85 @@ function initializeArticleLabelPicker(container, id, vocabularyId) {
     render();
 }
 
-// AI A/B label suggestions for the open article (terms and types only).
+// Human reviews and AI label suggestions for the open article. Label types are shown as
+// currently defined. Signed-in people see others' reviews once they have reviewed it.
+const KIND_NAMES = { process: 'Process', principle: 'Principle', measure: 'Measure', phenomenon: 'Phenomenon', model: 'Model', apparatus: 'Equipment or Apparatus' };
+const kindName = kind => KIND_NAMES[kind] || (kind ? kind.charAt(0).toUpperCase() + kind.slice(1) : 'Other');
+function reviewChip(term, kind, note = '') {
+    return `<span class="detail-ai-chip">${escapeHtml(term)} <small>${escapeHtml(kindName(kind))}${note}</small></span>`;
+}
+function fillLabelCell(selector, labels, note) {
+    const cell = document.querySelector(selector);
+    if (!cell || !labels.length) return;
+    cell.innerHTML = labels.map(term => `<span class="process-tag">${escapeHtml(term)}</span>`).join(' ') + `<br><small class="detail-label-source">${escapeHtml(note)}</small>`;
+}
 async function showAiLabels(article, requestId) {
     if (CatalogCommunity.config.mode !== 'live') return;
     const detail = document.getElementById('article-detail-content');
     const anchor = detail?.querySelector('.review-map-detail-actions');
     if (!anchor) return;
-    anchor.insertAdjacentHTML('afterend', '<section class="detail-ai-labels" aria-live="polite"><h4>AI suggested labels</h4><p>Loading…</p></section>');
-    const section = detail.querySelector('.detail-ai-labels');
-    let value;
-    try { value = await CatalogCommunity.articleAi(article.id); } catch (_) { value = undefined; }
-    if (requestId !== articleOpenRequest || !section.isConnected) return;
-    if (!value || (!value.A && !value.B)) { section.querySelector('p').textContent = value === undefined ? 'AI suggestions could not be loaded.' : 'No AI review recorded for this article.'; return; }
-    const terms = pass => new Map((value[pass]?.labels || []).map(label => [label.term, label.kind]));
-    const a = terms('A'), b = terms('B');
-    const chip = (term, kind, note = '') => `<span class="detail-ai-chip">${escapeHtml(term)} <small>${escapeHtml(kind.charAt(0).toUpperCase() + kind.slice(1))}${note}</small></span>`;
-    const both = [...a].filter(([term]) => b.has(term)).sort(([x], [y]) => x.localeCompare(y));
-    const one = [...[...a].filter(([term]) => !b.has(term)).map(([term, kind]) => [term, kind, ' · AI A']), ...[...b].filter(([term]) => !a.has(term)).map(([term, kind]) => [term, kind, ' · AI B'])].sort(([x], [y]) => x.localeCompare(y));
-    const reviewers = reviewMapLive.reviewers?.get(String(article.id)) || 0, classReview = reviewMapLive.classReviews?.has(String(article.id));
-    const grade = reviewMapLive.grade?.has(String(article.id)) ? ' · <strong class="research-grade-badge">Research Grade</strong> (two or more people saved identical labels)' : '';
-    const humans = reviewers ? `<p class="detail-ai-note">Human reviews: ${reviewers}${classReview ? ` (including 1 class review from 2025)` : ''}${grade}</p>` : '';
-    section.innerHTML = `<h4>AI suggested labels</h4><p class="detail-ai-note">Suggestions from two independent AI reviews. Human reviewers confirm or change them.</p>${humans}
-        <p><strong>Both AI reviews:</strong> ${both.length ? both.map(([term, kind]) => chip(term, kind)).join(' ') : 'None'}</p>
-        ${one.length ? `<p><strong>One AI review:</strong> ${one.map(([term, kind, note]) => chip(term, kind, note)).join(' ')}</p>` : ''}`;
+    anchor.insertAdjacentHTML('afterend', '<section class="detail-human-reviews" aria-live="polite"><h4>Human reviews</h4><p>Loading…</p></section><section class="detail-ai-labels"><h4>AI suggested labels</h4><p>Loading…</p></section>');
+    const humanSection = detail.querySelector('.detail-human-reviews'), aiSection = detail.querySelector('.detail-ai-labels');
+    let record;
+    try { record = await CatalogCommunity.articleReviews(article.id); } catch (_) { record = undefined; }
+    if (requestId !== articleOpenRequest || !aiSection.isConnected) return;
+    const status = detail.querySelector('#detail-human-status');
+    if (!record) {
+        humanSection.querySelector('p').textContent = 'Reviews could not be loaded.';
+        aiSection.querySelector('p').textContent = 'AI suggestions could not be loaded.';
+        if (status) status.textContent = 'Could not be loaded';
+        return;
+    }
+    // Human reviews
+    const people = record.count, grade = record.research_grade;
+    const badge = grade ? ' <strong class="research-grade-badge">Research Grade</strong>' : '';
+    if (status) status.innerHTML = `${people} ${people === 1 ? 'person' : 'people'} reviewed${badge}${record.class_reviews ? `<br><small>Plus ${record.class_reviews} class review${record.class_reviews === 1 ? '' : 's'} from 2025</small>` : ''}`;
+    const reviewItem = review => {
+        const name = review.reviewer
+            ? `<button type="button" class="link-button contributor-link" data-id="${escapeHtml(review.public_id)}">${escapeHtml(review.reviewer)}</button>`
+            : '<span>Community reviewer</span>';
+        const month = new Date(`${review.month}-01T00:00:00Z`).toLocaleDateString(undefined, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+        const body = review.outcome === 'insufficient' ? '<p class="detail-ai-note">Could not assess this article from the available source.</p>'
+            : `<p>${review.labels.length ? review.labels.map(label => reviewChip(label.term, label.kind)).join(' ') : 'No labels'}</p>
+               ${review.outcome === 'confirmed' ? '<p class="detail-ai-note">Confirmed the AI labels.</p>' : ''}
+               ${review.added.length ? `<p class="detail-ai-note">Added: ${review.added.map(escapeHtml).join(', ')}</p>` : ''}
+               ${review.removed.length ? `<p class="detail-ai-note">Removed: ${review.removed.map(escapeHtml).join(', ')}</p>` : ''}`;
+        return `<li class="human-review${review.agrees ? ' human-review-agrees' : ''}"><div class="human-review-head"><strong>${name}</strong> · ${escapeHtml(month)}${review.agrees ? ' · <span class="research-grade-badge">Agrees</span>' : ''}</div>${body}</li>`;
+    };
+    let humanBody;
+    if (record.hidden) humanBody = `<p class="detail-ai-note">${people} ${people === 1 ? 'person has' : 'people have'} reviewed this article. Their labels appear here after you review it yourself, so that reviews stay independent.</p>`;
+    else if (!record.reviews.length) humanBody = `<p class="detail-ai-note">No one has reviewed this article yet. Sign in and open Validate Articles to review articles like this one.</p>`;
+    else humanBody = `${grade ? '<p class="detail-ai-note"><strong class="research-grade-badge">Research Grade</strong>: two or more people saved identical labels.</p>' : ''}<ol class="human-review-list">${record.reviews.map(reviewItem).join('')}</ol>`;
+    humanSection.innerHTML = `<h4>Human reviews${record.reviews.length ? ` (${record.reviews.length})` : ''}</h4>${humanBody}`;
+    humanSection.querySelectorAll('.contributor-link').forEach(button => button.addEventListener('click', () => CatalogCommunity.showContributor(button.dataset.id, button.textContent)));
+    // AI labels
+    const value = record.ai || {};
+    if (!value.A && !value.B) aiSection.querySelector('p').textContent = 'No AI review recorded for this article.';
+    else {
+        const terms = pass => new Map((value[pass]?.labels || []).map(label => [label.term, label.kind]));
+        const a = terms('A'), b = terms('B');
+        const both = [...a].filter(([term]) => b.has(term)).sort(([x], [y]) => x.localeCompare(y));
+        const one = [...[...a].filter(([term]) => !b.has(term)).map(([term, kind]) => [term, kind, ' · AI A']), ...[...b].filter(([term]) => !a.has(term)).map(([term, kind]) => [term, kind, ' · AI B'])].sort(([x], [y]) => x.localeCompare(y));
+        aiSection.innerHTML = `<h4>AI suggested labels</h4><p class="detail-ai-note">Suggestions from two independent AI reviews. Human reviewers confirm or change them.</p>
+            <p><strong>Both AI reviews:</strong> ${both.length ? both.map(([term, kind]) => reviewChip(term, kind)).join(' ') : 'None'}</p>
+            ${one.length ? `<p><strong>One AI review:</strong> ${one.map(([term, kind, note]) => reviewChip(term, kind, note)).join(' ')}</p>` : ''}`;
+        // Processes and Principles: people's agreed labels, else what both AI reviews chose.
+        if (!getProcesses(article).length || !getPrinciples(article).length) {
+            const source = record.agreed_labels ? record.agreed_labels : both.map(([term, kind]) => ({ term, kind }));
+            const note = record.agreed_labels ? 'Agreed by reviewers (Research Grade)' : 'Suggested by both AI reviews; not yet confirmed by people';
+            if (!getProcesses(article).length) fillLabelCell('#detail-processes', source.filter(label => label.kind === 'process').map(label => label.term), note);
+            if (!getPrinciples(article).length) fillLabelCell('#detail-principles', source.filter(label => label.kind === 'principle').map(label => label.term), note);
+        }
+    }
+}
+
+// Citation line: omit empty parts; a single long number without a range is an article number.
+function citationLine(article) {
+    const pages = String(article.pages ?? '').trim();
+    const pageText = !pages ? '' : /[-–]/.test(pages) ? `pp. ${pages}` : /^\d{5,}$/.test(pages) || /^e\d+/i.test(pages) ? `Article ${pages}` : `p. ${pages}`;
+    const present = value => value !== null && value !== undefined && String(value).trim() !== '';
+    return [article.year, normalizeJournalKey(article.journal), present(article.volume) ? `Vol. ${article.volume}` : '', present(article.issue) ? `Issue ${article.issue}` : '', pageText, `Version ${article._version}`]
+        .filter(present).map(part => escapeHtml(part)).join(' · ');
 }
 
 async function openArticleDetailModal(summary, mode) {
@@ -90,7 +146,7 @@ async function openArticleDetailModal(summary, mode) {
         <div class="review-map-detail-header"><div>
             <span class="review-map-detail-status" style="--status-color:${status.color}">${escapeHtml(status.label)}</span>
             <h3>${createTitleContent(article.title, article.url)}</h3>
-            <p>${escapeHtml(article.year)} · ${escapeHtml(normalizeJournalKey(article.journal))} · Vol. ${escapeHtml(article.volume)} · Issue ${escapeHtml(article.issue)} · ${escapeHtml(article.pages || '')} · Version ${escapeHtml(article._version)}</p>
+            <p>${citationLine(article)}</p>
         </div></div>
         <div class="review-map-detail-actions">
             <button class="detail-edit-btn" ${connected ? '' : 'disabled'}>Suggest a correction</button>
@@ -122,9 +178,9 @@ async function openArticleDetailModal(summary, mode) {
         </form>` : ''}
         <div class="review-map-detail-grid">
             <div><h4>Authors</h4><p>${createAuthorsContent(article.authors)}</p></div>
-            <div><h4>Review status</h4><p>${humanSignoffs(article).length} source-based agreements on this version${article['ai-reviewed'] === true || article['ai-signoffs'] > 0 ? ' · AI review recorded' : ''}</p></div>
-            <div><h4>Processes</h4><p>${createProcessContent(getProcesses(article))}</p></div>
-            <div><h4>Principles</h4><p>${createProcessContent(getPrinciples(article))}</p></div>
+            <div><h4>Human reviews</h4><p id="detail-human-status">${CatalogCommunity.config.mode === 'live' ? 'Loading…' : `${humanSignoffs(article).length} source-based agreements on this version`}</p></div>
+            <div><h4>Processes</h4><p id="detail-processes">${createProcessContent(getProcesses(article))}</p></div>
+            <div><h4>Principles</h4><p id="detail-principles">${createProcessContent(getPrinciples(article))}</p></div>
         </div>
         <div class="review-map-detail-abstract"><h4>Abstract or stored summary</h4><p>${escapeHtml(article.abstract || 'No abstract or summary is available.')}</p></div>
         ${article['static-equation'] ? '<h4>Static equation</h4>' + createEquationContent(normalizeEqGlobal(article['static-equation']), article['static-equation-definitions'] || '') : ''}
