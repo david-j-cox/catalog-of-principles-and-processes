@@ -18,7 +18,10 @@ profile opens, no page errors. Found: profile top lists used stored label types;
 migration 20261216120000 (current_kind in contributor_profile_data) written and tested
 locally; installed (David approved) after rollback rehearsal, hash e39c9150...; live public
 profile now lists Radial-Arm Maze under apparatus. Map/article badges renamed from
-"N agreements" to "N human reviews" (they count reviewers, not matching labels); needs deploy.
+"N agreements" to "N human reviews" (they count reviewers, not matching labels). LIVE:
+David deployed version a4d110d2; script.js matches dist; live legend and article badge show
+the new wording, no page errors. The walkthrough video's map scene still shows the old
+"agreements" legend; its narration audio was in /tmp and was cleared (re-render needed).
 Supabase CLI v2.117.0 now lives at ~/Documents/campus-worktrees/supabase-cli-2.117.0/bin/
 (archive SHA c8a29806...209b re-verified; /private/tmp copy was cleared by macOS).
 
