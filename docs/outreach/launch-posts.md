@@ -2,7 +2,7 @@
 
 Drafts for David to edit and post. Nothing here has been posted or sent.
 
-Video: `~/Desktop/catalog-walkthrough-narrated.mp4` (135 s, 1280x720, H.264 + AAC, captions
+Video: `~/Desktop/catalog-walkthrough-narrated.mp4` (134.6 s after trimming the first 0.8 s, which showed the local-preview banner; 1280x720, H.264 + AAC, captions
 burned in, narration in ElevenLabs voice DODLEQrClDo8wCz460ld (chosen by David), key from
 oh-behave-podcast/.env, rendered with
 `python3 -I docs/outreach/render-narration.py lines.tsv outdir VOICE_ID`). Silent version:
