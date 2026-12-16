@@ -1,5 +1,14 @@
 # Restart Handoff
 
+## December16 — launch outreach scheduled
+
+David scheduled the LinkedIn post (video attached, drafted via Chrome, posted/scheduled by
+David) and the listserv emails for the weekend of Dec 19-20. Final text: docs/outreach/
+launch-posts.md (expert-curated framing; explicit that the catalog does not host or provide
+access to articles; David's own wording for the LLM paragraph). Video: ~/Desktop/
+catalog-walkthrough-narrated.mp4 (2:14, first 0.8 s trimmed). Next: after the posts go out,
+check new sign-ups, saved reviews and pending moderator applications (read-only).
+
 ## December16 — human reviews on catalog article pages; privacy page
 
 Article panel (Catalog Database / map) now lists each saved review: display name only with
