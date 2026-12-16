@@ -2,7 +2,7 @@ const { chromium } = require(require.resolve('@playwright/test', { paths: ['/Use
 const BASE = 'http://127.0.0.1:54198';
 (async () => {
   const browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: '/tmp/catalog-video/raw', size: { width: 1280, height: 720 } } });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: 'WORK_DIR/raw', size: { width: 1280, height: 720 } } });
   const page = await context.newPage();
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   // Show the site as an ordinary signed-in contributor (not the preview's operator account).
@@ -11,9 +11,12 @@ const BASE = 'http://127.0.0.1:54198';
   let user = null;
   const newUser = { id: '90000000-0000-4000-8000-000000000002', email: 'jordan.reviewer@example.org', displayName: '', publicCredit: false, role: 'contributor' };
   const ok = (r, body) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+  // Article review lists: the live site's public data for the example article.
+  await page.route('**/api/articles/*/reviews*', r => { const id = new URL(r.request().url()).pathname.split('/')[3]; const f = `WORK_DIR/live-reviews-${id}.json`;
+    if (require('fs').existsSync(f)) r.fulfill({ status: 200, contentType: 'application/json', body: require('fs').readFileSync(f, 'utf8') }); else r.continue(); });
   // Map of Articles: use the live site's public review-map data (saved from the live API before recording).
   await page.route('**/api/review-map*', r => { const part = new URL(r.request().url()).searchParams.get('part');
-    r.fulfill({ status: 200, contentType: 'application/json', body: require('fs').readFileSync(`/tmp/catalog-video/live-${part}.json`, 'utf8') }); });
+    r.fulfill({ status: 200, contentType: 'application/json', body: require('fs').readFileSync(`WORK_DIR/live-${part}.json`, 'utf8') }); });
   await page.route('**/api/config', r => ok(r, { mode: 'live', authEnabled: true, githubEnabled: false, googleEnabled: true, codingEnabled: false, validationEnabled: true }));
   await page.route('**/api/session', r => ok(r, { user }));
   await page.route('**/api/auth/password', r => ok(r, { confirmationRequired: true }));
@@ -63,68 +66,75 @@ const BASE = 'http://127.0.0.1:54198';
   const search = page.locator('#search-input, input[type="search"]').first();
   await search.click(); await search.pressSequentially('delay discounting', { delay: 60 }); await search.press('Enter'); await wait(700); await page.mouse.wheel(0, 430);
   await hold(4);
+  // 5. An article's human reviews (live data, signed out)
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => openArticleDetailModal({ id: '000740ed-5afd-41c2-b5fd-196c176c8c8e' }));
+  await page.waitForSelector('.detail-human-reviews .human-review', { timeout: 20000 }); await wait(300);
+  await caption('Open any article to see its AI labels and every human review', 'Each reviewer\'s labels, and what they added or removed');
+  await hold(5);
+  await page.evaluate(() => { const m = document.getElementById('article-detail-modal'); if (m) closeModal(m); }); await wait(300);
   await tab('terms'); await wait(900);
   await caption('The Terms page gives the working definition of every label', 'beside how Catania (2013) and Cooper, Heron &amp; Heward (2020) define the same term');
   await page.fill('#terms-search', 'shaping'); await wait(600);
   await page.click('.term-card[data-term="Shaping"] > summary'); await wait(900);
   await page.mouse.wheel(0, 360);
-  await hold(5);
+  await hold(6);
   await page.mouse.wheel(0, -360);
 
   // 6-9. Sign up
   await tab('validate'); await page.evaluate(() => window.scrollTo(0, 0)); await wait(900);
   await caption('A community, open-source project', 'Help curate and validate the catalog: create a free account');
-  await hold(6, 0.3);
+  await hold(7, 0.3);
   await page.click('#validation-signin'); await page.waitForSelector('dialog[open] #password-signin-form'); await wait(200);
   await caption('Sign up with Google, or with your email');
   await type('dialog[open] #password-signin-form [name="email"]', 'jordan.reviewer@example.org');
   await type('dialog[open] #password-signin-form [name="password"]', 'example-password');
-  await hold(7, 0.3);
+  await hold(8, 0.3);
   await page.click('dialog[open] #password-signin-form button[value="create"]'); await page.waitForSelector('dialog[open] #code-signin-form:not([hidden])'); await wait(200);
   await caption('Enter the 8-digit code we email you', 'Check your spam folder if it does not arrive');
   await type('dialog[open] [name="token"]', '48213907');
-  await hold(8, 1.0);
+  await hold(9, 1.0);
   await page.click('dialog[open] #code-signin-form button[type="submit"]');
   await page.waitForSelector('dialog[open] [name="displayName"]'); await wait(200);
   await caption('Add your name, and choose whether to be credited publicly');
   await type('dialog[open] [name="displayName"]', 'Jordan Reviewer');
   await page.check('dialog[open] [name="publicCredit"]');
-  await hold(9, 0.4);
+  await hold(10, 0.4);
   await page.click('dialog[open] form.community-form button[type="submit"]'); await wait(300);
 
   // 10-11. Review an article
   await page.waitForSelector('#validation-save', { timeout: 15000 }); await wait(300);
   await page.evaluate(() => { const h = [...document.querySelectorAll('h3,h4,strong')].find(x => /Article labels/i.test(x.textContent)); const t = h || document.querySelector('#validation-save'); window.scrollTo(0, t.getBoundingClientRect().top + scrollY - 200); }); await wait(300);
   await caption('Each article opens beside the AI labels', 'Read the article, then add or remove labels');
-  await hold(10);
+  await hold(11);
   await page.locator('#validation-save').scrollIntoViewIfNeeded(); await page.mouse.wheel(0, 120); await wait(400);
   await caption('Select Confirm to save your review', 'When two people agree on all labels, the article becomes Research Grade');
-  await wait(Math.max(0, (DUR[10] - 2.2) * 1000));
+  await wait(Math.max(0, (DUR[11] - 2.2) * 1000));
   await page.click('#validation-save');
-  await hold(11, 0.4);
+  await hold(12, 0.4);
 
   // 12. Profile
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.click('#account-button'); await page.waitForSelector('dialog[open] .contributor-profile'); await wait(300);
   await caption('Your profile tracks your contributions', 'Articles reviewed, Research Grade articles, and the principles and processes you review most');
-  await hold(12);
+  await hold(13);
   await toBody(); await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
 
   // 13-14. Do more
   await tab('contributors'); await wait(800);
   await page.evaluate(() => { const el = document.querySelector('#contributors-view .volunteer-panel'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 140); }); await wait(300);
   await caption('Want to do more? Volunteer as a moderator', 'Moderators review suggested terms, definitions from the literature, and catalog corrections');
-  await hold(13, 0.2);
+  await hold(14, 0.2);
   await page.locator('#contributors-view .volunteer-moderator').click(); await page.waitForSelector('dialog[open] .moderator-content textarea'); await wait(200);
   await caption('Tell us about your experience and submit', 'David J. Cox reviews each application');
   await type('dialog[open] .moderator-content textarea', 'Graduate student in behavior analysis; I have read widely in the choice literature.');
-  await hold(14, 0.4);
+  await hold(15, 0.4);
   await toBody(); await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
 
   // 15. End card
   await tab('about'); await page.evaluate(() => window.scrollTo(0, 0));
   await caption('bpcatalog.org', 'Explore the catalog, or create a free account and start reviewing');
-  await hold(15, 1.8);
+  await hold(16, 1.8);
   await context.close(); await browser.close();
   console.log('errors', errors);
 })();

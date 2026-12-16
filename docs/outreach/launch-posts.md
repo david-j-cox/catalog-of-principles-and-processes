@@ -2,13 +2,15 @@
 
 Drafts for David to edit and post. Nothing here has been posted or sent.
 
-Video: `~/Desktop/catalog-walkthrough-narrated.mp4` (126 s, 1280x720, H.264 + AAC, captions
+Video: `~/Desktop/catalog-walkthrough-narrated.mp4` (135 s, 1280x720, H.264 + AAC, captions
 burned in, narration in ElevenLabs voice DODLEQrClDo8wCz460ld (chosen by David), key from
 oh-behave-podcast/.env, rendered with
 `python3 -I docs/outreach/render-narration.py lines.tsv outdir VOICE_ID`). Silent version:
 `~/Desktop/catalog-walkthrough.mp4`. Starts signed out and walks through sign-up with a
 placeholder account (jordan.reviewer@example.org; all sign-up calls answered by the
-recording script, no real account). Thumbnail: `~/Desktop/catalog-walkthrough-thumbnail.png`. Re-record with
+recording script, no real account). Thumbnail: `~/Desktop/catalog-walkthrough-thumbnail.png`. Working files (live map data, audio, raw recording) are in
+~/Documents/campus-worktrees/catalog-video-work (outside /tmp; the script's WORK_DIR
+placeholder points there). Re-record with
 `npm run demo` running (restart it first so the preview profile starts empty), then
 `DURATIONS=durations.json node docs/outreach/record-walkthrough.cjs` (each scene is held until its narration line ends) (writes to
 /tmp/catalog-video/raw; convert with ffmpeg as in the handoff).

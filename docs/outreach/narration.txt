@@ -1,17 +1,18 @@
 Walkthrough narration (voice DODLEQrClDo8wCz460ld). Edit the text after a number and tell me; I re-render only the changed lines.
 
 1. [0:01.0] This is the Catalog of Behavioral Principles and Processes: about eleven thousand articles from three journals publishing basic behavior analytic research.
-2. [0:12.4] The purpose of this project is to create a database of what operant and respondent behavioral principles and processes have been studied, how they've been studied, and how precise our understanding of them is.
+2. [0:12.2] The purpose of this project is to create a database of what operant and respondent behavioral principles and processes have been studied, how they've been studied, and how precise our understanding of them is.
 3. [0:26.7] Every article was labeled by two independent AI reviews. And, the colors show how many people have validated those labels.
-4. [0:36.1] The database is open to anyone to search by process, principle, author, or equation.
-5. [0:43.9] The Terms page shows the current working definitions for every label as well as how several textbooks have defined it.
-6. [0:52.4] As a community, open-source project, we need your help to curate and validate this catalog for community use.
-7. [1:00.3] To contribute, sign up with Google, or with your email.
-8. [1:04.2] Enter the code we email you.
-9. [1:07.2] Add your name, and choose whether to be credited for your contributions.
-10. [1:12.4] To help validate labels, each article opens beside what AI labeled it as containing. Then, simply add or remove labels based on the content of the research.
-11. [1:24.4] Once it's done, select Confirm. When two people agree precisely on all labels, the article becomes Research Grade.
-12. [1:33.9] Your profile keeps track of what you've reviewed, the principles and processes you've worked on most, and your Research Grade articles.
-13. [1:44.0] Want to do more? Volunteer as a moderator to help confirm changes and submissions made by community members.
-14. [1:51.6] Tell us about your experience, and submit.
-15. [1:56.5] If you're interested in exploring the database or helping curate the labels, you can get started at B P catalog dot org.
+4. [0:36.6] The database is open to anyone to search by process, principle, author, or equation.
+5. [0:43.7] Open any article to see its AI labels and every human review, including each reviewer's labels and what they added or removed.
+6. [0:54.4] The Terms page shows the current working definitions for every label as well as how several textbooks have defined it.
+7. [1:02.8] As a community, open-source project, we need your help to curate and validate this catalog for community use.
+8. [1:10.4] To contribute, sign up with Google, or with your email.
+9. [1:14.3] Enter the code we email you.
+10. [1:17.4] Add your name, and choose whether to be credited for your contributions.
+11. [1:22.6] To help validate labels, each article opens beside what AI labeled it as containing. Then, simply add or remove labels based on the content of the research.
+12. [1:34.5] Once it's done, select Confirm. When two people agree precisely on all labels, the article becomes Research Grade.
+13. [1:43.9] Your profile keeps track of what you've reviewed, the principles and processes you've worked on most, and your Research Grade articles.
+14. [1:54.0] Want to do more? Volunteer as a moderator to help confirm changes and submissions made by community members.
+15. [2:01.5] Tell us about your experience, and submit.
+16. [2:06.5] If you're interested in exploring the database or helping curate the labels, you can get started at B P catalog dot org.
