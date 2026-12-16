@@ -39,8 +39,8 @@ As the year winds down, I want to share something I have been building, and ask 
 little of your help with it.
 
 Students and researchers increasingly ask large language models what the literature says
-about a behavioral process. The answers can sound confident and still be wrong, and there
-is no easy way to check them against the experimental record. The Catalog of Behavioral
+about published articles. The answers can sound confident and still be wrong. And, there is
+no easy way to check them against the published experimental literature. The Catalog of Behavioral
 Principles and Processes (https://bpcatalog.org) is meant to be the alternative: a free,
 open catalog of the basic behavior-analytic literature, curated by people who know it.
 
@@ -132,7 +132,7 @@ Two-minute walkthrough: [VIDEO LINK]
 
 A gift for the behavior analysis community this holiday season.
 
-Students and researchers increasingly ask LLMs what the literature says about a behavioral process. The answers can sound confident and still be wrong, and there is no easy way to check them against the experimental record.
+Students and researchers increasingly ask LLMs what the literature says about published articles. The answers can sound confident and still be wrong. And, there is no easy way to check them against the published experimental literature.
 
 The Catalog of Behavioral Principles and Processes is a free, open, expert-curated alternative. It catalogs 11,320 articles from JEAB, Behavioural Processes, and JEP: Animal Learning and Cognition (1958 to 2026) by the operant and respondent principles and processes each experiment studied, how they were studied, and, where available, the equations that describe the environment-behavior relations involved. Anyone can search it by process, principle, author, or equation.
 
