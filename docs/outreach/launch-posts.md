@@ -31,8 +31,7 @@ strip attachments, so the email needs a link, not the file.
 ## A. Listserv email (full version)
 
 Subject: A gift for the holidays: an open catalog of 11,000 behavior-analytic experiments
-(Alternatives: "A holiday gift for the behavior analysis community" / "Something to unwrap
-over the break: 68 years of EAB, searchable")
+(Chosen by David, 2026-12-16.)
 
 Colleagues,
 
