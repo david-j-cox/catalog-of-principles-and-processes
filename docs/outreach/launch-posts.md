@@ -38,35 +38,34 @@ Colleagues,
 As the year winds down, I want to share something I have been building, and ask for a
 little of your help with it.
 
-Basic behavior analysis has nearly seven decades of experimental literature. What we have
-not had is a map of it: which operant and respondent principles and processes have been
-studied, how they were studied, and how precisely we can describe the environment-behavior
-relations involved. The Catalog of Behavioral Principles and Processes
-(https://bpcatalog.org) is my attempt at that map, and it is free and open to everyone.
+Students and researchers increasingly ask large language models what the literature says
+about a behavioral process. The answers can sound confident and still be wrong, and there
+is no easy way to check them against the experimental record. The Catalog of Behavioral
+Principles and Processes (https://bpcatalog.org) is meant to be the alternative: a free,
+open catalog of the basic behavior-analytic literature, curated by people who know it.
 
 The catalog indexes 11,320 articles from JEAB, Behavioural Processes, and JEP: Animal
 Learning and Cognition, published from 1958 to 2026. Each article is labeled with the
-processes, principles, measures, phenomena, models, and apparatus it involves. You can
-search by process, principle, author, or equation, and the Terms page gives the working
-definition of each of the 228 labels beside how Catania (2013) and Cooper, Heron, and
-Heward (2020) define the same term.
+operant and respondent processes and principles it studied, along with the measures,
+phenomena, models, and apparatus involved, and, where available, the equations that
+describe the environment-behavior relations. You can search by process, principle, author,
+or equation, and the Terms page gives the working definition of each of the 228 labels
+beside how Catania (2013) and Cooper, Heron, and Heward (2020) define the same term.
 
-Every article was labeled by two independent AI reviews. Those labels are a starting
-point, not a result. They become useful for research only after people who know this
-literature check them, and that is the part of the gift that needs some assembly:
+Every article starts with labels from two independent AI reviews. Those labels are a first
+pass, not the catalog. The catalog is what experts confirm: an article becomes Research
+Grade only when two people independently save the same labels, and every review is shown
+on the article's page. That is the part of the gift that needs some assembly:
 
 1. Review articles. Create a free account (Google or email), open Validate Articles, and
-   read an article beside its AI labels. Add or remove labels, then select Confirm. When
-   two people independently save the same labels, the article becomes Research Grade.
+   read an article beside its AI labels. Add or remove labels, then select Confirm.
 2. Improve the vocabulary. On the Terms page you can add a definition from the literature
    with its citation, suggest a new term, or propose a change to a working definition.
 3. Moderate. Moderators review suggested terms, contributed definitions, and catalog
    corrections. You can volunteer from the Contributors page; I review each application.
 
-Every review is part of a public record. Each article page lists its human reviews and the
-labels each reviewer saved, and your profile keeps track of what you have reviewed, the
-principles and processes you have worked on most, and your Research Grade articles. Public
-credit by name is optional.
+Your profile keeps track of what you have reviewed, the principles and processes you have
+worked on most, and your Research Grade articles. Public credit by name is optional.
 
 A two-minute walkthrough: [VIDEO LINK]
 
@@ -86,14 +85,15 @@ Subject: A holiday gift: an open catalog of 11,000 EAB articles (and a request f
 Colleagues,
 
 For the holidays, a free resource: the Catalog of Behavioral Principles and Processes
-(https://bpcatalog.org) indexes 11,320 articles from JEAB, Behavioural Processes, and JEP:
-Animal Learning and Cognition (1958 to 2026) by the operant and respondent principles and
-processes each one studied. Every article was labeled by two independent AI reviews, and
-those labels now need checking by people who know this literature.
+(https://bpcatalog.org), an open catalog of 11,320 articles from JEAB, Behavioural
+Processes, and JEP: Animal Learning and Cognition (1958 to 2026), labeled by the operant
+and respondent principles and processes each one studied. Rather than relying on whatever
+an AI tool returns, the catalog is curated by people who know this literature: every
+article starts with AI labels, and an article becomes Research Grade only when two
+reviewers independently agree on its labels.
 
 With a free account you can review articles (confirm or correct the AI labels), add
-definitions from the literature on the Terms page, or volunteer as a moderator. When two
-people independently agree on an article's labels, it becomes Research Grade.
+definitions from the literature on the Terms page, or volunteer as a moderator.
 
 Two-minute walkthrough: [VIDEO LINK]
 Questions: contact@bpcatalog.org
@@ -105,14 +105,16 @@ David J. Cox
 
 ## C. Note for faculty to forward to students (optional)
 
-Subject: Something to explore over the break: an open catalog of EAB research
+Subject: Something to explore over the break: an expert-curated catalog of EAB research
 
 The Catalog of Behavioral Principles and Processes (https://bpcatalog.org) is an open,
-searchable index of 11,320 basic behavior-analytic articles. Each article has labels for
-the principles and processes it studied, suggested by AI and checked by people. Reviewing
-an article means reading it beside its labels and confirming or correcting them, which is
-good practice in identifying principles and processes in experimental work. Your profile
-records what you have reviewed, and you can choose whether your name appears publicly.
+searchable catalog of 11,320 basic behavior-analytic articles, labeled by the principles
+and processes each one studied. The labels start as AI suggestions and are checked by
+people who know the literature, so you can see what reviewers confirmed rather than relying
+on an AI summary. Reviewing an article means reading it beside its labels and confirming or
+correcting them, which is good practice in identifying principles and processes in
+experimental work. Your profile records what you have reviewed, and you can choose whether
+your name appears publicly.
 
 Two-minute walkthrough: [VIDEO LINK]
 
@@ -122,23 +124,15 @@ Two-minute walkthrough: [VIDEO LINK]
 
 A gift for the behavior analysis community this holiday season.
 
-Behavior analysis has nearly 70 years of experimental literature, and we still do not have
-a map of it. Which operant and respondent principles and processes have been studied? How
-were they studied? And how precisely can we describe the environment-behavior relations
-involved, for example, with an equation rather than a verbal description?
+Students and researchers increasingly ask LLMs what the literature says about a behavioral process. The answers can sound confident and still be wrong, and there is no easy way to check them against the experimental record.
 
-The Catalog of Behavioral Principles and Processes is my attempt to build that map, and it
-is free and open to everyone. It indexes 11,320 articles from JEAB, Behavioural Processes,
-and JEP: Animal Learning and Cognition (1958 to 2026). Every article has been labeled by
-two independent AI reviews, and anyone can search it by process, principle, author, or
-equation.
+The Catalog of Behavioral Principles and Processes is a free, open, expert-curated alternative. It catalogs 11,320 articles from JEAB, Behavioural Processes, and JEP: Animal Learning and Cognition (1958 to 2026) by the operant and respondent principles and processes each experiment studied, how they were studied, and, where available, the equations that describe the environment-behavior relations involved. Anyone can search it by process, principle, author, or equation.
 
-Like most good gifts, this one needs some assembly. AI labels are a first pass; the
-catalog becomes useful for research once people who know this literature check them. If
-you are a faculty member, student, researcher, or practitioner, you can help:
+Every article starts with labels from two independent AI reviews. Those are a first pass, not the catalog. The catalog is what experts confirm: an article becomes Research Grade only when two people who know this literature independently agree on its labels, and every review is shown on the article's page.
 
-- Review articles: confirm or correct the AI labels. When two people agree on an article,
-  it becomes Research Grade, and every review appears on the article's page.
+Like most good gifts, this one needs some assembly. If you are a faculty member, student, researcher, or practitioner, you can help curate it:
+
+- Review articles: confirm or correct the AI labels.
 - Add definitions from the literature, or suggest new terms, on the Terms page.
 - Volunteer as a moderator.
 
