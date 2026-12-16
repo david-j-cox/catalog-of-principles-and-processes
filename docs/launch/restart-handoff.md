@@ -1,5 +1,20 @@
 # Restart Handoff
 
+## December16 — human reviews on catalog article pages; privacy page
+
+Article panel (Catalog Database / map) now lists each saved review: display name only with
+public credit (else "Community reviewer"), month, outcome, labels, added/removed vs the AI
+pass, agreement marks, Research Grade. Visitors see all; signed-in people see individual
+reviews only after reviewing that article (David chose option B by accepting the
+recommendation). Label types shown as currently defined (Radial-Arm Maze = apparatus).
+Processes/Principles fall back to agreed or both-AI labels; citation shows "Article N";
+old contradictory review-status lines removed. Privacy page: reviews public as described,
+notes private, registration open. Migration 20261216100000 installed after rollback
+rehearsal, hash 1415aa51...; live read-only check OK (BP article: 2 reviews, 1 unnamed,
+no leaks). Needs David's deploy.
+Supabase CLI v2.117.0 now lives at ~/Documents/campus-worktrees/supabase-cli-2.117.0/bin/
+(archive SHA c8a29806...209b re-verified; /private/tmp copy was cleared by macOS).
+
 ## December15 — contributor profiles; walkthrough video
 
 Contributor profiles (David approved build + install): My account opens with "Your
