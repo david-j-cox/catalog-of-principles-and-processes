@@ -901,3 +901,29 @@ test('article human reviews: public list for visitors, signed-in view via accoun
   const readonly = harness({ env: { READONLY_PREVIEW: 'true' } });
   assert.deepEqual(await (await readonly.fetch(request(`/api/articles/${ID}/reviews`))).json(), { available: false });
 });
+
+test('walkthrough video answers byte ranges; email image may be shown cross-origin', async () => {
+  const video = new Uint8Array(1000).map((_, i) => i % 256);
+  const assets = { fetch: async req => new URL(req.url).pathname === '/walkthrough.mp4'
+    ? new Response(video, { headers: { 'Content-Type': 'video/mp4' } })
+    : new Response('png', { headers: { 'Content-Type': 'image/png' } }) };
+  const app = harness({ env: { ASSETS: assets } });
+  let response = await app.fetch(request('/walkthrough.mp4', { headers: { Range: 'bytes=0-99' } }));
+  assert.equal(response.status, 206);
+  assert.equal(response.headers.get('Content-Range'), 'bytes 0-99/1000');
+  assert.equal(response.headers.get('Accept-Ranges'), 'bytes');
+  assert.deepEqual([...new Uint8Array(await response.arrayBuffer())], [...video.slice(0, 100)]);
+  response = await app.fetch(request('/walkthrough.mp4', { headers: { Range: 'bytes=900-' } }));
+  assert.equal(response.headers.get('Content-Range'), 'bytes 900-999/1000');
+  response = await app.fetch(request('/walkthrough.mp4', { headers: { Range: 'bytes=-10' } }));
+  assert.equal(response.headers.get('Content-Range'), 'bytes 990-999/1000');
+  response = await app.fetch(request('/walkthrough.mp4', { headers: { Range: 'bytes=5000-' } }));
+  assert.equal(response.status, 416);
+  assert.equal(response.headers.get('Content-Range'), 'bytes */1000');
+  response = await app.fetch(request('/walkthrough.mp4'));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('Accept-Ranges'), 'bytes');
+  assert.equal((await response.arrayBuffer()).byteLength, 1000);
+  assert.equal((await app.fetch(request('/walkthrough-email.png'))).headers.get('Cross-Origin-Resource-Policy'), 'cross-origin');
+  assert.equal((await app.fetch(request('/index.html'))).headers.get('Cross-Origin-Resource-Policy'), 'same-origin');
+});

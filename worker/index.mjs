@@ -102,6 +102,35 @@ function errorResponse(error) {
   return json({ error: { code: 'INTERNAL_ERROR', message: 'The request could not be completed.' } }, 500);
 }
 
+// Video needs byte-range responses (Safari and iOS will not play an MP4 without them).
+// Static assets come back whole, so answer a single "bytes=start-end" range from the body.
+async function byteRange(request, response) {
+  if (response.status !== 200 || !(response.headers.get('Content-Type') || '').startsWith('video/')) return response;
+  const headers = new Headers(response.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  const range = request.headers.get('Range');
+  if (!range) return new Response(response.body, { status: 200, headers });
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  const size = bytes.length;
+  const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  let start, end;
+  if (match && (match[1] !== '' || match[2] !== '')) {
+    if (match[1] === '') { const suffix = Number(match[2]); start = Math.max(0, size - suffix); end = size - 1; }
+    else { start = Number(match[1]); end = match[2] === '' ? size - 1 : Math.min(Number(match[2]), size - 1); }
+  }
+  if (start === undefined || !Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end || start >= size) {
+    headers.set('Content-Range', `bytes */${size}`); headers.delete('Content-Length');
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  headers.set('Content-Length', String(end - start + 1));
+  return new Response(bytes.slice(start, end + 1), { status: 206, headers });
+}
+
+// Images other sites may show: the email preview (webmail clients load it from their own
+// origin) and the link-preview poster. Everything else stays same-origin.
+const CROSS_ORIGIN_ASSETS = new Set(['/walkthrough-email.png', '/walkthrough-poster.jpg']);
+
 function secureResponse(response, request, cookies = [], env = {}) {
   const headers = new Headers(response.headers);
   if (env.READONLY_PREVIEW === 'true') headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
@@ -111,7 +140,7 @@ function secureResponse(response, request, cookies = [], env = {}) {
   headers.set('Referrer-Policy', 'no-referrer');
   headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
   headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
-  headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+  headers.set('Cross-Origin-Resource-Policy', CROSS_ORIGIN_ASSETS.has(new URL(request.url).pathname) ? 'cross-origin' : 'same-origin');
   if (new URL(request.url).protocol === 'https:') headers.set('Strict-Transport-Security', 'max-age=31536000');
   if (isApiPath(new URL(request.url).pathname) || cookies.length || response.status >= 400) {
     headers.set('Cache-Control', 'private, no-store');
@@ -470,7 +499,7 @@ export function createWorker(dependencies = {}) {
           if (!['GET', 'HEAD'].includes(request.method)) fail(405, 'METHOD_NOT_ALLOWED', 'This method is not allowed.', { Allow: 'GET, HEAD' });
           if (!env.ASSETS?.fetch) fail(503, 'ASSETS_UNAVAILABLE', 'The catalog assets are unavailable.');
           const response = await bounded(() => env.ASSETS.fetch(request), timeoutMs, controller);
-          return secureResponse(response, request, [], env);
+          return secureResponse(await byteRange(request, response), request, [], env);
         }
         const route = matchRoute(url.pathname);
         if (!route) fail(404, 'NOT_FOUND', 'API route not found.');
