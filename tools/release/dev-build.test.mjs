@@ -5,6 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { devBuild } from './dev-build.mjs';
 import { FRONTEND_FILES, jsonBytes, sha256 } from './common.mjs';
+// Files added after the twelve-asset profile (Terms page); older-profile fixtures drop them too.
+const WALKTHROUGH = ['walkthrough.html', 'walkthrough.mp4', 'walkthrough-poster.jpg', 'walkthrough-email.png'];
 import { verifySnapshot, verifyPreviousDevelopmentSnapshot } from './verify-snapshot.mjs';
 
 const id = 'db8534e9-cdf5-46ac-8540-e341d3ee04ee';
@@ -36,7 +38,7 @@ async function previousEight(t) {
   delete manifest.files['coding-workspace.js'];
   await rm(path.join(directory, 'validation-workspace.js'));
   delete manifest.files['validation-workspace.js'];
-  for (const name of ['terms.js', 'terms-data.json']) { await rm(path.join(directory, name)); delete manifest.files[name]; }
+  for (const name of ['terms.js', 'terms-data.json', ...WALKTHROUGH]) { await rm(path.join(directory, name)); delete manifest.files[name]; }
   await rewriteManifest(directory, manifest);
   return { root, directory, manifest };
 }
@@ -127,7 +129,7 @@ test('dev replacement accepts only the exact previous nine-asset coding profile'
   const manifest = JSON.parse(await readFile(path.join(directory, 'manifest.json'), 'utf8'));
   await rm(path.join(directory, 'validation-workspace.js'));
   delete manifest.files['validation-workspace.js'];
-  for (const name of ['terms.js', 'terms-data.json']) { await rm(path.join(directory, name)); delete manifest.files[name]; }
+  for (const name of ['terms.js', 'terms-data.json', ...WALKTHROUGH]) { await rm(path.join(directory, name)); delete manifest.files[name]; }
   await rewriteManifest(directory, manifest);
   await assert.rejects(verifySnapshot({ directory }), /frontend profile/);
   assert.equal((await verifyPreviousDevelopmentSnapshot({ directory })).previous_frontend_profile, 'previous-nine');
@@ -141,7 +143,7 @@ test('dev replacement accepts the exact previous ten-asset validation profile', 
   const root = await fixture(t); await devBuild({ root });
   const directory = path.join(root, 'dist');
   const manifest = JSON.parse(await readFile(path.join(directory, 'manifest.json'), 'utf8'));
-  for (const name of ['terms.js', 'terms-data.json']) { await rm(path.join(directory, name)); delete manifest.files[name]; }
+  for (const name of ['terms.js', 'terms-data.json', ...WALKTHROUGH]) { await rm(path.join(directory, name)); delete manifest.files[name]; }
   await rewriteManifest(directory, manifest);
   await assert.rejects(verifySnapshot({ directory }), /frontend profile/);
   assert.equal((await verifyPreviousDevelopmentSnapshot({ directory })).previous_frontend_profile, 'previous-ten');
@@ -188,4 +190,15 @@ test('failed new candidate leaves the complete verified eight-asset snapshot int
   assert.equal(after.previous_frontend_profile, 'previous-eight');
   await assert.rejects(verifySnapshot({ directory }), /frontend profile/);
   assert.equal((await readdir(root)).some(name => name.startsWith('.catalog-dev-build')), false);
+});
+
+test('dev replacement accepts the exact previous twelve-asset profile (before the walkthrough page)', async (t) => {
+  const root = await fixture(t); await devBuild({ root });
+  const directory = path.join(root, 'dist');
+  const manifest = JSON.parse(await readFile(path.join(directory, 'manifest.json'), 'utf8'));
+  for (const name of WALKTHROUGH) { await rm(path.join(directory, name)); delete manifest.files[name]; }
+  await rewriteManifest(directory, manifest);
+  assert.equal((await verifyPreviousDevelopmentSnapshot({ directory })).previous_frontend_profile, 'previous-twelve');
+  const result = await devBuild({ root });
+  assert.equal(result.previous_frontend_profile, 'previous-twelve');
 });

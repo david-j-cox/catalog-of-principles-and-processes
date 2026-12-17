@@ -2229,3 +2229,8 @@ button.link-button, dialog button.link-button { background: none !important; bor
 .human-review p { margin: 4px 0; }
 .human-review-agrees { border-left: 3px solid #3fb950; padding-left: 10px; }
 .detail-label-source { color: var(--text-secondary, #9aa4b2); font-size: 0.8rem; }
+
+/* Walkthrough page */
+.walkthrough-video { display: block; width: 100%; height: auto; max-width: 960px; margin: 16px 0; border-radius: 8px; background: #000; }
+.walkthrough-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0; }
+.walkthrough-actions .submit-btn { display: inline-block; text-decoration: none; }

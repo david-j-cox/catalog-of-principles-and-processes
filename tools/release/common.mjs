@@ -9,6 +9,7 @@ export const FRONTEND_FILES = Object.freeze([
   'index.html', 'styles.css', 'script.js', 'catalog-integrity.js',
   'community.js', 'math-config.js', 'privacy.html', 'article-popup.js', 'coding-workspace.js', 'validation-workspace.js',
   'terms.js', 'terms-data.json',
+  'walkthrough.html', 'walkthrough.mp4', 'walkthrough-poster.jpg', 'walkthrough-email.png',
 ]);
 export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 export const jsonBytes = (value) => Buffer.from(`${JSON.stringify(value)}\n`);

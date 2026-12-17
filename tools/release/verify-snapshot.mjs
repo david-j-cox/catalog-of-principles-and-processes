@@ -29,6 +29,7 @@ const PREVIOUS_DEVELOPMENT_FRONTEND = Object.freeze([
 ]);
 const PREVIOUS_CODING_FRONTEND = Object.freeze([...PREVIOUS_DEVELOPMENT_FRONTEND, 'coding-workspace.js']);
 const PREVIOUS_VALIDATION_FRONTEND = Object.freeze([...PREVIOUS_CODING_FRONTEND, 'validation-workspace.js']);
+const PREVIOUS_TERMS_FRONTEND = Object.freeze([...PREVIOUS_VALIDATION_FRONTEND, 'terms.js', 'terms-data.json']);
 
 async function verifyProfile({ directory = path.join(ROOT, 'dist'), expectedSha256, source } = {}, frontendFiles) {
   const actualFiles = await walkFiles(directory);
@@ -122,9 +123,11 @@ export async function verifyPreviousDevelopmentSnapshot(options = {}) {
   const matches = profile => JSON.stringify(frontend) === JSON.stringify([...profile].sort());
   const profile = matches(PREVIOUS_DEVELOPMENT_FRONTEND) ? PREVIOUS_DEVELOPMENT_FRONTEND
     : matches(PREVIOUS_CODING_FRONTEND) ? PREVIOUS_CODING_FRONTEND
-    : matches(PREVIOUS_VALIDATION_FRONTEND) ? PREVIOUS_VALIDATION_FRONTEND : FRONTEND_FILES;
+    : matches(PREVIOUS_VALIDATION_FRONTEND) ? PREVIOUS_VALIDATION_FRONTEND
+    : matches(PREVIOUS_TERMS_FRONTEND) ? PREVIOUS_TERMS_FRONTEND : FRONTEND_FILES;
   return { ...await verifyProfile(options, profile), previous_frontend_profile: profile === PREVIOUS_DEVELOPMENT_FRONTEND ? 'previous-eight'
-    : profile === PREVIOUS_CODING_FRONTEND ? 'previous-nine' : profile === PREVIOUS_VALIDATION_FRONTEND ? 'previous-ten' : 'current' };
+    : profile === PREVIOUS_CODING_FRONTEND ? 'previous-nine' : profile === PREVIOUS_VALIDATION_FRONTEND ? 'previous-ten'
+    : profile === PREVIOUS_TERMS_FRONTEND ? 'previous-twelve' : 'current' };
 }
 
 if (isMain(import.meta.url)) runCli(async () => {

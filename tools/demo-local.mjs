@@ -171,7 +171,7 @@ function api(method, url, body) {
 }
 
 const distManifest = JSON.parse(await readFile(path.join(root, 'dist/manifest.json'), 'utf8'));
-const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.png': 'image/png' };
 const banner = '<p class="coding-notice" role="note">Local preview: no sign-in and nothing is saved. Reviews here are discarded when the preview stops.</p>';
 const assets = { async fetch(request) {
   const pathname = new URL(request.url).pathname;
@@ -179,7 +179,8 @@ const assets = { async fetch(request) {
   if (!['GET', 'HEAD'].includes(request.method) || !Object.hasOwn(distManifest.files, filename)) return new Response('Not found', { status: 404 });
   let bytes = await readFile(path.join(root, 'dist', filename));
   if (filename === 'index.html') bytes = Buffer.from(bytes.toString('utf8').replace(/<body([^>]*)>/, `<body$1>${banner}`));
-  return new Response(bytes, { headers: { 'Content-Type': (mime[path.extname(filename)] || 'application/octet-stream') + '; charset=utf-8' } });
+  const type = mime[path.extname(filename)] || 'application/octet-stream';
+  return new Response(bytes, { headers: { 'Content-Type': /^(text|application)\//.test(type) ? `${type}; charset=utf-8` : type } });
 } };
 // Anything not answered above (catalog pages, search) goes to the real Worker in read-only mode.
 const worker = createWorker({});
